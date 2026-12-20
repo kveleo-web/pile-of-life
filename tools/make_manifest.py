@@ -62,8 +62,8 @@ assets = [
     a("fav_cartgrave", (8, 8), "m1-dock", "favicon", "tiny favicon, grey tombstone", "7f7489"),
     # ---- batch m1-pile -----------------------------------------------------
     *[a(f"pile_base_{k}", (160, h), "m1-pile", "pile_stage",
-        f"side view heap of household clutter and bin bags, stage {k} of 4, mottled dark mauve with specks of paper", "2a2430")
-      for k, h in enumerate([12, 24, 44, 76])],
+        f"side view heap beside a desk, stage {k} of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass", "2a2430")
+      for k, h in enumerate([28, 48, 72, 104])],
     a("pile_tab", (16, 10), "m1-pile", "pile_item", "torn browser tab shape, navy, creased", "26354a"),
     a("pile_mail", (12, 12), "m1-pile", "pile_item", "crumpled paper ball, off-white with creases", "d6cbd8"),
     a("pile_notif", (14, 8), "m1-pile", "pile_item", "small notification chip, dark navy pill with light text lines and red dot", "26354a"),
@@ -93,7 +93,17 @@ PIXELWRIGHT = {
     "plant_tier_0": ("spr_bca3578e", "tools/pixelwright/plant_tier_0.js"),
     "lab_floor": ("spr_256dc900", "pixels_write + draw_ops replace (see EXPERIMENT_LOG M1-07)"),
     "lab_wall": ("spr_4951497b", "pixels_write (see EXPERIMENT_LOG M1-07)"),
+    "pile_base_0": ("spr_cb93875b", "tools/pixelwright/pile.js"),
+    "pile_base_1": ("spr_5f91a12c", "tools/pixelwright/pile.js"),
+    "pile_base_2": ("spr_fc1fd78d", "tools/pixelwright/pile.js"),
+    "pile_base_3": ("spr_eb2ab3a9", "tools/pixelwright/pile.js"),
 }
+# palette_mode: "strict" sprites (characters, items, heap, room) are quantized to palette.hex.
+# "free" art (UI chrome, the mood noise texture) keeps its own shades: forcing those onto 32
+# colours made flat panels band and gradients step. Room backdrop gradients are drawn in-engine.
+FREE_PALETTE = {"mood_noise"}
+for e in assets:
+    e["palette_mode"] = "free" if (e["batch"] == "m1-ui" or e["id"] in FREE_PALETTE) else "strict"
 for e in assets:
     if e["id"] in PIXELWRIGHT:
         asset_id, script = PIXELWRIGHT[e["id"]]

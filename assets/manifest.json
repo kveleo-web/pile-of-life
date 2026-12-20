@@ -80,7 +80,8 @@
         8,
         8,
         14
-      ]
+      ],
+      "palette_mode": "free"
     },
     {
       "id": "monitor_stand",
@@ -94,7 +95,8 @@
       "category": "ui",
       "prompt": "front view monitor stand, narrow neck and trapezoid foot, dark plum plastic. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "2a2430"
+      "fallback_color": "2a2430",
+      "palette_mode": "free"
     },
     {
       "id": "ui_window",
@@ -114,7 +116,8 @@
         4,
         4,
         4
-      ]
+      ],
+      "palette_mode": "free"
     },
     {
       "id": "ui_titlebar",
@@ -134,7 +137,8 @@
         3,
         3,
         3
-      ]
+      ],
+      "palette_mode": "free"
     },
     {
       "id": "ui_button",
@@ -154,7 +158,8 @@
         3,
         3,
         3
-      ]
+      ],
+      "palette_mode": "free"
     },
     {
       "id": "ui_button_pressed",
@@ -174,7 +179,8 @@
         3,
         3,
         3
-      ]
+      ],
+      "palette_mode": "free"
     },
     {
       "id": "ui_tab",
@@ -194,7 +200,8 @@
         4,
         4,
         2
-      ]
+      ],
+      "palette_mode": "free"
     },
     {
       "id": "ui_tab_active",
@@ -214,7 +221,8 @@
         4,
         4,
         2
-      ]
+      ],
+      "palette_mode": "free"
     },
     {
       "id": "app_icon",
@@ -228,7 +236,8 @@
       "category": "ui",
       "prompt": "app icon, small computer monitor beside a tall heap of household clutter, teal rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "3f7a7c"
+      "fallback_color": "3f7a7c",
+      "palette_mode": "free"
     },
     {
       "id": "plant_tier_0",
@@ -243,6 +252,7 @@
       "prompt": "dead desk plant, bare dark stems, one fallen leaf, terracotta pot, front view. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
+      "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
@@ -264,6 +274,7 @@
       "prompt": "wilted desk plant, brown leaves hanging over the pot, terracotta pot, front view. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
+      "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
@@ -285,6 +296,7 @@
       "prompt": "drooping desk plant, yellowing leaves, terracotta pot, front view. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
+      "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
@@ -306,6 +318,7 @@
       "prompt": "desk plant, leaves starting to droop, terracotta pot, front view. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
+      "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
@@ -327,6 +340,7 @@
       "prompt": "healthy desk plant, upright green leaves, terracotta pot, front view. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
+      "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
@@ -358,7 +372,8 @@
         6,
         7,
         8
-      ]
+      ],
+      "palette_mode": "free"
     },
     {
       "id": "mood_ramp",
@@ -382,7 +397,8 @@
         30,
         31
       ],
-      "fallback_color": "3f7a7c"
+      "fallback_color": "3f7a7c",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_postbox",
@@ -396,7 +412,8 @@
       "category": "dock_icon",
       "prompt": "app icon tile, white envelope on steel blue rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "3f5a78"
+      "fallback_color": "3f5a78",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_ping",
@@ -410,7 +427,8 @@
       "category": "dock_icon",
       "prompt": "app icon tile, two overlapping chat bubbles on green rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "2f8a6e"
+      "fallback_color": "2f8a6e",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_files",
@@ -424,7 +442,8 @@
       "category": "dock_icon",
       "prompt": "app icon tile, amber folder on dark rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "e8c872"
+      "fallback_color": "e8c872",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_sheets",
@@ -438,7 +457,8 @@
       "category": "dock_icon",
       "prompt": "app icon tile, light spreadsheet grid on dark green rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "0f5a4a"
+      "fallback_color": "0f5a4a",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_home",
@@ -452,7 +472,8 @@
       "category": "dock_icon",
       "prompt": "app icon tile, small house on mauve rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "7f7489"
+      "fallback_color": "7f7489",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_start",
@@ -466,7 +487,8 @@
       "category": "dock_icon",
       "prompt": "round system button, ring with center dot. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "7f7489"
+      "fallback_color": "7f7489",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_alert",
@@ -480,7 +502,8 @@
       "category": "dock_icon",
       "prompt": "notification bell, amber, small clapper. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "e8c872"
+      "fallback_color": "e8c872",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_speaker_on",
@@ -494,7 +517,8 @@
       "category": "dock_icon",
       "prompt": "speaker icon with two sound waves, light lilac. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "d6cbd8"
+      "fallback_color": "d6cbd8",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_speaker_off",
@@ -508,7 +532,8 @@
       "category": "dock_icon",
       "prompt": "muted speaker icon with small x, light lilac. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "7f7489"
+      "fallback_color": "7f7489",
+      "palette_mode": "strict"
     },
     {
       "id": "fav_cliptok",
@@ -522,7 +547,8 @@
       "category": "favicon",
       "prompt": "tiny favicon, peach play triangle with teal offset shadow on near-black square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "1c1820"
+      "fallback_color": "1c1820",
+      "palette_mode": "strict"
     },
     {
       "id": "fav_reeltube",
@@ -536,7 +562,8 @@
       "category": "favicon",
       "prompt": "tiny favicon, red film reel with dark holes. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "c9584a"
+      "fallback_color": "c9584a",
+      "palette_mode": "strict"
     },
     {
       "id": "fav_scentvault",
@@ -550,7 +577,8 @@
       "category": "favicon",
       "prompt": "tiny favicon, pink perfume bottle with gold cap. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "d98fb0"
+      "fallback_color": "d98fb0",
+      "palette_mode": "strict"
     },
     {
       "id": "fav_cartgrave",
@@ -564,7 +592,8 @@
       "category": "favicon",
       "prompt": "tiny favicon, grey tombstone. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "7f7489"
+      "fallback_color": "7f7489",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_base_0",
@@ -572,13 +601,21 @@
       "raw": "raw/pile_base_0.png",
       "size": [
         160,
-        12
+        28
       ],
       "batch": "m1-pile",
       "category": "pile_stage",
-      "prompt": "side view heap of household clutter and bin bags, stage 0 of 4, mottled dark mauve with specks of paper. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "2a2430"
+      "prompt": "side view heap beside a desk, stage 0 of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "2a2430",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_cb93875b",
+        "script": "tools/pixelwright/pile.js",
+        "dump": "raw/pixelwright/pile_base_0.txt"
+      }
     },
     {
       "id": "pile_base_1",
@@ -586,13 +623,21 @@
       "raw": "raw/pile_base_1.png",
       "size": [
         160,
-        24
+        48
       ],
       "batch": "m1-pile",
       "category": "pile_stage",
-      "prompt": "side view heap of household clutter and bin bags, stage 1 of 4, mottled dark mauve with specks of paper. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "2a2430"
+      "prompt": "side view heap beside a desk, stage 1 of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "2a2430",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_5f91a12c",
+        "script": "tools/pixelwright/pile.js",
+        "dump": "raw/pixelwright/pile_base_1.txt"
+      }
     },
     {
       "id": "pile_base_2",
@@ -600,13 +645,21 @@
       "raw": "raw/pile_base_2.png",
       "size": [
         160,
-        44
+        72
       ],
       "batch": "m1-pile",
       "category": "pile_stage",
-      "prompt": "side view heap of household clutter and bin bags, stage 2 of 4, mottled dark mauve with specks of paper. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "2a2430"
+      "prompt": "side view heap beside a desk, stage 2 of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "2a2430",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_fc1fd78d",
+        "script": "tools/pixelwright/pile.js",
+        "dump": "raw/pixelwright/pile_base_2.txt"
+      }
     },
     {
       "id": "pile_base_3",
@@ -614,13 +667,21 @@
       "raw": "raw/pile_base_3.png",
       "size": [
         160,
-        76
+        104
       ],
       "batch": "m1-pile",
       "category": "pile_stage",
-      "prompt": "side view heap of household clutter and bin bags, stage 3 of 4, mottled dark mauve with specks of paper. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "2a2430"
+      "prompt": "side view heap beside a desk, stage 3 of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "2a2430",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_eb2ab3a9",
+        "script": "tools/pixelwright/pile.js",
+        "dump": "raw/pixelwright/pile_base_3.txt"
+      }
     },
     {
       "id": "pile_tab",
@@ -634,7 +695,8 @@
       "category": "pile_item",
       "prompt": "torn browser tab shape, navy, creased. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "26354a"
+      "fallback_color": "26354a",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_mail",
@@ -648,7 +710,8 @@
       "category": "pile_item",
       "prompt": "crumpled paper ball, off-white with creases. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "d6cbd8"
+      "fallback_color": "d6cbd8",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_notif",
@@ -662,7 +725,8 @@
       "category": "pile_item",
       "prompt": "small notification chip, dark navy pill with light text lines and red dot. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "26354a"
+      "fallback_color": "26354a",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_shard",
@@ -676,7 +740,8 @@
       "category": "pile_item",
       "prompt": "cracked green speech bubble. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "2f8a6e"
+      "fallback_color": "2f8a6e",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_bag",
@@ -690,7 +755,8 @@
       "category": "pile_item",
       "prompt": "tied black bin bag. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "2a2430"
+      "fallback_color": "2a2430",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_plush",
@@ -704,7 +770,8 @@
       "category": "pile_item",
       "prompt": "small worn teddy bear plush, tan, one loose ear. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "b97e68"
+      "fallback_color": "b97e68",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_perfume",
@@ -718,7 +785,8 @@
       "category": "pile_item",
       "prompt": "pink glass perfume bottle with gold cap. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "d98fb0"
+      "fallback_color": "d98fb0",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_gift",
@@ -732,7 +800,8 @@
       "category": "pile_item",
       "prompt": "mauve gift box with peach ribbon. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "7f7489"
+      "fallback_color": "7f7489",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_book",
@@ -746,7 +815,8 @@
       "category": "pile_item",
       "prompt": "closed hardcover book lying flat, teal cover. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "3f7a7c"
+      "fallback_color": "3f7a7c",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_decor",
@@ -760,7 +830,8 @@
       "category": "pile_item",
       "prompt": "white ceramic swan ornament on grey base. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "d6cbd8"
+      "fallback_color": "d6cbd8",
+      "palette_mode": "strict"
     },
     {
       "id": "lab_floor",
@@ -775,6 +846,7 @@
       "prompt": "top-down tile, dark wooden floor planks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "6b4034",
+      "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
@@ -796,6 +868,7 @@
       "prompt": "top-down wall tile, mauve top face, darker front face. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "3d3546",
+      "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
@@ -816,7 +889,8 @@
       "category": "actor",
       "prompt": "top-down woman seen from above, brown hair bun, teal sweater. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "3f7a7c"
+      "fallback_color": "3f7a7c",
+      "palette_mode": "strict"
     },
     {
       "id": "lab_bin",
@@ -830,7 +904,8 @@
       "category": "actor",
       "prompt": "top-down round grey trash bin with lid handle. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "7f7489"
+      "fallback_color": "7f7489",
+      "palette_mode": "strict"
     },
     {
       "id": "lab_trash",
@@ -844,7 +919,8 @@
       "category": "actor",
       "prompt": "top-down clutter, crumpled receipts and a red takeaway box. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
-      "fallback_color": "c9584a"
+      "fallback_color": "c9584a",
+      "palette_mode": "strict"
     }
   ]
 }

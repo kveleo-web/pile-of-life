@@ -4,15 +4,16 @@
 process (default):
   1. background cleanup  flood-fill from the border through pixels near the key colour,
                          plus a global key pass for enclosed holes -> alpha 0
-  2. alpha + quantize    binary alpha (threshold 128); every opaque pixel -> nearest palette entry
-                         (redmean distance), optionally restricted to a per-asset `subpalette`
+  2. alpha + quantize    binary alpha (threshold 128); for palette_mode "strict" every opaque pixel ->
+                         nearest palette entry (redmean distance), optionally restricted to a
+                         per-asset `subpalette`. palette_mode "free" (UI chrome, noise) keeps its shades.
   3. downscale           nearest neighbour by cell majority: each target pixel takes the most common
                          palette colour of its source cell (cell size = raw_size / target_size, so a
                          512x512 MCP image works as well as the 8x procedural raws)
   4. write               assets/sprites/<id>.png (RGBA, no metadata)
 
 validate (--validate-only, also runs after process):
-  size == manifest size, alpha in {0,255}, every opaque colour in palette.hex,
+  size == manifest size, alpha in {0,255}, every opaque colour in palette.hex (strict assets only),
   nine_patch margins fit, file exists. Exit code 1 on any failure.
 
 usage:
@@ -113,10 +114,37 @@ def downscale_nearest(img, size):
     return out
 
 
+def downscale_box(img, size):
+    """Free-palette art: average each source cell (removes generator noise, keeps smooth shades),
+    alpha by majority so edges stay binary. Colours are rounded to multiples of 4 to stop
+    near-identical shades multiplying."""
+    w, h = size
+    if img.size == (w, h):
+        return img
+    alpha = img.getchannel("A").resize((w, h), Image.BOX).point(lambda v: 255 if v >= 128 else 0)
+    # average colour over opaque pixels only: premultiply, box, unpremultiply
+    a = img.getchannel("A")
+    rgb = Image.composite(img.convert("RGB"), Image.new("RGB", img.size), a)
+    sum_rgb = rgb.resize((w, h), Image.BOX)
+    sum_a = a.resize((w, h), Image.BOX)
+    out = Image.new("RGBA", (w, h))
+    so, sa, sl, al = sum_rgb.load(), sum_a.load(), out.load(), alpha.load()
+    for y in range(h):
+        for x in range(w):
+            k = sa[x, y]
+            if al[x, y] == 0 or k == 0:
+                sl[x, y] = (0, 0, 0, 0)
+                continue
+            r, g, b = (min(255, round(c * 255 / k / 4) * 4) for c in so[x, y])
+            sl[x, y] = (r, g, b, 255)
+    return out
+
+
 def quantize(img, entry):
     pal = PALETTE
     if entry.get("subpalette"):
         pal = [PALETTE[i] for i in entry["subpalette"]]
+    free = entry.get("palette_mode", "strict") != "strict"   # UI/noise: binary alpha only, own shades kept
     cache = {}
     px = img.load()
     for y in range(img.height):
@@ -126,6 +154,9 @@ def quantize(img, entry):
                 px[x, y] = (0, 0, 0, 0)
                 continue
             c = (r, g, b)
+            if free:
+                px[x, y] = c + (255,)
+                continue
             if c not in cache:
                 cache[c] = min(pal, key=lambda p: dist2(c, p))
             px[x, y] = cache[c] + (255,)
@@ -139,7 +170,10 @@ def process(entry):
     else:
         img = cleanup_background(raw)
     img = quantize(img, entry)          # at raw resolution, so the downscale votes on palette colours
-    img = downscale_nearest(img, entry["size"])
+    if entry.get("palette_mode", "strict") == "strict":
+        img = downscale_nearest(img, entry["size"])
+    else:
+        img = downscale_box(img, entry["size"])
     out = ASSETS / entry["file"]
     out.parent.mkdir(exist_ok=True)
     img.save(out, optimize=True)
@@ -163,7 +197,7 @@ def validate(entry):
             semi += 1
         if a == 255:
             opaque += 1
-            if (r, g, b) not in PALETTE_SET:
+            if (r, g, b) not in PALETTE_SET and entry.get("palette_mode", "strict") == "strict":
                 off.add((r, g, b))
     if semi:
         errs.append(f"{entry['id']}: {semi} semi-transparent pixels")
@@ -233,7 +267,9 @@ def main():
         for f in failures:
             print("  " + f)
         sys.exit(1)
-    print(f"validation ok: {len(entries)} sprites, all pixels on the {len(PALETTE)}-colour palette, binary alpha")
+    strict = sum(1 for e in entries if e.get("palette_mode", "strict") == "strict")
+    print(f"validation ok: {len(entries)} sprites, binary alpha; {strict} strict on the {len(PALETTE)}-colour palette, "
+          f"{len(entries) - strict} free (UI/noise)")
 
 
 if __name__ == "__main__":
