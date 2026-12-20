@@ -101,3 +101,19 @@ The user connected **Pixelwright**, a pixel-art studio MCP, mid-session. This cl
 - The manifest marks these entries `"generator": "mcp:pixelwright"` with project/asset ids. `gen_raw_assets.py` now skips them, so a regeneration can't overwrite MCP art.
 
 The other 43 sprites are still from the procedural fallback.
+
+## M1-06 · Web export verified, UI sizing fixes
+
+- `export_presets.cfg` added (Web, `thread_support=false`, raw/tools/docs/tests excluded). `godot --headless --export-release "Web"` → `index.pck` 210 KB, wasm 32 MB.
+- Checked in headless Chromium (Playwright, WebGL2, Compatibility renderer): boots without page errors, all three minigames, sticky tabs and the collapse ending reachable via the debug overlay.
+- Bugs that only showed up in the browser screenshots:
+  - Buttons rendered 31 px tall. The theme was applied after sizing, so the stylebox margins grew them. Fixed in `UI.button()`.
+  - The Ping AI toggle stretched. It now uses flat styleboxes.
+  - The collapse text overlapped the heap. It now sits on a dark card.
+  - The tier-2 frame noise was too busy (amplitude 0.9 → 0.55).
+- Smoke test after the fixes: 51/51.
+
+## M1-07 · Room tiles redrawn in Pixelwright
+
+`lab_floor` (spr_256dc900) and `lab_wall` (spr_4951497b) were drawn in the same Pixelwright project. The first floor read as brick. The redraw uses long boards with plum.2 knots. Same text-dump import path as M1-05; validation 48/48.
+Verdict after looking at the room in the browser: the tiles are clean, but the maze is still a flat grid. Redesign queued (see M1-08+).
