@@ -117,3 +117,42 @@ The other 43 sprites are still from the procedural fallback.
 
 `lab_floor` (spr_256dc900) and `lab_wall` (spr_4951497b) were drawn in the same Pixelwright project. The first floor read as brick. The redraw uses long boards with plum.2 knots. Same text-dump import path as M1-05; validation 48/48.
 Verdict after looking at the room in the browser: the tiles are clean, but the maze is still a flat grid. Redesign queued (see M1-08+).
+
+## M1-08 · Visual pass after user review
+
+Human feedback on the M1-07 build: still placeholder-grade. Specifically: muddy, cramped type; a weak, flat labyrinth; heavy dither noise around the monitor; the Pile only a corner label; over-aggressive quantization on UI. Each point is handled below as its own commit. The labyrinth is deferred to M1-09.
+
+**Mood frame confined to the bezel.**
+- `mood_border.gdshader` was rewritten. It no longer dithers the whole room. It colours a 4 px band on the bezel's outer rim, plus a short glow on the wall.
+- The colour is a smooth walk along the mood ramp, with no Bayer dither. The glow alpha is stepped to sixths.
+- Two layers share the shader (`part` uniform): the glow sits behind the stand, the band in front of the bezel.
+- Below ~45 % mood the band thickens. Rot veins appear, capped at ~46 px from the bezel, and the band pulses with a heartbeat. `collapse` still floods the room.
+- New `scripts/ui/backdrop.gd`: a dim wall gradient, a faint cool screen-light, a wooden desk edge and a monitor shadow. These are in-engine gradients and are deliberately not quantized.
+
+**Pile of Life redrawn in Pixelwright and on screen from day one.**
+- `pile_base_0..3` (spr_cb93875b, spr_5f91a12c, spr_fc1fd78d, spr_eb2ab3a9) are now 160×28/48/72/104 instead of the 12–76 px noise blobs.
+- Content, drawn back to front with `tools/pixelwright/pile.js`: taped delivery boxes with labels, laundry, CartGrave bags, a pizza box, a stack of unread books, crumpled paper and envelopes.
+- Iteration: v1 had see-through gaps between objects, so a shadowed back mass (plum.2 with dim shapes) was added behind everything.
+- Audit: 1 PX003 stray fixed. PX022 doubled outlines are left where stacked objects meet; they read as contact shadows.
+- `export_build` was tried this time. The link host `api.pixelwright.app` is not on this container's network allowlist (proxy 403). The pixels came over by the text-dump path as before. The dumps were extracted verbatim from the session transcript by script, not retyped.
+- `pile.gd`: stage 0 is shown at boot (the stuff she never got round to). Stages advance at 6/16/32 items. Dropped items land on the heap's real silhouette (alpha scan), not an ellipse. On collapse the heap slides into the monitor.
+- The "PILE OF LIFE" corner label was removed.
+
+**Typography.**
+- Micro5 (≈3 px x-height) was replaced by Pixelify Sans (OFL), which is legible at small sizes.
+- Rendered directly, Pixelify spaces unevenly in Godot. Its design pixel is ~91 units (crisp at 11 px), but its advances are not whole pixels, so per-glyph rounding produces 1–2 px gaps at random.
+- Fix: `tools/make_bitmap_font.py` rasterizes it once at 11 px into BMFont (`assets/fonts/pile_regular|bold.fnt/.png`) with advance = ink width + 1. Output is deterministic (byte-identical across runs). Bold is a 1 px smear, because the wght axis barely changes 11 px rasters.
+- Hierarchy: Silkscreen 8 caps for titles, bold for names, regular body, mauve for meta. Line spacing is +2.
+- Layout fixes this exposed:
+  - Labels are sized after entering the tree, so wrapping works.
+  - The Ping composer now docks to the window bottom and the log shrinks above it.
+  - The Postbox label column is wider.
+  - ClipTok captions get 2 lines and cards clip.
+  - Ending stats are right-aligned.
+- The smoke test now fails if any character in `data/` or `scripts/` is missing from the fonts; this caught `›` and `€`. Result: 52/52.
+
+**Quantization scoped.**
+- Manifest entries carry `palette_mode`. `strict` (38 sprites: items, heap, room, plants, icons) is quantized as before.
+- `free` covers the 10 m1-ui chrome sprites plus `mood_noise`. These keep their own shades: box-filtered (generator noise averaged out), rounded to multiples of 4, binary alpha. Result: 7–19 shades per UI sprite instead of 2–3 hard steps.
+
+Checked in headless Chromium: Ping, Postbox, ClipTok at tier 1, and the collapse. Screenshots are in `docs/screenshots/`.
