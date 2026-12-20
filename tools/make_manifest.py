@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Writes assets/manifest.json. The asset list lives here so it stays reviewable;
+the manifest is the generated, committed contract read by every other tool and by the game."""
+import json, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+STYLE = ("pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, "
+         "orthographic, muted desaturated palette, solid #FF00FF background")
+
+PALETTE_NAMES = [
+    "void", "ink", "shadow", "dusk", "mauve_dark", "mauve", "paper_lilac", "lilac_light", "white",
+    "sketch_ink", "sketch_ink_light",
+    "screen_deep", "screen_dark", "screen_mid", "screen_light", "screen_glare",
+    "amber_light", "alert_red", "peach", "skin_light", "skin_mid", "wood",
+    "perfume_pink", "leaf",
+    "mood_0_teal", "mood_1_slate", "mood_2_bruise_lilac", "mood_3_dull_amber",
+    "mood_4_sickly_amber", "mood_5_bruise", "mood_6_blood", "mood_7_rot_black",
+]
+
+def a(id, size, batch, category, prompt, fallback, **kw):
+    e = {"id": id, "file": f"sprites/{id}.png", "raw": f"raw/{id}.png", "size": list(size),
+         "batch": batch, "category": category, "prompt": f"{prompt}. {STYLE}",
+         "generator": "procedural", "fallback_color": fallback}
+    e.update(kw)
+    return e
+
+assets = [
+    # ---- batch m1-ui -------------------------------------------------------
+    a("monitor_bezel", (48, 48), "m1-ui", "ui", "nine-slice monitor bezel, dark plum plastic, thicker bottom chin, small green power LED bottom right", "2a2430", nine_patch=[8, 8, 8, 14]),
+    a("monitor_stand", (96, 36), "m1-ui", "ui", "front view monitor stand, narrow neck and trapezoid foot, dark plum plastic", "2a2430"),
+    a("ui_window", (16, 16), "m1-ui", "ui", "nine-slice window panel, 1px dark outline, bevelled dark mauve fill", "2a2430", nine_patch=[4, 4, 4, 4]),
+    a("ui_titlebar", (16, 12), "m1-ui", "ui", "nine-slice window title bar, steel blue with top highlight", "3f5a78", nine_patch=[3, 3, 3, 3]),
+    a("ui_button", (12, 12), "m1-ui", "ui", "nine-slice raised button, mauve with bevel", "5a5066", nine_patch=[3, 3, 3, 3]),
+    a("ui_button_pressed", (12, 12), "m1-ui", "ui", "nine-slice pressed button, darker mauve inset bevel", "3d3546", nine_patch=[3, 3, 3, 3]),
+    a("ui_tab", (16, 14), "m1-ui", "ui", "nine-slice inactive browser tab, cut top corners, dark navy", "26354a", nine_patch=[4, 4, 4, 2]),
+    a("ui_tab_active", (16, 14), "m1-ui", "ui", "nine-slice active browser tab, cut top corners, steel blue with highlight", "3f5a78", nine_patch=[4, 4, 4, 2]),
+    a("app_icon", (64, 64), "m1-ui", "ui", "app icon, small computer monitor beside a tall heap of household clutter, teal rounded square", "3f7a7c"),
+    # ---- batch m1-mood -----------------------------------------------------
+    *[a(f"plant_tier_{t}", (24, 32), "m1-mood", "mood_state",
+        ["dead desk plant, bare dark stems, one fallen leaf", "wilted desk plant, brown leaves hanging over the pot",
+         "drooping desk plant, yellowing leaves", "desk plant, leaves starting to droop",
+         "healthy desk plant, upright green leaves"][t] + ", terracotta pot, front view", "2f8a6e")
+      for t in range(5)],
+    a("mood_noise", (64, 64), "m1-mood", "shader_data", "seamless tileable soft value noise, grayscale, used as rot mask", "5a5066",
+      subpalette=list(range(0, 9))),
+    {"id": "mood_ramp", "file": "sprites/mood_ramp.png", "raw": "raw/mood_ramp.png", "size": [8, 1], "batch": "m1-mood",
+     "category": "shader_data", "prompt": "(not image-generated) 8x1 lookup strip copied from palette entries mood_0..mood_7",
+     "generator": "palette", "palette_indices": list(range(24, 32)), "fallback_color": "3f7a7c"},
+    # ---- batch m1-dock -----------------------------------------------------
+    a("icon_postbox", (16, 16), "m1-dock", "dock_icon", "app icon tile, white envelope on steel blue rounded square", "3f5a78"),
+    a("icon_ping", (16, 16), "m1-dock", "dock_icon", "app icon tile, two overlapping chat bubbles on green rounded square", "2f8a6e"),
+    a("icon_files", (16, 16), "m1-dock", "dock_icon", "app icon tile, amber folder on dark rounded square", "e8c872"),
+    a("icon_sheets", (16, 16), "m1-dock", "dock_icon", "app icon tile, light spreadsheet grid on dark green rounded square", "0f5a4a"),
+    a("icon_home", (16, 16), "m1-dock", "dock_icon", "app icon tile, small house on mauve rounded square", "7f7489"),
+    a("icon_start", (16, 16), "m1-dock", "dock_icon", "round system button, ring with center dot", "7f7489"),
+    a("icon_alert", (16, 16), "m1-dock", "dock_icon", "notification bell, amber, small clapper", "e8c872"),
+    a("icon_speaker_on", (12, 12), "m1-dock", "dock_icon", "speaker icon with two sound waves, light lilac", "d6cbd8"),
+    a("icon_speaker_off", (12, 12), "m1-dock", "dock_icon", "muted speaker icon with small x, light lilac", "7f7489"),
+    a("fav_cliptok", (8, 8), "m1-dock", "favicon", "tiny favicon, peach play triangle with teal offset shadow on near-black square", "1c1820"),
+    a("fav_reeltube", (8, 8), "m1-dock", "favicon", "tiny favicon, red film reel with dark holes", "c9584a"),
+    a("fav_scentvault", (8, 8), "m1-dock", "favicon", "tiny favicon, pink perfume bottle with gold cap", "d98fb0"),
+    a("fav_cartgrave", (8, 8), "m1-dock", "favicon", "tiny favicon, grey tombstone", "7f7489"),
+    # ---- batch m1-pile -----------------------------------------------------
+    *[a(f"pile_base_{k}", (160, h), "m1-pile", "pile_stage",
+        f"side view heap of household clutter and bin bags, stage {k} of 4, mottled dark mauve with specks of paper", "2a2430")
+      for k, h in enumerate([12, 24, 44, 76])],
+    a("pile_tab", (16, 10), "m1-pile", "pile_item", "torn browser tab shape, navy, creased", "26354a"),
+    a("pile_mail", (12, 12), "m1-pile", "pile_item", "crumpled paper ball, off-white with creases", "d6cbd8"),
+    a("pile_notif", (14, 8), "m1-pile", "pile_item", "small notification chip, dark navy pill with light text lines and red dot", "26354a"),
+    a("pile_shard", (12, 10), "m1-pile", "pile_item", "cracked green speech bubble", "2f8a6e"),
+    a("pile_bag", (16, 16), "m1-pile", "pile_item", "tied black bin bag", "2a2430"),
+    a("pile_plush", (16, 16), "m1-pile", "pile_item", "small worn teddy bear plush, tan, one loose ear", "b97e68"),
+    a("pile_perfume", (10, 16), "m1-pile", "pile_item", "pink glass perfume bottle with gold cap", "d98fb0"),
+    a("pile_gift", (14, 14), "m1-pile", "pile_item", "mauve gift box with peach ribbon", "7f7489"),
+    a("pile_book", (16, 10), "m1-pile", "pile_item", "closed hardcover book lying flat, teal cover", "3f7a7c"),
+    a("pile_decor", (12, 16), "m1-pile", "pile_item", "white ceramic swan ornament on grey base", "d6cbd8"),
+    # ---- batch m1-room -----------------------------------------------------
+    a("lab_floor", (12, 12), "m1-room", "tile", "top-down tile, dark wooden floor planks", "6b4034"),
+    a("lab_wall", (12, 12), "m1-room", "tile", "top-down wall tile, mauve top face, darker front face", "3d3546"),
+    a("lab_player", (12, 12), "m1-room", "actor", "top-down woman seen from above, brown hair bun, teal sweater", "3f7a7c"),
+    a("lab_bin", (12, 12), "m1-room", "actor", "top-down round grey trash bin with lid handle", "7f7489"),
+    a("lab_trash", (12, 12), "m1-room", "actor", "top-down clutter, crumpled receipts and a red takeaway box", "c9584a"),
+]
+
+manifest = {
+    "schema": 1,
+    "project": "PILE OF LIFE",
+    "palette_file": "palette.hex",
+    "palette_names": PALETTE_NAMES,
+    "mood_ramp_indices": list(range(24, 32)),
+    "pipeline": {
+        "raw_scale": 8,
+        "background_key": "ff00ff",
+        "background_tolerance": 90,
+        "order": ["background_cleanup", "alpha_threshold", "quantize", "downscale"],
+        "alpha": "binary (threshold 128)",
+        "quantize": "nearest palette color, redmean distance, at raw resolution",
+        "downscale": "nearest neighbour, cell-majority vote (centre sample wins ties)",
+    },
+    "style_prompt": STYLE,
+    "assets": assets,
+}
+out = ROOT / "assets" / "manifest.json"
+out.write_text(json.dumps(manifest, indent=2) + "\n")
+print(f"wrote {out} with {len(assets)} assets")

@@ -1,0 +1,77 @@
+# EXPERIMENT_LOG
+
+What the agent did, in order, including the failures and fallbacks.
+Each entry lists the tools used, the exact commands, and the outcome.
+Asset prompts live in `assets/manifest.json` (`prompt` per asset, plus `style_prompt`). They are not repeated here.
+
+Environment for milestone 1: an ephemeral Linux cloud container running Claude Code, with Python 3 + Pillow 12 and Git.
+The network was restricted to an allowlist (GitHub, package registries, Google Fonts). Godot was downloaded during the session.
+
+---
+
+## M1-00 · Toolchain discovery
+
+| check | result |
+|---|---|
+| Image / pixel-art generation MCP tool | **not available in this session.** No image-generation tool was exposed to the agent. |
+| Godot MCP | **not available.** The Godot 4.8-stable Linux binary was used headless instead. |
+| Filesystem / shell | available (built-in tools) |
+| Git / GitHub | available (`git` over the session's GitHub proxy; `gh api` was blocked for third-party repos) |
+
+**Fallback decision.** The `raw` stage of the asset pipeline is filled by `tools/gen_raw_assets.py`.
+It is a seeded procedural generator: geometric primitives drawn in target-pixel units at 8× size, with per-pixel noise, on a `#FF00FF` background.
+It stands in for an image model's output. It is not a substitute for the post-processing, which runs unchanged on any raw PNG.
+Every manifest entry keeps a `prompt`, so a later run with an image MCP only has to overwrite `assets/raw/<id>.png` and rerun `tools/pixel_pipeline.py`.
+No hand-authored pixel arrays and no base64 images exist anywhere in the repo.
+
+Godot:
+```
+curl -L .../godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+curl -L .../4.8-stable/Godot_v4.8-stable_export_templates.tpz   # 1.35 GB; only templates/web_* extracted
+```
+`gh api repos/godotengine/godot/releases` was refused (403, session GitHub scope). The newest release, 4.8-stable, was found by probing download URLs with `curl -I` (4.8.1 and 4.9 returned 404).
+
+## M1-01 · Fonts (third-party, not generated)
+
+The project needs pixel fonts, and the zero-manual-art rule does not let the agent draw one.
+Two SIL OFL 1.1 fonts were taken from `github.com/google/fonts`:
+
+| file | use | sha256 |
+|---|---|---|
+| `assets/fonts/Micro5-Regular.ttf` | body text, 10 px | `08a08c0d10129d2ecd869ff2f8914fcbf32487d3cbee3568b2a2957866dfdac8` |
+| `assets/fonts/Silkscreen-Regular.ttf` | caps labels, 8 px | `c845473330b94c2079ce9af01c51ac8ba2d99c24f4d14c039843bbb8e642ebd8` |
+
+Candidates rendered side by side first: Silkscreen 8, Pixelify Sans 11/13, VT323 16, Jersey 10 16, Micro 5 10/15.
+`Tiny5-Regular.ttf` 404'd on the google/fonts main branch.
+Micro 5 won on density (≈4 px advance) for chat and mail text at 640×360.
+The glyph coverage of `· — € ’ … é ü` was checked with fontTools.
+Emoji in the dialogue data were replaced with ASCII (`:)`, `k`), because neither font has emoji glyphs.
+
+## M1-02 · Palette + manifest
+
+`assets/palette.hex`: 32 colours, Lospec-style (one hex per line).
+- 0–8: mauve neutrals, `0d0a0e` → `f2ecef`
+- 9–10: the green ink of the concept sketches
+- 11–15: screen blues
+- 16–23: accents (amber, alert red, peach, skin, wood, perfume pink, leaf)
+- **24–31: Mood ramp**, `3f7a7c` teal → `5a7d8c` slate → `7d7088` bruise lilac → `9a7a52` dull amber → `b8913a` sickly amber → `7a3a4c` bruise → `4e1820` blood → `1e0a0c` rot-black
+
+`assets/manifest.json` is written by `tools/make_manifest.py`: 48 assets in 5 batches (`m1-ui`, `m1-mood`, `m1-dock`, `m1-pile`, `m1-room`).
+It is read by the generator, the pipeline, the import validator and the game (`Assets.tex(id)`).
+
+## M1-03 · Asset batch 1, first pass
+
+```
+python3 tools/gen_raw_assets.py            # 48 raw PNGs, 8x scale, ~4 s
+python3 tools/pixel_pipeline.py --contact-sheet docs/contact_sheet.png
+```
+The first pass sampled the centre pixel of each 8×8 cell, then quantized.
+Validation passed (48/48 on palette, binary alpha).
+**Visual problem:** the simulated generator noise (±7 RGB) crossed quantization boundaries between close palette colours (`2a2430`/`3d3546`).
+The result was stray single pixels on the monitor bezel and stand. The noise is the point of the simulation, so the pipeline had to handle it.
+
+**Fix:** quantize at raw resolution first, then downscale by *cell majority* (the most common palette colour in each source cell; the centre sample wins ties).
+On clean input this is identical to nearest-neighbour; on noisy input it removes the speckle.
+Also reduced blob density in the heap stages (`/9` → `/22`, larger blobs), and gave the crumpled-mail sprite a shadow facet so it stops reading as a clock.
+
+Second pass: 48/48 valid, speckle gone. See `docs/contact_sheet.png`.
