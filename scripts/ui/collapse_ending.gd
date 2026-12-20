@@ -9,6 +9,8 @@ func show_for(day: int, clock: String, run: Dictionary, pile_total: int) -> void
 	size = Vector2(444, 278)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	modulate.a = 0.0
+	# a dark card so the toppled pile stays visible around the text without covering it
+	UI.rect(self, Vector2(140, 44), Vector2(186, 186), "void")
 	UI.text(self, "DAY %d · %s" % [day, clock], Vector2(160, 54), "mood_6_blood", 0, true)
 	UI.text(self, "the screen stayed on for a while after.", Vector2(160, 70), "mauve")
 	var rows := [

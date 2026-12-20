@@ -15,7 +15,7 @@ var _freeze: Button
 
 func _ready() -> void:
 	layer = 50
-	var toggle := UI.button(_root(), "dbg", Vector2(2, 346), 26, toggle_panel, 12)
+	var toggle := UI.button(_root(), "dbg", Vector2(2, 342), 28, toggle_panel, 15)
 	toggle.modulate.a = 0.55
 	_panel = Control.new()
 	_panel.position = Vector2(2, 172)

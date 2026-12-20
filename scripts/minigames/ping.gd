@@ -56,17 +56,20 @@ func _ready() -> void:
 	UI.text(body, thread["role"], Vector2(98 + UI.text_width(thread["contact"]) + 6, 1), "mauve")
 	UI.rect(body, Vector2(96, 13), Vector2(342, 1), "dusk")
 	_ai_btn = Button.new()
+	_ai_btn.theme = Assets.theme
 	_ai_btn.text = "AI"
 	_ai_btn.toggle_mode = true
 	_ai_btn.button_pressed = ai_on
-	_ai_btn.theme = Assets.theme
 	_ai_btn.focus_mode = Control.FOCUS_NONE
-	_ai_btn.position = Vector2(body.size.x - 26, 0)
-	_ai_btn.size = Vector2(24, 12)
-	_ai_btn.add_theme_stylebox_override("pressed", UI.flat("sketch_ink_light", 2, "white"))
-	_ai_btn.add_theme_stylebox_override("hover_pressed", UI.flat("sketch_ink_light", 2, "white"))
+	_ai_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for st in ["normal", "hover"]:
+		_ai_btn.add_theme_stylebox_override(st, UI.flat("shadow", 1, "sketch_ink_light"))
+	for st in ["pressed", "hover_pressed"]:
+		_ai_btn.add_theme_stylebox_override(st, UI.flat("sketch_ink_light", 1, "white"))
 	_ai_btn.toggled.connect(_on_ai_toggled)
 	body.add_child(_ai_btn)
+	_ai_btn.position = Vector2(body.size.x - 26, 0)
+	_ai_btn.size = Vector2(24, 12)
 	# log + composer
 	_scroll = ScrollContainer.new()
 	_scroll.position = Vector2(98, 16)
@@ -127,7 +130,8 @@ func _scroll_down() -> void:
 func _incoming(text: String, delay: float, then_options: bool = true) -> void:
 	_busy = true
 	_clear_composer()
-	_typing.text = "%s is typing..." % thread["contact"].split(" ")[0]
+	var who: String = thread["contact"]
+	_typing.text = ("someone is typing..." if who.begins_with("#") else "%s is typing..." % who.split(" ")[0])
 	await get_tree().create_timer(delay).timeout
 	if not is_inside_tree():
 		return

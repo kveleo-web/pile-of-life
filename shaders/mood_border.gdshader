@@ -38,7 +38,7 @@ void fragment() {
 
 	// base position on the ramp: 0 (teal) .. 6 (blood)
 	float pos = stress * 6.2;
-	pos += (n - 0.5) * 0.9 * (0.25 + stress);
+	pos += (n - 0.5) * 0.55 * (0.25 + stress);
 
 	// rot creep: distance from the monitor centre, normalised
 	float d = length((px - focus) / rect_size);

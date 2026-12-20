@@ -51,25 +51,26 @@ static func text(parent: Node, s: String, pos: Vector2, color_name: String = "li
 
 static func button(parent: Node, s: String, pos: Vector2, width: float, cb: Callable, height: float = 14.0) -> Button:
 	var b := Button.new()
-	b.text = s
-	b.position = pos
-	b.size = Vector2(width, height)
-	b.custom_minimum_size = Vector2(width, height)
+	# theme before text and size: assigning a theme afterwards grows the control past its height
 	b.theme = Assets.theme
+	b.text = s
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.pressed.connect(func():
 		Sfx.play("click")
 		cb.call())
 	parent.add_child(b)
+	b.custom_minimum_size = Vector2(width, height)
+	b.position = pos
+	b.size = Vector2(width, height)
 	return b
 
 
 ## Button whose text wraps (for reply options). Height grows with the text.
 static func option_button(s: String, width: float, cb: Callable) -> Button:
 	var b := Button.new()
-	b.text = s
 	b.theme = Assets.theme
+	b.text = s
 	b.focus_mode = Control.FOCUS_NONE
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
