@@ -75,3 +75,29 @@ On clean input this is identical to nearest-neighbour; on noisy input it removes
 Also reduced blob density in the heap stages (`/9` → `/22`, larger blobs), and gave the crumpled-mail sprite a shadow facet so it stops reading as a clock.
 
 Second pass: 48/48 valid, speckle gone. See `docs/contact_sheet.png`.
+
+## M1-04 · Core loop + smoke test
+
+All game code is GDScript under `scripts/`. The UI is built in code from manifest sprites; there are no hand-made `.tscn` layouts beyond the two root scenes.
+`tests/smoke_test.tscn` drives the real main scene headless (`godot --headless --path . res://tests/smoke_test.tscn`).
+
+Failures on the way, all in the test harness, none in the game:
+1. `add_child()` from the test's `_ready` while root was still busy. Fixed with an `await process_frame` first. A watchdog timer was added so a script error inside a coroutine fails the run instead of hanging it.
+2. A "guard" assertion `transition(DAY_SUMMARY) or true` actually performed that legal transition, so every later minigame was refused. The line was removed.
+3. Frame-counted waits. Headless frames run uncapped, so 600 frames lasted well under a second of maze walking. Switched to wall-clock waits.
+4. The walk to the first sentimental item crossed the bin tile, which opened the bin prompt. The test then took that prompt for the item's. The walk helper now resolves whatever stops her on the way, the same way a player would.
+
+Result: 51/51 checks pass.
+
+## M1-05 · Pixelwright MCP connected: plant tiers redrawn
+
+The user connected **Pixelwright**, a pixel-art studio MCP, mid-session. This closes the gap logged in M1-00 for part of the asset set.
+
+- Project `prj_568b5225dba5f03a` ("PILE OF LIFE"), template `empty`. The palette was loaded via `palette_update` with the same 32 hex values as `assets/palette.hex`, grouped as ramps `plum`, `ink`, `screen`, `warm`, `mood` plus tokens `outline`, `amber`, `red`, `pink`, `leaf`. Output therefore needs no lossy remapping.
+- Five 24×32 sprites, `plant_tier_4`…`plant_tier_0`, were drawn with `run_script` (scripts saved in `tools/pixelwright/`): leaf quads with their own dark rim drawn back to front, a `shade` cylinder on the pot, light from the top left.
+- Iterations: v1 leaves merged into one blob, fixed with a per-leaf outline. The first tier 1 covered the pot rim, so it was redrawn with leaves rooted at the rim edges hanging outside. The first tier 0 stems clumped, so they were redrawn as three separate curves.
+- `project_audit fix ["PX003"]` repaired 2 stray pixels. Two PX004 jaggy-step notes on leaf edges were left on purpose.
+- Export: `pixels_read layerId=all` → text dumps in `assets/raw/pixelwright/*.txt` (verbatim, with asset ids) → `tools/pixelwright_import.py` → `assets/raw/<id>.png` → `pixel_pipeline.py`. The output is pixel-identical to the studio (checked per sprite). `export_build` was not used: its download host is outside this container's network allowlist, and the text path is exact.
+- The manifest marks these entries `"generator": "mcp:pixelwright"` with project/asset ids. `gen_raw_assets.py` now skips them, so a regeneration can't overwrite MCP art.
+
+The other 43 sprites are still from the procedural fallback.

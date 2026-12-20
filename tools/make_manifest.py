@@ -82,6 +82,23 @@ assets = [
     a("lab_trash", (12, 12), "m1-room", "actor", "top-down clutter, crumpled receipts and a red takeaway box", "c9584a"),
 ]
 
+# Assets drawn with the Pixelwright pixel-art MCP (project prj_568b5225dba5f03a). Their raw PNGs
+# come from tools/pixelwright_import.py, not from the procedural generator.
+PIXELWRIGHT_PROJECT = "prj_568b5225dba5f03a"
+PIXELWRIGHT = {
+    "plant_tier_4": ("spr_12227817", "tools/pixelwright/plant.js"),
+    "plant_tier_3": ("spr_28b94602", "tools/pixelwright/plant.js"),
+    "plant_tier_2": ("spr_64c308d4", "tools/pixelwright/plant.js"),
+    "plant_tier_1": ("spr_9d87c38a", "tools/pixelwright/plant_tier_1.js"),
+    "plant_tier_0": ("spr_bca3578e", "tools/pixelwright/plant_tier_0.js"),
+}
+for e in assets:
+    if e["id"] in PIXELWRIGHT:
+        asset_id, script = PIXELWRIGHT[e["id"]]
+        e["generator"] = "mcp:pixelwright"
+        e["mcp"] = {"server": "Pixelwright", "project": PIXELWRIGHT_PROJECT, "asset": asset_id,
+                    "script": script, "dump": f"raw/pixelwright/{e['id']}.txt"}
+
 manifest = {
     "schema": 1,
     "project": "PILE OF LIFE",

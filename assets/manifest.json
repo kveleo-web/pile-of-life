@@ -241,8 +241,15 @@
       "batch": "m1-mood",
       "category": "mood_state",
       "prompt": "dead desk plant, bare dark stems, one fallen leaf, terracotta pot, front view. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "2f8a6e"
+      "generator": "mcp:pixelwright",
+      "fallback_color": "2f8a6e",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_bca3578e",
+        "script": "tools/pixelwright/plant_tier_0.js",
+        "dump": "raw/pixelwright/plant_tier_0.txt"
+      }
     },
     {
       "id": "plant_tier_1",
@@ -255,8 +262,15 @@
       "batch": "m1-mood",
       "category": "mood_state",
       "prompt": "wilted desk plant, brown leaves hanging over the pot, terracotta pot, front view. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "2f8a6e"
+      "generator": "mcp:pixelwright",
+      "fallback_color": "2f8a6e",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9d87c38a",
+        "script": "tools/pixelwright/plant_tier_1.js",
+        "dump": "raw/pixelwright/plant_tier_1.txt"
+      }
     },
     {
       "id": "plant_tier_2",
@@ -269,8 +283,15 @@
       "batch": "m1-mood",
       "category": "mood_state",
       "prompt": "drooping desk plant, yellowing leaves, terracotta pot, front view. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "2f8a6e"
+      "generator": "mcp:pixelwright",
+      "fallback_color": "2f8a6e",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_64c308d4",
+        "script": "tools/pixelwright/plant.js",
+        "dump": "raw/pixelwright/plant_tier_2.txt"
+      }
     },
     {
       "id": "plant_tier_3",
@@ -283,8 +304,15 @@
       "batch": "m1-mood",
       "category": "mood_state",
       "prompt": "desk plant, leaves starting to droop, terracotta pot, front view. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "2f8a6e"
+      "generator": "mcp:pixelwright",
+      "fallback_color": "2f8a6e",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_28b94602",
+        "script": "tools/pixelwright/plant.js",
+        "dump": "raw/pixelwright/plant_tier_3.txt"
+      }
     },
     {
       "id": "plant_tier_4",
@@ -297,8 +325,15 @@
       "batch": "m1-mood",
       "category": "mood_state",
       "prompt": "healthy desk plant, upright green leaves, terracotta pot, front view. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "2f8a6e"
+      "generator": "mcp:pixelwright",
+      "fallback_color": "2f8a6e",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_12227817",
+        "script": "tools/pixelwright/plant.js",
+        "dump": "raw/pixelwright/plant_tier_4.txt"
+      }
     },
     {
       "id": "mood_noise",

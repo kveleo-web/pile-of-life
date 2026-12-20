@@ -543,6 +543,9 @@ def main():
         if args.batch and e["batch"] != args.batch:
             continue
         out = ASSETS / e["raw"]
+        if e["generator"].startswith("mcp:"):
+            print(f"skip {e['id']:<20} ({e['generator']}: raw comes from tools/pixelwright_import.py)")
+            continue
         if e["generator"] == "palette":
             img = palette_strip(e)
         else:
