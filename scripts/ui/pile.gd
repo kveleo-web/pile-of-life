@@ -1,42 +1,55 @@
 class_name Pile
 extends Control
-## The Pile of Life. Everything closed, missed, unsent or not dealt with lands here and stays.
-## Items stack on a column height map; heap-stage sprites fill in underneath as it grows.
+## The Pile of Life. Everything closed, missed, unsent or not dealt with lands here and stays,
+## and it carries over from day to day. Pixel lock (M1-10): a Pixelwright heap sprite at the
+## base, then a stack of pixel primitives (cartons, book stacks, bottles, bags; integer rects in
+## palette colours, 1-px ink outline) that leans on the right edge and climbs as the pile grows.
+## Dropped item sprites land on the same height map.
 
 const WIDTH := 160
-# stage 0 is already there on day one: the boxes and laundry she never got round to
-const STAGES := [[0, "pile_base_0"], [6, "pile_base_1"], [16, "pile_base_2"], [32, "pile_base_3"]]
+const START_STACK := 15         # day one already has the boxes she never got round to
+const ITEMS_PER_STACK := 2      # one more stacked object for every two things that land here
+const MAX_TOP := 292.0
+# heap sprite under the stack: day one already shows a real heap
+const STAGES := [[0, "pile_base_1"], [10, "pile_base_2"], [24, "pile_base_3"]]
+const KINDS := ["carton", "books", "carton", "bag", "bottle", "carton", "books", "bottle", "bag", "carton"]
 
 var heights := PackedFloat32Array()
 var items: Array[TextureRect] = []
+var stack: Array[Control] = []
 var rng := RandomNumberGenerator.new()
 var _base: TextureRect
 var _stage := -1
-var _items_layer: Control
+var _layer: Control
 
 
 func _ready() -> void:
-	rng.seed = 1312
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_base = TextureRect.new()
 	_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_base.visible = false
 	add_child(_base)
-	_items_layer = Control.new()
-	_items_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_items_layer)
+	_layer = Control.new()
+	_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_layer)
 	reset()
 
 
 func reset() -> void:
+	rng.seed = 1312
 	for it in items:
 		it.queue_free()
+	for s in stack:
+		s.queue_free()
 	items.clear()
+	stack.clear()
 	heights.resize(WIDTH)
 	heights.fill(0.0)
 	_stage = -1
 	_base.visible = false
 	_update_stage(0)
+	for i in START_STACK:
+		_add_stack_object(false)
 
 
 func _update_stage(count: int) -> void:
@@ -52,7 +65,6 @@ func _update_stage(count: int) -> void:
 	_base.size = t.get_size()
 	_base.position = Vector2(0, size.y - t.get_height())
 	_base.visible = true
-	# the heap supports items: raise the height map to the heap's real silhouette (minus a little sink)
 	var img := t.get_image()
 	if img == null:
 		return
@@ -67,31 +79,77 @@ func _update_stage(count: int) -> void:
 		heights[x] = maxf(heights[x], img.get_height() - top - 3.0)
 
 
+## Lowest resting place among a few candidates, biased toward the right edge so the heap
+## climbs against the wall side instead of spreading into the monitor.
+func _place(w: int) -> Vector2:
+	var best_x := WIDTH - w
+	var best := INF
+	var best_top := 0.0
+	for c in 7:
+		var x := int(clampf(WIDTH - w - absf(rng.randfn(0.0, 52.0)), 0.0, WIDTH - w))
+		var top := 0.0
+		for i in range(x, x + w):
+			top = maxf(top, heights[i])
+		var score := top - float(x) * 0.7
+		# support: at least 70 % of the base must rest within 3 px of the top, or it would float
+		var held := 0
+		for i in range(x, x + w):
+			if heights[i] >= top - 3.0:
+				held += 1
+		if float(held) < w * 0.7:
+			score += 500.0
+		if top > MAX_TOP:
+			score += 1000.0
+		if score < best:
+			best = score
+			best_x = x
+			best_top = top
+	return Vector2(best_x, best_top)
+
+
+func _rest(x: int, w: int, top: float, h: float) -> void:
+	for i in range(x, x + w):
+		heights[i] = top + h - 1.0
+
+
+func _add_stack_object(animate: bool) -> void:
+	var p := PixelProp.new()
+	p.kind = KINDS[stack.size() % KINDS.size()]
+	p.seed_v = rng.randi()
+	p.setup()
+	var w := int(p.size.x)
+	var at := _place(w)
+	_rest(int(at.x), w, at.y, p.size.y)
+	_land(p, Vector2(at.x, size.y - at.y - p.size.y), animate)
+	stack.append(p)
+
+
+func _land(n: Control, target: Vector2, animate: bool) -> void:
+	_layer.add_child(n)
+	if animate:
+		n.position = Vector2(target.x, -n.size.y - 4.0)
+		var tw := create_tween()
+		tw.tween_property(n, "position", target, 0.45).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	else:
+		n.position = target
+
+
 func add_item(id: String, animate: bool = true) -> void:
 	var t := Assets.tex(id)
 	var w := int(t.get_width())
 	var h := float(t.get_height())
-	var x := int(clampf(rng.randfn(WIDTH / 2.0 - w / 2.0, 34.0), 0.0, WIDTH - w))
-	var top := 0.0
-	for i in range(x, x + w):
-		top = maxf(top, heights[i])
-	for i in range(x, x + w):
-		heights[i] = top + h - 2.0
+	var at := _place(w)
+	_rest(int(at.x), w, at.y, h - 1.0)
 	var r := TextureRect.new()
 	r.texture = t
 	r.size = t.get_size()
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	r.flip_h = rng.randf() < 0.5 and id != "pile_tab"
-	var target := Vector2(x, size.y - top - h)
-	_items_layer.add_child(r)
 	items.append(r)
+	_land(r, Vector2(at.x, size.y - at.y - h), animate)
 	_update_stage(items.size())
-	if animate:
-		r.position = Vector2(x, -h - 4.0)
-		var tw := create_tween()
-		tw.tween_property(r, "position", target, 0.45).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-	else:
-		r.position = target
+	if items.size() % ITEMS_PER_STACK == 0:
+		_add_stack_object(animate)
 
 
 func top_height() -> float:
@@ -103,14 +161,87 @@ func top_height() -> float:
 
 ## Ending: the pile slides over the monitor. `onto` is in this node's local space.
 func topple(onto: Rect2, seconds: float) -> void:
-	# the heap itself slumps sideways into the monitor
 	if _base.visible:
-		var bt := create_tween().set_parallel()
+		var bt := create_tween()
 		bt.tween_property(_base, "position", (_base.position + Vector2(-64, 6)).floor(), seconds * 0.8) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	for i in items.size():
-		var it := items[items.size() - 1 - i]
+	var all: Array[Control] = []
+	all.append_array(stack)
+	all.append_array(items)
+	all.sort_custom(func(a, b): return a.position.y < b.position.y)   # top of the heap falls first
+	for i in all.size():
 		var target := Vector2(rng.randf_range(onto.position.x, onto.end.x), rng.randf_range(onto.position.y, onto.end.y))
 		var tw := create_tween()
-		tw.tween_interval(i * seconds / maxf(1.0, items.size()) * 0.6)
-		tw.tween_property(it, "position", target.floor(), 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tw.tween_interval(i * seconds / maxf(1.0, all.size()) * 0.6)
+		tw.tween_property(all[i], "position", target.floor(), 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+
+## One stacked object, drawn with integer rects only: 1-px ink outline, flat fill, a light top
+## face and a darker right side. Sizes and colours vary by seed, always from the palette.
+class PixelProp extends Control:
+	var kind := "carton"
+	var seed_v := 0
+	var _r := RandomNumberGenerator.new()
+
+	func setup() -> void:
+		_r.seed = seed_v
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		match kind:
+			"carton": size = Vector2(_r.randi_range(14, 22) * 2, _r.randi_range(9, 13) * 2)
+			"books": size = Vector2(_r.randi_range(22, 30), _r.randi_range(4, 7) * 4 + 1)
+			"bottle": size = Vector2(_r.randi_range(5, 7) * 2, _r.randi_range(10, 14) * 2)
+			"bag": size = Vector2(_r.randi_range(11, 15) * 2, _r.randi_range(12, 16) * 2)
+
+	func _px(x: float, y: float, w: float, h: float, c: String) -> void:
+		draw_rect(Rect2(x, y, w, h), Assets.col(c))
+
+	func _boxed(x: float, y: float, w: float, h: float, fill: String) -> void:
+		_px(x, y, w, h, "ink")
+		_px(x + 1, y + 1, w - 2, h - 2, fill)
+
+	func _draw() -> void:
+		_r.seed = seed_v
+		var w := size.x
+		var h := size.y
+		match kind:
+			"carton":
+				_boxed(0, 0, w, h, "skin_mid")
+				_px(1, 1, w - 2, 4, "peach")                     # lid
+				_px(1, 5, w - 2, 1, "wood")                      # lid seam
+				_px(w - 5, 6, 4, h - 7, "wood")                  # shaded side
+				var tx := floorf(w / 2.0) - 1.0
+				_px(tx, 1, 3, 7, "paper_lilac")                  # tape
+				if w >= 30 and h >= 18:
+					_px(4, 9, 10, 6, "white")                    # shipping label
+					_px(5, 11, 7, 1, "mauve")
+					_px(5, 13, 5, 1, "mauve")
+			"books":
+				var cols := ["screen_mid", "alert_red", "sketch_ink_light", "amber_light", "perfume_pink"]
+				var n := int((h - 1.0) / 4.0)
+				for i in n:
+					var bw := w - float(_r.randi_range(0, 4))
+					var bx := float(_r.randi_range(0, int(w - bw)))
+					var y := h - 5.0 - i * 4.0
+					_boxed(bx, y, bw, 5, cols[(i + seed_v) % cols.size()])
+					_px(bx + bw - 4, y + 1, 2, 3, "lilac_light")  # page block
+			"bottle":
+				var cols := ["perfume_pink", "screen_light", "leaf", "amber_light"]
+				var c: String = cols[seed_v % cols.size()]
+				var nw := floorf(w / 2.0)
+				_boxed(floorf((w - nw) / 2.0), 0, nw, 6, "mauve")      # cap
+				_boxed(0, 5, w, h - 5, c)
+				_px(2, 7, 1, h - 10, "white")                          # highlight
+				_px(1, h - 7, w - 2, 3, "lilac_light")                 # label
+			"bag":
+				var cols := ["alert_red", "screen_mid", "amber_light"]
+				var c: String = cols[seed_v % cols.size()]
+				var hx := floorf(w / 2.0) - 4.0
+				_px(hx, 0, 8, 2, "ink")                                # handle loop
+				_px(hx, 0, 2, 7, "ink")
+				_px(hx + 6, 0, 2, 7, "ink")
+				_boxed(0, 5, w, h - 5, c)
+				_px(1, 6, w - 2, 1, "white")                           # rim light
+				_px(1, 8, w - 2, 2, "ink")                             # folded top edge
+				_px(w - 5, 10, 4, h - 11, "dusk")                      # side gusset
+				_px(4, 13, 6, 5, "white")                              # shop tag
+				_px(5, 15, 4, 1, c)
