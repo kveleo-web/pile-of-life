@@ -1,0 +1,51 @@
+; Engine configuration file.
+; Godot 4.x, GL Compatibility renderer (required for the Web export target).
+
+config_version=5
+
+[application]
+
+config/name="PILE OF LIFE"
+config/description="A psychological pixel-art experiment about one monitor, one mood, and the pile beside it."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://assets/sprites/app_icon.png"
+boot_splash/bg_color=Color(0.0509804, 0.0392157, 0.054902, 1)
+boot_splash/show_image=false
+
+[autoload]
+
+Assets="*res://scripts/autoload/assets.gd"
+GameState="*res://scripts/autoload/game_state.gd"
+Sfx="*res://scripts/autoload/sfx.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
+
+[gui]
+
+common/snap_controls_to_pixels=true
+
+[importer_defaults]
+
+texture={
+"compress/mode": 0,
+"mipmaps/generate": false,
+"process/fix_alpha_border": true
+}
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+environment/defaults/default_clear_color=Color(0.0509804, 0.0392157, 0.054902, 1)
