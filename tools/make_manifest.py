@@ -74,6 +74,19 @@ assets = [
     a("pile_gift", (14, 14), "m1-pile", "pile_item", "mauve gift box with peach ribbon", "7f7489"),
     a("pile_book", (16, 10), "m1-pile", "pile_item", "closed hardcover book lying flat, teal cover", "3f7a7c"),
     a("pile_decor", (12, 16), "m1-pile", "pile_item", "white ceramic swan ornament on grey base", "d6cbd8"),
+    # large pile variants (M1-12): the same items drawn at double size in Pixelwright for the heap,
+    # at the same pixel density as everything else. The 1x sprites stay for the 12-px maze grid.
+    *[a(f"pile_{n}_lg", sz, "m1-pile", "pile_item", desc, fb) for n, sz, desc, fb in [
+        ("tab", (32, 20), "torn browser tab, navy, favicon and title line, ragged bottom", "26354a"),
+        ("mail", (24, 24), "crumpled paper ball, off-white with creases", "d6cbd8"),
+        ("notif", (28, 16), "notification chip, dark navy with red dot and text lines", "26354a"),
+        ("shard", (24, 20), "cracked green speech bubble", "2f8a6e"),
+        ("bag", (32, 32), "tied black bin bag", "2a2430"),
+        ("plush", (32, 32), "worn teddy bear plush, tan, seam coming apart", "b97e68"),
+        ("perfume", (20, 32), "pink glass perfume bottle with gold cap and label", "d98fb0"),
+        ("gift", (28, 28), "mauve gift box with peach ribbon and bow", "7f7489"),
+        ("book", (32, 20), "closed hardcover book lying flat, teal cover", "3f7a7c"),
+        ("decor", (24, 32), "white ceramic swan ornament", "d6cbd8")]],
     # ---- batch m1-room -----------------------------------------------------
     a("lab_floor", (12, 12), "m1-room", "tile", "top-down tile, dark wooden floor planks", "6b4034"),
     a("lab_wall", (12, 12), "m1-room", "tile", "top-down wall tile, mauve top face, darker front face", "3d3546"),
@@ -86,6 +99,8 @@ assets = [
 # come from tools/pixelwright_import.py, not from the procedural generator.
 PIXELWRIGHT_PROJECT = "prj_568b5225dba5f03a"
 PIXELWRIGHT = {
+    **{f"pile_{n}_lg": ("spr_8f13f6bd", "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)")
+       for n in ["tab", "mail", "notif", "shard", "bag", "plush", "perfume", "gift", "book", "decor"]},
     "plant_tier_4": ("spr_2cd4cf70", "tools/pixelwright/plant64.js"),
     "plant_tier_3": ("spr_818ad8b1", "tools/pixelwright/plant64.js"),
     "plant_tier_2": ("spr_a6d37dfe", "tools/pixelwright/plant64.js"),

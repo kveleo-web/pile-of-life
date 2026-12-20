@@ -1,0 +1,30 @@
+# pixelwright project prj_568b5225dba5f03a asset spr_8f13f6bd (pile_items_lg) slot x=206 w=28 h=28, pixels_read layerId=all; script tools/pixelwright/pile_items_lg.js
+........aaa......aaa........
+......aawwwaa..aawwwaa......
+......awwwwwa..awwwwwa......
+.....awwwvwwwaawwwvwwwa.....
+.....awwwwwwwaawwwwwwwa.....
+......awwwwwa..awwwwwa......
+aaaaaaaawwwaaaaaawwwaaaaaaaa
+akkkkkkkaaakwwwvkaaakkkkkkka
+akkkkkkkkkkkwwwvkkkkkkkkkkka
+akkkkkkkkkkkwwwvkkkkkkkkkkka
+akkkkkkkkkkkwwwvkkkkkkkkkkka
+aaaaaaaaaaaawwwvaaaaaaaaaaaa
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.ajjjjjjjjjjwwwvjjjjiiiiiia.
+.aaaaaaaaaaaaaaaaaaaaaaaaaa.
+legend: a=1c1820 i=5a5066 j=7f7489 k=b4a3b8 v=b97e68 w=e8946a

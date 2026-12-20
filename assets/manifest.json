@@ -845,6 +845,226 @@
       "palette_mode": "strict"
     },
     {
+      "id": "pile_tab_lg",
+      "file": "sprites/pile_tab_lg.png",
+      "raw": "raw/pile_tab_lg.png",
+      "size": [
+        32,
+        20
+      ],
+      "batch": "m1-pile",
+      "category": "pile_item",
+      "prompt": "torn browser tab, navy, favicon and title line, ragged bottom. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "26354a",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_8f13f6bd",
+        "script": "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)",
+        "dump": "raw/pixelwright/pile_tab_lg.txt"
+      }
+    },
+    {
+      "id": "pile_mail_lg",
+      "file": "sprites/pile_mail_lg.png",
+      "raw": "raw/pile_mail_lg.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-pile",
+      "category": "pile_item",
+      "prompt": "crumpled paper ball, off-white with creases. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "d6cbd8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_8f13f6bd",
+        "script": "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)",
+        "dump": "raw/pixelwright/pile_mail_lg.txt"
+      }
+    },
+    {
+      "id": "pile_notif_lg",
+      "file": "sprites/pile_notif_lg.png",
+      "raw": "raw/pile_notif_lg.png",
+      "size": [
+        28,
+        16
+      ],
+      "batch": "m1-pile",
+      "category": "pile_item",
+      "prompt": "notification chip, dark navy with red dot and text lines. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "26354a",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_8f13f6bd",
+        "script": "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)",
+        "dump": "raw/pixelwright/pile_notif_lg.txt"
+      }
+    },
+    {
+      "id": "pile_shard_lg",
+      "file": "sprites/pile_shard_lg.png",
+      "raw": "raw/pile_shard_lg.png",
+      "size": [
+        24,
+        20
+      ],
+      "batch": "m1-pile",
+      "category": "pile_item",
+      "prompt": "cracked green speech bubble. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "2f8a6e",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_8f13f6bd",
+        "script": "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)",
+        "dump": "raw/pixelwright/pile_shard_lg.txt"
+      }
+    },
+    {
+      "id": "pile_bag_lg",
+      "file": "sprites/pile_bag_lg.png",
+      "raw": "raw/pile_bag_lg.png",
+      "size": [
+        32,
+        32
+      ],
+      "batch": "m1-pile",
+      "category": "pile_item",
+      "prompt": "tied black bin bag. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "2a2430",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_8f13f6bd",
+        "script": "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)",
+        "dump": "raw/pixelwright/pile_bag_lg.txt"
+      }
+    },
+    {
+      "id": "pile_plush_lg",
+      "file": "sprites/pile_plush_lg.png",
+      "raw": "raw/pile_plush_lg.png",
+      "size": [
+        32,
+        32
+      ],
+      "batch": "m1-pile",
+      "category": "pile_item",
+      "prompt": "worn teddy bear plush, tan, seam coming apart. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "b97e68",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_8f13f6bd",
+        "script": "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)",
+        "dump": "raw/pixelwright/pile_plush_lg.txt"
+      }
+    },
+    {
+      "id": "pile_perfume_lg",
+      "file": "sprites/pile_perfume_lg.png",
+      "raw": "raw/pile_perfume_lg.png",
+      "size": [
+        20,
+        32
+      ],
+      "batch": "m1-pile",
+      "category": "pile_item",
+      "prompt": "pink glass perfume bottle with gold cap and label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "d98fb0",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_8f13f6bd",
+        "script": "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)",
+        "dump": "raw/pixelwright/pile_perfume_lg.txt"
+      }
+    },
+    {
+      "id": "pile_gift_lg",
+      "file": "sprites/pile_gift_lg.png",
+      "raw": "raw/pile_gift_lg.png",
+      "size": [
+        28,
+        28
+      ],
+      "batch": "m1-pile",
+      "category": "pile_item",
+      "prompt": "mauve gift box with peach ribbon and bow. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "7f7489",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_8f13f6bd",
+        "script": "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)",
+        "dump": "raw/pixelwright/pile_gift_lg.txt"
+      }
+    },
+    {
+      "id": "pile_book_lg",
+      "file": "sprites/pile_book_lg.png",
+      "raw": "raw/pile_book_lg.png",
+      "size": [
+        32,
+        20
+      ],
+      "batch": "m1-pile",
+      "category": "pile_item",
+      "prompt": "closed hardcover book lying flat, teal cover. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "3f7a7c",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_8f13f6bd",
+        "script": "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)",
+        "dump": "raw/pixelwright/pile_book_lg.txt"
+      }
+    },
+    {
+      "id": "pile_decor_lg",
+      "file": "sprites/pile_decor_lg.png",
+      "raw": "raw/pile_decor_lg.png",
+      "size": [
+        24,
+        32
+      ],
+      "batch": "m1-pile",
+      "category": "pile_item",
+      "prompt": "white ceramic swan ornament. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "d6cbd8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_8f13f6bd",
+        "script": "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)",
+        "dump": "raw/pixelwright/pile_decor_lg.txt"
+      }
+    },
+    {
       "id": "lab_floor",
       "file": "sprites/lab_floor.png",
       "raw": "raw/lab_floor.png",
