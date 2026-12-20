@@ -221,3 +221,16 @@ User request: "make the pixel art semi-isometric, at least for the desk and the 
 - The plant and the pile now stand on the desk surface instead of its front edge.
 - **Mood frame.** The band moved onto the front bezel's outer edge (inside the front face), so the iso faces stay graphite.
 - **Verification.** Smoke test 57/57. In 9 Web scenes: 0 off-palette pixels and 0 non-uniform 2×2 blocks.
+
+## M1-12 · Stand joint, 64×88 plant
+
+User review:
+- "Where is the stand connected?" The stand foot's top face was drawn after the neck and painted over its base. Now the foot is drawn first. The neck (30 px wide, 3 depth steps back) lands on the foot's top face at its own depth (row 330), with a contact line, a lit edge and a hinge shadow under the chin.
+- "The plant is too small compared to the monitor." The plant was 24×32 (about a tenth of the monitor's height). It was redrawn in Pixelwright at 64×88 with the same pixel density as everything else (no upscaling).
+  - Script `tools/pixelwright/plant64.js`, one parametric script for the 5 mood tiers: 9 blades at tiers 4 and 3, yellowing at 2, drooping brown at 1, dead stems and fallen leaves at 0.
+  - Assets: spr_2cd4cf70, spr_818ad8b1, spr_a6d37dfe, spr_18dcc127, spr_b886d841.
+  - Audit: PX003 and PX007 auto-fixed. PX022 is kept where blades overlap (contact lines). PX027 is kept on tier 1 (a flat, lifeless brown is the point).
+- "Why is the stump outside the holder?" At tiers 1 and 0 the stems were rooted 3 px below the soil line and drawn over the rim. Now upright stems are drawn before the pot (it covers their base), and drooping leaves root exactly on the soil line.
+- Pixels came over by the text-dump path, as before (the `export_build` host is still blocked by the proxy). Each 88-row sprite took two `pixels_read` calls (0–63 and 64–87), joined by script from the transcript.
+- **Placement.** The plant stands on the desk surface at the foot of the heap, in front of it (x 468), clear of the screen. In front of the bezel at 64×88 it would have covered the dock.
+- Smoke test 57/57 (the plant check now asserts: in front of the heap, clear of the screen).

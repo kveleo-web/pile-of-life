@@ -36,7 +36,7 @@ assets = [
     a("ui_tab_active", (16, 14), "m1-ui", "ui", "nine-slice active browser tab, cut top corners, steel blue with highlight", "3f5a78", nine_patch=[4, 4, 4, 2]),
     a("app_icon", (64, 64), "m1-ui", "ui", "app icon, small computer monitor beside a tall heap of household clutter, teal rounded square", "3f7a7c"),
     # ---- batch m1-mood -----------------------------------------------------
-    *[a(f"plant_tier_{t}", (24, 32), "m1-mood", "mood_state",
+    *[a(f"plant_tier_{t}", (64, 88), "m1-mood", "mood_state",
         ["dead desk plant, bare dark stems, one fallen leaf", "wilted desk plant, brown leaves hanging over the pot",
          "drooping desk plant, yellowing leaves", "desk plant, leaves starting to droop",
          "healthy desk plant, upright green leaves"][t] + ", terracotta pot, front view", "2f8a6e")
@@ -86,11 +86,11 @@ assets = [
 # come from tools/pixelwright_import.py, not from the procedural generator.
 PIXELWRIGHT_PROJECT = "prj_568b5225dba5f03a"
 PIXELWRIGHT = {
-    "plant_tier_4": ("spr_12227817", "tools/pixelwright/plant.js"),
-    "plant_tier_3": ("spr_28b94602", "tools/pixelwright/plant.js"),
-    "plant_tier_2": ("spr_64c308d4", "tools/pixelwright/plant.js"),
-    "plant_tier_1": ("spr_9d87c38a", "tools/pixelwright/plant_tier_1.js"),
-    "plant_tier_0": ("spr_bca3578e", "tools/pixelwright/plant_tier_0.js"),
+    "plant_tier_4": ("spr_2cd4cf70", "tools/pixelwright/plant64.js"),
+    "plant_tier_3": ("spr_818ad8b1", "tools/pixelwright/plant64.js"),
+    "plant_tier_2": ("spr_a6d37dfe", "tools/pixelwright/plant64.js"),
+    "plant_tier_1": ("spr_18dcc127", "tools/pixelwright/plant64.js"),
+    "plant_tier_0": ("spr_b886d841", "tools/pixelwright/plant64.js"),
     "lab_floor": ("spr_256dc900", "pixels_write + draw_ops replace (see EXPERIMENT_LOG M1-07)"),
     "lab_wall": ("spr_4951497b", "pixels_write (see EXPERIMENT_LOG M1-07)"),
     "pile_base_0": ("spr_cb93875b", "tools/pixelwright/pile.js"),

@@ -84,7 +84,8 @@ func _ready() -> void:
 	check(GameState.state == S.DESKTOP_IDLE, "boots into DESKTOP_IDLE")
 	check(main.monitor.browser.tabs.size() == 2, "day starts with two escapist tabs")
 	check(Assets.missing.is_empty(), "no fallback sprites used (missing: %s)" % [Assets.missing])
-	check(not Rect2(main.plant.position, main.plant.size).intersects(Rect2(main.pile.position, main.pile.size)), "plant stands clear of the heap")
+	check(main.plant.get_index() > main.pile.get_index() and not Rect2(main.plant.position, main.plant.size).intersects(Rect2(Monitor.POS + Monitor.SCREEN.position, Monitor.SCREEN.size)),
+		"plant stands in front of the heap and clear of the screen")
 	GameState.debug_freeze_mood = false
 
 	print("== tabs")

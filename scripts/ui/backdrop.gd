@@ -22,9 +22,14 @@ func _draw() -> void:
 	# wood grain: a few long 1-px streaks on the top face, following the 2:1 depth rows
 	for g in [[5, 40, 120], [9, 210, 160], [14, 90, 70], [17, 420, 140], [12, 560, 60]]:
 		draw_rect(Rect2(g[1] + 2 * g[0], DESK_FRONT.position.y - g[0], g[2], 1), Assets.col("mood_7_rot"))
-	# monitor stand: neck behind the panel, foot on the desk surface
+	# monitor stand, back to front: the foot lies on the desk; the neck stands on the foot's top
+	# face 3 depth steps in (row 330), and its top meets the body's underside behind the chin
 	var cx := int(Monitor.POS.x + Monitor.SIZE.x / 2.0)
-	IsoArt.outlined(self, Rect2i(cx - 12, 312, 24, 22), 3, 5, "dusk", "mauve_dark", "shadow")
-	draw_rect(Rect2(cx - 6, 316, 2, 14), Assets.col("mauve_dark"))      # lit edge on the neck
-	IsoArt.outlined(self, Rect2i(cx - 56, 333, 104, 4), 0, 9, "dusk", "mauve_dark", "shadow")
-	IsoArt.lip(self, Rect2i(cx - 56, 333, 104, 4), 0, "mauve")
+	var foot := Rect2i(cx - 56, 333, 104, 4)
+	IsoArt.outlined(self, foot, 0, 9, "dusk", "mauve_dark", "shadow")
+	IsoArt.lip(self, foot, 0, "mauve")
+	var neck := Rect2i(cx - 18, 312, 30, 22)    # front face rows 309..330 once pushed back 3 steps
+	IsoArt.outlined(self, neck, 3, 4, "dusk", "mauve_dark", "shadow")
+	draw_rect(Rect2(neck.position.x + 6, 316, 2, 14), Assets.col("mauve_dark"))    # lit edge
+	draw_rect(Rect2(neck.position.x + 6, 316, neck.size.x, 2), Assets.col("ink"))  # hinge shadow under the chin
+	draw_rect(Rect2(neck.position.x + 5, 330, neck.size.x + 2, 1), Assets.col("void"))  # contact line on the foot
