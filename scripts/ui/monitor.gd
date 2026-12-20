@@ -1,0 +1,134 @@
+class_name Monitor
+extends Control
+## The one monitor: bezel, screen (browser + windows + toasts + glitch) and dock.
+
+signal toast_pressed
+
+const POS := Vector2(8, 6)
+const SIZE := Vector2(460, 300)
+const SCREEN := Rect2(8, 8, 444, 278)   # relative to the monitor
+
+var screen: Control
+var browser: Browser
+var dock: Dock
+var windows: Control      # minigame windows live here
+var overlay: Control      # summaries / ending text
+var _toast: Control
+var _toast_timer := 0.0
+var _glitch: Glitch
+var _off: ColorRect
+
+
+func _ready() -> void:
+	position = POS
+	size = SIZE
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bezel := Assets.nine_rect("monitor_bezel")
+	bezel.size = SIZE
+	add_child(bezel)
+	screen = Control.new()
+	screen.position = SCREEN.position
+	screen.size = SCREEN.size
+	screen.clip_contents = true
+	add_child(screen)
+	browser = Browser.new()
+	screen.add_child(browser)
+	dock = Dock.new()
+	dock.position = Vector2(0, SCREEN.size.y - Dock.H)
+	screen.add_child(dock)
+	windows = Control.new()
+	windows.size = Vector2(444, SCREEN.size.y - Dock.H)
+	windows.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(windows)
+	_glitch = Glitch.new()
+	_glitch.size = SCREEN.size
+	screen.add_child(_glitch)
+	_off = UI.rect(screen, Vector2.ZERO, SCREEN.size, "void")
+	_off.visible = false
+	overlay = Control.new()
+	overlay.size = SCREEN.size
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(overlay)
+
+
+func play_glitch(seconds: float) -> void:
+	Sfx.play("transition")
+	_glitch.play(seconds)
+
+
+func set_power(on: bool) -> void:
+	_off.visible = not on
+
+
+## Toast above the dock. Clicking it calls toast_pressed.
+func show_toast(icon_id: String, who: String, line: String, seconds: float) -> void:
+	hide_toast()
+	_toast = Control.new()
+	_toast.position = Vector2(444 - 168, SCREEN.size.y - Dock.H - 36)
+	_toast.size = Vector2(164, 32)
+	_toast.mouse_filter = Control.MOUSE_FILTER_STOP
+	_toast.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var bg := Assets.nine_rect("ui_window")
+	bg.size = _toast.size
+	_toast.add_child(bg)
+	UI.sprite(_toast, icon_id, Vector2(6, 8))
+	var w := UI.text(_toast, who, Vector2(27, 3), "white")
+	w.clip_text = true
+	w.size = Vector2(132, 10)
+	var l := UI.text(_toast, line, Vector2(27, 14), "paper_lilac")
+	l.clip_text = true
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.size = Vector2(132, 10)
+	_toast.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			toast_pressed.emit())
+	screen.add_child(_toast)
+	screen.move_child(_toast, windows.get_index() + 1)
+	_toast_timer = seconds
+	_toast.position.x += 170
+	create_tween().tween_property(_toast, "position:x", 444.0 - 168.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	Sfx.play("notify")
+
+
+func hide_toast() -> void:
+	if _toast:
+		_toast.queue_free()
+		_toast = null
+
+
+func _process(delta: float) -> void:
+	if _toast:
+		_toast_timer -= delta
+		if _toast_timer <= 0.0:
+			hide_toast()
+
+
+class Glitch extends Control:
+	## Horizontal bar noise for the interrupt transition. Palette colours only.
+	var _t := 0.0
+	var _rng := RandomNumberGenerator.new()
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		visible = false
+
+	func play(seconds: float) -> void:
+		_t = seconds
+		visible = true
+
+	func _process(delta: float) -> void:
+		if _t > 0.0:
+			_t -= delta
+			queue_redraw()
+			if _t <= 0.0:
+				visible = false
+
+	func _draw() -> void:
+		var cols := ["screen_mid", "screen_glare", "void", "mood_5_bruise", "alert_red", "screen_dark"]
+		var y := 0.0
+		while y < size.y:
+			var h := float(_rng.randi_range(1, 9))
+			if _rng.randf() < 0.55:
+				var x := float(_rng.randi_range(-40, 40))
+				draw_rect(Rect2(x, y, size.x, h), Assets.col(cols[_rng.randi() % cols.size()]))
+			y += h

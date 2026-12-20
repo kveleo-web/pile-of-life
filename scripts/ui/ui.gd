@@ -1,0 +1,85 @@
+class_name UI
+## Small constructors shared by all screens. Pure layout helpers, no art.
+
+
+static func flat(color_name: String, margin: int = 2, border_name: String = "") -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Assets.col(color_name)
+	sb.content_margin_left = margin
+	sb.content_margin_right = margin
+	sb.content_margin_top = maxi(1, margin - 1)
+	sb.content_margin_bottom = maxi(1, margin - 1)
+	if border_name != "":
+		sb.border_color = Assets.col(border_name)
+		sb.set_border_width_all(1)
+	sb.anti_aliasing = false
+	return sb
+
+
+static func rect(parent: Node, pos: Vector2, size: Vector2, color_name: String) -> ColorRect:
+	var r := ColorRect.new()
+	r.position = pos
+	r.size = size
+	r.color = Assets.col(color_name)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(r)
+	return r
+
+
+static func sprite(parent: Node, id: String, pos: Vector2, scale: int = 1) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = Assets.tex(id)
+	t.position = pos
+	t.size = t.texture.get_size() * scale
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_SCALE
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(t)
+	return t
+
+
+static func text(parent: Node, s: String, pos: Vector2, color_name: String = "lilac_light", width: float = 0.0, caps: bool = false) -> Label:
+	var l := Assets.label(s, color_name, caps)
+	l.position = pos
+	if width > 0.0:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.size = Vector2(width, 0)
+		l.custom_minimum_size.x = width
+	parent.add_child(l)
+	return l
+
+
+static func button(parent: Node, s: String, pos: Vector2, width: float, cb: Callable, height: float = 14.0) -> Button:
+	var b := Button.new()
+	b.text = s
+	b.position = pos
+	b.size = Vector2(width, height)
+	b.custom_minimum_size = Vector2(width, height)
+	b.theme = Assets.theme
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.pressed.connect(func():
+		Sfx.play("click")
+		cb.call())
+	parent.add_child(b)
+	return b
+
+
+## Button whose text wraps (for reply options). Height grows with the text.
+static func option_button(s: String, width: float, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = s
+	b.theme = Assets.theme
+	b.focus_mode = Control.FOCUS_NONE
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.custom_minimum_size = Vector2(width, 14)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.pressed.connect(func():
+		Sfx.play("click")
+		cb.call())
+	return b
+
+
+static func text_width(s: String, size: int = 10) -> float:
+	return Assets.font_body.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x

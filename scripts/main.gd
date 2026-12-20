@@ -1,0 +1,327 @@
+extends Control
+## Director. Builds the desk, runs the state machine and the day:
+## DESKTOP_IDLE -> INTERRUPT_TRANSITION -> MINIGAME (PING | POSTBOX | LABYRINTH) -> DAY_SUMMARY
+## and COLLAPSE_ENDING when mood reaches zero.
+
+const S := GameState.State
+const G := GameState.Game
+const NOTIFY_SECONDS := 7.0
+const TRANSITION_SECONDS := 0.45
+
+var frame: ColorRect
+var monitor: Monitor
+var pile: Pile
+var plant: TextureRect
+var debug: DebugOverlay
+var rng := RandomNumberGenerator.new()
+
+var _shown_mood := 1.0
+var _tab_in := 6.0
+var _interrupt_in := 14.0
+var _pending := {}          # {"game": int, "payload": Dictionary, "t": float}
+var _window: Minigame
+var _evening := false
+var _ping_i := 0
+var _mail_i := 0
+var _overlay: Control
+var _collapse_t := 0.0
+
+
+func _ready() -> void:
+	rng.randomize()
+	size = Vector2(640, 360)
+	theme = Assets.theme
+	_build()
+	GameState.pile_added.connect(func(id): pile.add_item(id))
+	GameState.tier_changed.connect(func(_o, n): plant.texture = Assets.tex("plant_tier_%d" % n))
+	monitor.toast_pressed.connect(func(): _answer_pending(true))
+	monitor.dock.app_pressed.connect(_on_app)
+	monitor.dock.alert_pressed.connect(func():
+		if not _pending.is_empty():
+			_answer_pending(true))
+	monitor.dock.mute_pressed.connect(Sfx.toggle_mute)
+	debug.force_game.connect(func(g): _force(g))
+	debug.force_end_day.connect(func(): GameState.clock_min = GameState.DAY_END_MIN)
+	debug.force_collapse.connect(func(): GameState.set_mood(0.0))
+	debug.spawn_tab.connect(func(): monitor.browser.open_tab())
+	_start_run()
+
+
+func _build() -> void:
+	frame = ColorRect.new()
+	frame.size = size
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/mood_border.gdshader")
+	mat.set_shader_parameter("ramp", Assets.tex("mood_ramp"))
+	mat.set_shader_parameter("rot_noise", Assets.tex("mood_noise"))
+	mat.set_shader_parameter("rect_size", size)
+	mat.set_shader_parameter("focus", Monitor.POS + Monitor.SIZE / 2.0)
+	frame.material = mat
+	add_child(frame)
+	UI.rect(self, Vector2(0, 334), Vector2(640, 26), "shadow")
+	UI.rect(self, Vector2(0, 334), Vector2(640, 1), "dusk")
+	UI.sprite(self, "monitor_stand", Vector2(Monitor.POS.x + Monitor.SIZE.x / 2.0 - 48.0, 299))
+	monitor = Monitor.new()
+	add_child(monitor)
+	plant = UI.sprite(self, "plant_tier_4", Vector2(420, 303))
+	pile = Pile.new()
+	pile.position = Vector2(474, 0)
+	pile.size = Vector2(160, 335)
+	add_child(pile)
+	UI.text(self, "PILE OF LIFE", Vector2(512, 342), "mauve", 0, true)
+	debug = DebugOverlay.new()
+	add_child(debug)
+
+
+# ---------------------------------------------------------------- run / day
+func _start_run() -> void:
+	if GameState.state != S.BOOT:
+		GameState.transition(S.BOOT)
+	GameState.reset_run()
+	pile.reset()
+	monitor.browser.clear()
+	monitor.set_power(true)
+	monitor.dock.clear_badges()
+	_set_collapse(0.0)
+	_shown_mood = GameState.mood01()
+	plant.texture = Assets.tex("plant_tier_%d" % GameState.tier)
+	_begin_day()
+	GameState.transition(S.DESKTOP_IDLE)
+
+
+func _begin_day() -> void:
+	_evening = false
+	_pending.clear()
+	_tab_in = rng.randf_range(4.0, 7.0)
+	_interrupt_in = rng.randf_range(10.0, 16.0)
+	if monitor.browser.tabs.is_empty():
+		monitor.browser.open_tab("reeltube", false)
+		monitor.browser.open_tab("cliptok", true)
+
+
+func _process(delta: float) -> void:
+	_shown_mood = move_toward(_shown_mood, GameState.mood01(), delta * 0.6)
+	(frame.material as ShaderMaterial).set_shader_parameter("mood", _shown_mood)
+	if GameState.state != S.COLLAPSE_ENDING:
+		Sfx.update_drone(_shown_mood)
+	monitor.dock.set_clock(GameState.day, GameState.clock_text())
+	match GameState.state:
+		S.DESKTOP_IDLE:
+			_tick_desktop(delta)
+	if GameState.mood <= 0.0 and GameState.state != S.COLLAPSE_ENDING and GameState.state != S.BOOT:
+		_collapse()
+
+
+func _tick_desktop(delta: float) -> void:
+	GameState.tick_desktop(delta, monitor.browser.tabs.size())
+	_tab_in -= delta
+	if _tab_in <= 0.0:
+		monitor.browser.open_tab("", true)
+		var pace := lerpf(0.55, 1.0, GameState.mood01()) / (1.0 + 0.12 * (GameState.day - 1))
+		_tab_in = rng.randf_range(9.0, 15.0) * pace
+	if GameState.day_over():
+		_end_of_workday()
+		return
+	if _pending.is_empty():
+		_interrupt_in -= delta
+		if _interrupt_in <= 0.0:
+			_raise_notification(G.PING if rng.randf() < 0.55 else G.POSTBOX)
+	else:
+		_pending["t"] -= delta
+		if _pending["t"] <= 0.0:
+			_answer_pending(false)
+
+
+# ---------------------------------------------------------------- notifications
+func _payload(game: int) -> Dictionary:
+	match game:
+		G.PING:
+			var ts := PingGame.threads()
+			if ts.is_empty():
+				return {}
+			_ping_i += 1
+			return ts[(_ping_i - 1) % ts.size()]
+		G.POSTBOX:
+			var ms := PostboxGame.mails()
+			if ms.is_empty():
+				return {}
+			_mail_i += 1
+			return ms[(_mail_i - 1) % ms.size()]
+	return {}
+
+
+func _raise_notification(game: int) -> void:
+	var p := _payload(game)
+	if p.is_empty():
+		_interrupt_in = 20.0
+		return
+	_pending = {"game": game, "payload": p, "t": NOTIFY_SECONDS}
+	if game == G.PING:
+		monitor.dock.set_badge("ping", true)
+		monitor.show_toast("icon_ping", p["contact"], p["toast"], NOTIFY_SECONDS)
+	else:
+		monitor.dock.set_badge("postbox", true)
+		monitor.show_toast("icon_postbox", p["from"], p["toast"], NOTIFY_SECONDS)
+
+
+func _answer_pending(by_player: bool) -> void:
+	if _pending.is_empty() or GameState.state != S.DESKTOP_IDLE:
+		return
+	var p: Dictionary = _pending
+	_pending = {}
+	monitor.hide_toast()
+	monitor.dock.clear_badges()
+	if by_player:
+		GameState.add_mood(1.0)
+	else:
+		GameState.add_mood(-3.0)
+		GameState.count("notifications_missed")
+		GameState.add_to_pile("pile_notif")
+	_open_game(p["game"], p["payload"])
+
+
+func _on_app(app: String) -> void:
+	if GameState.state != S.DESKTOP_IDLE:
+		return
+	match app:
+		"ping", "postbox":
+			var g: int = G.PING if app == "ping" else G.POSTBOX
+			if not _pending.is_empty() and _pending["game"] == g:
+				_answer_pending(true)
+			else:
+				Sfx.play("click")
+				monitor.show_toast("icon_" + app, app.capitalize(), "nothing new. for now.", 2.0)
+		"home":
+			Sfx.play("click")
+			monitor.show_toast("icon_home", "Home", "after work.", 2.0)
+
+
+func _force(game: int) -> void:
+	if GameState.state != S.DESKTOP_IDLE:
+		return
+	_pending.clear()
+	monitor.hide_toast()
+	monitor.dock.clear_badges()
+	_open_game(game, _payload(game))
+
+
+# ---------------------------------------------------------------- minigames
+func _open_game(game: int, payload: Dictionary) -> void:
+	if not GameState.transition(S.INTERRUPT_TRANSITION, game):
+		return
+	monitor.browser.set_interactive(false)
+	monitor.play_glitch(TRANSITION_SECONDS)
+	await get_tree().create_timer(TRANSITION_SECONDS).timeout
+	if GameState.state != S.INTERRUPT_TRANSITION:
+		return
+	var w: Minigame
+	match game:
+		G.PING:
+			var p := PingGame.new()
+			p.setup(payload)
+			w = p
+		G.POSTBOX:
+			var m := PostboxGame.new()
+			m.setup(payload)
+			w = m
+		_:
+			var l := LabyrinthGame.new()
+			l.setup(GameState.day)
+			w = l
+	_window = w
+	w.finished.connect(_on_game_finished)
+	monitor.windows.add_child(w)
+	w.position.y = 10.0
+	create_tween().tween_property(w, "position:y", 0.0, 0.12)
+	GameState.transition(S.MINIGAME, game)
+
+
+func _close_window() -> void:
+	if _window and is_instance_valid(_window):
+		_window.queue_free()
+	_window = null
+
+
+func _on_game_finished() -> void:
+	if GameState.state != S.MINIGAME:
+		return
+	_close_window()
+	monitor.browser.set_interactive(true)
+	if _evening:
+		_show_summary()
+	else:
+		_interrupt_in = rng.randf_range(18.0, 28.0) / (1.0 + 0.1 * (GameState.day - 1))
+		GameState.transition(S.DESKTOP_IDLE)
+
+
+func _end_of_workday() -> void:
+	_evening = true
+	_pending.clear()
+	monitor.dock.clear_badges()
+	monitor.show_toast("icon_home", "18:00", "log off. the room is waiting.", 2.5)
+	_open_game(G.LABYRINTH, {})
+
+
+# ---------------------------------------------------------------- day summary
+func _show_summary() -> void:
+	GameState.transition(S.DAY_SUMMARY)
+	Sfx.play("day_end")
+	GameState.stats["tabs_left"] = monitor.browser.tabs.size()
+	var s := DaySummary.new()
+	s.show_for(GameState.day, GameState.stats, GameState.mood, GameState.pile.size(),
+		monitor.browser.tabs.size(), GameState.next_day_debt)
+	s.log_off.connect(func():
+		s.queue_free()
+		GameState.end_day_and_sleep()
+		if GameState.state == S.DAY_SUMMARY:
+			_begin_day()
+			GameState.transition(S.DESKTOP_IDLE))
+	monitor.windows.add_child(s)
+
+
+# ---------------------------------------------------------------- collapse ending
+func _set_collapse(v: float) -> void:
+	_collapse_t = v
+	(frame.material as ShaderMaterial).set_shader_parameter("collapse", v)
+
+
+func _collapse() -> void:
+	if not GameState.transition(S.COLLAPSE_ENDING):
+		return
+	_pending.clear()
+	monitor.hide_toast()
+	monitor.browser.set_interactive(false)
+	for c in monitor.windows.get_children():
+		c.queue_free()
+	_window = null
+	Sfx.stop_drone()
+	Sfx.play("collapse")
+	var tw := create_tween()
+	tw.tween_method(_set_collapse, 0.0, 1.0, 2.6)
+	monitor.play_glitch(0.9)
+	await get_tree().create_timer(0.9).timeout
+	monitor.set_power(false)
+	var screen_in_pile := Rect2(Monitor.POS + Monitor.SCREEN.position - pile.position, Monitor.SCREEN.size - Vector2(24, 24))
+	pile.topple(screen_in_pile, 2.0)
+	await get_tree().create_timer(2.4).timeout
+	if GameState.state != S.COLLAPSE_ENDING:
+		return
+	var e := CollapseEnding.new()
+	e.show_for(GameState.day, GameState.clock_text(), GameState.run_stats, GameState.pile.size())
+	e.restart.connect(func():
+		e.queue_free()
+		_start_run())
+	# the ending text sits above the toppled pile
+	_overlay = Control.new()
+	_overlay.position = Monitor.POS + Monitor.SCREEN.position
+	_overlay.size = Monitor.SCREEN.size
+	add_child(_overlay)
+	move_child(_overlay, debug.get_index())
+	_overlay.add_child(e)
+	e.restart.connect(func(): _overlay.queue_free())
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M:
+		Sfx.toggle_mute()

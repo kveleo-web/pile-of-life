@@ -1,0 +1,56 @@
+{
+  "_doc": "Postbox mails. `draft` is what she writes at tier>=3, `draft_hedged` at tier 2. At tier<=1 typing erases itself and only `ai` can be sent. reply_* arrives after sending; debt_* is mood owed tomorrow.",
+  "mails": [
+    {
+      "id": "saturday_sync",
+      "from": "Hendrik Vos",
+      "to": "you",
+      "cc": "Dana Okafor",
+      "subject": "Saturday, quick sync?",
+      "toast": "Saturday, quick sync?",
+      "body": "Hi, the client moved the review up. Could you join a quick sync Saturday 10:00? 30 min max. Thanks! H",
+      "draft": "Hi Hendrik, I can't do Saturday. Friday at 16:00 works, or Monday first thing. If the review needs anything from me, I'll send it by Friday noon. Best",
+      "draft_hedged": "Hi Hendrik, sorry, I think Saturday might be a bit tricky for me? If it's really needed I could maybe do a short call, just let me know. Sorry again!",
+      "ai": "Hi Hendrik, Thank you for reaching out! I completely understand the urgency. While my weekend availability is limited, I'm happy to explore options that work for everyone. Please let me know how I can best support the team. Best regards",
+      "reply_own": "ok, Friday 16:00 then. thanks",
+      "reply_hedged": "no worries! let's do 9:30 Saturday then, really just 20 min",
+      "reply_ai": "Great, Saturday it is! Invite sent.",
+      "debt_hedged": 4,
+      "debt_ai": 7
+    },
+    {
+      "id": "deck_story",
+      "from": "Dana Okafor",
+      "to": "you",
+      "cc": "",
+      "subject": "Your Q3 slides",
+      "toast": "Your Q3 slides",
+      "body": "Hi, thanks for the deck. Could you restructure it so it tells more of a story? Today if possible. D.",
+      "draft": "Hi Dana, I can do that. Which part didn't work for you? I'd rather fix the right thing. You'll have a new version tomorrow at 11. Thanks",
+      "draft_hedged": "Hi Dana, so sorry it wasn't what you needed! I'll try to rework it today, I hope that's ok. Just let me know if there's anything specific?",
+      "ai": "Hi Dana, Thank you so much for your valuable feedback! I will revise the deck to create a more compelling narrative and share an updated version as soon as possible.",
+      "reply_own": "slides 4 to 7 feel like a list. tomorrow 11 is fine",
+      "reply_hedged": "today would be great, thx",
+      "reply_ai": "Thanks. Today please.",
+      "debt_hedged": 3,
+      "debt_ai": 5
+    },
+    {
+      "id": "desk_move",
+      "from": "Facilities",
+      "to": "4th floor",
+      "cc": "",
+      "subject": "Desk moves on the 4th floor",
+      "toast": "Desk moves on the 4th floor",
+      "body": "Hello, desks on the 4th floor are being reassigned. Please pack your belongings into the boxes provided by Thursday 17:00. Items left behind will be disposed of.",
+      "draft": "Hi, which desk am I moving to? I have a monitor arm for my back, approved last year. Does it move with me, or do I need to request it again? Thanks",
+      "draft_hedged": "Hi, sorry to bother you, just a quick question, do you know if the monitor arm might come with me? No worries if not!",
+      "ai": "Hi, Thanks for the update! I'll make sure everything is packed and ready by Thursday.",
+      "reply_own": "Monitor arms move with the employee. Please label it with your name.",
+      "reply_hedged": "Hi, unfortunately we cannot guarantee this. Please request a new one via the portal.",
+      "reply_ai": "",
+      "debt_hedged": 2,
+      "debt_ai": 3
+    }
+  ]
+}

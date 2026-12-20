@@ -1,0 +1,15 @@
+{
+  "_doc": "Room chore (labyrinth) pickups. Sentimental items ask keep/bin; at mood tier <= 1 binning is blocked and the item goes onto the Pile of Life instead.",
+  "sentimental": [
+    {"id": "plush", "sprite": "pile_plush", "name": "the first plush", "text": "The first plush he gave you. One ear is coming off."},
+    {"id": "mil_decor", "sprite": "pile_decor", "name": "the swan", "text": "A ceramic swan from his mother. It wasn't your taste in 2021 either."},
+    {"id": "mom_gift", "sprite": "pile_gift", "name": "mom's gift", "text": "The scarf from your mom. It still has the tag on."},
+    {"id": "perfumes", "sprite": "pile_perfume", "name": "the perfumes", "text": "Three perfumes, mostly full. You were saving them for something."},
+    {"id": "books", "sprite": "pile_book", "name": "the books", "text": "Books you meant to start. The spines aren't cracked."}
+  ],
+  "keep_lines": ["You put it back on the shelf.", "It stays."],
+  "bin_lines": ["Gone. The shelf looks bigger.", "You don't look at it on the way down."],
+  "blocked_lines": ["Not today.", "You hold it for a while."],
+  "trash_count": 6,
+  "bin_prompt": "did you trash anything?"
+}

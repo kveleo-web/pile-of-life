@@ -1,0 +1,171 @@
+extends Node
+## Mood, clock, stats and the top-level state machine.
+##
+## DESKTOP_IDLE -> INTERRUPT_TRANSITION -> MINIGAME -> DESKTOP_IDLE ... -> DAY_SUMMARY -> DESKTOP_IDLE
+## Any state except BOOT may go to COLLAPSE_ENDING. COLLAPSE_ENDING -> BOOT restarts the run.
+
+enum State { BOOT, DESKTOP_IDLE, INTERRUPT_TRANSITION, MINIGAME, DAY_SUMMARY, COLLAPSE_ENDING }
+enum Game { NONE, PING, POSTBOX, LABYRINTH }
+
+const TRANSITIONS := {
+	State.BOOT: [State.DESKTOP_IDLE],
+	State.DESKTOP_IDLE: [State.INTERRUPT_TRANSITION, State.DAY_SUMMARY, State.COLLAPSE_ENDING],
+	State.INTERRUPT_TRANSITION: [State.MINIGAME, State.COLLAPSE_ENDING],
+	State.MINIGAME: [State.DESKTOP_IDLE, State.DAY_SUMMARY, State.COLLAPSE_ENDING],
+	State.DAY_SUMMARY: [State.DESKTOP_IDLE, State.COLLAPSE_ENDING],
+	State.COLLAPSE_ENDING: [State.BOOT],
+}
+
+# ---- tuning -------------------------------------------------------------
+const MOOD_MAX := 100.0
+const MOOD_START := 78.0
+const TIER_FLOORS := [0.0, 0.0, 30.0, 50.0, 70.0]   # tier n starts at TIER_FLOORS[n]
+const TIER_NAMES := ["collapsed", "rotting", "bruised", "frayed", "steady"]
+const DAY_START_MIN := 9 * 60
+const DAY_END_MIN := 18 * 60
+const DAY_REAL_SECONDS := 150.0                    # one workday of desktop time
+const DRAIN_BASE := 0.10                           # mood / s on the desktop
+const DRAIN_PER_DAY := 0.035
+const DRAIN_PER_TAB := 0.035
+const DRAIN_PER_PILE_ITEM := 0.0015
+
+signal state_changed(from: int, to: int)
+signal mood_changed(value: float, tier: int)
+signal tier_changed(old_tier: int, new_tier: int)
+signal pile_added(item_id: String)
+signal clock_changed(minutes: int)
+
+var state: int = State.BOOT
+var game: int = Game.NONE
+var mood: float = MOOD_START
+var tier: int = 4
+var day: int = 1
+var clock_min: float = DAY_START_MIN
+var pile: Array[String] = []
+var next_day_debt: float = 0.0   # mood owed tomorrow (e.g. an AI reply that agreed to Saturday)
+var debug_freeze_mood := false
+
+var stats := {}       # per-day counters, reset by start_day()
+var run_stats := {}   # whole-run counters
+
+
+func _ready() -> void:
+	reset_run()
+
+
+func reset_run() -> void:
+	mood = MOOD_START
+	tier = tier_for(mood)
+	day = 1
+	pile.clear()
+	next_day_debt = 0.0
+	run_stats = _blank_stats()
+	start_day()
+
+
+func _blank_stats() -> Dictionary:
+	return {"tabs_closed": 0, "tabs_left": 0, "replies_self": 0, "replies_ai": 0,
+		"conflicts": 0, "folded": 0, "drafts_abandoned": 0, "notifications_missed": 0,
+		"items_binned": 0, "items_kept": 0, "items_piled": 0, "pile_added": 0, "mood_start": 0.0}
+
+
+func start_day() -> void:
+	stats = _blank_stats()
+	stats["mood_start"] = mood
+	clock_min = DAY_START_MIN
+
+
+# ---- state machine --------------------------------------------------------
+func can_transition(to: int) -> bool:
+	return to in TRANSITIONS.get(state, [])
+
+
+func transition(to: int, minigame: int = Game.NONE) -> bool:
+	if not can_transition(to):
+		push_warning("illegal transition %s -> %s" % [State.keys()[state], State.keys()[to]])
+		return false
+	var from := state
+	state = to
+	if to == State.INTERRUPT_TRANSITION or to == State.MINIGAME:
+		if minigame != Game.NONE:
+			game = minigame
+	elif to != State.COLLAPSE_ENDING:
+		game = Game.NONE
+	state_changed.emit(from, to)
+	return true
+
+
+func state_name(s: int = -1) -> String:
+	return State.keys()[state if s < 0 else s]
+
+
+# ---- mood -----------------------------------------------------------------
+static func tier_for(v: float) -> int:
+	if v <= 0.0:
+		return 0
+	for t in range(4, 0, -1):
+		if v >= TIER_FLOORS[t]:
+			return t
+	return 1
+
+
+func add_mood(delta: float) -> void:
+	if debug_freeze_mood and delta < 0.0:
+		return
+	set_mood(mood + delta)
+
+
+func set_mood(v: float) -> void:
+	mood = clampf(v, 0.0, MOOD_MAX)
+	var t := tier_for(mood)
+	if t != tier:
+		var old := tier
+		tier = t
+		tier_changed.emit(old, t)
+	mood_changed.emit(mood, tier)
+
+
+func mood01() -> float:
+	return mood / MOOD_MAX
+
+
+func tick_desktop(delta: float, open_tabs: int) -> void:
+	var drain := DRAIN_BASE + DRAIN_PER_DAY * (day - 1) + DRAIN_PER_TAB * open_tabs \
+		+ DRAIN_PER_PILE_ITEM * pile.size()
+	add_mood(-drain * delta)
+	var before := int(clock_min)
+	clock_min = minf(clock_min + delta * (DAY_END_MIN - DAY_START_MIN) / DAY_REAL_SECONDS, DAY_END_MIN)
+	if int(clock_min) != before:
+		clock_changed.emit(int(clock_min))
+
+
+func day_over() -> bool:
+	return clock_min >= DAY_END_MIN
+
+
+func clock_text() -> String:
+	var m := int(clock_min)
+	return "%02d:%02d" % [m / 60, m % 60]
+
+
+## Night: sleep restores some mood, less with a bigger pile, minus any debt.
+func end_day_and_sleep() -> float:
+	var before := mood
+	var restore := maxf(4.0, 26.0 - pile.size() * 0.25)
+	set_mood(minf(mood + restore - next_day_debt, MOOD_MAX * 0.92))
+	next_day_debt = 0.0
+	day += 1
+	start_day()
+	return mood - before
+
+
+# ---- stats / pile -----------------------------------------------------------
+func count(key: String, n: int = 1) -> void:
+	stats[key] = stats.get(key, 0) + n
+	run_stats[key] = run_stats.get(key, 0) + n
+
+
+func add_to_pile(item_id: String) -> void:
+	pile.append(item_id)
+	count("pile_added")
+	pile_added.emit(item_id)

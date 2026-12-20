@@ -1,0 +1,188 @@
+class_name Browser
+extends Control
+## Tab strip + address bar + content. Tabs open themselves over time; closing them is the
+## small, available relief, unless mood is low: then the x resists and the shops guilt-trip.
+
+signal tab_closed(kind: String)
+
+const KINDS := ["cliptok", "reeltube", "scentvault", "cartgrave"]
+const TITLES := {
+	"cliptok": ["ClipTok · For You", "ClipTok · day in my life", "ClipTok · @deskgirlie", "ClipTok · 5 signs you"],
+	"reeltube": ["ReelTube · rain on a tent, 10 h", "ReelTube · how I plan my week", "ReelTube · why everything feels", "ReelTube · cozy reset"],
+	"scentvault": ["ScentVault · wishlist (14)", "ScentVault · Fig Leaf No. 3", "ScentVault · discovery sets"],
+	"cartgrave": ["CartGrave · cart (4)", "CartGrave · storage boxes", "CartGrave · deals for you"],
+}
+const ADDRESS := {
+	"cliptok": "cliptok › for you", "reeltube": "reeltube › watch", "scentvault": "scentvault › wishlist",
+	"cartgrave": "cartgrave › cart", "": "new tab",
+}
+const MAX_TABS := 16
+const STRIP_W := 444.0
+
+var tabs: Array[BrowserTab] = []
+var active: BrowserTab
+var interactive := true
+var rng := RandomNumberGenerator.new()
+
+var _strip: Control
+var _address: Label
+var _content: Control
+var _view: Control
+var _guilt: Control
+
+
+func _ready() -> void:
+	rng.seed = 4471
+	size = Vector2(444, 258)
+	UI.rect(self, Vector2.ZERO, Vector2(444, 14), "screen_deep")
+	_strip = Control.new()
+	_strip.size = Vector2(444, 14)
+	add_child(_strip)
+	UI.rect(self, Vector2(0, 14), Vector2(444, 11), "screen_mid")
+	UI.rect(self, Vector2(22, 15), Vector2(418, 9), "screen_dark")
+	UI.text(self, "< >", Vector2(5, 13), "screen_light")
+	_address = UI.text(self, "", Vector2(26, 13), "screen_light")
+	_content = Control.new()
+	_content.position = Vector2(0, 25)
+	_content.size = Vector2(444, 233)
+	_content.clip_contents = true
+	add_child(_content)
+	_show_view("")
+
+
+func open_tab(kind: String = "", focus: bool = true) -> void:
+	if tabs.size() >= MAX_TABS:
+		return
+	if kind == "":
+		kind = KINDS[rng.randi() % KINDS.size()]
+	var t := BrowserTab.new()
+	var titles: Array = TITLES[kind]
+	t.setup(kind, titles[rng.randi() % titles.size()])
+	t.activate.connect(_on_activate)
+	t.close_requested.connect(_on_close_requested)
+	_strip.add_child(t)
+	tabs.append(t)
+	_layout_tabs()
+	Sfx.play("tab_open", rng.randf_range(0.95, 1.05))
+	if focus or active == null:
+		_set_active(t)
+
+
+func _layout_tabs() -> void:
+	if tabs.is_empty():
+		return
+	var w := clampf(floor(STRIP_W / tabs.size()), 12.0, 96.0)
+	for i in tabs.size():
+		tabs[i].position = Vector2(i * w, 0)
+		tabs[i].set_width(w + 1)
+
+
+func _set_active(t: BrowserTab) -> void:
+	if active and is_instance_valid(active):
+		active.set_active(false)
+	active = t
+	if t:
+		t.set_active(true)
+		_strip.move_child(t, -1)
+		_show_view(t.kind)
+	else:
+		_show_view("")
+
+
+func _show_view(kind: String) -> void:
+	if _view:
+		_view.queue_free()
+	_view = FeedViews.build(kind, rng)
+	_content.add_child(_view)
+	_address.text = ADDRESS.get(kind, "")
+	if _guilt:
+		_content.move_child(_guilt, -1)
+
+
+func _on_activate(t: BrowserTab) -> void:
+	if not interactive:
+		return
+	Sfx.play("click")
+	_set_active(t)
+
+
+func _on_close_requested(t: BrowserTab) -> void:
+	if not interactive or _guilt:
+		return
+	var tier := GameState.tier
+	if t.sticky_left < 0:
+		t.sticky_left = rng.randi_range(2, 3) if tier <= 1 else 0
+	if t.sticky_left > 0:
+		t.sticky_left -= 1
+		Sfx.play("sticky", rng.randf_range(0.9, 1.1))
+		t.nudge_close()
+		return
+	if tier <= 2 and not t.guilt_passed and (t.kind == "cartgrave" or t.kind == "scentvault"):
+		_show_guilt(t)
+		return
+	close_tab(t)
+
+
+func close_tab(t: BrowserTab, reward: bool = true) -> void:
+	var i := tabs.find(t)
+	if i < 0:
+		return
+	tabs.remove_at(i)
+	var was_active := t == active
+	t.queue_free()
+	_layout_tabs()
+	if was_active:
+		active = null
+		_set_active(tabs[mini(i, tabs.size() - 1)] if not tabs.is_empty() else null)
+	if reward:
+		Sfx.play("tab_close")
+		GameState.add_mood([0.0, 1.0, 2.0, 3.0, 3.0][GameState.tier])
+		GameState.count("tabs_closed")
+		GameState.add_to_pile("pile_tab")
+	tab_closed.emit(t.kind)
+
+
+func _show_guilt(t: BrowserTab) -> void:
+	_set_active(t)
+	_guilt = Control.new()
+	_guilt.size = Vector2(444, 233)
+	UI.rect(_guilt, Vector2.ZERO, _guilt.size, "void").modulate.a = 0.6
+	var panel := Assets.nine_rect("ui_window")
+	panel.position = Vector2(112, 62)
+	panel.size = Vector2(220, 100)
+	_guilt.add_child(panel)
+	var line1: String
+	var line2: String
+	if t.kind == "cartgrave":
+		line1 = "Leave your cart?"
+		line2 = "4 items · €%.2f\n2 of them are almost sold out. Prices may change." % FeedViews.cart_total(4)
+	else:
+		line1 = "Leave your wishlist?"
+		line2 = "14 scents saved.\nFig Leaf No. 3 is back in stock, for now."
+	UI.text(_guilt, line1, Vector2(122, 70), "white")
+	UI.text(_guilt, line2, Vector2(122, 84), "paper_lilac", 200)
+	UI.button(_guilt, "keep browsing", Vector2(122, 140), 96, func(): _dismiss_guilt(t, false))
+	UI.button(_guilt, "leave anyway", Vector2(224, 140), 96, func(): _dismiss_guilt(t, true))
+	_content.add_child(_guilt)
+
+
+func _dismiss_guilt(t: BrowserTab, close: bool) -> void:
+	if _guilt:
+		_guilt.queue_free()
+		_guilt = null
+	if close and is_instance_valid(t):
+		t.guilt_passed = true
+		close_tab(t)
+	else:
+		GameState.add_mood(-1.0)
+
+
+func set_interactive(b: bool) -> void:
+	interactive = b
+	if not b and _guilt:
+		_dismiss_guilt(null, false)
+
+
+func clear() -> void:
+	for t in tabs.duplicate():
+		close_tab(t, false)

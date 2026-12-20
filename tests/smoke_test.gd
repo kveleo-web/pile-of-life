@@ -1,0 +1,240 @@
+extends Node
+## Headless smoke test. Drives the real main scene through every state and minigame.
+## godot --headless --path . res://tests/smoke_test.tscn   (exit code 0 = pass)
+
+const S := GameState.State
+const G := GameState.Game
+
+var main: Control
+var failures: Array[String] = []
+var checks := 0
+
+
+func check(cond: bool, what: String) -> void:
+	checks += 1
+	if cond:
+		print("  ok   ", what)
+	else:
+		print("  FAIL ", what)
+		failures.append(what)
+
+
+func wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func wait_state(s: int, timeout: float = 3.0) -> bool:
+	var t := 0.0
+	while GameState.state != s and t < timeout:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	return GameState.state == s
+
+
+## Time-based, not frame-based: headless frames run uncapped.
+func wait_until(cond: Callable, timeout: float) -> bool:
+	var t0 := Time.get_ticks_msec()
+	while not cond.call() and Time.get_ticks_msec() - t0 < timeout * 1000.0:
+		await get_tree().process_frame
+	return cond.call()
+
+
+## Walk to `goal` like a player would; anything else that stops her on the way is put down
+## (items) or dismissed (the bin), then she carries on.
+func walk(lab: LabyrinthGame, goal: Vector2i) -> void:
+	for attempt in 12:
+		if lab._prompt != null:
+			if lab.player == goal:
+				return
+			if lab.items.has(lab.player):
+				lab._resolve(lab.player, lab.items[lab.player], "pile")
+			else:
+				lab._close_prompt()
+		lab._path = lab._path_to(goal)
+		if lab._path.is_empty() and lab.player == goal:
+			lab._arrive()
+			return
+		await wait_until(func(): return lab._prompt != null, 20.0)
+
+
+func _ready() -> void:
+	# watchdog: a script error inside a coroutine must not hang CI
+	get_tree().create_timer(180.0).timeout.connect(func():
+		print("FAIL watchdog: test did not finish")
+		get_tree().quit(2))
+	print("== unit: tiers and transitions")
+	check(GameState.tier_for(100.0) == 4 and GameState.tier_for(70.0) == 4, "tier 4 at >= 70")
+	check(GameState.tier_for(69.9) == 3 and GameState.tier_for(30.0) == 2, "tier 3 / 2 floors")
+	check(GameState.tier_for(29.9) == 1 and GameState.tier_for(0.5) == 1, "tier 1 below 30")
+	check(GameState.tier_for(0.0) == 0, "tier 0 at zero")
+	check(not (S.MINIGAME in GameState.TRANSITIONS[S.DESKTOP_IDLE]), "desktop cannot skip the interrupt transition")
+	check(S.COLLAPSE_ENDING in GameState.TRANSITIONS[S.MINIGAME], "minigame can collapse")
+
+	print("== boot")
+	await get_tree().process_frame
+	main = load("res://scenes/main.tscn").instantiate()
+	get_tree().root.add_child(main)
+	await wait(0.2)
+	check(GameState.state == S.DESKTOP_IDLE, "boots into DESKTOP_IDLE")
+	check(main.monitor.browser.tabs.size() == 2, "day starts with two escapist tabs")
+	check(Assets.missing.is_empty(), "no fallback sprites used (missing: %s)" % [Assets.missing])
+	GameState.debug_freeze_mood = false
+
+	print("== tabs")
+	GameState.set_mood(80.0)
+	var b: Browser = main.monitor.browser
+	var pile_before := GameState.pile.size()
+	var mood_before := GameState.mood
+	b._on_close_requested(b.tabs[0])
+	check(b.tabs.size() == 1, "tier 4: one click closes a tab")
+	check(GameState.mood > mood_before, "closing a tab recovers mood")
+	check(GameState.pile.size() == pile_before + 1 and GameState.pile[-1] == "pile_tab", "closed tab lands on the pile")
+	GameState.set_mood(15.0)
+	b.open_tab("cliptok")
+	var t: BrowserTab = b.tabs[-1]
+	b._on_close_requested(t)
+	check(b.tabs.has(t), "tier 1: close button is sticky")
+	for i in 4:
+		if b.tabs.has(t):
+			b._on_close_requested(t)
+	check(not b.tabs.has(t), "tier 1: sticky tab closes after repeated clicks")
+	b.open_tab("cartgrave")
+	t = b.tabs[-1]
+	t.sticky_left = 0
+	b._on_close_requested(t)
+	check(b._guilt != null, "tier 1: shop tab shows a guilt prompt")
+	b._dismiss_guilt(t, true)
+	check(not b.tabs.has(t), "guilt prompt: leave anyway closes")
+
+	print("== ping")
+	GameState.set_mood(85.0)
+	main._force(G.PING)
+	check(GameState.state == S.INTERRUPT_TRANSITION, "force ping enters INTERRUPT_TRANSITION")
+	check(await wait_state(S.MINIGAME), "then MINIGAME")
+	var ping: PingGame = main._window
+	await wait(0.8)
+	PingGame.ai_on = false
+	var m0 := GameState.mood
+	ping._choose("calm")
+	await wait(3.5)
+	check(GameState.mood > m0, "calm reply at tier 4 raises mood")
+	check(ping.round_i == 1, "ping advanced to round 2")
+	GameState.set_mood(15.0)
+	ping._present_options()
+	var texts := []
+	for c in ping._composer.get_children():
+		if c is Button and not c.is_queued_for_deletion():
+			texts.append(c.text)
+	check(texts.has(ping._round()["sharp"]) and not texts.has(ping._round()["calm"]), "tier 1: calm reply is gone, sharp remains")
+	ping._on_ai_toggled(true)
+	await wait(0.1)
+	texts.clear()
+	for c in ping._composer.get_children():
+		if c is Button and not c.is_queued_for_deletion():
+			texts.append(c.text)
+	check(texts.size() == 1 and texts[0] == ping._round()["ai"], "AI toggle replaces options with the sanitised reply")
+	var conflicts := int(GameState.run_stats["conflicts"])
+	ping._choose("ai")
+	await wait(3.5)
+	check(int(GameState.run_stats["conflicts"]) == conflicts, "AI reply avoids conflict")
+	ping.finish()
+	check(await wait_state(S.DESKTOP_IDLE), "ping finished -> DESKTOP_IDLE")
+	PingGame.ai_on = false
+
+	print("== postbox")
+	GameState.set_mood(15.0)
+	GameState.next_day_debt = 0.0
+	main._force(G.POSTBOX)
+	check(await wait_state(S.MINIGAME), "postbox opens")
+	var pb: PostboxGame = main._window
+	for i in 6:
+		pb._type_word()
+	check(pb._mode == "erase", "tier 1: self-worth gate puts typing into erase mode")
+	await wait(1.6)
+	check(pb._typed == 0 and pb._attempts == 1, "draft deleted itself")
+	check(pb._send.disabled, "send stays disabled for her own words")
+	pb._on_ai()
+	await wait(3.0)
+	check(not pb._send.disabled, "AI draft can be sent")
+	pb._on_send()
+	check(GameState.next_day_debt > 0.0, "AI draft agreed to something (debt for tomorrow)")
+	await wait(1.4)
+	pb.finish()
+	check(await wait_state(S.DESKTOP_IDLE), "postbox finished -> DESKTOP_IDLE")
+	GameState.set_mood(85.0)
+	main._force(G.POSTBOX)
+	await wait_state(S.MINIGAME)
+	pb = main._window
+	for i in 80:
+		pb._type_word()
+	check(pb._mode == "own" and pb._complete and not pb._send.disabled, "tier 4: she writes her own reply and can send it")
+	pb._on_drafts()
+	check(GameState.pile[-1] == "pile_mail", "leave in drafts -> crumpled mail on the pile")
+	check(await wait_state(S.DESKTOP_IDLE), "drafts -> DESKTOP_IDLE")
+
+	print("== labyrinth")
+	GameState.set_mood(15.0)
+	main._force(G.LABYRINTH)
+	check(await wait_state(S.MINIGAME), "room opens")
+	var lab: LabyrinthGame = main._window
+	var sentimental := 0
+	var trash := 0
+	for p in lab.items:
+		if lab.items[p]["kind"] == "sentimental":
+			sentimental += 1
+		else:
+			trash += 1
+	check(sentimental == 5, "five sentimental items placed (got %d)" % sentimental)
+	check(trash == 6, "six bits of trash placed (got %d)" % trash)
+	var all_reachable := true
+	var dist := lab._bfs_dist(lab.player)
+	for p in lab.items:
+		if not dist.has(p):
+			all_reachable = false
+	check(all_reachable and dist.has(lab.bin_tile), "every item and the bin are reachable")
+	var target: Vector2i
+	for p in lab.items:
+		if lab.items[p]["kind"] == "sentimental":
+			target = p
+	await walk(lab, target)
+	check(lab._prompt != null and lab.player == target, "walking onto a sentimental item opens the prompt")
+	var piled_before := GameState.pile.size()
+	lab._resolve(target, lab.items[target], "pile")
+	check(GameState.pile.size() == piled_before + 1, "tier 1: the item goes onto the pile")
+	await walk(lab, lab.bin_tile)
+	check(lab._prompt != null and lab.player == lab.bin_tile, "reaching the bin asks 'did you trash anything?'")
+	lab._finish_room()
+	check(await wait_state(S.DESKTOP_IDLE), "room finished -> DESKTOP_IDLE")
+
+	print("== day end")
+	GameState.set_mood(60.0)
+	GameState.clock_min = GameState.DAY_END_MIN
+	check(await wait_state(S.MINIGAME), "18:00 forces the evening room")
+	main._window.finish()
+	check(await wait_state(S.DAY_SUMMARY), "evening room -> DAY_SUMMARY")
+	var summary: DaySummary = null
+	for c in main.monitor.windows.get_children():
+		if c is DaySummary:
+			summary = c
+	check(summary != null, "summary card shown")
+	summary.log_off.emit()
+	check(await wait_state(S.DESKTOP_IDLE) and GameState.day == 2, "log off -> day 2 on the desktop")
+
+	print("== collapse")
+	GameState.set_mood(0.0)
+	check(await wait_state(S.COLLAPSE_ENDING), "mood 0 -> COLLAPSE_ENDING")
+	await wait(3.6)
+	var ending: CollapseEnding = null
+	for c in main.get_children():
+		if c is Control and c.get_child_count() > 0 and c.get_child(0) is CollapseEnding:
+			ending = c.get_child(0)
+	check(ending != null, "ending card shown")
+	check(main._collapse_t > 0.99, "mood frame drowned in rot-black")
+	ending.restart.emit()
+	check(await wait_state(S.DESKTOP_IDLE), "start over -> DESKTOP_IDLE")
+	check(GameState.day == 1 and GameState.pile.is_empty() and main.pile.items.is_empty(), "run reset")
+
+	print("\n%d checks, %d failed" % [checks, failures.size()])
+	for f in failures:
+		print("  - ", f)
+	get_tree().quit(1 if failures.size() > 0 else 0)

@@ -1,0 +1,235 @@
+class_name PingGame
+extends Minigame
+## Ping (chat). Low mood narrows what she can say: the calm reply disappears and only the sharp
+## one or folding is left. The AI toggle swaps her words for a sanitised reply that never starts
+## a conflict, and never says what she meant either.
+
+static var ai_on := false
+static var _data: Array = []
+
+var thread: Dictionary
+var round_i := 0
+var rng := RandomNumberGenerator.new()
+var _log: VBoxContainer
+var _scroll: ScrollContainer
+var _composer: VBoxContainer
+var _ai_btn: Button
+var _typing: Label
+var _busy := false
+
+
+static func threads() -> Array:
+	if _data.is_empty():
+		var f := FileAccess.open("res://data/ping_threads.json", FileAccess.READ)
+		if f:
+			var d = JSON.parse_string(f.get_as_text())
+			if d is Dictionary:
+				_data = d.get("threads", [])
+	return _data
+
+
+func setup(t: Dictionary) -> void:
+	thread = t
+	rng.randomize()
+
+
+func _ready() -> void:
+	build_frame("PING")
+	# contact list
+	UI.rect(body, Vector2(0, 0), Vector2(92, body.size.y), "shadow")
+	UI.rect(body, Vector2(92, 0), Vector2(1, body.size.y), "sketch_ink_light")
+	var y := 4.0
+	for t in threads():
+		var is_cur: bool = t["id"] == thread.get("id", "")
+		if is_cur:
+			UI.rect(body, Vector2(2, y - 2), Vector2(88, 22), "screen_dark")
+		UI.rect(body, Vector2(4, y + 1), Vector2(8, 8), "sketch_ink_light" if is_cur else "mauve_dark")
+		var n := UI.text(body, t["contact"], Vector2(15, y - 1), "white" if is_cur else "paper_lilac")
+		n.clip_text = true
+		n.size = Vector2(74, 10)
+		var r := UI.text(body, t["role"], Vector2(15, y + 8), "mauve")
+		r.clip_text = true
+		r.size = Vector2(74, 10)
+		y += 26.0
+	# header
+	UI.text(body, thread["contact"], Vector2(98, 1), "white")
+	UI.text(body, thread["role"], Vector2(98 + UI.text_width(thread["contact"]) + 6, 1), "mauve")
+	UI.rect(body, Vector2(96, 13), Vector2(342, 1), "dusk")
+	_ai_btn = Button.new()
+	_ai_btn.text = "AI"
+	_ai_btn.toggle_mode = true
+	_ai_btn.button_pressed = ai_on
+	_ai_btn.theme = Assets.theme
+	_ai_btn.focus_mode = Control.FOCUS_NONE
+	_ai_btn.position = Vector2(body.size.x - 26, 0)
+	_ai_btn.size = Vector2(24, 12)
+	_ai_btn.add_theme_stylebox_override("pressed", UI.flat("sketch_ink_light", 2, "white"))
+	_ai_btn.add_theme_stylebox_override("hover_pressed", UI.flat("sketch_ink_light", 2, "white"))
+	_ai_btn.toggled.connect(_on_ai_toggled)
+	body.add_child(_ai_btn)
+	# log + composer
+	_scroll = ScrollContainer.new()
+	_scroll.position = Vector2(98, 16)
+	_scroll.size = Vector2(338, 148)
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	body.add_child(_scroll)
+	_log = VBoxContainer.new()
+	_log.custom_minimum_size.x = 334
+	_log.add_theme_constant_override("separation", 3)
+	_scroll.add_child(_log)
+	_typing = UI.text(body, "", Vector2(100, 164), "mauve")
+	UI.rect(body, Vector2(96, 175), Vector2(342, 1), "dusk")
+	_composer = VBoxContainer.new()
+	_composer.position = Vector2(98, 178)
+	_composer.size = Vector2(338, 62)
+	_composer.add_theme_constant_override("separation", 2)
+	body.add_child(_composer)
+	_incoming(thread["rounds"][0]["in"], 0.5)
+
+
+func _round() -> Dictionary:
+	return thread["rounds"][round_i]
+
+
+# ---------------------------------------------------------------- log
+func _bubble(text: String, outgoing: bool, style: String = "") -> void:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_END if outgoing else BoxContainer.ALIGNMENT_BEGIN
+	var p := PanelContainer.new()
+	var bg := "screen_dark"
+	if outgoing:
+		bg = "mood_0_teal" if style == "ai" else "sketch_ink"
+	p.add_theme_stylebox_override("panel", UI.flat(bg, 3))
+	var l := Assets.label(text, "white" if outgoing else "lilac_light")
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = minf(UI.text_width(text) + 2.0, 230.0)
+	p.add_child(l)
+	row.add_child(p)
+	_log.add_child(row)
+	_scroll_down()
+
+
+func _system(text: String) -> void:
+	var l := Assets.label(text, "mauve")
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size.x = 334
+	_log.add_child(l)
+	_scroll_down()
+
+
+func _scroll_down() -> void:
+	await get_tree().process_frame
+	if is_instance_valid(_scroll):
+		_scroll.scroll_vertical = int(_scroll.get_v_scroll_bar().max_value)
+
+
+func _incoming(text: String, delay: float, then_options: bool = true) -> void:
+	_busy = true
+	_clear_composer()
+	_typing.text = "%s is typing..." % thread["contact"].split(" ")[0]
+	await get_tree().create_timer(delay).timeout
+	if not is_inside_tree():
+		return
+	_typing.text = ""
+	if text != "":
+		_bubble(text, false)
+		Sfx.play("notify", 1.2)
+	_busy = false
+	if then_options:
+		_present_options()
+
+
+# ---------------------------------------------------------------- composer
+func _clear_composer() -> void:
+	for c in _composer.get_children():
+		c.queue_free()
+
+
+func _present_options() -> void:
+	_clear_composer()
+	var r := _round()
+	var t := tier()
+	if ai_on:
+		_composer.add_child(UI.option_button(r["ai"], 338, func(): _choose("ai")))
+	elif t >= 2:
+		_composer.add_child(UI.option_button(r["calm"], 338, func(): _choose("calm")))
+		_composer.add_child(UI.option_button(r["fold"], 338, func(): _choose("fold")))
+	else:
+		_composer.add_child(UI.option_button(r["sharp"], 338, func(): _choose("sharp")))
+		_composer.add_child(UI.option_button(r["fold"], 338, func(): _choose("fold")))
+	if not ai_on:
+		var later := UI.option_button("(leave it on read)", 338, func(): _choose("read"))
+		later.add_theme_color_override("font_color", Assets.col("mauve"))
+		_composer.add_child(later)
+
+
+func _on_ai_toggled(on: bool) -> void:
+	ai_on = on
+	Sfx.play("click", 1.3 if on else 0.9)
+	if not _busy and not _done and round_i < thread["rounds"].size():
+		_present_options()
+
+
+func _choose(kind: String) -> void:
+	if _busy:
+		return
+	_busy = true
+	_clear_composer()
+	var r := _round()
+	var reply_key := "after_" + kind
+	match kind:
+		"calm":
+			if tier() == 2 and rng.randf() < 0.35:
+				_bubble(r["calm"], true)
+				await get_tree().create_timer(0.5).timeout
+				_system("it reads shorter than you meant it.")
+				_conflict(-5.0)
+				reply_key = "after_sharp"
+			else:
+				_bubble(r["calm"], true)
+				GameState.add_mood(4.0)
+				GameState.count("replies_self")
+		"fold":
+			_bubble(r["fold"], true)
+			GameState.add_mood(-2.0)
+			GameState.count("folded")
+			GameState.count("replies_self")
+		"sharp":
+			_bubble(r["sharp"], true)
+			_conflict(-8.0)
+		"ai":
+			_bubble(r["ai"], true, "ai")
+			GameState.add_mood(-1.0 if tier() >= 3 else 0.0)
+			GameState.count("replies_ai")
+		"read":
+			_system("seen")
+			GameState.add_mood(-1.0)
+			GameState.count("notifications_missed")
+			GameState.add_to_pile("pile_notif")
+			reply_key = ""
+	Sfx.play("send")
+	if not is_inside_tree():
+		return
+	round_i += 1
+	var more: bool = round_i < thread["rounds"].size()
+	var reply: String = r.get(reply_key, "") if reply_key != "" else ""
+	if reply != "":
+		await _incoming(reply, 0.9, false)
+	if not is_inside_tree():
+		return
+	if more:
+		await get_tree().create_timer(0.6).timeout
+		if is_inside_tree():
+			_incoming(_round()["in"], 0.8)
+	else:
+		_busy = false
+		_clear_composer()
+		_composer.add_child(UI.option_button("back to work", 120, finish))
+
+
+func _conflict(delta: float) -> void:
+	Sfx.play("conflict")
+	GameState.add_mood(delta)
+	GameState.count("conflicts")
+	GameState.add_to_pile("pile_shard")

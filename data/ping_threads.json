@@ -1,0 +1,125 @@
+{
+  "_doc": "Ping threads. Each round: `in` arrives, the player answers. Options shown depend on mood tier: tier>=3 calm|fold, tier 2 calm(risky)|fold, tier<=1 sharp|fold. The AI toggle replaces options with `ai`. after_* is the other person's reply.",
+  "threads": [
+    {
+      "id": "vendor_handover",
+      "contact": "Hendrik Vos",
+      "role": "team lead",
+      "toast": "hey, quick one",
+      "rounds": [
+        {
+          "in": "hey, quick one. can you take over the vendor migration from Jonas? he's out until the 30th",
+          "calm": "I can, if the Q3 report moves to next week. I can't do both by Friday.",
+          "fold": "sure, no problem!",
+          "sharp": "that's the third handover this month. who's taking something off my plate?",
+          "ai": "Happy to help! Let me take a look at my bandwidth and circle back shortly.",
+          "after_calm": "fair. report moves to the 12th.",
+          "after_fold": "legend. sending you his notes now",
+          "after_sharp": "let's not do this in chat. 1:1 at 4?",
+          "after_ai": "great thx"
+        },
+        {
+          "in": "also the client wants the migration plan Thursday instead of next week",
+          "calm": "Thursday works for a draft. The final needs Jonas's notes, so next week.",
+          "fold": "ok, I'll make it work",
+          "sharp": "then the client can wait for Jonas.",
+          "ai": "Understood! I'll prioritize accordingly and keep you posted on progress.",
+          "after_calm": "ok, I'll tell them draft Thursday",
+          "after_fold": "perfect",
+          "after_sharp": "I need you to be a bit more flexible here.",
+          "after_ai": "k"
+        }
+      ]
+    },
+    {
+      "id": "slide_nine",
+      "contact": "#q3-rollout",
+      "role": "channel · 14 members",
+      "toast": "Sabine: who built slide 9",
+      "rounds": [
+        {
+          "in": "Sabine: the numbers on slide 9 don't match the dashboard. who built slide 9",
+          "calm": "I did. The dashboard refreshed after my export. I'll update the slide by noon.",
+          "fold": "sorry!! my fault, fixing it now",
+          "sharp": "the dashboard changed after I exported. maybe check that before posting in the channel",
+          "ai": "Thanks for catching this! I'll look into the discrepancy and update accordingly.",
+          "after_calm": "Sabine: ok thx",
+          "after_fold": "Sabine: k",
+          "after_sharp": "Hendrik: let's keep it constructive, everyone",
+          "after_ai": "Sabine: ok"
+        },
+        {
+          "in": "Sabine: and can the font go back to the template one. it's Calibri again",
+          "calm": "Yes. The export swaps it. I'll fix the template so it stops doing that.",
+          "fold": "of course, sorry about that",
+          "sharp": "it's a font, Sabine.",
+          "ai": "Great point! I'll make sure everything aligns with our brand guidelines.",
+          "after_calm": "Sabine: oh good, it's been bugging me for months",
+          "after_fold": "Sabine: thx",
+          "after_sharp": "Sabine has left the conversation",
+          "after_ai": "Sabine: k"
+        }
+      ]
+    },
+    {
+      "id": "wellbeing",
+      "contact": "Mara Lind",
+      "role": "people & culture",
+      "toast": "reminder: survey closes Friday",
+      "rounds": [
+        {
+          "in": "hi! friendly reminder that the wellbeing survey closes Friday :) it takes about 4 minutes",
+          "calm": "Thanks. I'll do it Friday morning.",
+          "fold": "doing it right now!",
+          "sharp": "I'll do the wellbeing survey once I have time to be well.",
+          "ai": "Thank you for the reminder! I'll complete it at my earliest convenience.",
+          "after_calm": "perfect, thank you!",
+          "after_fold": "amazing, thank you!!",
+          "after_sharp": "oh. do you want to set up a chat? no pressure",
+          "after_ai": "thank you! :)"
+        },
+        {
+          "in": "also, the team offsite is the 14th. can you bring the icebreaker?",
+          "calm": "I can't take that on this month. Maybe ask Jonas when he's back.",
+          "fold": "sure, I'll think of something",
+          "sharp": "no.",
+          "ai": "That sounds like a fun opportunity! I'll see what I can put together.",
+          "after_calm": "totally fair! I'll ask him",
+          "after_fold": "yay thank you!",
+          "after_sharp": "ok! noted :)",
+          "after_ai": "yay! can't wait"
+        }
+      ]
+    },
+    {
+      "id": "portal_password",
+      "contact": "Jonas Beck",
+      "role": "out of office",
+      "toast": "sorry about the vendor stuff",
+      "rounds": [
+        {
+          "in": "sorry for dumping the vendor stuff on you. the portal password is on a post-it on my monitor",
+          "calm": "No problem. Can you send it through the password manager instead? I'm not digging through your desk.",
+          "fold": "haha no worries, I'll find it",
+          "sharp": "you're on holiday and still making this my problem",
+          "ai": "No worries at all! Thanks for the heads-up, I'll take it from here.",
+          "after_calm": "fair. shared it with you",
+          "after_fold": "thanks, you're the best",
+          "after_sharp": "wow ok. sorry.",
+          "after_ai": "thanks!!"
+        },
+        {
+          "in": "oh and the vendor calls you directly now. their guy calls a lot. like a lot",
+          "calm": "Then I'll tell him email only, and calls on Tuesdays.",
+          "fold": "ok good to know",
+          "sharp": "great. love that for me.",
+          "ai": "Good to know! I'll make sure to stay responsive.",
+          "after_calm": "good luck with that honestly",
+          "after_fold": "sorry",
+          "after_sharp": "...",
+          "after_ai": "ok cool"
+        }
+      ]
+    }
+  ]
+}
