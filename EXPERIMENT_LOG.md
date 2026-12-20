@@ -97,7 +97,7 @@ The user connected **Pixelwright**, a pixel-art studio MCP, mid-session. This cl
 - Five 24×32 sprites, `plant_tier_4`…`plant_tier_0`, were drawn with `run_script` (scripts saved in `tools/pixelwright/`): leaf quads with their own dark rim drawn back to front, a `shade` cylinder on the pot, light from the top left.
 - Iterations: v1 leaves merged into one blob, fixed with a per-leaf outline. The first tier 1 covered the pot rim, so it was redrawn with leaves rooted at the rim edges hanging outside. The first tier 0 stems clumped, so they were redrawn as three separate curves.
 - `project_audit fix ["PX003"]` repaired 2 stray pixels. Two PX004 jaggy-step notes on leaf edges were left on purpose.
-- Export: `pixels_read layerId=all` → text dumps in `assets/raw/pixelwright/*.txt` (verbatim, with asset ids) → `tools/pixelwright_import.py` → `assets/raw/<id>.png` → `pixel_pipeline.py`. The output is pixel-identical to the studio (checked per sprite). `export_build` was not used: its download host is outside this container's network allowlist, and the text path is exact.
+- Export: `pixels_read layerId=all` → text dumps in `assets/raw/pixelwright/*.txt` (verbatim, with asset ids) → `tools/pixelwright_import.py` → `assets/raw/<id>.png` → `pixel_pipeline.py`. The output is pixel-identical to the studio (checked per sprite). `export_build` was not used. The text path is exact and avoids depending on a download host that was not tested from this container.
 - The manifest marks these entries `"generator": "mcp:pixelwright"` with project/asset ids. `gen_raw_assets.py` now skips them, so a regeneration can't overwrite MCP art.
 
 The other 43 sprites are still from the procedural fallback.
