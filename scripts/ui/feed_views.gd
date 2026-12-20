@@ -88,11 +88,14 @@ class ClipTokView extends Control:
 		var c := Control.new()
 		c.position = Vector2(0, y)
 		c.size = Vector2(104, CARD_H - 2)
+		c.clip_contents = true
 		var accents := ["screen_mid", "mood_5_bruise", "wood", "sketch_ink", "mauve_dark", "mood_3_dull_amber"]
 		UI.rect(c, Vector2.ZERO, c.size, accents[_rng.randi() % accents.size()])
-		UI.rect(c, Vector2(0, c.size.y - 26), Vector2(104, 26), "void")
-		UI.text(c, CLIP_CAPTIONS[_rng.randi() % CLIP_CAPTIONS.size()], Vector2(3, c.size.y - 26), "lilac_light", 98)
-		UI.text(c, "%d.%dk" % [_rng.randi_range(1, 980), _rng.randi_range(0, 9)], Vector2(78, 4), "white")
+		UI.rect(c, Vector2(0, c.size.y - 30), Vector2(104, 30), "void")
+		UI.text(c, CLIP_CAPTIONS[_rng.randi() % CLIP_CAPTIONS.size()], Vector2(3, c.size.y - 30), "lilac_light", 98)
+		var views := UI.text(c, "%d.%dk" % [_rng.randi_range(1, 980), _rng.randi_range(0, 9)], Vector2(3, 2), "white")
+		views.size.x = 97.0
+		views.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		_phone.add_child(c)
 		_cards.append(c)
 

@@ -10,9 +10,9 @@ func show_for(day: int, clock: String, run: Dictionary, pile_total: int) -> void
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	modulate.a = 0.0
 	# a dark card so the toppled pile stays visible around the text without covering it
-	UI.rect(self, Vector2(140, 44), Vector2(186, 186), "void")
-	UI.text(self, "DAY %d · %s" % [day, clock], Vector2(160, 54), "mood_6_blood", 0, true)
-	UI.text(self, "the screen stayed on for a while after.", Vector2(160, 70), "mauve")
+	UI.rect(self, Vector2(102, 40), Vector2(240, 196), "void")
+	UI.text(self, "DAY %d · %s" % [day, clock], Vector2(118, 52), "mood_6_blood", 0, true)
+	UI.text(self, "the screen stayed on for a while after.", Vector2(118, 66), "paper_lilac")
 	var rows := [
 		["days", str(day)],
 		["tabs closed", str(run.get("tabs_closed", 0))],
@@ -22,10 +22,12 @@ func show_for(day: int, clock: String, run: Dictionary, pile_total: int) -> void
 		["things you couldn't throw away", str(run.get("items_piled", 0))],
 		["pile", str(pile_total)],
 	]
-	var y := 96.0
+	var y := 92.0
 	for r in rows:
-		UI.text(self, r[0], Vector2(160, y), "mauve")
-		UI.text(self, r[1], Vector2(300, y), "paper_lilac")
-		y += 12.0
+		UI.text(self, r[0], Vector2(118, y), "mauve")
+		var v := UI.text(self, r[1], Vector2(296, y), "lilac_light")
+		v.size.x = 30.0
+		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		y += 14.0
 	UI.button(self, "start over", Vector2(182, 200), 80, func(): restart.emit(), 16)
 	create_tween().tween_property(self, "modulate:a", 1.0, 1.5)

@@ -44,8 +44,8 @@ func _ready() -> void:
 	for i in rows.size():
 		var y := 2 + i * 14
 		UI.rect(body, Vector2(2, y), Vector2(380 - i * 12, 12), "screen_dark")
-		UI.text(body, rows[i][0], Vector2(6, y), "mauve")
-		UI.text(body, rows[i][1], Vector2(48, y), "lilac_light")
+		UI.text(body, rows[i][0], Vector2(6, y - 1), "mauve")
+		UI.text(body, rows[i][1], Vector2(54, y - 1), "lilac_light")
 	var compose := Control.new()
 	compose.position = Vector2(2, 46)
 	compose.size = Vector2(436, 98)

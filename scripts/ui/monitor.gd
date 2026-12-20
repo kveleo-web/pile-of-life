@@ -72,7 +72,7 @@ func show_toast(icon_id: String, who: String, line: String, seconds: float) -> v
 	bg.size = _toast.size
 	_toast.add_child(bg)
 	UI.sprite(_toast, icon_id, Vector2(6, 8))
-	var w := UI.text(_toast, who, Vector2(27, 3), "white")
+	var w := UI.text(_toast, who, Vector2(27, 2), "white", 0.0, false, true)
 	w.clip_text = true
 	w.size = Vector2(132, 10)
 	var l := UI.text(_toast, line, Vector2(27, 14), "paper_lilac")

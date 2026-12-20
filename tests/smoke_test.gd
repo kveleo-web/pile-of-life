@@ -69,6 +69,7 @@ func _ready() -> void:
 	check(GameState.tier_for(0.0) == 0, "tier 0 at zero")
 	check(not (S.MINIGAME in GameState.TRANSITIONS[S.DESKTOP_IDLE]), "desktop cannot skip the interrupt transition")
 	check(S.COLLAPSE_ENDING in GameState.TRANSITIONS[S.MINIGAME], "minigame can collapse")
+	check(_missing_glyphs().is_empty(), "body/bold fonts cover every character in data/ and scripts/ %s" % str(_missing_glyphs()))
 
 	print("== boot")
 	await get_tree().process_frame
@@ -238,3 +239,23 @@ func _ready() -> void:
 	for f in failures:
 		print("  - ", f)
 	get_tree().quit(1 if failures.size() > 0 else 0)
+
+
+## Characters used by game text that the bitmap fonts lack (they would render as hex boxes).
+func _missing_glyphs() -> Array:
+	var files: Array[String] = []
+	for d in ["res://data", "res://scripts/ui", "res://scripts/minigames", "res://scripts"]:
+		for f in DirAccess.get_files_at(d):
+			if f.ends_with(".json") or f.ends_with(".gd"):
+				files.append(d + "/" + f)
+	var missing := {}
+	for f in files:
+		var txt := FileAccess.get_file_as_string(f)
+		for i in txt.length():
+			var c := txt.unicode_at(i)
+			if c < 32 or c == 9:
+				continue
+			for font in [Assets.font_body, Assets.font_bold]:
+				if not font.has_char(c):
+					missing[String.chr(c)] = true
+	return missing.keys()

@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://b1b21bw15k36a"
+path="res://.godot/imported/pile_bold.fnt-ea8fc156fe4bdb06107457676597ee84.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/pile_bold.fnt"
+dest_files=["res://.godot/imported/pile_bold.fnt-ea8fc156fe4bdb06107457676597ee84.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

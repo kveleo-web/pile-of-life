@@ -38,14 +38,16 @@ static func sprite(parent: Node, id: String, pos: Vector2, scale: int = 1) -> Te
 	return t
 
 
-static func text(parent: Node, s: String, pos: Vector2, color_name: String = "lilac_light", width: float = 0.0, caps: bool = false) -> Label:
-	var l := Assets.label(s, color_name, caps)
-	l.position = pos
+static func text(parent: Node, s: String, pos: Vector2, color_name: String = "lilac_light", width: float = 0.0, caps: bool = false, bold: bool = false) -> Label:
+	var l := Assets.label(s, color_name, caps, bold)
 	if width > 0.0:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.size = Vector2(width, 0)
 		l.custom_minimum_size.x = width
 	parent.add_child(l)
+	# size after entering the tree, or the theme pass resets it (same issue as buttons)
+	l.position = pos
+	if width > 0.0:
+		l.size = Vector2(width, 0)
 	return l
 
 
@@ -82,5 +84,5 @@ static func option_button(s: String, width: float, cb: Callable) -> Button:
 	return b
 
 
-static func text_width(s: String, size: int = 10) -> float:
-	return Assets.font_body.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+static func text_width(s: String, size: int = Assets.BODY_SIZE, bold: bool = false) -> float:
+	return (Assets.font_bold if bold else Assets.font_body).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x

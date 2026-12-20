@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://ckh1kfl8sb8p0"
+path="res://.godot/imported/pile_regular.fnt-bd19108dd4dfacf2f4ab0e1380b91c62.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/pile_regular.fnt"
+dest_files=["res://.godot/imported/pile_regular.fnt-bd19108dd4dfacf2f4ab0e1380b91c62.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

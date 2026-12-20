@@ -7,7 +7,9 @@ extends Node
 
 const MANIFEST_PATH := "res://assets/manifest.json"
 const PALETTE_PATH := "res://assets/palette.hex"
-const FONT_BODY := "res://assets/fonts/Micro5-Regular.ttf"
+const FONT_BODY := "res://assets/fonts/pile_regular.fnt"   # Pixelify Sans rasterized at 11 px by tools/make_bitmap_font.py
+const FONT_BOLD := "res://assets/fonts/pile_bold.fnt"
+const BODY_SIZE := 11
 const FONT_LABEL := "res://assets/fonts/Silkscreen-Regular.ttf"
 
 var palette: PackedColorArray = PackedColorArray()
@@ -16,6 +18,7 @@ var entries: Dictionary = {}         # id -> manifest entry
 var missing: Array[String] = []      # ids that fell back (shown in the debug overlay)
 var font_body: Font
 var font_label: Font
+var font_bold: Font         # names and headings
 var theme: Theme
 
 var _cache: Dictionary = {}
@@ -152,18 +155,19 @@ func _pixel_font(path: String) -> Font:
 func _load_fonts() -> void:
 	font_body = _pixel_font(FONT_BODY)
 	font_label = _pixel_font(FONT_LABEL)
+	font_bold = _pixel_font(FONT_BOLD)
 
 
 func _build_theme() -> Theme:
 	var th := Theme.new()
 	th.default_font = font_body
-	th.default_font_size = 10
+	th.default_font_size = BODY_SIZE
 	var text := col("lilac_light")
 	for type in ["Label", "Button", "RichTextLabel"]:
 		th.set_color("font_color", type, text)
 	th.set_color("default_color", "RichTextLabel", text)
-	th.set_constant("line_spacing", "Label", 1)
-	th.set_constant("line_separation", "RichTextLabel", 1)
+	th.set_constant("line_spacing", "Label", 2)
+	th.set_constant("line_separation", "RichTextLabel", 2)
 	th.set_stylebox("normal", "Button", stylebox("ui_button", 3))
 	th.set_stylebox("hover", "Button", stylebox("ui_button", 3))
 	th.set_stylebox("pressed", "Button", stylebox("ui_button_pressed", 3))
@@ -178,11 +182,11 @@ func _build_theme() -> Theme:
 
 
 ## Label with the pixel font at its native size.
-func label(text: String, color_name: String = "lilac_light", caps: bool = false) -> Label:
+func label(text: String, color_name: String = "lilac_light", caps: bool = false, bold: bool = false) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_override("font", font_label if caps else font_body)
-	l.add_theme_font_size_override("font_size", 8 if caps else 10)
+	l.add_theme_font_override("font", font_label if caps else (font_bold if bold else font_body))
+	l.add_theme_font_size_override("font_size", 8 if caps else BODY_SIZE)
 	l.add_theme_color_override("font_color", col(color_name))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l

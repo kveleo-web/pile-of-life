@@ -15,6 +15,7 @@ var _scroll: ScrollContainer
 var _composer: VBoxContainer
 var _ai_btn: Button
 var _typing: Label
+var _divider: ColorRect
 var _busy := false
 
 
@@ -44,16 +45,17 @@ func _ready() -> void:
 		if is_cur:
 			UI.rect(body, Vector2(2, y - 2), Vector2(88, 22), "screen_dark")
 		UI.rect(body, Vector2(4, y + 1), Vector2(8, 8), "sketch_ink_light" if is_cur else "mauve_dark")
-		var n := UI.text(body, t["contact"], Vector2(15, y - 1), "white" if is_cur else "paper_lilac")
+		var n := UI.text(body, t["contact"], Vector2(15, y - 2), "white" if is_cur else "paper_lilac", 0.0, false, is_cur)
 		n.clip_text = true
 		n.size = Vector2(74, 10)
 		var r := UI.text(body, t["role"], Vector2(15, y + 8), "mauve")
 		r.clip_text = true
+		r.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		r.size = Vector2(74, 10)
 		y += 26.0
 	# header
-	UI.text(body, thread["contact"], Vector2(98, 1), "white")
-	UI.text(body, thread["role"], Vector2(98 + UI.text_width(thread["contact"]) + 6, 1), "mauve")
+	UI.text(body, thread["contact"], Vector2(98, 0), "white", 0.0, false, true)
+	UI.text(body, thread["role"], Vector2(98 + UI.text_width(thread["contact"], Assets.BODY_SIZE, true) + 6, 0), "mauve")
 	UI.rect(body, Vector2(96, 13), Vector2(342, 1), "dusk")
 	_ai_btn = Button.new()
 	_ai_btn.theme = Assets.theme
@@ -82,7 +84,7 @@ func _ready() -> void:
 	_log.add_theme_constant_override("separation", 3)
 	_scroll.add_child(_log)
 	_typing = UI.text(body, "", Vector2(100, 164), "mauve")
-	UI.rect(body, Vector2(96, 175), Vector2(342, 1), "dusk")
+	_divider = UI.rect(body, Vector2(96, 175), Vector2(342, 1), "dusk")
 	_composer = VBoxContainer.new()
 	_composer.position = Vector2(98, 178)
 	_composer.size = Vector2(338, 62)
@@ -166,6 +168,24 @@ func _present_options() -> void:
 		var later := UI.option_button("(leave it on read)", 338, func(): _choose("read"))
 		later.add_theme_color_override("font_color", Assets.col("mauve"))
 		_composer.add_child(later)
+	_relayout.call_deferred()
+
+
+## Reply options grow with the text; the composer sits on the window bottom and the log shrinks above it.
+func _relayout() -> void:
+	if not is_instance_valid(_composer):
+		return
+	var h := 0.0
+	for c in _composer.get_children():
+		if not c.is_queued_for_deletion():
+			h += (c as Control).get_combined_minimum_size().y + 2.0
+	var top := body.size.y - maxf(h, 16.0) - 2.0
+	_composer.position.y = top
+	_composer.size.y = h
+	_divider.position.y = top - 3.0
+	_typing.position.y = top - 16.0
+	_scroll.size.y = top - 16.0 - 18.0
+	_scroll_down()
 
 
 func _on_ai_toggled(on: bool) -> void:
@@ -230,6 +250,7 @@ func _choose(kind: String) -> void:
 		_busy = false
 		_clear_composer()
 		_composer.add_child(UI.option_button("back to work", 120, finish))
+		_relayout.call_deferred()
 
 
 func _conflict(delta: float) -> void:

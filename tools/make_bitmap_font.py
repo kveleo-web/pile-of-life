@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Rasterize Pixelify Sans (OFL) once, at its native pixel size, into BMFont files Godot imports.
+
+Why: Pixelify's glyphs sit on a ~91-unit grid (crisp at 11 px) but its advances are not whole
+pixels, so Godot's per-glyph rounding gives uneven gaps. Here every glyph gets its ink width
++ TRACKING as advance, so spacing is even and every pixel lands on the 640x360 grid.
+
+Deterministic: same font file + same settings -> byte-identical .png/.fnt.
+Output: assets/fonts/pile_<style>.png + .fnt   (derived font, renamed per OFL; see OFL-PixelifySans.txt)
+"""
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "assets/fonts/PixelifySans-Variable.ttf"
+SIZE = 11            # 1000 / 91 units: one design pixel = one screen pixel
+TRACKING = 1
+SPACE = 3
+LINE_HEIGHT = 14
+CHARS = [chr(c) for c in range(32, 127)] + list("’‘“”…–—é·×€£›‹")
+# bold: the variable wght axis barely changes 11-px rasters, so bold is a 1-px smear (classic pixel bold)
+STYLES = {"regular": False, "bold": True}
+
+
+def build(style: str, smear: bool, out_dir: Path) -> None:
+    font = ImageFont.truetype(str(SRC), SIZE)
+    font.set_variation_by_axes([400])
+    ascent, _ = font.getmetrics()
+    glyphs = []
+    for ch in CHARS:
+        if ch == " ":
+            glyphs.append((ch, None, 0, SPACE))
+            continue
+        img = Image.new("L", (SIZE * 3, LINE_HEIGHT + 6), 0)
+        d = ImageDraw.Draw(img)
+        d.fontmode = "1"
+        d.text((SIZE, 0), ch, font=font, fill=255)
+        if smear:
+            d.text((SIZE + 1, 0), ch, font=font, fill=255)
+        bb = img.getbbox()
+        if bb is None:
+            continue
+        x0, _, x1, _ = bb
+        glyph = img.crop((x0, 0, x1, LINE_HEIGHT + 6)).point(lambda v: 255 if v >= 128 else 0)
+        glyphs.append((ch, glyph, x0 - SIZE, (x1 - x0) + TRACKING))
+    # pack in one row-major atlas
+    cols, cell_h = 16, LINE_HEIGHT + 6
+    cell_w = max(g[1].width for g in glyphs if g[1] is not None) + 1
+    rows = (len(glyphs) + cols - 1) // cols
+    atlas = Image.new("RGBA", (cols * cell_w, rows * cell_h), (0, 0, 0, 0))
+    lines = []
+    for i, (ch, g, _off, adv) in enumerate(glyphs):
+        x, y = (i % cols) * cell_w, (i // cols) * cell_h
+        w = 0
+        if g is not None:
+            w = g.width
+            atlas.paste(Image.new("RGBA", g.size, (255, 255, 255, 255)), (x, y), g)
+        lines.append(f"char id={ord(ch)} x={x} y={y} width={w} height={cell_h} xoffset=0 yoffset=0 "
+                     f"xadvance={adv} page=0 chnl=15")
+    name = f"pile_{style}"
+    atlas.save(out_dir / f"{name}.png", optimize=False)
+    fnt = [f'info face="Pile {style}" size={SIZE} bold={int(smear)} italic=0 charset="" unicode=1 '
+           f'stretchH=100 smooth=0 aa=1 padding=0,0,0,0 spacing=0,0',
+           f"common lineHeight={LINE_HEIGHT} base={ascent} scaleW={atlas.width} scaleH={atlas.height} pages=1 packed=0",
+           f'page id=0 file="{name}.png"', f"chars count={len(lines)}", *lines]
+    (out_dir / f"{name}.fnt").write_text("\n".join(fnt) + "\n")
+    print(f"{name}: {len(lines)} glyphs, atlas {atlas.width}x{atlas.height}, base {ascent}")
+
+
+if __name__ == "__main__":
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "assets/fonts"
+    for s, b in STYLES.items():
+        build(s, b, out)
