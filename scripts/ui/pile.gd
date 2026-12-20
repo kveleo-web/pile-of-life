@@ -152,6 +152,11 @@ func add_item(id: String, animate: bool = true) -> void:
 		_add_stack_object(animate)
 
 
+## Everything on the pile: the stacked objects plus every item that landed.
+func total() -> int:
+	return stack.size() + items.size()
+
+
 func top_height() -> float:
 	var m := 0.0
 	for v in heights:
@@ -160,7 +165,7 @@ func top_height() -> float:
 
 
 ## Ending: the pile slides over the monitor. `onto` is in this node's local space.
-func topple(onto: Rect2, seconds: float) -> void:
+func topple(onto: Rect2, seconds: float, avoid: Rect2 = Rect2()) -> void:
 	if _base.visible:
 		var bt := create_tween()
 		bt.tween_property(_base, "position", (_base.position + Vector2(-64, 6)).floor(), seconds * 0.8) \
@@ -170,7 +175,12 @@ func topple(onto: Rect2, seconds: float) -> void:
 	all.append_array(items)
 	all.sort_custom(func(a, b): return a.position.y < b.position.y)   # top of the heap falls first
 	for i in all.size():
-		var target := Vector2(rng.randf_range(onto.position.x, onto.end.x), rng.randf_range(onto.position.y, onto.end.y))
+		var target := Vector2.ZERO
+		for attempt in 24:   # land around the ending card, not hidden under it
+			target = Vector2(rng.randf_range(onto.position.x, onto.end.x - all[i].size.x),
+				rng.randf_range(onto.position.y, onto.end.y - all[i].size.y))
+			if not Rect2(target, all[i].size).grow(2.0).intersects(avoid):
+				break
 		var tw := create_tween()
 		tw.tween_interval(i * seconds / maxf(1.0, all.size()) * 0.6)
 		tw.tween_property(all[i], "position", target.floor(), 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)

@@ -5,12 +5,16 @@ extends Control
 signal restart
 
 
+const CARD := Rect2(102, 40, 240, 196)   # the toppled pile lands around this, never under it
+
+
 func show_for(day: int, clock: String, run: Dictionary, pile_total: int) -> void:
 	size = Vector2(444, 278)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	modulate.a = 0.0
 	# a dark card so the toppled pile stays visible around the text without covering it
-	UI.rect(self, Vector2(102, 40), Vector2(240, 196), "void")
+	UI.rect(self, CARD.position - Vector2.ONE, CARD.size + Vector2(2, 2), "dusk")
+	UI.rect(self, CARD.position, CARD.size, "void")
 	UI.text(self, "DAY %d · %s" % [day, clock], Vector2(118, 52), "mood_6_blood", 0, true)
 	UI.text(self, "the screen stayed on for a while after.", Vector2(118, 66), "paper_lilac")
 	var rows := [
@@ -20,7 +24,7 @@ func show_for(day: int, clock: String, run: Dictionary, pile_total: int) -> void
 		["replies written by AI", str(run.get("replies_ai", 0))],
 		["conflicts", str(run.get("conflicts", 0))],
 		["things you couldn't throw away", str(run.get("items_piled", 0))],
-		["pile", str(pile_total)],
+		["things on the pile", str(pile_total)],
 	]
 	var y := 92.0
 	for r in rows:

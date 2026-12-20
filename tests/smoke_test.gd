@@ -84,6 +84,7 @@ func _ready() -> void:
 	check(GameState.state == S.DESKTOP_IDLE, "boots into DESKTOP_IDLE")
 	check(main.monitor.browser.tabs.size() == 2, "day starts with two escapist tabs")
 	check(Assets.missing.is_empty(), "no fallback sprites used (missing: %s)" % [Assets.missing])
+	check(not Rect2(main.plant.position, main.plant.size).intersects(Rect2(main.pile.position, main.pile.size)), "plant stands clear of the heap")
 	GameState.debug_freeze_mood = false
 
 	print("== tabs")
@@ -236,6 +237,17 @@ func _ready() -> void:
 			ending = c.get_child(0)
 	check(ending != null, "ending card shown")
 	check(main._collapse_t > 0.99, "mood frame drowned in rot-black")
+	var card := Rect2(Monitor.POS + Monitor.SCREEN.position + CollapseEnding.CARD.position, CollapseEnding.CARD.size)
+	var hidden := 0
+	for n in main.pile.stack + main.pile.items:
+		if Rect2(n.global_position, n.size).intersects(card):
+			hidden += 1
+	check(hidden == 0, "toppled pile lands around the ending card, none under it (%d under)" % hidden)
+	var shown := ""
+	for l in ending.find_children("*", "Label", true, false):
+		if (l as Label).text == str(main.pile.total()):
+			shown = l.text
+	check(shown != "", "ending counts everything on the pile (%d)" % main.pile.total())
 	ending.restart.emit()
 	check(await wait_state(S.DESKTOP_IDLE), "start over -> DESKTOP_IDLE")
 	check(GameState.day == 1 and GameState.pile.is_empty() and main.pile.items.is_empty(), "run reset")
@@ -246,7 +258,6 @@ func _ready() -> void:
 	get_tree().quit(1 if failures.size() > 0 else 0)
 
 
-## Characters used by game text that the bitmap fonts lack (they would render as hex boxes).
 ## Pixel lock (M1-10): source patterns that would put smooth / sub-pixel rendering on screen.
 func _smooth_rendering() -> Array:
 	var bad := []
@@ -264,6 +275,7 @@ func _smooth_rendering() -> Array:
 	return bad
 
 
+## Characters used by game text that the bitmap fonts lack (they would render as hex boxes).
 func _missing_glyphs() -> Array:
 	var files: Array[String] = []
 	for d in ["res://data", "res://scripts/ui", "res://scripts/minigames", "res://scripts"]:

@@ -61,12 +61,12 @@ func _build() -> void:
 	mat.set_shader_parameter("monitor", Vector4(Monitor.POS.x, Monitor.POS.y, Monitor.SIZE.x, Monitor.SIZE.y))
 	frame.material = mat
 	add_child(frame)
-	plant = UI.sprite(self, "plant_tier_4", Vector2(482, 312))
+	# the plant stands on the desk in front of the bezel's left corner, clear of the heap
+	plant = UI.sprite(self, "plant_tier_4", Vector2(26, 311))
 	pile = Pile.new()
 	pile.position = Vector2(480, 0)
 	pile.size = Vector2(160, 343)
 	add_child(pile)
-	move_child(plant, -1)   # the plant sits in front of the heap
 	debug = DebugOverlay.new()
 	add_child(debug)
 
@@ -300,12 +300,13 @@ func _collapse() -> void:
 	await get_tree().create_timer(0.9).timeout
 	monitor.set_power(false)
 	var screen_in_pile := Rect2(Monitor.POS + Monitor.SCREEN.position - pile.position, Monitor.SCREEN.size - Vector2(24, 24))
-	pile.topple(screen_in_pile, 2.0)
+	var card_in_pile := Rect2(Monitor.POS + Monitor.SCREEN.position + CollapseEnding.CARD.position - pile.position, CollapseEnding.CARD.size)
+	pile.topple(screen_in_pile, 2.0, card_in_pile)
 	await get_tree().create_timer(2.4).timeout
 	if GameState.state != S.COLLAPSE_ENDING:
 		return
 	var e := CollapseEnding.new()
-	e.show_for(GameState.day, GameState.clock_text(), GameState.run_stats, GameState.pile.size())
+	e.show_for(GameState.day, GameState.clock_text(), GameState.run_stats, pile.total())
 	e.restart.connect(func():
 		e.queue_free()
 		_start_run())
