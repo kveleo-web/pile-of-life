@@ -156,3 +156,56 @@ Human feedback on the M1-07 build: still placeholder-grade. Specifically: muddy,
 - `free` covers the 10 m1-ui chrome sprites plus `mood_noise`. These keep their own shades: box-filtered (generator noise averaged out), rounded to multiples of 4, binary alpha. Result: 7–19 shades per UI sprite instead of 2–3 hard steps.
 
 Checked in headless Chromium: Ping, Postbox, ClipTok at tier 1, and the collapse. Screenshots are in `docs/screenshots/`.
+
+## M1-09 · Modern-UI overhaul attempt (superseded, not shipped as-is)
+
+After user review ("washed out, muddy"), a pass was built but not committed:
+- `canvas_items` stretch, the Nunito UI face, anti-aliased StyleBoxFlat chrome, vector app icons, and gradient room lighting.
+- Palette v2 (same 32 indices and names, brighter values). The pipeline quantizes against `palette_v1.hex`, then writes the v2 colour at the same index.
+
+User review of its screenshot found four defects:
+- Crisp vector UI and toasts mixed with pixel props.
+- Red "vein" blobs from the mood shader stamped across the wall.
+- A tiny pile.
+- An empty right half in ClipTok.
+
+The user then chose strict pixel over vector, which led to M1-10. Kept from M1-09: palette v2, the mood-colour renames (`mood_0_mint` … `mood_7_rot`), and the dock and browser layout. Dropped: Nunito, the anti-aliased chrome, the vector icons, the gradients, the glass sheen, and the vector prop renderer (it was written, then deleted unused).
+
+## M1-10 · Pixel lock
+
+One rendering rule for the whole screen:
+
+| | |
+|---|---|
+| Viewport | 640×360 root viewport, stretch `viewport`, scale `integer` (2× at 720p, 3× at 1080p), keep aspect, nearest filter, 2D transforms and vertices snapped to pixels. |
+| Fonts | Pixelify Sans pre-rasterized to BMFont at 11 px (regular/bold, binary alpha), Silkscreen 8 px for caps labels. `FONT_ANTIALIASING_NONE`, no hinting, no subpixel positioning, no mipmaps. |
+| Palette | Exactly the 32 colours of `palette.hex`. All 38 live sprites are strict. UI chrome is flat palette boxes with `anti_aliasing = false`, 2 px stepped corners and no blurred shadows. |
+| Mood | Only a hard 2–4 px band outside the bezel plus a 1 px inner line. The colour steps through ramp indices 24..29 with no blending, alpha is 0 or 1, and there is a 1 px heartbeat at critical. Blood (30) and rot (31) are used only by the collapse flood, which spreads in 4×4 px blocks. |
+| Room | Flat rectangles: wall `screen_deep`, desk `wood` with lit edges, front face `mood_7_rot`. No glow, no noise, no stamps. |
+
+**Quarantine.** The box-filtered "free" sprites carried 7–19 off-palette shades each: `ui_window`, `ui_titlebar`, `ui_button(_pressed)`, `ui_tab(_active)`, `monitor_bezel`, `monitor_stand`, `app_icon` and `mood_noise`. They are now `status: quarantined`. The pipeline still generates and validates them, but writes them to `assets/quarantine/` (`.gdignore`d), and `Assets` skips them. The project icon is now `icon_home`.
+
+**Bypassed steps.**
+- The vector-UI layers of M1-09 skipped the pixel pipeline by design. Those layers are gone.
+- The mood shader no longer samples `mood_noise`.
+- Nothing on screen bypasses palette quantization any more.
+
+**Icons.** `AppIcon` draws the pipeline's palette-strict icon sprites (16×16 apps, 12×12 status, 8×8 favicons) 1:1 at integer offsets. Hover adds a 1 px frame. Press feedback is a 1 px dip instead of a scale tween. The bell ring is a 1 px shake instead of a rotation.
+
+**Pile.** The Pixelwright heap sprite (`pile_base_1` from day one, then `_2` and `_3` at 10 and 24 items) sits under a stack of in-engine pixel primitives:
+- cartons with lid, tape and label;
+- book stacks with page blocks;
+- bottles with cap, label and highlight;
+- shopping bags with a handle loop and tag.
+
+Each is integer `draw_rect` in palette colours with a 1 px ink outline. Placement:
+- Day one starts with 15 objects. One more is added for every 2 items that land, and the pile carries across days.
+- Objects are biased toward the right edge, so the heap climbs the wall side. Each candidate needs at least 70 % of its base supported, so nothing floats.
+- The top is capped at y = 292.
+
+**ClipTok.** Three 140 px columns drifting at different speeds fill the 444 px view, with no empty side. Each card shows a person framed in palette blocks, two-line captions with an ellipsis, and a like count.
+
+**Verification.**
+- Smoke test: 54/54. Two new checks: the project-settings pixel lock, and a source scan for anti-aliasing, linear filters, gradients, blurred shadows and anti-aliased draw calls. A planted anti-aliased `draw_line` made the scan fail.
+- Web export in headless Chromium at 1280×720, across 9 scenes (desktop, Ping ×2, Postbox ×2, room, debug, collapse): 0 off-palette pixels and 0 non-uniform 2×2 blocks, so every pixel sits on the 2× grid.
+- The first pass found 2,144 off-palette pixels from the "dbg" toggle at 55 % alpha. It is now opaque.
