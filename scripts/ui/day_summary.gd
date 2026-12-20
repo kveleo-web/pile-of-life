@@ -6,7 +6,7 @@ signal log_off
 
 
 func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tabs_open: int, debt: float) -> void:
-	size = Vector2(444, 258)
+	size = Vector2(444, 254)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	UI.rect(self, Vector2.ZERO, size, "screen_deep")
 	UI.text(self, "DAY %d · 18:00" % day, Vector2(150, 30), "white", 0, true)
@@ -33,5 +33,5 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 		feel = "a bit lighter than this morning."
 	UI.text(self, "you feel " + feel, Vector2(150, y + 8), "lilac_light")
 	if debt > 0.0:
-		UI.text(self, "tomorrow already has something in it.", Vector2(150, y + 20), "mood_3_dull_amber")
+		UI.text(self, "tomorrow already has something in it.", Vector2(150, y + 20), "mood_3_amber")
 	UI.button(self, "log off", Vector2(186, 206), 72, func(): log_off.emit(), 16)

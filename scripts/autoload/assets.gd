@@ -7,10 +7,12 @@ extends Node
 
 const MANIFEST_PATH := "res://assets/manifest.json"
 const PALETTE_PATH := "res://assets/palette.hex"
+# Pixel lock (M1-10): every glyph is a bitmap on the 640x360 grid, no anti-aliasing, no hinting.
 const FONT_BODY := "res://assets/fonts/pile_regular.fnt"   # Pixelify Sans rasterized at 11 px by tools/make_bitmap_font.py
 const FONT_BOLD := "res://assets/fonts/pile_bold.fnt"
+const FONT_LABEL := "res://assets/fonts/Silkscreen-Regular.ttf"   # caps labels at 8 px, AA off
 const BODY_SIZE := 11
-const FONT_LABEL := "res://assets/fonts/Silkscreen-Regular.ttf"
+const LABEL_SIZE := 8
 
 var palette: PackedColorArray = PackedColorArray()
 var palette_names: Dictionary = {}   # name -> Color
@@ -70,6 +72,8 @@ func _load_manifest() -> void:
 	for i in min(names.size(), palette.size()):
 		palette_names[names[i]] = palette[i]
 	for e in data.get("assets", []):
+		if e.get("status", "") == "quarantined":
+			continue   # off-style art kept out of the game (pixel lock, M1-10)
 		entries[e["id"]] = e
 
 
@@ -110,8 +114,13 @@ func nine(id: String) -> Array:
 	return entries.get(id, {}).get("nine_patch", [2, 2, 2, 2])
 
 
-## A NinePatchRect for a manifest sprite with nine_patch margins.
-func nine_rect(id: String) -> NinePatchRect:
+## A box for a manifest UI id: vector chrome for VECTOR_UI ids, else a NinePatchRect of the sprite.
+func nine_rect(id: String) -> Control:
+	if id in VECTOR_UI:
+		var p := Panel.new()
+		p.add_theme_stylebox_override("panel", ui_box(id))
+		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		return p
 	var n := NinePatchRect.new()
 	n.texture = tex(id)
 	var m := nine(id)
@@ -154,8 +163,8 @@ func _pixel_font(path: String) -> Font:
 
 func _load_fonts() -> void:
 	font_body = _pixel_font(FONT_BODY)
-	font_label = _pixel_font(FONT_LABEL)
 	font_bold = _pixel_font(FONT_BOLD)
+	font_label = _pixel_font(FONT_LABEL)
 
 
 func _build_theme() -> Theme:
@@ -166,27 +175,79 @@ func _build_theme() -> Theme:
 	for type in ["Label", "Button", "RichTextLabel"]:
 		th.set_color("font_color", type, text)
 	th.set_color("default_color", "RichTextLabel", text)
-	th.set_constant("line_spacing", "Label", 2)
-	th.set_constant("line_separation", "RichTextLabel", 2)
-	th.set_stylebox("normal", "Button", stylebox("ui_button", 3))
-	th.set_stylebox("hover", "Button", stylebox("ui_button", 3))
-	th.set_stylebox("pressed", "Button", stylebox("ui_button_pressed", 3))
-	th.set_stylebox("disabled", "Button", stylebox("ui_button_pressed", 3))
+	th.set_constant("line_spacing", "Label", 1)
+	th.set_constant("line_separation", "RichTextLabel", 1)
+	# tactile buttons: a 2-px darker base under the face; pressing drops the face onto it
+	th.set_stylebox("normal", "Button", button_box("dusk", "ink"))
+	th.set_stylebox("hover", "Button", button_box("mauve_dark", "ink"))
+	th.set_stylebox("pressed", "Button", button_box("screen_mid", "screen_dark", true))
+	th.set_stylebox("disabled", "Button", button_box("ink", "void", true))
 	th.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	th.set_color("font_hover_color", "Button", col("white"))
-	th.set_color("font_pressed_color", "Button", col("paper_lilac"))
-	th.set_color("font_disabled_color", "Button", col("mauve"))
-	th.set_stylebox("panel", "Panel", stylebox("ui_window", 4))
-	th.set_stylebox("panel", "PanelContainer", stylebox("ui_window", 4))
+	th.set_color("font_pressed_color", "Button", col("white"))
+	th.set_color("font_disabled_color", "Button", col("mauve_dark"))
+	th.set_stylebox("panel", "Panel", ui_box("ui_window"))
+	th.set_stylebox("panel", "PanelContainer", ui_box("ui_window"))
 	return th
 
 
-## Label with the pixel font at its native size.
+func button_box(face: String, base: String, pressed: bool = false) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = col(face)
+	sb.border_color = col(base)
+	sb.border_width_bottom = 0 if pressed else 2
+	sb.set_corner_radius_all(2)
+	sb.anti_aliasing = false
+	sb.content_margin_left = 6
+	sb.content_margin_right = 6
+	sb.content_margin_top = 2 + (1 if pressed else 0)
+	sb.content_margin_bottom = 2 if pressed else 2
+	if pressed:
+		sb.expand_margin_top = -1   # the face sinks by one logical px
+	return sb
+
+
+## UI chrome as flat palette boxes on the pixel grid: anti-aliasing off, 2-px stepped corners,
+## no blurred shadows. The box-filtered ui_* sprites are quarantined (M1-10).
+const VECTOR_UI := ["ui_window", "ui_titlebar", "ui_tab", "ui_tab_active", "ui_button", "ui_button_pressed"]
+
+
+func ui_box(id: String) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.anti_aliasing = false
+	match id:
+		"ui_window":
+			sb.bg_color = col("shadow")
+			sb.border_color = col("dusk")
+			sb.set_border_width_all(1)
+			sb.set_corner_radius_all(2)
+		"ui_titlebar":
+			sb.bg_color = col("ink")
+			sb.corner_radius_top_left = 2
+			sb.corner_radius_top_right = 2
+		"ui_tab":
+			sb.bg_color = col("ink")
+			sb.corner_radius_top_left = 2
+			sb.corner_radius_top_right = 2
+		"ui_tab_active":
+			sb.bg_color = col("dusk")
+			sb.corner_radius_top_left = 2
+			sb.corner_radius_top_right = 2
+			sb.border_color = col("screen_mid")
+			sb.border_width_top = 2
+		_:
+			sb.bg_color = col("dusk")
+			sb.set_corner_radius_all(2)
+	return sb
+
+
+## Label in the UI face. caps: small tracked all-caps label (titles, section heads).
 func label(text: String, color_name: String = "lilac_light", caps: bool = false, bold: bool = false) -> Label:
 	var l := Label.new()
 	l.text = text
+	l.uppercase = caps
 	l.add_theme_font_override("font", font_label if caps else (font_bold if bold else font_body))
-	l.add_theme_font_size_override("font_size", 8 if caps else BODY_SIZE)
+	l.add_theme_font_size_override("font_size", LABEL_SIZE if caps else BODY_SIZE)
 	l.add_theme_color_override("font_color", col(color_name))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l

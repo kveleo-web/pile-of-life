@@ -17,7 +17,7 @@ const ADDRESS := {
 	"cartgrave": "cartgrave › cart", "": "new tab",
 }
 const MAX_TABS := 16
-const STRIP_W := 444.0
+const STRIP_W := 436.0
 
 var tabs: Array[BrowserTab] = []
 var active: BrowserTab
@@ -33,18 +33,30 @@ var _guilt: Control
 
 func _ready() -> void:
 	rng.seed = 4471
-	size = Vector2(444, 258)
-	UI.rect(self, Vector2.ZERO, Vector2(444, 14), "screen_deep")
+	size = Vector2(444, 278 - Dock.H)
+	# chrome: tab strip (16) on the darkest layer, toolbar (16) on the active-tab colour
+	UI.rect(self, Vector2.ZERO, Vector2(444, 16), "void")
 	_strip = Control.new()
-	_strip.size = Vector2(444, 14)
+	_strip.position = Vector2(4, 2)
+	_strip.size = Vector2(436, 14)
 	add_child(_strip)
-	UI.rect(self, Vector2(0, 14), Vector2(444, 11), "screen_mid")
-	UI.rect(self, Vector2(22, 15), Vector2(418, 9), "screen_dark")
-	UI.text(self, "< >", Vector2(5, 13), "screen_light")
-	_address = UI.text(self, "", Vector2(26, 13), "screen_light")
+	UI.rect(self, Vector2(0, 16), Vector2(444, 16), "dusk")
+	UI.rect(self, Vector2(0, 31), Vector2(444, 1), "ink")
+	UI.text(self, "‹  ›", Vector2(7, 18), "mauve")
+	var pill := Panel.new()
+	var pb := StyleBoxFlat.new()
+	pb.bg_color = Assets.col("shadow")
+	pb.set_corner_radius_all(2)
+	pb.anti_aliasing = false
+	pill.add_theme_stylebox_override("panel", pb)
+	pill.position = Vector2(30, 18)
+	pill.size = Vector2(408, 12)
+	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(pill)
+	_address = UI.text(self, "", Vector2(38, 18), "paper_lilac")
 	_content = Control.new()
-	_content.position = Vector2(0, 25)
-	_content.size = Vector2(444, 233)
+	_content.position = Vector2(0, 32)
+	_content.size = Vector2(444, size.y - 32)
 	_content.clip_contents = true
 	add_child(_content)
 	_show_view("")
@@ -145,7 +157,7 @@ func close_tab(t: BrowserTab, reward: bool = true) -> void:
 func _show_guilt(t: BrowserTab) -> void:
 	_set_active(t)
 	_guilt = Control.new()
-	_guilt.size = Vector2(444, 233)
+	_guilt.size = Vector2(444, 222)
 	UI.rect(_guilt, Vector2.ZERO, _guilt.size, "void").modulate.a = 0.6
 	var panel := Assets.nine_rect("ui_window")
 	panel.position = Vector2(112, 62)

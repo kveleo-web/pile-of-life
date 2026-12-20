@@ -13,8 +13,8 @@ PALETTE_NAMES = [
     "screen_deep", "screen_dark", "screen_mid", "screen_light", "screen_glare",
     "amber_light", "alert_red", "peach", "skin_light", "skin_mid", "wood",
     "perfume_pink", "leaf",
-    "mood_0_teal", "mood_1_slate", "mood_2_bruise_lilac", "mood_3_dull_amber",
-    "mood_4_sickly_amber", "mood_5_bruise", "mood_6_blood", "mood_7_rot_black",
+    "mood_0_mint", "mood_1_green", "mood_2_yellow", "mood_3_amber",
+    "mood_4_orange", "mood_5_red", "mood_6_blood", "mood_7_rot",
 ]
 
 def a(id, size, batch, category, prompt, fallback, **kw):
@@ -98,12 +98,20 @@ PIXELWRIGHT = {
     "pile_base_2": ("spr_fc1fd78d", "tools/pixelwright/pile.js"),
     "pile_base_3": ("spr_eb2ab3a9", "tools/pixelwright/pile.js"),
 }
-# palette_mode: "strict" sprites (characters, items, heap, room) are quantized to palette.hex.
-# "free" art (UI chrome, the mood noise texture) keeps its own shades: forcing those onto 32
-# colours made flat panels band and gradients step. Room backdrop gradients are drawn in-engine.
-FREE_PALETTE = {"mood_noise"}
+# Pixel lock (M1-10): every live sprite is palette-strict (32 colours, binary alpha, nearest).
+# The UI-chrome batch and the mood noise were box-filtered "free" art with hundreds of off-palette
+# shades; they broke visual unity, so they are quarantined: still generated and logged, written
+# to assets/quarantine/ (ignored by Godot, never loaded). The engine draws that chrome as flat
+# palette boxes instead.
+QUARANTINE = {"monitor_bezel", "monitor_stand", "ui_window", "ui_titlebar", "ui_button",
+              "ui_button_pressed", "ui_tab", "ui_tab_active", "app_icon", "mood_noise"}
 for e in assets:
-    e["palette_mode"] = "free" if (e["batch"] == "m1-ui" or e["id"] in FREE_PALETTE) else "strict"
+    if e["id"] in QUARANTINE:
+        e["status"] = "quarantined"
+        e["file"] = f"quarantine/{e['id']}.png"
+        e["palette_mode"] = "free"
+    else:
+        e["palette_mode"] = "strict"
 for e in assets:
     if e["id"] in PIXELWRIGHT:
         asset_id, script = PIXELWRIGHT[e["id"]]
@@ -115,6 +123,10 @@ manifest = {
     "schema": 1,
     "project": "PILE OF LIFE",
     "palette_file": "palette.hex",
+    # Palette v2 (M1-09) keeps every index and name but changes the displayed colour.
+    # Raws (procedural and Pixelwright) were designed against v1: the pipeline quantizes to v1,
+    # then writes the v2 colour at the same index. Nothing is redrawn; structure is identical.
+    "palette_design_file": "palette_v1.hex",
     "palette_names": PALETTE_NAMES,
     "mood_ramp_indices": list(range(24, 32)),
     "pipeline": {

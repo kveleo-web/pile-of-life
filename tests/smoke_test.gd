@@ -69,6 +69,11 @@ func _ready() -> void:
 	check(GameState.tier_for(0.0) == 0, "tier 0 at zero")
 	check(not (S.MINIGAME in GameState.TRANSITIONS[S.DESKTOP_IDLE]), "desktop cannot skip the interrupt transition")
 	check(S.COLLAPSE_ENDING in GameState.TRANSITIONS[S.MINIGAME], "minigame can collapse")
+	check(ProjectSettings.get_setting("display/window/stretch/mode") == "viewport" \
+		and ProjectSettings.get_setting("display/window/stretch/scale_mode") == "integer" \
+		and int(ProjectSettings.get_setting("rendering/textures/canvas_textures/default_texture_filter")) == 0,
+		"pixel lock: 640x360 viewport, integer scale, nearest filter")
+	check(_smooth_rendering().is_empty(), "pixel lock: no anti-aliasing, linear filters, gradients or blurred shadows %s" % str(_smooth_rendering()))
 	check(_missing_glyphs().is_empty(), "body/bold fonts cover every character in data/ and scripts/ %s" % str(_missing_glyphs()))
 
 	print("== boot")
@@ -242,6 +247,23 @@ func _ready() -> void:
 
 
 ## Characters used by game text that the bitmap fonts lack (they would render as hex boxes).
+## Pixel lock (M1-10): source patterns that would put smooth / sub-pixel rendering on screen.
+func _smooth_rendering() -> Array:
+	var bad := []
+	var rx := RegEx.create_from_string("anti_aliasing = true|TEXTURE_FILTER_LINEAR|GradientTexture|shadow_size|FONT_ANTIALIASING_(GRAY|LCD)|filter_linear|draw_(line|polyline|arc|circle)\\(.*true\\)\\s*$")
+	for d in ["res://scripts", "res://scripts/ui", "res://scripts/minigames", "res://scripts/autoload", "res://shaders"]:
+		for f in DirAccess.get_files_at(d):
+			if not (f.ends_with(".gd") or f.ends_with(".gdshader")):
+				continue
+			var lines := FileAccess.get_file_as_string(d + "/" + f).split("\n")
+			for i in lines.size():
+				if lines[i].strip_edges().begins_with("#") or lines[i].strip_edges().begins_with("//"):
+					continue
+				if rx.search(lines[i]):
+					bad.append("%s:%d" % [f, i + 1])
+	return bad
+
+
 func _missing_glyphs() -> Array:
 	var files: Array[String] = []
 	for d in ["res://data", "res://scripts/ui", "res://scripts/minigames", "res://scripts"]:

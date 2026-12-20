@@ -4,9 +4,9 @@ extends Control
 
 signal toast_pressed
 
-const POS := Vector2(8, 6)
-const SIZE := Vector2(460, 300)
-const SCREEN := Rect2(8, 8, 444, 278)   # relative to the monitor
+const POS := Vector2(12, 10)
+const SIZE := Vector2(464, 306)
+const SCREEN := Rect2(10, 10, 444, 278)   # relative to the monitor: 10 px sides/top, 18 px chin
 
 var screen: Control
 var browser: Browser
@@ -23,9 +23,7 @@ func _ready() -> void:
 	position = POS
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var bezel := Assets.nine_rect("monitor_bezel")
-	bezel.size = SIZE
-	add_child(bezel)
+	_build_bezel()
 	screen = Control.new()
 	screen.position = SCREEN.position
 	screen.size = SCREEN.size
@@ -51,6 +49,27 @@ func _ready() -> void:
 	screen.add_child(overlay)
 
 
+## Flat graphite bezel on the pixel grid: 1-px light top/left, darker chin, black recess,
+## a 2x2 power LED. Palette colours only, no shadows or gradients (pixel lock, M1-10).
+func _build_bezel() -> void:
+	_flat(Rect2(Vector2.ZERO, SIZE), "dusk")
+	_flat(Rect2(2, 0, SIZE.x - 4, 1), "mauve_dark")
+	_flat(Rect2(0, 2, 1, SIZE.y - 4), "mauve_dark")
+	_flat(Rect2(0, SCREEN.end.y + 3, SIZE.x, SIZE.y - SCREEN.end.y - 3), "shadow")   # chin
+	_flat(Rect2(0, SCREEN.end.y + 3, SIZE.x, 1), "ink")
+	_flat(Rect2(SCREEN.position - Vector2(2, 2), SCREEN.size + Vector2(4, 4)), "void")   # recess
+	_flat(Rect2(SIZE.x - 22, SIZE.y - 9, 2, 2), "mood_0_mint")                           # LED
+
+
+func _flat(r: Rect2, colour: String) -> void:
+	var c := ColorRect.new()
+	c.position = r.position
+	c.size = r.size
+	c.color = Assets.col(colour)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(c)
+
+
 func play_glitch(seconds: float) -> void:
 	Sfx.play("transition")
 	_glitch.play(seconds)
@@ -64,21 +83,23 @@ func set_power(on: bool) -> void:
 func show_toast(icon_id: String, who: String, line: String, seconds: float) -> void:
 	hide_toast()
 	_toast = Control.new()
-	_toast.position = Vector2(444 - 168, SCREEN.size.y - Dock.H - 36)
+	_toast.position = Vector2(444 - 168, SCREEN.size.y - Dock.H - 38)
 	_toast.size = Vector2(164, 32)
 	_toast.mouse_filter = Control.MOUSE_FILTER_STOP
 	_toast.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var bg := Assets.nine_rect("ui_window")
 	bg.size = _toast.size
 	_toast.add_child(bg)
-	UI.sprite(_toast, icon_id, Vector2(6, 8))
-	var w := UI.text(_toast, who, Vector2(27, 2), "white", 0.0, false, true)
+	var ic := AppIcon.make(icon_id.trim_prefix("icon_"), 16.0)
+	ic.position = Vector2(8, 8)
+	_toast.add_child(ic)
+	var w := UI.text(_toast, who, Vector2(31, 5), "white", 0.0, false, true)
 	w.clip_text = true
-	w.size = Vector2(132, 10)
-	var l := UI.text(_toast, line, Vector2(27, 14), "paper_lilac")
+	w.size = Vector2(126, 10)
+	var l := UI.text(_toast, line, Vector2(31, 16), "paper_lilac")
 	l.clip_text = true
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	l.size = Vector2(132, 10)
+	l.size = Vector2(126, 10)
 	_toast.gui_input.connect(func(e: InputEvent):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			toast_pressed.emit())
@@ -124,7 +145,7 @@ class Glitch extends Control:
 				visible = false
 
 	func _draw() -> void:
-		var cols := ["screen_mid", "screen_glare", "void", "mood_5_bruise", "alert_red", "screen_dark"]
+		var cols := ["screen_mid", "screen_glare", "void", "mood_5_red", "alert_red", "screen_dark"]
 		var y := 0.0
 		while y < size.y:
 			var h := float(_rng.randi_range(1, 9))

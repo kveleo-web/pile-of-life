@@ -2,7 +2,7 @@ class_name FeedViews
 ## Content shown in the browser for each escapist tab. Built from sprites, palette rects and text.
 
 const W := 444.0
-const H := 233.0
+const H := 222.0
 
 const CLIP_CAPTIONS := [
 	"POV: it's sunday 23:40 and you remember monday",
@@ -63,49 +63,83 @@ class EmptyView extends Control:
 
 
 class ClipTokView extends Control:
-	var _cards: Array[Control] = []
+	## Three columns of vertical clips filling the whole view, each drifting upward at its own
+	## speed, so the feed never stops moving and there is no empty side.
+	var _cols: Array = []          # per column: Array[Control]
 	var _rng: RandomNumberGenerator
-	var _phone: Control
-	var _scroll := 0.0
-	const CARD_H := 74.0
+	var _feed: Control
+	const TOP := 16.0
+	const GAP := 6.0
+	const COL_W := 140.0           # 3 * 140 + 4 * 6 = 444
+	const CARD_H := 108.0
+	const SPEED := [8.0, 11.0, 9.5]
 
 	func _init(rng: RandomNumberGenerator) -> void:
 		_rng = rng
 		size = Vector2(W, H)
 		clip_contents = true
 		UI.rect(self, Vector2.ZERO, size, "ink")
-		UI.text(self, "following", Vector2(120, 8), "mauve")
-		UI.text(self, "for you", Vector2(282, 8), "white")
-		_phone = Control.new()
-		_phone.position = Vector2(170, 0)
-		_phone.size = Vector2(104, H)
-		_phone.clip_contents = true
-		add_child(_phone)
-		for i in 5:
-			_add_card(i * CARD_H)
+		_feed = Control.new()
+		_feed.position = Vector2(0, TOP)
+		_feed.size = Vector2(W, H - TOP)
+		_feed.clip_contents = true
+		add_child(_feed)
+		for c in 3:
+			_cols.append([])
+			var y := -float(c) * 37.0
+			while y < H:
+				_add_card(c, y)
+				y += CARD_H + GAP
+		# header: two feed tabs, centred, the active one underlined
+		UI.rect(self, Vector2.ZERO, Vector2(W, TOP), "ink")
+		UI.rect(self, Vector2(0, TOP - 1), Vector2(W, 1), "dusk")
+		UI.text(self, "following", Vector2(166, 2), "mauve")
+		UI.text(self, "for you", Vector2(234, 2), "white", 0.0, false, true)
+		UI.rect(self, Vector2(234, TOP - 2), Vector2(UI.text_width("for you", Assets.BODY_SIZE, true), 2), "white")
 
-	func _add_card(y: float) -> void:
+	func _add_card(col: int, y: float) -> void:
 		var c := Control.new()
-		c.position = Vector2(0, y)
-		c.size = Vector2(104, CARD_H - 2)
+		c.position = Vector2(GAP + col * (COL_W + GAP), y)
+		c.size = Vector2(COL_W, CARD_H)
 		c.clip_contents = true
-		var accents := ["screen_mid", "mood_5_bruise", "wood", "sketch_ink", "mauve_dark", "mood_3_dull_amber"]
-		UI.rect(c, Vector2.ZERO, c.size, accents[_rng.randi() % accents.size()])
-		UI.rect(c, Vector2(0, c.size.y - 30), Vector2(104, 30), "void")
-		UI.text(c, CLIP_CAPTIONS[_rng.randi() % CLIP_CAPTIONS.size()], Vector2(3, c.size.y - 30), "lilac_light", 98)
-		var views := UI.text(c, "%d.%dk" % [_rng.randi_range(1, 980), _rng.randi_range(0, 9)], Vector2(3, 2), "white")
-		views.size.x = 97.0
-		views.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		_phone.add_child(c)
-		_cards.append(c)
+		var accents := ["screen_mid", "mood_5_red", "wood", "sketch_ink", "mauve_dark", "mood_3_amber", "perfume_pink"]
+		var acc: String = accents[_rng.randi() % accents.size()]
+		var thumb_h := CARD_H - 32.0
+		UI.rect(c, Vector2.ZERO, Vector2(COL_W, thumb_h), acc)
+		# a person talking to camera: hair, face, neck, shirt (flat palette blocks)
+		var fx := float(_rng.randi_range(40, 84))
+		var shirts := ["lilac_light", "ink", "screen_dark", "amber_light", "sketch_ink_light"]
+		var hair: String = ["wood", "void", "peach", "mood_7_rot"][_rng.randi() % 4]
+		UI.rect(c, Vector2(fx - 2, thumb_h - 50), Vector2(20, 22), hair)            # hair
+		UI.rect(c, Vector2(fx, thumb_h - 46), Vector2(16, 18), "skin_light")       # face
+		UI.rect(c, Vector2(fx, thumb_h - 46), Vector2(16, 3), hair)                # fringe
+		UI.rect(c, Vector2(fx + 4, thumb_h - 39), Vector2(2, 2), "ink")            # eyes
+		UI.rect(c, Vector2(fx + 10, thumb_h - 39), Vector2(2, 2), "ink")
+		UI.rect(c, Vector2(fx + 6, thumb_h - 33), Vector2(4, 1), "skin_mid")       # mouth
+		UI.rect(c, Vector2(fx + 5, thumb_h - 28), Vector2(6, 4), "skin_mid")       # neck
+		UI.rect(c, Vector2(fx - 12, thumb_h - 24), Vector2(40, 24), shirts[_rng.randi() % shirts.size()])
+		UI.rect(c, Vector2(3, thumb_h - 13), Vector2(6, 6), "alert_red")     # like count
+		UI.text(c, "%d.%dk" % [_rng.randi_range(1, 980), _rng.randi_range(0, 9)], Vector2(11, thumb_h - 16), "white")
+		UI.rect(c, Vector2(0, thumb_h), Vector2(COL_W, 32), "void")
+		var cap := UI.text(c, CLIP_CAPTIONS[_rng.randi() % CLIP_CAPTIONS.size()], Vector2(3, thumb_h + 1), "lilac_light", COL_W - 6)
+		cap.size = Vector2(COL_W - 6, 30)
+		cap.max_lines_visible = 2
+		cap.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_feed.add_child(c)
+		_cols[col].append(c)
 
 	func _process(delta: float) -> void:
-		for c in _cards:
-			c.position.y -= delta * 9.0
-		if _cards[0].position.y < -CARD_H:
-			var c: Control = _cards.pop_front()
-			c.queue_free()
-			_add_card(_cards[-1].position.y + CARD_H)
+		for col in 3:
+			var cards: Array = _cols[col]
+			# whole-pixel positions: the feed moves on the grid like everything else
+			for c in cards:
+				var y0: float = c.get_meta("y0", c.position.y) - delta * SPEED[col]
+				c.set_meta("y0", y0)
+				c.position.y = floorf(y0)
+			if cards[0].get_meta("y0", cards[0].position.y) < -CARD_H:
+				var old: Control = cards.pop_front()
+				old.queue_free()
+				_add_card(col, cards[-1].get_meta("y0", cards[-1].position.y) + CARD_H + GAP)
 
 
 class ReelTubeView extends Control:
@@ -130,7 +164,7 @@ class ReelTubeView extends Control:
 		UI.text(self, "UP NEXT", Vector2(308, 6), "paper_lilac", 0, true)
 		for i in 4:
 			var y := 20 + i * 44
-			UI.rect(self, Vector2(308, y), Vector2(44, 25), ["screen_mid", "mood_2_bruise_lilac", "sketch_ink", "wood"][i])
+			UI.rect(self, Vector2(308, y), Vector2(44, 25), ["screen_mid", "mood_2_yellow", "sketch_ink", "wood"][i])
 			UI.text(self, REEL_UP_NEXT[(i * 3 + rng.randi()) % REEL_UP_NEXT.size()], Vector2(356, y - 1), "lilac_light", 84)
 		UI.text(self, "autoplay on", Vector2(308, 200), "mauve")
 

@@ -2,6 +2,7 @@
   "schema": 1,
   "project": "PILE OF LIFE",
   "palette_file": "palette.hex",
+  "palette_design_file": "palette_v1.hex",
   "palette_names": [
     "void",
     "ink",
@@ -27,14 +28,14 @@
     "wood",
     "perfume_pink",
     "leaf",
-    "mood_0_teal",
-    "mood_1_slate",
-    "mood_2_bruise_lilac",
-    "mood_3_dull_amber",
-    "mood_4_sickly_amber",
-    "mood_5_bruise",
+    "mood_0_mint",
+    "mood_1_green",
+    "mood_2_yellow",
+    "mood_3_amber",
+    "mood_4_orange",
+    "mood_5_red",
     "mood_6_blood",
-    "mood_7_rot_black"
+    "mood_7_rot"
   ],
   "mood_ramp_indices": [
     24,
@@ -64,7 +65,7 @@
   "assets": [
     {
       "id": "monitor_bezel",
-      "file": "sprites/monitor_bezel.png",
+      "file": "quarantine/monitor_bezel.png",
       "raw": "raw/monitor_bezel.png",
       "size": [
         48,
@@ -81,11 +82,12 @@
         8,
         14
       ],
+      "status": "quarantined",
       "palette_mode": "free"
     },
     {
       "id": "monitor_stand",
-      "file": "sprites/monitor_stand.png",
+      "file": "quarantine/monitor_stand.png",
       "raw": "raw/monitor_stand.png",
       "size": [
         96,
@@ -96,11 +98,12 @@
       "prompt": "front view monitor stand, narrow neck and trapezoid foot, dark plum plastic. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
       "fallback_color": "2a2430",
+      "status": "quarantined",
       "palette_mode": "free"
     },
     {
       "id": "ui_window",
-      "file": "sprites/ui_window.png",
+      "file": "quarantine/ui_window.png",
       "raw": "raw/ui_window.png",
       "size": [
         16,
@@ -117,11 +120,12 @@
         4,
         4
       ],
+      "status": "quarantined",
       "palette_mode": "free"
     },
     {
       "id": "ui_titlebar",
-      "file": "sprites/ui_titlebar.png",
+      "file": "quarantine/ui_titlebar.png",
       "raw": "raw/ui_titlebar.png",
       "size": [
         16,
@@ -138,11 +142,12 @@
         3,
         3
       ],
+      "status": "quarantined",
       "palette_mode": "free"
     },
     {
       "id": "ui_button",
-      "file": "sprites/ui_button.png",
+      "file": "quarantine/ui_button.png",
       "raw": "raw/ui_button.png",
       "size": [
         12,
@@ -159,11 +164,12 @@
         3,
         3
       ],
+      "status": "quarantined",
       "palette_mode": "free"
     },
     {
       "id": "ui_button_pressed",
-      "file": "sprites/ui_button_pressed.png",
+      "file": "quarantine/ui_button_pressed.png",
       "raw": "raw/ui_button_pressed.png",
       "size": [
         12,
@@ -180,11 +186,12 @@
         3,
         3
       ],
+      "status": "quarantined",
       "palette_mode": "free"
     },
     {
       "id": "ui_tab",
-      "file": "sprites/ui_tab.png",
+      "file": "quarantine/ui_tab.png",
       "raw": "raw/ui_tab.png",
       "size": [
         16,
@@ -201,11 +208,12 @@
         4,
         2
       ],
+      "status": "quarantined",
       "palette_mode": "free"
     },
     {
       "id": "ui_tab_active",
-      "file": "sprites/ui_tab_active.png",
+      "file": "quarantine/ui_tab_active.png",
       "raw": "raw/ui_tab_active.png",
       "size": [
         16,
@@ -222,11 +230,12 @@
         4,
         2
       ],
+      "status": "quarantined",
       "palette_mode": "free"
     },
     {
       "id": "app_icon",
-      "file": "sprites/app_icon.png",
+      "file": "quarantine/app_icon.png",
       "raw": "raw/app_icon.png",
       "size": [
         64,
@@ -237,6 +246,7 @@
       "prompt": "app icon, small computer monitor beside a tall heap of household clutter, teal rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "procedural",
       "fallback_color": "3f7a7c",
+      "status": "quarantined",
       "palette_mode": "free"
     },
     {
@@ -351,7 +361,7 @@
     },
     {
       "id": "mood_noise",
-      "file": "sprites/mood_noise.png",
+      "file": "quarantine/mood_noise.png",
       "raw": "raw/mood_noise.png",
       "size": [
         64,
@@ -373,6 +383,7 @@
         7,
         8
       ],
+      "status": "quarantined",
       "palette_mode": "free"
     },
     {

@@ -9,7 +9,6 @@ const NOTIFY_SECONDS := 7.0
 const TRANSITION_SECONDS := 0.45
 
 var frame: ColorRect
-var _glow: ColorRect
 var monitor: Monitor
 var pile: Pile
 var plant: TextureRect
@@ -50,12 +49,6 @@ func _ready() -> void:
 
 func _build() -> void:
 	add_child(Backdrop.new())
-	# mood: a glow on the wall behind the monitor, and a band on the bezel's outer rim in front
-	_glow = ColorRect.new()
-	_glow.size = size
-	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_glow)
-	UI.sprite(self, "monitor_stand", Vector2(Monitor.POS.x + Monitor.SIZE.x / 2.0 - 48.0, 299))
 	monitor = Monitor.new()
 	add_child(monitor)
 	frame = ColorRect.new()
@@ -64,19 +57,16 @@ func _build() -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/mood_border.gdshader")
 	mat.set_shader_parameter("ramp", Assets.tex("mood_ramp"))
-	mat.set_shader_parameter("rot_noise", Assets.tex("mood_noise"))
 	mat.set_shader_parameter("rect_size", size)
 	mat.set_shader_parameter("monitor", Vector4(Monitor.POS.x, Monitor.POS.y, Monitor.SIZE.x, Monitor.SIZE.y))
-	mat.set_shader_parameter("part", 1)
 	frame.material = mat
 	add_child(frame)
-	_glow.material = mat.duplicate()
-	(_glow.material as ShaderMaterial).set_shader_parameter("part", 2)
-	plant = UI.sprite(self, "plant_tier_4", Vector2(420, 303))
+	plant = UI.sprite(self, "plant_tier_4", Vector2(482, 312))
 	pile = Pile.new()
-	pile.position = Vector2(474, 0)
-	pile.size = Vector2(160, 335)
+	pile.position = Vector2(480, 0)
+	pile.size = Vector2(160, 343)
 	add_child(pile)
+	move_child(plant, -1)   # the plant sits in front of the heap
 	debug = DebugOverlay.new()
 	add_child(debug)
 
@@ -110,7 +100,6 @@ func _begin_day() -> void:
 func _process(delta: float) -> void:
 	_shown_mood = move_toward(_shown_mood, GameState.mood01(), delta * 0.6)
 	(frame.material as ShaderMaterial).set_shader_parameter("mood", _shown_mood)
-	(_glow.material as ShaderMaterial).set_shader_parameter("mood", _shown_mood)
 	if GameState.state != S.COLLAPSE_ENDING:
 		Sfx.update_drone(_shown_mood)
 	monitor.dock.set_clock(GameState.day, GameState.clock_text())

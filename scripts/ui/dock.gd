@@ -1,55 +1,105 @@
 class_name Dock
 extends Control
-## Bottom bar inside the monitor: system button, search, work apps, alert bell, speaker, clock.
+## Bottom bar inside the monitor: launcher, search, work apps, alert bell, speaker, clock.
+## Layout: 24 high, 16x16 pixel icons on an 8-px gap, centred app group, status group on the right.
 
 signal app_pressed(app: String)
 signal alert_pressed
 signal mute_pressed
 
-const H := 20.0
+const H := 24.0
+const ICON := 16.0
+const GAP := 8.0
 const APPS := ["files", "sheets", "postbox", "ping", "home"]
 
 var _icons: Dictionary = {}
 var _badges: Dictionary = {}
-var _bell: TextureRect
-var _bell_badge: ColorRect
-var _speaker: TextureRect
+var _bell: AppIcon
+var _bell_badge: Panel
+var _speaker: AppIcon
 var _clock: Label
 var _pulse := 0.0
 
 
 func _ready() -> void:
 	size = Vector2(444, H)
-	UI.rect(self, Vector2.ZERO, size, "screen_deep")
-	UI.rect(self, Vector2.ZERO, Vector2(444, 1), "screen_dark")
-	_make_icon("start", "icon_start", Vector2(4, 2))
-	UI.rect(self, Vector2(24, 4), Vector2(64, 12), "screen_dark")
-	UI.text(self, "search", Vector2(29, 4), "screen_mid")
-	var x := 120.0
+	var bar := Panel.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Assets.col("void")
+	sb.border_color = Assets.col("dusk")
+	sb.border_width_top = 1
+	bar.add_theme_stylebox_override("panel", sb)
+	bar.size = size
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bar)
+	_make_icon("start", Vector2(6, 4))
+	var search := Panel.new()
+	var ss := StyleBoxFlat.new()
+	ss.bg_color = Assets.col("shadow")
+	ss.border_color = Assets.col("dusk")
+	ss.set_border_width_all(1)
+	ss.set_corner_radius_all(2)
+	ss.anti_aliasing = false
+	search.add_theme_stylebox_override("panel", ss)
+	search.position = Vector2(30, 5)
+	search.size = Vector2(78, 14)
+	search.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(search)
+	UI.text(self, "Search", Vector2(38, 6), "mauve")
+	var group_w := APPS.size() * ICON + (APPS.size() - 1) * GAP
+	var x := floorf((size.x - group_w) / 2.0)
 	for a in APPS:
-		_make_icon(a, "icon_" + a, Vector2(x, 2))
-		x += 22.0
-	_bell = _make_icon("alert", "icon_alert", Vector2(336, 2))
-	_bell_badge = UI.rect(_bell, Vector2(11, 0), Vector2(4, 4), "alert_red")
+		_make_icon(a, Vector2(x, 4))
+		x += ICON + GAP
+	_bell = _make_icon("alert", Vector2(338, 4), false)
+	_bell_badge = _dot(_bell, Vector2(11, -1))
 	_bell_badge.visible = false
-	_speaker = _make_icon("speaker", "icon_speaker_on", Vector2(356, 4))
-	_clock = UI.text(self, "", Vector2(374, 4), "lilac_light")
-	Sfx.mute_changed.connect(func(m): _speaker.texture = Assets.tex("icon_speaker_off" if m else "icon_speaker_on"))
+	_speaker = _make_icon("speaker", Vector2(356, 4), false)
+	_clock = UI.text(self, "", Vector2(374, 5), "lilac_light")
+	Sfx.mute_changed.connect(func(m):
+		_speaker.muted = m
+		_speaker.queue_redraw())
 
 
-func _make_icon(id: String, tex_id: String, pos: Vector2) -> TextureRect:
-	var t := UI.sprite(self, tex_id, pos)
+func _make_icon(id: String, pos: Vector2, tile: bool = true) -> AppIcon:
+	var t := AppIcon.make(id, ICON, tile)
+	t.position = pos
 	t.mouse_filter = Control.MOUSE_FILTER_STOP
 	t.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	t.gui_input.connect(func(e: InputEvent):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			_press(t)
 			_on_icon(id))
+	add_child(t)
 	_icons[id] = t
 	if id in APPS:
-		var b := UI.rect(t, Vector2(11, -1), Vector2(5, 5), "alert_red")
+		var b := _dot(t, Vector2(13, -2))
 		b.visible = false
 		_badges[id] = b
 	return t
+
+
+func _dot(parent: Control, pos: Vector2) -> Panel:
+	var d := Panel.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Assets.col("alert_red")
+	sb.border_color = Assets.col("void")
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(2)
+	sb.anti_aliasing = false
+	d.add_theme_stylebox_override("panel", sb)
+	d.position = pos
+	d.size = Vector2(6, 6)
+	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(d)
+	return d
+
+
+## tactile feedback: the icon dips one pixel and comes back (whole pixels only)
+func _press(t: Control) -> void:
+	var y := t.position.y
+	t.position.y = y + 1.0
+	get_tree().create_timer(0.09).timeout.connect(func(): t.position.y = y)
 
 
 func _on_icon(id: String) -> void:
@@ -60,10 +110,6 @@ func _on_icon(id: String) -> void:
 			mute_pressed.emit()
 		"start", "files", "sheets":
 			Sfx.play("click", 0.8)
-			var t: TextureRect = _icons[id]
-			var tw := create_tween()
-			tw.tween_property(t, "position:y", 3.0, 0.05)
-			tw.tween_property(t, "position:y", 2.0, 0.05)
 		_:
 			app_pressed.emit(id)
 
@@ -88,12 +134,14 @@ func _any_badge() -> bool:
 
 
 func set_clock(day: int, text: String) -> void:
-	_clock.text = "day %d  %s" % [day, text]
+	_clock.text = "Day %d · %s" % [day, text]
 
 
 func _process(delta: float) -> void:
 	if _bell_badge.visible:
 		_pulse += delta
-		_bell.position.y = 2.0 - float(int(_pulse * 4.0) % 2)
+		# ring: a 1-px shake in bursts, on the pixel grid
+		var ring := int(_pulse * 1.5) % 2 == 0
+		_bell.position.x = 338.0 + (float(int(_pulse * 16.0) % 2) if ring else 0.0)
 	else:
-		_bell.position.y = 2.0
+		_bell.position.x = 338.0

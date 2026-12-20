@@ -13,6 +13,7 @@ static func flat(color_name: String, margin: int = 2, border_name: String = "") 
 		sb.border_color = Assets.col(border_name)
 		sb.set_border_width_all(1)
 	sb.anti_aliasing = false
+	sb.set_corner_radius_all(2)
 	return sb
 
 

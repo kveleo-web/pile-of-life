@@ -104,7 +104,7 @@ func _bubble(text: String, outgoing: bool, style: String = "") -> void:
 	var p := PanelContainer.new()
 	var bg := "screen_dark"
 	if outgoing:
-		bg = "mood_0_teal" if style == "ai" else "sketch_ink"
+		bg = "mood_0_mint" if style == "ai" else "sketch_ink"
 	p.add_theme_stylebox_override("panel", UI.flat(bg, 3))
 	var l := Assets.label(text, "white" if outgoing else "lilac_light")
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

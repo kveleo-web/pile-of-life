@@ -1,54 +1,35 @@
 class_name Backdrop
 extends Control
-## The room behind the monitor. Kept quiet on purpose: a dim wall lit by the screen,
-## and the desk. Mood lives on the bezel only. Smooth gradients, not palette-quantized.
+## The room behind the monitor: a flat dark wall, a wooden desk, the monitor stand.
+## Pixel lock (M1-10): flat palette rectangles on the 640x360 grid. No gradients, no glow,
+## no noise, no stamps. Mood lives only on the bezel frame (mood_border.gdshader).
 
-const DESK_Y := 334
+const DESK_Y := 336.0       # desk top edge; the heap and stand stand on it
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size = Vector2(640, 360)
-	var wall := Gradient.new()
-	wall.set_color(0, Assets.col("ink").darkened(0.25))
-	wall.set_color(1, Assets.col("shadow"))
-	_grad_rect(Rect2(0, 0, 640, DESK_Y), wall, Vector2(0, 0), Vector2(0, 1))
-	# screen light on the wall: cool, faint, centred on the monitor
-	var glow := Gradient.new()
-	glow.set_color(0, Color(Assets.col("screen_mid"), 0.22))
-	glow.set_color(1, Color(Assets.col("screen_mid"), 0.0))
-	var g := _grad_rect(Rect2(-120, -150, 720, 560), glow, Vector2(0.5, 0.5), Vector2(1.0, 0.5))
-	(g.texture as GradientTexture2D).fill = GradientTexture2D.FILL_RADIAL
-	# desk: wood in shadow, lit edge, darker front lip
-	var desk := Gradient.new()
-	desk.set_color(0, Assets.col("wood").darkened(0.45))
-	desk.set_color(1, Assets.col("wood").darkened(0.7))
-	_grad_rect(Rect2(0, DESK_Y, 640, 20), desk, Vector2(0, 0), Vector2(0, 1))
-	UI.rect(self, Vector2(0, DESK_Y), Vector2(640, 1), "wood")
-	UI.rect(self, Vector2(0, DESK_Y + 20), Vector2(640, 6), "void")
-	# monitor shadow on the desk
-	var sh := ColorRect.new()
-	sh.color = Color(0, 0, 0, 0.35)
-	sh.position = Vector2(150, DESK_Y + 1)
-	sh.size = Vector2(190, 4)
-	sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(sh)
+	_rect(Rect2(0, 0, 640, DESK_Y), "screen_deep")             # wall
+	_rect(Rect2(0, DESK_Y - 2, 640, 2), "void")                # skirting shadow
+	_rect(Rect2(0, DESK_Y, 640, 9), "wood")                    # desk top
+	_rect(Rect2(0, DESK_Y, 640, 1), "skin_mid")                # lit back edge
+	_rect(Rect2(0, DESK_Y + 9, 640, 1), "peach")               # lit front edge
+	_rect(Rect2(0, DESK_Y + 10, 640, 14), "mood_7_rot")        # desk front face (darkest brown)
+	# monitor stand: neck + foot, flat graphite with a 1-px top light
+	var cx := floorf(Monitor.POS.x + Monitor.SIZE.x / 2.0)
+	var neck_y := Monitor.POS.y + Monitor.SIZE.y
+	_rect(Rect2(cx - 14, neck_y, 28, DESK_Y - neck_y + 2), "shadow")
+	_rect(Rect2(cx - 14, neck_y, 2, DESK_Y - neck_y + 2), "dusk")
+	_rect(Rect2(cx - 58, DESK_Y + 1, 116, 5), "dusk")
+	_rect(Rect2(cx - 58, DESK_Y + 1, 116, 1), "mauve_dark")
+	_rect(Rect2(cx - 60, DESK_Y + 6, 120, 1), "mood_7_rot")    # contact shadow
 
 
-func _grad_rect(r: Rect2, grad: Gradient, from: Vector2, to: Vector2) -> TextureRect:
-	var tex := GradientTexture2D.new()
-	tex.gradient = grad
-	tex.width = maxi(2, int(r.size.x / 4.0))
-	tex.height = maxi(2, int(r.size.y / 4.0))
-	tex.fill_from = from
-	tex.fill_to = to
-	var t := TextureRect.new()
-	t.texture = tex
-	t.position = r.position
-	t.size = r.size
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.stretch_mode = TextureRect.STRETCH_SCALE
-	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(t)
-	return t
+func _rect(r: Rect2, colour: String) -> void:
+	var c := ColorRect.new()
+	c.position = r.position
+	c.size = r.size
+	c.color = Assets.col(colour)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(c)

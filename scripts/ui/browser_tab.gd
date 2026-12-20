@@ -12,8 +12,8 @@ var title := ""
 var active := false
 var sticky_left := -1          # -1 = not decided yet; >0 = clicks still needed on the close button
 var guilt_passed := false
-var _bg: NinePatchRect
-var _icon: TextureRect
+var _bg: Panel
+var _icon: AppIcon
 var _label: Label
 var _close: Label
 var _close_nudge := Vector2.ZERO
@@ -25,17 +25,18 @@ func setup(k: String, t: String) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_bg = Assets.nine_rect("ui_tab")
 	add_child(_bg)
-	_icon = UI.sprite(self, "fav_" + k, Vector2(4, 4))
-	_label = UI.text(self, t, Vector2(14, 2), "lilac_light")
+	_icon = AppIcon.make(k, 9.0)
+	add_child(_icon)
+	_label = UI.text(self, t, Vector2(16, 2), "lilac_light")
 	_label.clip_text = true
 	_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_close = UI.text(self, "x", Vector2(0, 2), "paper_lilac")
+	_close = UI.text(self, "×", Vector2(0, 1), "mauve")
 	set_active(false)
 
 
 func set_active(a: bool) -> void:
 	active = a
-	_bg.texture = Assets.tex("ui_tab_active" if a else "ui_tab")
+	_bg.add_theme_stylebox_override("panel", Assets.ui_box("ui_tab_active" if a else "ui_tab"))
 	_label.add_theme_color_override("font_color", Assets.col("white" if a else "paper_lilac"))
 	_layout()
 
@@ -49,12 +50,12 @@ func _layout() -> void:
 	if _bg == null:
 		return
 	var w := size.x
-	_bg.size = Vector2(w, H)
-	_icon.position = Vector2(4 if w >= 20 else floor((w - 8) / 2.0), 4)
-	_label.visible = w >= 40
-	_label.size = Vector2(maxf(0.0, w - 26), 10)
+	_bg.size = Vector2(w - 1, H)
+	_icon.position = Vector2(4 if w >= 22 else floor((w - 9) / 2.0), 2.5)
+	_label.visible = w >= 44
+	_label.size = Vector2(maxf(0.0, w - 28), 10)
 	_close.visible = w >= 26 or active
-	_close.position = Vector2(w - 9, 2) + _close_nudge
+	_close.position = Vector2(w - 10, 1) + _close_nudge
 
 
 func close_rect() -> Rect2:

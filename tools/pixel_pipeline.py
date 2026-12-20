@@ -37,6 +37,9 @@ def hex_rgb(h):
 
 
 PALETTE = [hex_rgb(l.strip()) for l in (ASSETS / MANIFEST["palette_file"]).read_text().split() if l.strip()]
+# design palette: what the raws were drawn against. Quantize to it, then emit PALETTE[same index].
+DESIGN = [hex_rgb(l.strip()) for l in (ASSETS / MANIFEST.get("palette_design_file", MANIFEST["palette_file"])).read_text().split() if l.strip()]
+assert len(DESIGN) == len(PALETTE), "design and display palettes must have the same indices"
 PALETTE_SET = set(PALETTE)
 KEY = hex_rgb(PIPE["background_key"])
 TOL = PIPE["background_tolerance"]
@@ -141,9 +144,8 @@ def downscale_box(img, size):
 
 
 def quantize(img, entry):
-    pal = PALETTE
-    if entry.get("subpalette"):
-        pal = [PALETTE[i] for i in entry["subpalette"]]
+    idx = entry.get("subpalette") or list(range(len(DESIGN)))
+    pal = [DESIGN[i] for i in idx]
     free = entry.get("palette_mode", "strict") != "strict"   # UI/noise: binary alpha only, own shades kept
     cache = {}
     px = img.load()
@@ -158,7 +160,7 @@ def quantize(img, entry):
                 px[x, y] = c + (255,)
                 continue
             if c not in cache:
-                cache[c] = min(pal, key=lambda p: dist2(c, p))
+                cache[c] = PALETTE[idx[min(range(len(pal)), key=lambda j: dist2(c, pal[j]))]]
             px[x, y] = cache[c] + (255,)
     return img
 
@@ -169,7 +171,8 @@ def process(entry):
         img = raw.convert("RGBA")  # already exact palette colours, no key background
     else:
         img = cleanup_background(raw)
-    img = quantize(img, entry)          # at raw resolution, so the downscale votes on palette colours
+    if entry["generator"] != "palette":   # the ramp strip is written from palette.hex directly
+        img = quantize(img, entry)      # at raw resolution, so the downscale votes on palette colours
     if entry.get("palette_mode", "strict") == "strict":
         img = downscale_nearest(img, entry["size"])
     else:
@@ -269,7 +272,7 @@ def main():
         sys.exit(1)
     strict = sum(1 for e in entries if e.get("palette_mode", "strict") == "strict")
     print(f"validation ok: {len(entries)} sprites, binary alpha; {strict} strict on the {len(PALETTE)}-colour palette, "
-          f"{len(entries) - strict} free (UI/noise)")
+          f"{len(entries) - strict} quarantined in assets/quarantine/ (off-style, not loaded)")
 
 
 if __name__ == "__main__":
