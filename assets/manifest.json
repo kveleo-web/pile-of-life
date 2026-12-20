@@ -773,8 +773,15 @@
       "batch": "m1-room",
       "category": "tile",
       "prompt": "top-down tile, dark wooden floor planks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "6b4034"
+      "generator": "mcp:pixelwright",
+      "fallback_color": "6b4034",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_256dc900",
+        "script": "pixels_write + draw_ops replace (see EXPERIMENT_LOG M1-07)",
+        "dump": "raw/pixelwright/lab_floor.txt"
+      }
     },
     {
       "id": "lab_wall",
@@ -787,8 +794,15 @@
       "batch": "m1-room",
       "category": "tile",
       "prompt": "top-down wall tile, mauve top face, darker front face. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "3d3546"
+      "generator": "mcp:pixelwright",
+      "fallback_color": "3d3546",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_4951497b",
+        "script": "pixels_write (see EXPERIMENT_LOG M1-07)",
+        "dump": "raw/pixelwright/lab_wall.txt"
+      }
     },
     {
       "id": "lab_player",

@@ -1,0 +1,14 @@
+# pixelwright project prj_568b5225dba5f03a asset spr_256dc900 (lab_floor), pixels_read layerId=all
+uuuuuuuuuuuu
+uuuhhuuuuuuu
+uuuuuuuuuuuh
+gggggggggggg
+uuuuuuuguuuu
+uuuuuuughuuu
+uuuuuuuguuuu
+gggggggggggg
+uuuuuuuuuuuu
+uuuuuuuuuhhu
+huuuuuuuuuuu
+gggggggggggg
+legend: g=2a2430 h=3d3546 u=6b4034

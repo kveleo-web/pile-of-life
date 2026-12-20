@@ -91,6 +91,8 @@ PIXELWRIGHT = {
     "plant_tier_2": ("spr_64c308d4", "tools/pixelwright/plant.js"),
     "plant_tier_1": ("spr_9d87c38a", "tools/pixelwright/plant_tier_1.js"),
     "plant_tier_0": ("spr_bca3578e", "tools/pixelwright/plant_tier_0.js"),
+    "lab_floor": ("spr_256dc900", "pixels_write + draw_ops replace (see EXPERIMENT_LOG M1-07)"),
+    "lab_wall": ("spr_4951497b", "pixels_write (see EXPERIMENT_LOG M1-07)"),
 }
 for e in assets:
     if e["id"] in PIXELWRIGHT:
