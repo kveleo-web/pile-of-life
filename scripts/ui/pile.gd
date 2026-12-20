@@ -4,7 +4,8 @@ extends Control
 ## Items stack on a column height map; heap-stage sprites fill in underneath as it grows.
 
 const WIDTH := 160
-const STAGES := [[8, "pile_base_0"], [20, "pile_base_1"], [36, "pile_base_2"], [60, "pile_base_3"]]
+# stage 0 is already there on day one: the boxes and laundry she never got round to
+const STAGES := [[0, "pile_base_0"], [6, "pile_base_1"], [16, "pile_base_2"], [32, "pile_base_3"]]
 
 var heights := PackedFloat32Array()
 var items: Array[TextureRect] = []
@@ -35,11 +36,7 @@ func reset() -> void:
 	heights.fill(0.0)
 	_stage = -1
 	_base.visible = false
-
-
-func _profile(x: float, h: float) -> float:
-	var k := (x - WIDTH / 2.0) / (WIDTH / 2.0)
-	return h * pow(maxf(0.0, 1.0 - k * k), 0.6)
+	_update_stage(0)
 
 
 func _update_stage(count: int) -> void:
@@ -55,9 +52,19 @@ func _update_stage(count: int) -> void:
 	_base.size = t.get_size()
 	_base.position = Vector2(0, size.y - t.get_height())
 	_base.visible = true
-	# the heap supports items: raise the height map to the heap's profile (minus a little sink)
-	for x in WIDTH:
-		heights[x] = maxf(heights[x], _profile(x, t.get_height()) - 3.0)
+	# the heap supports items: raise the height map to the heap's real silhouette (minus a little sink)
+	var img := t.get_image()
+	if img == null:
+		return
+	if img.is_compressed():
+		img.decompress()
+	for x in mini(WIDTH, img.get_width()):
+		var top := img.get_height()
+		for y in img.get_height():
+			if img.get_pixel(x, y).a > 0.5:
+				top = y
+				break
+		heights[x] = maxf(heights[x], img.get_height() - top - 3.0)
 
 
 func add_item(id: String, animate: bool = true) -> void:
@@ -96,6 +103,11 @@ func top_height() -> float:
 
 ## Ending: the pile slides over the monitor. `onto` is in this node's local space.
 func topple(onto: Rect2, seconds: float) -> void:
+	# the heap itself slumps sideways into the monitor
+	if _base.visible:
+		var bt := create_tween().set_parallel()
+		bt.tween_property(_base, "position", (_base.position + Vector2(-64, 6)).floor(), seconds * 0.8) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	for i in items.size():
 		var it := items[items.size() - 1 - i]
 		var target := Vector2(rng.randf_range(onto.position.x, onto.end.x), rng.randf_range(onto.position.y, onto.end.y))
