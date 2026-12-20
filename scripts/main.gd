@@ -61,11 +61,11 @@ func _build() -> void:
 	mat.set_shader_parameter("monitor", Vector4(Monitor.POS.x, Monitor.POS.y, Monitor.SIZE.x, Monitor.SIZE.y))
 	frame.material = mat
 	add_child(frame)
-	# the plant stands on the desk in front of the bezel's left corner, clear of the heap
-	plant = UI.sprite(self, "plant_tier_4", Vector2(26, 311))
+	# the plant stands on the desk surface in front of the bezel's left corner, clear of the heap
+	plant = UI.sprite(self, "plant_tier_4", Vector2(44, 300))
 	pile = Pile.new()
 	pile.position = Vector2(480, 0)
-	pile.size = Vector2(160, 343)
+	pile.size = Vector2(160, 334)   # bottom rests on the desk surface
 	add_child(pile)
 	debug = DebugOverlay.new()
 	add_child(debug)

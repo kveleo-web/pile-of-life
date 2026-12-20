@@ -209,3 +209,15 @@ Each is integer `draw_rect` in palette colours with a 1 px ink outline. Placemen
 - Smoke test: 54/54. Two new checks: the project-settings pixel lock, and a source scan for anti-aliasing, linear filters, gradients, blurred shadows and anti-aliased draw calls. A planted anti-aliased `draw_line` made the scan fail.
 - Web export in headless Chromium at 1280×720, across 9 scenes (desktop, Ping ×2, Postbox ×2, room, debug, collapse): 0 off-palette pixels and 0 non-uniform 2×2 blocks, so every pixel sits on the 2× grid.
 - The first pass found 2,144 off-palette pixels from the "dbg" toggle at 55 % alpha. It is now opaque.
+
+## M1-11 · Semi-isometric desk and monitor
+
+User request: "make the pixel art semi-isometric, at least for the desk and the monitor".
+
+- `IsoArt` (`scripts/ui/iso_art.gd`) defines one projection: a depth step moves a point by (+2, −1). Every receding edge is therefore a clean 2:1 pixel stair. Faces are flat palette fills drawn with integer rects (no polygons, so there are no rasterizer edge artefacts). Each box gets a 1 px void outline from a grown copy drawn first. Light comes from the upper left: top faces are lightest, right side faces darkest.
+- **Monitor.** The front bezel is unchanged, so the screen keeps its exact pixel layout. Behind it sit a 6-step body (lit top face, shaded right side), a 16-step rear housing visible past the right edge, and a seam line.
+- **Stand.** The neck is a box behind the chin; the foot is a slab lying on the desk surface with a lit lip.
+- **Desk.** A 22-step top surface (rows 316–337) with a stair-stepped left end, a lit front lip, a few wood-grain rows following the depth rows, and a dark front face.
+- The plant and the pile now stand on the desk surface instead of its front edge.
+- **Mood frame.** The band moved onto the front bezel's outer edge (inside the front face), so the iso faces stay graphite.
+- **Verification.** Smoke test 57/57. In 9 Web scenes: 0 off-palette pixels and 0 non-uniform 2×2 blocks.

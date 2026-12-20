@@ -49,16 +49,34 @@ func _ready() -> void:
 	screen.add_child(overlay)
 
 
-## Flat graphite bezel on the pixel grid: 1-px light top/left, darker chin, black recess,
-## a 2x2 power LED. Palette colours only, no shadows or gradients (pixel lock, M1-10).
+## Graphite monitor in 2:1 semi-iso: a deep back housing and the body's top and right faces sit
+## behind/around the front bezel, which stays axis-aligned so the screen keeps its pixel layout.
+## Flat palette colours, 1-px void outline, no shadows or gradients (pixel lock, M1-10/11).
 func _build_bezel() -> void:
+	var body := IsoBody.new()
+	body.size = SIZE
+	add_child(body)
 	_flat(Rect2(Vector2.ZERO, SIZE), "dusk")
-	_flat(Rect2(2, 0, SIZE.x - 4, 1), "mauve_dark")
-	_flat(Rect2(0, 2, 1, SIZE.y - 4), "mauve_dark")
+	_flat(Rect2(0, 0, SIZE.x, 1), "mauve_dark")
+	_flat(Rect2(0, 1, 1, SIZE.y - 1), "mauve_dark")
 	_flat(Rect2(0, SCREEN.end.y + 3, SIZE.x, SIZE.y - SCREEN.end.y - 3), "shadow")   # chin
 	_flat(Rect2(0, SCREEN.end.y + 3, SIZE.x, 1), "ink")
 	_flat(Rect2(SCREEN.position - Vector2(2, 2), SCREEN.size + Vector2(4, 4)), "void")   # recess
 	_flat(Rect2(SIZE.x - 22, SIZE.y - 9, 2, 2), "mood_0_mint")                           # LED
+
+
+class IsoBody extends Control:
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		# rear housing: narrower, further back, so the monitor reads as having a real back
+		IsoArt.outlined(self, Rect2i(30, 24, 440, 258), 4, 16, "ink", "shadow", "ink")
+		# body: top face lit, right side face in shade
+		IsoArt.outlined(self, Rect2i(0, 0, int(size.x), int(size.y)), 0, 6, "dusk", "mauve_dark", "shadow")
+		# seam where the body meets the rear housing
+		draw_rect(Rect2(size.x + 12, 0, 1, size.y - 6), Assets.col("ink"))
+		IsoArt.lip(self, Rect2i(0, 0, int(size.x), int(size.y)), 0, "mauve")
 
 
 func _flat(r: Rect2, colour: String) -> void:

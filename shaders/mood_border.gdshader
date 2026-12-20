@@ -1,7 +1,7 @@
 shader_type canvas_item;
-// Mood frame, pixel lock (M1-10). A thin hard-edged band hugging the bezel, nothing else:
-//   outer band  2 px (calm) -> 3 px (strained) -> 4 px (critical, 1-px heartbeat)
-//   inner line  1 px on the bezel face, 3 px in from its edge
+// Mood frame, pixel lock (M1-10/11). A thin hard-edged band on the front bezel's outer edge
+// (inside the front face, so the iso top/side faces stay graphite), nothing else:
+//   2 px (calm) -> 3 px (strained) -> 4 px (critical, 1-px heartbeat)
 // Colour steps through the 8-colour mood ramp (palette 24..31) with no blending between steps.
 // Alpha is 0 or 1. No glow, no gradient, no noise texture, no stamps on the wall.
 // Collapse: blood -> rot-black floods out from the monitor in 4x4-pixel blocks.
@@ -35,8 +35,7 @@ void fragment() {
 	float w = 2.0 + step(0.45, stress) + crit + beat;
 	vec3 col = ramp_at(step_i);
 	float a = 0.0;
-	if (d > 0.0 && d <= w) a = 1.0;                      // outer band
-	if (d > -4.0 && d <= -3.0) a = 1.0;                  // inner line on the bezel face
+	if (d > -w && d <= 0.0) a = 1.0;                     // band on the bezel face's outer edge
 	if (collapse > 0.0) {
 		col = ramp_at(collapse < 0.5 ? 6.0 : 7.0);
 		float front = collapse * 700.0;
