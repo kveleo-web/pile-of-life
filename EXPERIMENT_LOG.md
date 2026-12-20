@@ -234,3 +234,18 @@ User review:
 - Pixels came over by the text-dump path, as before (the `export_build` host is still blocked by the proxy). Each 88-row sprite took two `pixels_read` calls (0–63 and 64–87), joined by script from the transcript.
 - **Placement.** The plant stands on the desk surface at the foot of the heap, in front of it (x 468), clear of the screen. In front of the bezel at 64×88 it would have covered the dock.
 - Smoke test 57/57 (the plant check now asserts: in front of the heap, clear of the screen).
+
+## M1-13 · Double-size pile items, bear and swan redraw, a heap that rests on itself
+
+- **Items at heap scale.** The 10 dropped items (tab, mail, notification, shard, bag, plush, perfume, gift, book, decor) were 12–16 px maze sprites, tiny next to the 64×88 plant. They were redrawn in Pixelwright as one 300×32 sheet (`spr_8f13f6bd`, script `tools/pixelwright/pile_items_lg.js`), bottom-aligned, then read back by `pixels_read` and sliced per slot into `assets/raw/pixelwright/pile_<n>_lg.txt`. The manifest gains `pile_<n>_lg` (58 assets). The heap uses the `_lg` drawing; the maze keeps the 1× one.
+- **Audit slip.** `fix: ["all"]` removed the bear's and the swan's 1 px eyes as stray pixels (PX003). The eyes were redrawn and their findings accepted instead.
+- **User review: "stick-neck swan and ball-body bear".** Both were redrawn by `pixels_write` into the same sheet (v55, v57). These writes now override the script's slots.
+  - Bear: one round head with a muzzle and joined ears, arms, sitting legs with foot pads, light from the upper left.
+  - Swan: an S-curved neck tapering into a shaped body, wing feather rows. Second pass after "the head is very weird": a round head growing out of the neck, a beak tapering away from the face, the black knob at its base, the eye set back.
+- **Floating items.** The heap stored every dropped item as a solid rectangle. The swan's thin neck then claimed its whole 24 px width at full height, and the next item rested in mid-air. The height map now follows each sprite's own columns: where its lowest pixel is (foot) and where its top is (crown), with `flip_h` taken into account.
+- **Ceiling.** Past the heap's ceiling (292 px from the desk) items stacked off the top of the screen. Now a full heap makes new things fall in front of it. Each one drops from a random height until at least 30 % of its solid columns (and at least 2) sit on opaque pixels of the heap. The heap keeps a pixel occupancy grid for this.
+- **Debug.** A "+pile" button (F1 panel) drops 6 random items, for screenshots of a grown heap.
+- **Verification.**
+  - Smoke test 59/59. A new check drops 40 items, then tests each against only what landed before it: at least 2 columns must touch, and nothing may sit above the screen.
+  - With the fall loop disabled on purpose, the check fails, naming two floating items.
+  - The Web desktop and the grown heap: 0 off-palette pixels, 0 non-uniform 2×2 blocks.

@@ -43,6 +43,10 @@ func _ready() -> void:
 	UI.button(_panel, "collapse", Vector2(60, 112), 58, func(): force_collapse.emit())
 	UI.button(_panel, "mute", Vector2(120, 112), 50, func(): Sfx.toggle_mute())
 	_freeze = UI.button(_panel, "freeze mood: off", Vector2(6, 130), 110, _toggle_freeze)
+	UI.button(_panel, "+pile", Vector2(118, 130), 52, func():   # six random things land on the heap
+		var ids := ["pile_tab", "pile_mail", "pile_notif", "pile_shard", "pile_bag", "pile_plush", "pile_perfume", "pile_gift", "pile_book", "pile_decor"]
+		for i in 6:
+			GameState.add_to_pile(ids[randi() % ids.size()]))
 	UI.text(_panel, "F1 / ` toggles  ·  M mutes", Vector2(6, 154), "mauve")
 
 

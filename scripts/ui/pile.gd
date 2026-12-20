@@ -15,6 +15,7 @@ const STAGES := [[0, "pile_base_1"], [10, "pile_base_2"], [24, "pile_base_3"]]
 const KINDS := ["carton", "books", "carton", "bag", "bottle", "carton", "books", "bottle", "bag", "carton"]
 
 var heights := PackedFloat32Array()
+var _solid := PackedByteArray()   # every opaque pixel so far; row 0 is the bottom row
 var items: Array[TextureRect] = []
 var stack: Array[Control] = []
 var rng := RandomNumberGenerator.new()
@@ -45,6 +46,8 @@ func reset() -> void:
 	stack.clear()
 	heights.resize(WIDTH)
 	heights.fill(0.0)
+	_solid.resize(WIDTH * int(size.y))
+	_solid.fill(0)
 	_stage = -1
 	_base.visible = false
 	_update_stage(0)
@@ -77,26 +80,35 @@ func _update_stage(count: int) -> void:
 				top = y
 				break
 		heights[x] = maxf(heights[x], img.get_height() - top - 3.0)
+	var shape := _outline(t, false)
+	_paint(0, 0.0, shape[0], shape[1])
 
 
 ## Lowest resting place among a few candidates, biased toward the right edge so the heap
 ## climbs against the wall side instead of spreading into the monitor.
-func _place(w: int) -> Vector2:
+## `foot[i]` is how far column i of the thing starts above its bottom row (-1: nothing there),
+## so a swan's neck or a bag's knot never props up what lands next.
+func _place(foot: PackedInt32Array) -> Vector2:
+	var w := foot.size()
 	var best_x := WIDTH - w
 	var best := INF
 	var best_top := 0.0
-	for c in 7:
-		var x := int(clampf(WIDTH - w - absf(rng.randfn(0.0, 52.0)), 0.0, WIDTH - w))
+	for c in 12:
+		var x := int(clampf(WIDTH - w - absf(rng.randfn(0.0, 64.0)), 0.0, WIDTH - w))
 		var top := 0.0
-		for i in range(x, x + w):
-			top = maxf(top, heights[i])
-		var score := top - float(x) * 0.7
-		# support: at least 70 % of the base must rest within 3 px of the top, or it would float
+		for i in w:
+			if foot[i] >= 0:
+				top = maxf(top, heights[x + i] - foot[i])
+		var score := top - float(x) * 0.3   # mild lean to the wall side; valleys fill first
+		# support: at least 70 % of the solid columns must rest within 3 px, or it would float
 		var held := 0
-		for i in range(x, x + w):
-			if heights[i] >= top - 3.0:
-				held += 1
-		if float(held) < w * 0.7:
+		var solid := 0
+		for i in w:
+			if foot[i] >= 0:
+				solid += 1
+				if heights[x + i] - foot[i] >= top - 3.0:
+					held += 1
+		if float(held) < solid * 0.7:
 			score += 500.0
 		if top > MAX_TOP:
 			score += 1000.0
@@ -107,9 +119,76 @@ func _place(w: int) -> Vector2:
 	return Vector2(best_x, best_top)
 
 
-func _rest(x: int, w: int, top: float, h: float) -> void:
-	for i in range(x, x + w):
-		heights[i] = top + h - 1.0
+## Full heap: nothing more fits under the top of the screen, so the thing lands in front of
+## the heap's face instead, resting on what is already there. The height map stays as it is:
+## it is in front, not on top.
+func _full(at: Vector2, h: float) -> bool:
+	return at.y + h > MAX_TOP
+
+
+## Once the heap is full a thing falls in front of it: from a random height it drops until
+## the pixels right under it are part of the heap (or the desk), so it visibly rests on them.
+func _in_front(foot: PackedInt32Array, h: float) -> Vector2:
+	var w := foot.size()
+	var x := rng.randi_range(0, WIDTH - w)
+	var b := floori(rng.randf_range(0.0, maxf(0.0, MAX_TOP - h)))
+	while b > 0:
+		var held := 0
+		var solid := 0
+		for i in w:
+			if foot[i] < 0:
+				continue
+			solid += 1
+			var under := b + foot[i] - 1
+			if under < 0 or _solid[under * WIDTH + x + i] != 0:
+				held += 1
+		if solid > 0 and held >= maxi(2, ceili(solid * 0.3)):
+			break
+		b -= 1
+	return Vector2(x, b)
+
+
+func _paint(x: int, bottom: float, foot: PackedInt32Array, crown: PackedInt32Array) -> void:
+	var rows := int(size.y)
+	for i in foot.size():
+		if foot[i] < 0 or x + i < 0 or x + i >= WIDTH:
+			continue
+		for k in range(int(bottom) + foot[i], mini(rows, int(bottom) + crown[i])):
+			_solid[k * WIDTH + x + i] = 1
+
+
+## Column outline of a texture: per column, the rows of air under it (foot) and its top
+## measured from the bottom row (crown); -1 where the column is empty.
+static func _outline(t: Texture2D, flip: bool) -> Array:
+	var w := t.get_width()
+	var h := t.get_height()
+	var foot := PackedInt32Array()
+	var crown := PackedInt32Array()
+	foot.resize(w)
+	crown.resize(w)
+	foot.fill(-1)
+	crown.fill(-1)
+	var img := t.get_image()
+	if img == null:
+		foot.fill(0)
+		crown.fill(h)
+		return [foot, crown]
+	if img.is_compressed():
+		img.decompress()
+	for x in w:
+		var col := w - 1 - x if flip else x
+		for y in range(h - 1, -1, -1):
+			if img.get_pixel(col, y).a > 0.5:
+				if foot[x] < 0:
+					foot[x] = h - 1 - y
+				crown[x] = h - y
+	return [foot, crown]
+
+
+func _rest(x: int, top: float, crown: PackedInt32Array) -> void:
+	for i in crown.size():
+		if crown[i] >= 0:
+			heights[x + i] = maxf(heights[x + i], top + crown[i] - 1.0)
 
 
 func _add_stack_object(animate: bool) -> void:
@@ -117,9 +196,18 @@ func _add_stack_object(animate: bool) -> void:
 	p.kind = KINDS[stack.size() % KINDS.size()]
 	p.seed_v = rng.randi()
 	p.setup()
-	var w := int(p.size.x)
-	var at := _place(w)
-	_rest(int(at.x), w, at.y, p.size.y)
+	var foot := PackedInt32Array()
+	var crown := PackedInt32Array()
+	foot.resize(int(p.size.x))
+	crown.resize(int(p.size.x))
+	foot.fill(0)
+	crown.fill(int(p.size.y))
+	var at := _place(foot)
+	if _full(at, p.size.y):
+		at = _in_front(foot, p.size.y)
+	else:
+		_rest(int(at.x), at.y, crown)
+	_paint(int(at.x), at.y, foot, crown)
 	_land(p, Vector2(at.x, size.y - at.y - p.size.y), animate)
 	stack.append(p)
 
@@ -135,16 +223,24 @@ func _land(n: Control, target: Vector2, animate: bool) -> void:
 
 
 func add_item(id: String, animate: bool = true) -> void:
+	# the heap shows the double-size drawing when there is one (the 1x sprite is for the maze grid)
+	if Assets.entries.has(id + "_lg"):
+		id += "_lg"
 	var t := Assets.tex(id)
-	var w := int(t.get_width())
 	var h := float(t.get_height())
-	var at := _place(w)
-	_rest(int(at.x), w, at.y, h - 1.0)
+	var flip := rng.randf() < 0.5 and not id.begins_with("pile_tab")
+	var shape := _outline(t, flip)
+	var at := _place(shape[0])
+	if _full(at, h):
+		at = _in_front(shape[0], h)
+	else:
+		_rest(int(at.x), at.y, shape[1])
+	_paint(int(at.x), at.y, shape[0], shape[1])
 	var r := TextureRect.new()
 	r.texture = t
 	r.size = t.get_size()
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	r.flip_h = rng.randf() < 0.5 and id != "pile_tab"
+	r.flip_h = flip
 	items.append(r)
 	_land(r, Vector2(at.x, size.y - at.y - h), animate)
 	_update_stage(items.size())

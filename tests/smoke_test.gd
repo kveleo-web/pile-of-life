@@ -97,6 +97,8 @@ func _ready() -> void:
 	check(b.tabs.size() == 1, "tier 4: one click closes a tab")
 	check(GameState.mood > mood_before, "closing a tab recovers mood")
 	check(GameState.pile.size() == pile_before + 1 and GameState.pile[-1] == "pile_tab", "closed tab lands on the pile")
+	check(main.pile.items.size() > 0 and main.pile.items[-1].texture == Assets.tex("pile_tab_lg"), "the heap shows the double-size drawing of a dropped item")
+	check(_nothing_floats(), "a heap of 40 dropped items rests on itself: every item touches what is under it")
 	GameState.set_mood(15.0)
 	b.open_tab("cliptok")
 	var t: BrowserTab = b.tabs[-1]
@@ -294,3 +296,56 @@ func _missing_glyphs() -> Array:
 				if not font.has_char(c):
 					missing[String.chr(c)] = true
 	return missing.keys()
+
+
+## Drops 40 items on a fresh heap, paints every opaque pixel of the base, the stack and the
+## items into one grid, and checks each item's lowest pixels sit on something within 2 px.
+func _nothing_floats() -> bool:
+	var p := Pile.new()
+	p.size = Vector2(160, 334)
+	add_child(p)
+	var ids := ["pile_tab", "pile_mail", "pile_notif", "pile_shard", "pile_bag", "pile_plush", "pile_perfume", "pile_gift", "pile_book", "pile_decor"]
+	for i in 40:
+		p.add_item(ids[i % ids.size()], false)
+	var W := 160
+	var H := 334
+	var grid := PackedByteArray()
+	grid.resize(W * H)
+	var mask := func(n: Control) -> Array:   # [x, y] of every opaque pixel, in heap coords
+		var out := []
+		var img: Image = n.texture.get_image() if n is TextureRect else null
+		if img != null and img.is_compressed():
+			img.decompress()
+		for y in int(n.size.y):
+			for x in int(n.size.x):
+				var sx: int = int(n.size.x) - 1 - x if (n is TextureRect and n.flip_h) else x
+				if img == null or img.get_pixel(sx, y).a > 0.5:
+					out.append(Vector2i(int(n.position.x) + x, int(n.position.y) + y))
+		return out
+	for px in mask.call(p._base):
+		if px.y >= 0 and px.y < H:
+			grid[px.y * W + px.x] = 1
+	var ok := true
+	for n in p._layer.get_children():
+		var m: Array = mask.call(n)
+		var low := {}
+		for px in m:
+			low[px.x] = maxi(low.get(px.x, -1), px.y)
+		var held := 0
+		for gx in low:
+			var y: int = low[gx] + 1
+			if gx < 0 or gx >= W:
+				continue
+			if y >= H or (y >= 0 and grid[y * W + gx] != 0):
+				held += 1
+		if n is TextureRect and held < 2:
+			ok = false
+			print("  floating: %s at %s (%d columns touch)" % [n.texture.resource_path.get_file(), n.position, held])
+		if n.position.y < 0:
+			ok = false
+			print("  above the screen: %s at %s" % [n, n.position])
+		for px in m:
+			if px.y >= 0 and px.y < H and px.x >= 0 and px.x < W:
+				grid[px.y * W + px.x] = 1
+	p.queue_free()
+	return ok
