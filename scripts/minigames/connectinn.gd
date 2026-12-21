@@ -148,16 +148,15 @@ func _draw_profile() -> void:
 	var hl := UI.text(_right, p.get("headline", ""), Vector2(0, 28), "mauve", 194)
 	hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hl.max_lines_visible = 2
-	var y := 60.0
-	for post in p.get("posts", []):
-		UI.plate(_right, Vector2(0, y), Vector2(194, 28))
+	var y := 58.0
+	for post in GameState.crush_posts(3):   # newest first; most days there's something new (M1-38)
+		UI.plate(_right, Vector2(0, y), Vector2(194, 38))
 		var t := UI.text(_right, post[0], Vector2(4, y), "ink", 186)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		t.max_lines_visible = 1
-		t.clip_text = true
-		t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		UI.text(_right, "%d likes" % int(post[1]), Vector2(4, y + 13), "mauve")
-		y += 30.0
+		t.max_lines_visible = 2
+		var ago := GameState.day - int(post[2]) if post.size() > 2 else 9
+		UI.text(_right, "%d likes · %s" % [int(post[1]), "today" if ago <= 0 else ("%dd" % ago)], Vector2(4, y + 24), "mauve")
+		y += 40.0
 	_one_line(_right, "endorsed for: " + String(p.get("endorsed", "")), Vector2(0, y), "mauve", 194)
 	UI.button(_right, "close it", Vector2(0, y + 14), 60, func():
 		_profile = false

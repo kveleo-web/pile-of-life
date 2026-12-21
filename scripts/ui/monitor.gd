@@ -110,33 +110,46 @@ func set_power(on: bool) -> void:
 ## Toast above the dock. Clicking it calls toast_pressed.
 func show_toast(icon_id: String, who: String, line: String, seconds: float) -> void:
 	hide_toast()
+	# a long line (her head, her project) gets a wider toast that wraps, up to four lines (M1-38)
+	var wide := UI.text_width(line) > 126.0
+	var tw := 224.0 if wide else 164.0
 	_toast = Control.new()
-	_toast.position = Vector2(444 - 168, SCREEN.size.y - Dock.H - 38)
-	_toast.size = Vector2(164, 32)
 	_toast.mouse_filter = Control.MOUSE_FILTER_STOP
 	_toast.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var bg := Assets.nine_rect("ui_window")
-	bg.size = _toast.size
 	_toast.add_child(bg)
 	var ic := AppIcon.make(icon_id.trim_prefix("icon_"), 16.0)
 	ic.position = Vector2(8, 8)
 	_toast.add_child(ic)
 	var w := UI.text(_toast, who, Vector2(31, 5), "white", 0.0, false, true)
 	w.clip_text = true
-	w.size = Vector2(126, 10)
+	w.size = Vector2(tw - 38.0, 10)
 	var l := UI.text(_toast, line, Vector2(31, 16), "paper_lilac")
-	l.clip_text = true
-	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	l.size = Vector2(126, 10)
+	l.size = Vector2(tw - 38.0, 10)
+	if wide:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.max_lines_visible = 4
+	else:
+		l.clip_text = true
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var lines := mini(4, l.get_line_count()) if wide else 1
+	_toast.size = Vector2(tw, 21.0 + 11.0 * lines)
+	bg.size = _toast.size
+	_toast.position = Vector2(444 - tw - 4, SCREEN.size.y - Dock.H - 6 - _toast.size.y)
 	_toast.gui_input.connect(func(e: InputEvent):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			toast_pressed.emit())
 	screen.add_child(_toast)
 	screen.move_child(_toast, windows.get_index() + 1)
-	_toast_timer = seconds
-	_toast.position.x += 170
-	create_tween().tween_property(_toast, "position:x", 444.0 - 168.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_toast_timer = maxf(seconds, toast_seconds(line))
+	_toast.position.x += tw + 6
+	create_tween().tween_property(_toast, "position:x", 444.0 - tw - 4, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	Sfx.play("notify")
+
+
+## Long enough to read: about 16 characters a second, never under 3.5 s.
+static func toast_seconds(line: String) -> float:
+	return clampf(line.length() / 16.0, 3.5, 8.0)
 
 
 func hide_toast() -> void:

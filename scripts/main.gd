@@ -24,8 +24,6 @@ var _interrupt_in := 14.0
 var _pending := {}          # {"game": int, "payload": Dictionary, "t": float}
 var _window: Minigame
 var _evening := false
-var _ping_i := 0
-var _mail_i := 0
 var _buyer_i := 0
 var _overlay: Control
 var _collapse_t := 0.0
@@ -148,7 +146,7 @@ func _next_tab_kind() -> String:
 
 func _on_hobby_started(id: String) -> void:
 	var d: Dictionary = GameState.hobby_defs().get(id, {})
-	monitor.show_toast("icon_files", "Projects", d.get("seeded", ""), 3.5)
+	monitor.show_toast("icon_files", "Projects", GameState.pick("hobby.seeded", d.get("seeded", "")), 3.5)
 	monitor.dock.set_badge("files", true)
 
 
@@ -204,17 +202,9 @@ func _tick_desktop(delta: float) -> void:
 func _payload(game: int) -> Dictionary:
 	match game:
 		G.PING:
-			var ts := PingGame.threads()
-			if ts.is_empty():
-				return {}
-			_ping_i += 1
-			return ts[(_ping_i - 1) % ts.size()]
+			return GameState.next_story("ping", PingGame.threads())   # M1-38: the week has a story
 		G.POSTBOX:
-			var ms := PostboxGame.mails()
-			if ms.is_empty():
-				return {}
-			_mail_i += 1
-			return ms[(_mail_i - 1) % ms.size()]
+			return GameState.next_story("mail", PostboxGame.mails())
 		G.RESALE:
 			var bs := SecondlyGame.buyers()
 			if bs.is_empty() or GameState.listings.is_empty():
@@ -427,7 +417,7 @@ func _morning() -> void:
 	GameState.crush_news.clear()
 	for q in queue:
 		monitor.show_toast(q[0], q[1], q[2], 3.5)
-		await get_tree().create_timer(3.8).timeout
+		await get_tree().create_timer(Monitor.toast_seconds(q[2]) + 0.3).timeout
 		if GameState.state != S.DESKTOP_IDLE or not _pending.is_empty():
 			return
 	_job_news()

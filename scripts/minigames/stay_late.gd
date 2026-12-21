@@ -15,7 +15,7 @@ func _ready() -> void:
 	UI.text(body, name, Vector2(106, 52), "ink", 0, false, true)
 	UI.text(body, String(GameState.crush.get("role", "")), Vector2(106, 64), "mauve")
 	UI.text(body, "online", Vector2(300, 52), "alert_red", 0, true)
-	_line = UI.text(body, String(GameState.crush_data().get("late", {}).get("ask", "")).replace("{name}", name), Vector2(92, 84), "ink", 254)
+	_line = UI.text(body, GameState.fill(GameState.pick("crush.ask", GameState.crush_data().get("late", {}).get("ask", ""))), Vector2(92, 84), "ink", 254)
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	UI.button(body, "stay a bit longer", Vector2(92, 132), 120, func(): choose(true), 16)
 	UI.button(body, "log off", Vector2(220, 132), 70, func(): choose(false), 16)

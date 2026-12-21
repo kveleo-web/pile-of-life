@@ -1,65 +1,763 @@
 {
-  "_doc": "Hobbies (M1-35), the Projects app on the folder in the dock. A video in the feed plants one; she takes to it at once. Five stages. 'A little' keeps it where it is; 'go deeper' moves it a stage and lifts more, now. Stage 2 -> 3 needs the gear (money, onto the pile). That is the thin line: from stage 3 the hobby adds to the drain, little sessions stop being enough, and at night it can pull her a stage deeper on its own. Stage 5 is the crash: she drops it, the gear stays on the pile. Kept small (stage 2 or below) with a session on three days, it becomes hers: it eases the drain like a self-care habit. Nothing here is a diagnosis; it is how she is. Brands are invented.",
+  "_doc": "Hobbies (M1-35, deepened M1-38), the Projects app on the folder in the dock. A video in the feed plants one; she takes to it at once. Five stages. 'A little' keeps it where it is (a line from `small`); 'go deeper' moves it a stage and lifts more (a line from the next stage's `deep`). Stage 2 -> 3 needs the gear. That is the thin line: from stage 3 the hobby adds to the drain and nights can pull her deeper (`night`). Every night she has a thought about it from her stage's `muse`, which leans towards the next stage. Optional per stage: `eur` (money when she arrives there by going deeper: trading wins small early and loses late) and `pile` (a thing on the heap when she arrives: organizing buys boxes). `night_eur` is money a night pull costs. Lines are drawn without repeats. Nothing here is a diagnosis; it is how she is. Brands are invented.",
   "hobbies": [
     {
-      "id": "reading", "name": "reading", "sprite": "hobby_reading",
-      "seed": ["I read 100 books this year (how)", "annotate my books with me", "the 5 books that rewired my brain"],
-      "seeded": "she watched one video about reading. she has a list of forty books now.",
-      "stages": [
-        {"name": "a chapter at lunch", "small": "a chapter at lunch. she forgot the office for twenty minutes.", "deep": "she stayed with the book past the end of lunch. it was worth it."},
-        {"name": "a book a week", "small": "a few pages on the tram. it's enough.", "deep": "a book a week. she's ahead of her goal already."},
-        {"name": "the reading log", "small": "she logged the chapter and rated it. four stars.", "deep": "a spreadsheet: pages, ratings, quotes, a chart of the year."},
-        {"name": "outlining her own novel", "small": "she read a little. it felt like slacking.", "deep": "she could write one of these. she has an outline. it's good, she thinks."},
-        {"name": "the novel, at 2am", "small": "a little isn't a thing anymore. the novel is waiting.", "deep": "chapter four, again. the first line, nine times."}
+      "id": "reading",
+      "name": "reading",
+      "sprite": "hobby_reading",
+      "seed": [
+        "I read 100 books this year (how)",
+        "annotate my books with me",
+        "the 5 books that rewired my brain",
+        "my reading nook tour (it's a chair)",
+        "books that feel like a warm bath",
+        "reading 2 hours a day with a full-time job"
       ],
-      "gear": {"name": "the special editions with sprayed edges", "price": 64, "pile": "pile_book"},
-      "night": ["02:10. chapter four again.", "she fell asleep on the outline. the laptop was still warm."],
-      "burnout": "she can't open a book now. the file is called novel_final_FINAL."
+      "seeded": [
+        "she watched one video about reading. she has a list of forty books now.",
+        "one video, and she's already rearranging the shelf by mood."
+      ],
+      "stages": [
+        {
+          "name": "a chapter at lunch",
+          "small": [
+            "a chapter at lunch. she forgot the office for twenty minutes.",
+            "she read on the bench outside. a pigeon read along.",
+            "two pages between meetings. it counts."
+          ],
+          "deep": [
+            "she stayed with the book past the end of lunch. it was worth it."
+          ],
+          "muse": [
+            "she's been thinking about the book's ending all day. in a good way.",
+            "a book in her bag makes the bag heavier and the day lighter.",
+            "she caught herself narrating her commute. in the past tense."
+          ]
+        },
+        {
+          "name": "a book a week",
+          "small": [
+            "a few pages on the tram. it's enough.",
+            "one chapter before sleep. she slept better.",
+            "she reread a page she loved. no hurry."
+          ],
+          "deep": [
+            "a book a week. she's ahead of her goal already.",
+            "she finished two this week. she wants a third. she has a list.",
+            "the librarian knows her name now."
+          ],
+          "muse": [
+            "she wonders about keeping track of what she reads. just a little.",
+            "she's started underlining. in pencil. she's not a monster.",
+            "a colleague asked what she's reading. she talked for nine minutes."
+          ]
+        },
+        {
+          "name": "the reading log",
+          "small": [
+            "she logged the chapter and rated it. four stars.",
+            "a quick note in the log. done.",
+            "she added a quote to the log. it's a good quote."
+          ],
+          "deep": [
+            "a spreadsheet: pages, ratings, quotes, a chart of the year.",
+            "she colour-coded the log by genre. she reads less now, but it's beautiful.",
+            "the log has a dashboard. it says she's behind."
+          ],
+          "muse": [
+            "she gave a book three stars and felt guilty about it all evening.",
+            "the special editions have sprayed edges. she looked at them for a long time.",
+            "she thinks: anyone could write some of these. she could."
+          ]
+        },
+        {
+          "name": "outlining her own novel",
+          "small": [
+            "she read a little. it felt like slacking.",
+            "she read a chapter and compared every sentence to hers.",
+            "she couldn't finish the chapter. her own book was louder."
+          ],
+          "deep": [
+            "she could write one of these. she has an outline. it's good, she thinks.",
+            "forty pages of notes. a map of a town that doesn't exist.",
+            "she has told nobody about the novel. it's safer that way."
+          ],
+          "muse": [
+            "she wrote 'chapter one' on a napkin at lunch. then a better 'chapter one'.",
+            "she's been reading about literary agents. just looking.",
+            "she reads other people's books like a thief now."
+          ]
+        },
+        {
+          "name": "the novel, at 2am",
+          "small": [
+            "a little isn't a thing anymore. the novel is waiting.",
+            "she opened the file and closed it. that was the session.",
+            "she read her own first page. it was bad. it was so bad."
+          ],
+          "deep": [
+            "chapter four, again. the first line, nine times.",
+            "she rewrote the whole thing in the present tense. then back.",
+            "02:40. 80,000 words about the same three days."
+          ],
+          "muse": [
+            "the novel is the first thing she thinks of in the morning. it isn't a good thought.",
+            "she hasn't read a book in two weeks. she's too busy not finishing one.",
+            "she wonders what it would be like to just read again. like before."
+          ]
+        }
+      ],
+      "gear": {
+        "name": "the special editions with sprayed edges",
+        "price": 64,
+        "pile": "pile_book"
+      },
+      "night": [
+        "02:10. chapter four again.",
+        "she fell asleep on the outline. the laptop was still warm.",
+        "01:50. she renamed every character. then changed them back.",
+        "she woke up with a sentence and wrote it down. in the morning it was nothing.",
+        "03:00. she read a famous author's first draft. it was worse than hers. that didn't help.",
+        "she typed until the battery died, then went on on her phone."
+      ],
+      "burnout": [
+        "she can't open a book now. the file is called novel_final_FINAL.",
+        "the special editions face the wall. she can't look at the spines.",
+        "she deleted the novel. restored it. closed the laptop for a week."
+      ]
     },
     {
-      "id": "style", "name": "her style", "sprite": "hobby_style",
-      "seed": ["the only boots you'll ever need", "closet reset: sorting by colour", "10 outfits, 1 pair of boots"],
-      "seeded": "one outfit video. she's been looking at her wardrobe differently since.",
-      "stages": [
-        {"name": "outfit videos", "small": "two outfit videos. she has nicer clothes than she thought.", "deep": "she tried on four outfits before work. one of them was really good."},
-        {"name": "the wardrobe, by colour", "small": "she hung three things back by colour. calm.", "deep": "the whole wardrobe, by colour. it looks like a shop."},
-        {"name": "a capsule list", "small": "she checked the capsule list. nothing missing, really.", "deep": "a spreadsheet of every piece. one thing is missing: the boots."},
-        {"name": "planning a style channel", "small": "she looked at the wardrobe. it needs filming, not looking.", "deep": "she could do this for people. she's drafting a channel name."},
-        {"name": "filming outfits at midnight", "small": "a little doesn't count if nobody sees it.", "deep": "eleven takes of the same turn. the light was wrong in all of them."}
+      "id": "style",
+      "name": "her style",
+      "sprite": "hobby_style",
+      "seed": [
+        "the only boots you'll ever need",
+        "closet reset: sorting by colour",
+        "10 outfits, 1 pair of boots",
+        "rating my outfits for a week (be honest)",
+        "what's in my closet: the edit",
+        "the boots that changed how I walk"
       ],
-      "gear": {"name": "Stompwell boots, the cherry ones", "price": 189, "pile": "pile_bag"},
-      "night": ["00:40. the ring light is still on.", "she reorganised the shoes. then again, by height."],
-      "burnout": "the ring light faces the wall. the boots still pinch."
+      "seeded": [
+        "one outfit video. she's been looking at her wardrobe differently since.",
+        "one closet video, and now her wardrobe looks like a question."
+      ],
+      "stages": [
+        {
+          "name": "outfit videos",
+          "small": [
+            "two outfit videos. she has nicer clothes than she thought.",
+            "she tried a belt with the blue dress. who knew.",
+            "she rolled her sleeves like in the video. she felt like a photo."
+          ],
+          "deep": [
+            "she tried on four outfits before work. one of them was really good."
+          ],
+          "muse": [
+            "she noticed what everyone wore today. Lotte has good coats.",
+            "she saved twelve outfits. she owns most of the pieces already. strange.",
+            "she wants to try the green with the brown. tomorrow."
+          ]
+        },
+        {
+          "name": "the wardrobe, by colour",
+          "small": [
+            "she hung three things back by colour. calm.",
+            "she folded the jumpers the new way. they stand up now.",
+            "she put the black things together. it looks expensive."
+          ],
+          "deep": [
+            "the whole wardrobe, by colour. it looks like a shop.",
+            "everything out, and back in as a rainbow. four hours.",
+            "she counted: 64 things. she actually wears 11."
+          ],
+          "muse": [
+            "she keeps opening the wardrobe just to look at it.",
+            "she wonders what a 'capsule' would be for her. ten pieces? twelve?",
+            "she's started noticing gaps. a gap is a thing you could buy."
+          ]
+        },
+        {
+          "name": "a capsule list",
+          "small": [
+            "she checked the capsule list. nothing missing, really.",
+            "she wore number 7 with number 3. on paper, it works.",
+            "she crossed one thing off. it felt like winning."
+          ],
+          "deep": [
+            "a spreadsheet of every piece. one thing is missing: the boots.",
+            "the list has columns: colour, season, cost per wear. the boots win every column.",
+            "she made a mood board. the boots are on it four times."
+          ],
+          "muse": [
+            "she has looked at the Stompwell boots eleven times. cherry, size 38.",
+            "cost per wear, she thinks. worn every day, they're basically free.",
+            "everyone in the videos has the boots. the boots are the outfit."
+          ]
+        },
+        {
+          "name": "planning a style channel",
+          "small": [
+            "she looked at the wardrobe. it needs filming, not looking.",
+            "she tried an outfit and imagined the comments.",
+            "she styled one look. it looked flat without a camera."
+          ],
+          "deep": [
+            "she could do this for people. she's drafting a channel name.",
+            "a test video. 38 seconds. she watched it 38 times.",
+            "she bought a ring light. the bedroom is a set now."
+          ],
+          "muse": [
+            "channel names in her notes: 'twelve pieces', 'cost per wear', 'stompwell diaries'. none are right.",
+            "she watched her own video with the sound off. her posture.",
+            "she checks the view count before she brushes her teeth. 4."
+          ]
+        },
+        {
+          "name": "filming outfits at midnight",
+          "small": [
+            "a little doesn't count if nobody sees it.",
+            "she posted one look. 3 likes. one was a bot.",
+            "she can't wear anything now without wondering how it films."
+          ],
+          "deep": [
+            "eleven takes of the same turn. the light was wrong in all of them.",
+            "a second pair of boots for the video. black, for contrast.",
+            "a stranger commented 'cute boots'. she has read it forty times."
+          ],
+          "muse": [
+            "she hasn't worn the boots outside. they're for the channel.",
+            "she plans tomorrow's outfit for the camera, not the weather.",
+            "the wardrobe is perfect. she can't get dressed."
+          ]
+        }
+      ],
+      "gear": {
+        "name": "Stompwell boots, the cherry ones",
+        "price": 189,
+        "pile": "pile_bag"
+      },
+      "night": [
+        "00:40. the ring light is still on.",
+        "she reorganised the shoes. then again, by height.",
+        "01:20. she reshot the intro. the boots squeak in every take.",
+        "she turned every hanger the same way. then she started on the hooks.",
+        "midnight. she watched her channel as a stranger would. she'd scroll past.",
+        "she lay awake thinking about a navy coat she doesn't own."
+      ],
+      "burnout": [
+        "the ring light faces the wall. the boots still pinch.",
+        "she wore the same jumper for four days. it was a relief.",
+        "she deleted the channel. 4 subscribers. she knew all of them but one."
+      ]
     },
     {
-      "id": "fitness", "name": "lifting", "sprite": "hobby_fitness",
-      "seed": ["lifting for women: week one", "strength training changed my life", "what I eat to get stronger"],
-      "seeded": "one video about lifting for women. she's read twelve articles since.",
-      "stages": [
-        {"name": "reading about lifting", "small": "an article on the break. she feels stronger already.", "deep": "she went to the gym after work. it felt amazing."},
-        {"name": "a plan, three days a week", "small": "a short session. her shoulders feel like hers.", "deep": "three days a week. she's never been this regular with anything."},
-        {"name": "logging every set", "small": "a light day. logged, done.", "deep": "every set, every weight, in a chart. the line goes up."},
-        {"name": "tracking every meal", "small": "she skipped the session. the log looks like a hole.", "deep": "she built an app to track it all. meals too. everything is a number now."},
-        {"name": "the app decides", "small": "a little is a failure, the app says.", "deep": "the app said no to dinner. she listened."}
+      "id": "fitness",
+      "name": "lifting",
+      "sprite": "hobby_fitness",
+      "seed": [
+        "lifting for women: week one",
+        "strength training changed my life",
+        "what I eat to get stronger",
+        "a beginner's week at the gym (no judgement)",
+        "stop doing cardio (do this instead)",
+        "why I track everything"
       ],
-      "gear": {"name": "lifting shoes and a belt", "price": 95, "pile": "pile_gift"},
-      "night": ["23:50. she logged the day twice.", "she couldn't sleep. she recounted the day's numbers."],
-      "burnout": "she deleted the app. the scale is in the cupboard. she knows exactly where."
+      "seeded": [
+        "one video about lifting for women. she's read twelve articles since.",
+        "one gym video, and she's looking at her shoulders differently."
+      ],
+      "stages": [
+        {
+          "name": "reading about lifting",
+          "small": [
+            "an article on the break. she feels stronger already.",
+            "she carried the water bottles up the stairs and called it training.",
+            "a squat tutorial, and one squat at her desk."
+          ],
+          "deep": [
+            "she went to the gym after work. it felt amazing."
+          ],
+          "muse": [
+            "she wonders what her shoulders could do.",
+            "she read about protein over lunch. interesting. she ate her lunch.",
+            "she looked up a gym near the office. it opens at 6."
+          ]
+        },
+        {
+          "name": "a plan, three days a week",
+          "small": [
+            "a short session. her shoulders feel like hers.",
+            "she walked to the gym in the rain. it counted twice.",
+            "a light day. she slept like a stone."
+          ],
+          "deep": [
+            "three days a week. she's never been this regular with anything.",
+            "more than last week. she told the bathroom mirror.",
+            "the gym knows her face now. the man at the desk nods."
+          ],
+          "muse": [
+            "her body is doing something on purpose. she likes that a lot.",
+            "she wonders about writing it down. the weights. just to see.",
+            "she took the stairs at work. all six floors. by choice."
+          ]
+        },
+        {
+          "name": "logging every set",
+          "small": [
+            "a light day. logged, done.",
+            "she logged a rest day. it felt like a confession.",
+            "a short session, carefully written down."
+          ],
+          "deep": [
+            "every set, every weight, in a chart. the line goes up.",
+            "she added a column for sleep. and one for food. just to see.",
+            "she missed a session and moved it to Saturday. the chart can't have a hole."
+          ],
+          "muse": [
+            "the chart dipped this week. she thinks about it during the stand-up.",
+            "the lifting shoes have a flat sole. everyone serious has them.",
+            "she's reading the forums about macros. so many numbers."
+          ]
+        },
+        {
+          "name": "tracking every meal",
+          "small": [
+            "she skipped the session. the log looks like a hole.",
+            "a short session. she logged the food after. she always logs the food.",
+            "cake at a birthday. she logged it twice. by accident."
+          ],
+          "deep": [
+            "she built an app to track it all. meals too. everything is a number now.",
+            "she weighed her lunch on the office kitchen scale. people looked.",
+            "the app has a streak. 19 days. she can't break the streak."
+          ],
+          "muse": [
+            "she knows the number of almost everything she ate this week.",
+            "a colleague offered her a biscuit. she did sums before she said no.",
+            "she feels strong in the gym and wrong everywhere else."
+          ]
+        },
+        {
+          "name": "the app decides",
+          "small": [
+            "a little is a failure, the app says.",
+            "she trained tired. the app was pleased. she wasn't.",
+            "she skipped the session and couldn't eat dinner after."
+          ],
+          "deep": [
+            "the app said no to dinner. she listened.",
+            "two sessions in one day. the app gave her a badge.",
+            "she's stronger than ever. she has never felt worse."
+          ],
+          "muse": [
+            "food is a spreadsheet. she misses when it was food.",
+            "her mother asked if she's eating. she said yes. it's technically true.",
+            "she can't remember the last time she trained because it was fun."
+          ]
+        }
+      ],
+      "gear": {
+        "name": "lifting shoes and a belt",
+        "price": 95,
+        "pile": "pile_gift"
+      },
+      "night": [
+        "23:50. she logged the day twice.",
+        "she couldn't sleep. she recounted the day's numbers.",
+        "midnight. she did the stairs in her building, three times.",
+        "she lay awake doing sums. none of them were about money.",
+        "01:10. she read about body fat until her eyes hurt.",
+        "she woke at 5 to train before work. already tired."
+      ],
+      "burnout": [
+        "she deleted the app. the scale is in the cupboard. she knows exactly where.",
+        "she sat on the gym steps and didn't go in. then she went home.",
+        "the lifting shoes are back in their box. she ate pasta and didn't count it. it was hard."
+      ]
     },
     {
-      "id": "music", "name": "making music", "sprite": "hobby_music",
-      "seed": ["I made a song from nothing in a day", "lo-fi beats, the whole process", "you don't need talent, just this"],
-      "seeded": "one video of a song made from nothing. she downloaded a synth app.",
-      "stages": [
-        {"name": "lo-fi tutorials", "small": "a tutorial with headphones on. the office went quiet.", "deep": "she made a loop. four bars. she played it twenty times."},
-        {"name": "a free synth app", "small": "she found a sound she liked. saved it.", "deep": "a beat, from scratch. it's rough. it's hers."},
-        {"name": "a beat a day", "small": "today's beat. short, fine.", "deep": "a beat a day. she's not missing one. she needs a real keyboard."},
-        {"name": "an EP, from scratch", "small": "a little is a beat nobody will hear.", "deep": "five tracks. an EP. she has a name for it."},
-        {"name": "mixing until 3am", "small": "she can't touch a little. it all needs mixing.", "deep": "03:00. the kick is wrong. it's been wrong for two hours."}
+      "id": "music",
+      "name": "making music",
+      "sprite": "hobby_music",
+      "seed": [
+        "I made a song from nothing in a day",
+        "lo-fi beats, the whole process",
+        "you don't need talent, just this",
+        "a beat from kitchen sounds",
+        "bedroom producer, day 1",
+        "why your first song should be bad"
       ],
-      "gear": {"name": "a little MIDI keyboard", "price": 129, "pile": "pile_gift"},
-      "night": ["01:30. one more mix.", "she woke at 4 with the bassline in her head."],
-      "burnout": "the keyboard is under the bed, still plugged in."
+      "seeded": [
+        "one video of a song made from nothing. she downloaded a synth app.",
+        "one beat-making video, and now everything sounds like a loop."
+      ],
+      "stages": [
+        {
+          "name": "lo-fi tutorials",
+          "small": [
+            "a tutorial with headphones on. the office went quiet.",
+            "she tapped a rhythm on the desk. someone looked over. she stopped.",
+            "ten minutes of tutorial. she understood a quarter of it. a good quarter."
+          ],
+          "deep": [
+            "she made a loop. four bars. she played it twenty times."
+          ],
+          "muse": [
+            "the printer has a nice rhythm. she noticed.",
+            "she hummed something on the stairs. something of hers.",
+            "she wonders what the synth app can do. it's free."
+          ]
+        },
+        {
+          "name": "a free synth app",
+          "small": [
+            "she found a sound she liked. saved it.",
+            "she made the app go 'bwong'. she laughed out loud.",
+            "a little noodling on the tram. headphones in. nobody knows."
+          ],
+          "deep": [
+            "a beat, from scratch. it's rough. it's hers.",
+            "she made a loop from the kettle. it's honestly good.",
+            "she played it for nobody. it was still good."
+          ],
+          "muse": [
+            "she hears the loop in her head in meetings. it helps.",
+            "she named a sound 'Tuesday'. it sounds like a Tuesday.",
+            "she thinks: one a day. just one. a beat a day."
+          ]
+        },
+        {
+          "name": "a beat a day",
+          "small": [
+            "today's beat. short, fine.",
+            "a lazy beat. still a beat.",
+            "today's in fifteen minutes. it's fine. it's fine."
+          ],
+          "deep": [
+            "a beat a day. she's not missing one. she needs a real keyboard.",
+            "eleven days, eleven beats. she plays them in order.",
+            "she posted one. 9 plays. at least 4 were her."
+          ],
+          "muse": [
+            "the phone screen is too small for her fingers now.",
+            "the little MIDI keyboard has wooden sides. €129.",
+            "she hears sounds everywhere. the lift. the bins. ideas."
+          ]
+        },
+        {
+          "name": "an EP, from scratch",
+          "small": [
+            "a little is a beat nobody will hear.",
+            "she listened to the EP draft once and closed it.",
+            "she spent the whole session on one hi-hat."
+          ],
+          "deep": [
+            "five tracks. an EP. she has a name for it.",
+            "she made the cover before the EP was done.",
+            "she compared her mix to a real song. she shouldn't have."
+          ],
+          "muse": [
+            "the EP is called 'open plan'. it's about the office. nobody can know.",
+            "she's reading about mastering. it's a whole other life.",
+            "she thinks about the release date like it's a wedding."
+          ]
+        },
+        {
+          "name": "mixing until 3am",
+          "small": [
+            "she can't touch it a little. it all needs mixing.",
+            "phone, earbuds, laptop. it's wrong on all of them.",
+            "she couldn't open the project. she knows what's in it."
+          ],
+          "deep": [
+            "03:00. the kick is wrong. it's been wrong for two hours.",
+            "final mix. then version 2. then final_2.",
+            "she released it. 14 plays. then nothing."
+          ],
+          "muse": [
+            "she can't listen to music now without hearing the mix.",
+            "she hasn't made anything fun in weeks. only finished.",
+            "she misses the kettle loop. it was the best thing she made."
+          ]
+        }
+      ],
+      "gear": {
+        "name": "a little MIDI keyboard",
+        "price": 129,
+        "pile": "pile_gift"
+      },
+      "night": [
+        "01:30. one more mix.",
+        "she woke at 4 with the bassline in her head.",
+        "02:15. an hour comparing two snares. they're the same snare.",
+        "she fell asleep with headphones in. the loop played all night.",
+        "midnight. she recorded vocals in the wardrobe, for the sound.",
+        "00:50. she played the EP at a bus stop. the bus wasn't coming."
+      ],
+      "burnout": [
+        "the keyboard is under the bed, still plugged in.",
+        "she deleted the project folder. the kettle loop too. she's sorry about the kettle loop.",
+        "she can't listen to her own songs. or anyone else's."
+      ]
+    },
+    {
+      "id": "organizing",
+      "name": "organizing",
+      "sprite": "hobby_organizing",
+      "seed": [
+        "I organized my whole flat in a weekend",
+        "the one rule that made my home calm",
+        "satisfying drawer reset (no talking)",
+        "label EVERYTHING with me",
+        "things I stopped keeping",
+        "a small kitchen, start to finish"
+      ],
+      "seeded": [
+        "one organizing video. she's already looking at the kitchen drawer.",
+        "one tidy-drawer video, and the flat looks like a problem to solve."
+      ],
+      "stages": [
+        {
+          "name": "one drawer",
+          "small": [
+            "one drawer, sorted. pens, then cables, then the rest. lovely.",
+            "she threw away three dead pens. a small ceremony.",
+            "she put the spoons all the same way round."
+          ],
+          "deep": [
+            "the junk drawer is a drawer now. she opened it twice to look."
+          ],
+          "muse": [
+            "she thinks about the drawer during meetings. it's so neat.",
+            "she wonders what the cupboard under the sink is hiding.",
+            "everything in its place. she'd like a place."
+          ]
+        },
+        {
+          "name": "one room at a time",
+          "small": [
+            "the hallway shelf, cleared. she can see the wood.",
+            "she folded the towels the hotel way.",
+            "a bag for the charity shop. by the door. still by the door."
+          ],
+          "deep": [
+            "the whole kitchen, start to finish. it echoes now.",
+            "eleven half-used things out of the bathroom cabinet. calm.",
+            "the bedroom, sorted. the floor is a floor again."
+          ],
+          "muse": [
+            "the heap in the corner bothers her more now. it has a shape.",
+            "she watched a video about matching containers. everything matched.",
+            "she thinks: things would stay sorted if they had boxes."
+          ]
+        },
+        {
+          "name": "matching boxes",
+          "small": [
+            "she labelled a box 'cables'. it was full of cables. perfect.",
+            "three things moved into the right box.",
+            "she checked the boxes. still sorted. good."
+          ],
+          "deep": [
+            "24 matching boxes, all labelled. it looks like a shop.",
+            "she labelled the boxes, then the shelves, then the boxes again in a better font.",
+            "everything is in a box. there are more boxes than things."
+          ],
+          "muse": [
+            "the label maker lives in a box labelled 'tools'.",
+            "she wonders what's in the heap, really. maybe it just needs sorting.",
+            "she thinks about a system. not boxes. a system."
+          ],
+          "pile": "pile_gift"
+        },
+        {
+          "name": "a system for everything",
+          "small": [
+            "she sorted the boxes inside the boxes.",
+            "she checked the system. a sock was in the wrong zone.",
+            "twenty minutes of tidying. it looks the same."
+          ],
+          "deep": [
+            "a colour for every room. a code for every box. a spreadsheet for the codes.",
+            "more boxes. the system needed them. the heap got bigger.",
+            "she photographed every box's contents. 412 photos."
+          ],
+          "muse": [
+            "the boxes are a heap too, she thinks. then she stops thinking it.",
+            "a guest moved a cup. she moved it back while they were still talking.",
+            "she doesn't own fewer things. she owns them in boxes."
+          ],
+          "pile": "pile_gift"
+        },
+        {
+          "name": "sorting at 2am",
+          "small": [
+            "a little sorting makes it worse. now she sees everything.",
+            "she opened a box and couldn't close it again.",
+            "she can't sit down in the flat. something is always in the wrong place."
+          ],
+          "deep": [
+            "02:00. she relabelled the labels.",
+            "she took everything out to start again. it's all on the floor now.",
+            "the flat is perfect and she can't breathe in it."
+          ],
+          "muse": [
+            "she bought boxes to store the boxes.",
+            "she wonders where she'd put herself in the system.",
+            "the heap is still there. labelled. a labelled heap."
+          ],
+          "pile": "pile_gift"
+        }
+      ],
+      "gear": {
+        "name": "a label maker and 24 matching boxes",
+        "price": 79,
+        "pile": "pile_gift"
+      },
+      "night": [
+        "02:00. the spice rack, by colour, then by name.",
+        "she got up at 1 to fix a crooked label.",
+        "00:30. an hour of someone else's drawers. soothing. then not.",
+        "she woke at 4 thinking about the cable box.",
+        "midnight. she alphabetised the freezer.",
+        "she lay awake with the boxes in her head, in rows."
+      ],
+      "burnout": [
+        "the label maker is out of tape. she won't buy more.",
+        "she tipped every box into one big box, labelled it 'stuff' and slept ten hours.",
+        "the boxes are on the heap now. matching."
+      ]
+    },
+    {
+      "id": "trading",
+      "name": "trading",
+      "sprite": "hobby_trading",
+      "seed": [
+        "how I made €400 before breakfast",
+        "trading for beginners (it's easy)",
+        "my portfolio at 25 (honest)",
+        "the chart pattern nobody tells you about",
+        "I quit my job to trade (month 3)",
+        "€100 into the market every day for a week"
+      ],
+      "seeded": [
+        "one trading video. she opened an app with a free share.",
+        "one money video, and now her bank balance looks lazy."
+      ],
+      "stages": [
+        {
+          "name": "a free share",
+          "small": [
+            "she checked the free share. up 3 cents. she grinned.",
+            "one article about index funds. sensible. calm.",
+            "two minutes in the app, then closed. healthy."
+          ],
+          "deep": [
+            "she owns a tiny piece of a company that makes glue."
+          ],
+          "muse": [
+            "the glue company went up. she feels like part of something.",
+            "she's been reading about compound interest. lovely, if you're patient.",
+            "she wonders what €50 would do."
+          ]
+        },
+        {
+          "name": "a little money in",
+          "small": [
+            "she checked once. up a bit. fine.",
+            "€20 into a fund, and she didn't look. growth.",
+            "she read the news like it was about her."
+          ],
+          "deep": [
+            "€50 in, and up by lunch. +€12. she told nobody. she told everybody in her head.",
+            "a green day, +€12. she felt like a person with a plan.",
+            "+€12 for doing nothing. it felt like something."
+          ],
+          "muse": [
+            "she checks the app at traffic lights. green, green, red.",
+            "€12 is a lot for doing nothing. she thinks about that a lot.",
+            "she follows a man who says 'buy the dip'. she isn't sure what the dip is."
+          ],
+          "eur": 12
+        },
+        {
+          "name": "the charts",
+          "small": [
+            "she drew a line on a chart. it went where the line said.",
+            "five minutes watching one chart. it didn't move. she didn't either.",
+            "a small trade, a small win. very small."
+          ],
+          "deep": [
+            "candles, lines, patterns. +€30 this week. she sees charts everywhere now.",
+            "+€30. she wants a second screen.",
+            "she traded from the toilet at work. +€30."
+          ],
+          "muse": [
+            "a second screen would make it real. and premium charts.",
+            "she reads 'support' and 'resistance' and thinks about her own week.",
+            "she looked at her salary and thought: slow."
+          ],
+          "eur": 30
+        },
+        {
+          "name": "trading on margin",
+          "small": [
+            "she checked. down. she checked again. down.",
+            "a small trade to win back a small loss. a slightly bigger loss.",
+            "she didn't trade. she watched the chart for an hour."
+          ],
+          "deep": [
+            "bigger trades on borrowed money. -€80 by lunch. she'll make it back.",
+            "she traded through the stand-up, camera off. -€80.",
+            "-€80. it's only real if she sells."
+          ],
+          "muse": [
+            "she checks the price before she checks the time.",
+            "the loss is only real if she sells. she won't sell.",
+            "she's reading about a coin named after a dog."
+          ],
+          "eur": -80
+        },
+        {
+          "name": "trading at 3am",
+          "small": [
+            "a little isn't possible. the market never closes.",
+            "she checked the app in the shower. a waterproof case.",
+            "she lost €40 by not looking."
+          ],
+          "deep": [
+            "03:00. a foreign market. a hunch. -€240.",
+            "she put rent money in. just until Friday. -€240.",
+            "she won it all back, then lost it again in ten minutes. -€240."
+          ],
+          "muse": [
+            "the bank app and the trading app are two different moods.",
+            "she dreams in candles. red ones.",
+            "she wonders how much of her salary is gone. she won't add it up."
+          ],
+          "eur": -240
+        }
+      ],
+      "gear": {
+        "name": "a second monitor and premium charts",
+        "price": 149,
+        "pile": "pile_decor"
+      },
+      "night_eur": -40,
+      "night": [
+        "03:10. a market somewhere was open. so was she. -€40.",
+        "she woke at 5 to watch the opening. down. -€40.",
+        "01:00. an hour watching a chart move a little. -€40.",
+        "a price alarm went off at 2am. she acted on it. -€40.",
+        "midnight. a man in a video said 'hold'. she held. -€40.",
+        "she lay awake doing maths on a loss she won't take. -€40."
+      ],
+      "burnout": [
+        "she deleted the app. the number is still in her head.",
+        "she sold everything at the bottom. the relief cost €212.",
+        "the second monitor shows a screensaver now. clouds."
+      ]
     }
   ]
 }

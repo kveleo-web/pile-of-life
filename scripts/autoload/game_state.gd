@@ -117,8 +117,11 @@ var _hobby_defs := {}
 var crush := {}                # (M1-36) {"name", "role", "word", "heat", "since", "fed_day", "lurks_day", "lurks"}
 var crushes_over: Array = []   # names: once it's over, it's over
 var crush_news: Array = []
-var forum := {"thread": 0, "shown": 0}   # Threadbare: which thread, how many replies she's read
+var forum := {"thread": 0, "shown": 0, "read": []}   # Threadbare: which thread, how many replies she's read
 var _crush_data := {}
+var _bags := {}                # (M1-38) no-repeat line pools: key -> indices not drawn yet
+var seen_story := {}           # (M1-38) ping/postbox ids already played this run, in order
+var ping_recent: Array = []    # (M1-38) [contact, role] of recent Ping threads, newest first
 const APPLY_ODDS := {"own": 0.15, "hat": 0.04, "easy": 0.012}   # chance of an interview
 const OFFER_ODDS := [0.05, 0.25, 0.5]                          # by own answers in the interview
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
@@ -156,7 +159,10 @@ func reset_run() -> void:
 	crush = {}
 	crushes_over.clear()
 	crush_news.clear()
-	forum = {"thread": 0, "shown": 0}
+	forum = {"thread": 0, "shown": 0, "read": []}
+	_bags = {}
+	seen_story = {}
+	ping_recent.clear()
 	set_balance(BALANCE_START)
 	start_day()
 
@@ -288,6 +294,8 @@ func end_day_and_sleep() -> float:
 	resolve_jobs()
 	settle_money()
 	_hobby_night()
+	if hobby_news.is_empty() and not hobby.is_empty():
+		hobby_news.append(hobby_muse())
 	_crush_night()
 	# the morning: each new thing gets used once more; after its second use it is just stuff
 	for o in owned:
@@ -494,16 +502,30 @@ func hobby_session(deep: bool) -> String:
 	hobby["done_day"] = day
 	count("hobby_sessions")
 	spend_minutes(HOBBY_DEEP_MIN if deep else HOBBY_SMALL_MIN)
+	var key := "hobby.%s.%d." % [hobby["id"], st]
 	if not deep:
 		add_mood(HOBBY_SMALL_LIFT[st])
-		return stg["small"]
+		return pick(key + "small", stg["small"])
 	add_mood(HOBBY_DEEP_LIFT[st])
 	if st >= HOBBY_TOP:
-		var line: String = stg["deep"]
+		var line := pick(key + "deep", stg["deep"])
 		hobby_burnout()
 		return line
 	hobby["stage"] = st + 1
-	return d["stages"][st + 1]["deep"]
+	var nxt: Dictionary = d["stages"][st + 1]
+	if nxt.has("eur"):          # trading: small wins early, real losses later (M1-38)
+		set_balance(balance + float(nxt["eur"]))
+	if nxt.has("pile"):         # organizing: every system needs more boxes
+		add_to_pile(String(nxt["pile"]))
+	return pick("hobby.%s.%d.deep" % [hobby["id"], st + 1], nxt["deep"])
+
+
+## Tonight's thought about her project (M1-38), from her stage; it leans towards the next one.
+func hobby_muse() -> String:
+	if hobby.is_empty():
+		return ""
+	var stg: Dictionary = hobby_def()["stages"][hobby_stage()]
+	return pick("hobby.%s.%d.muse" % [hobby["id"], hobby_stage()], stg.get("muse", []))
 
 
 ## The gear: money, onto the pile, a rush. It opens the next stage.
@@ -535,8 +557,9 @@ func _hobby_night(roll: float = -1.0) -> void:
 	if r >= HOBBY_NIGHT_PULL:
 		return
 	var d := hobby_def()
-	var nights: Array = d.get("night", [""])
-	hobby_news.append(nights[randi() % nights.size()])
+	hobby_news.append(pick("hobby.%s.night" % hobby["id"], d.get("night", [""])))
+	if d.has("night_eur"):
+		set_balance(balance + float(d["night_eur"]))
 	add_mood(-3.0)
 	next_day_debt += 2.0
 	if hobby_stage() >= HOBBY_TOP:
@@ -549,7 +572,7 @@ func _hobby_night(roll: float = -1.0) -> void:
 func hobby_burnout() -> void:
 	if hobby.is_empty():
 		return
-	hobby_news.append(String(hobby_def().get("burnout", "")))
+	hobby_news.append(pick("hobby.%s.burnout" % hobby["id"], hobby_def().get("burnout", "")))
 	hobbies_dropped.append(hobby["id"])
 	hobby = {}
 	hobby_cool = day + 1
@@ -582,6 +605,74 @@ func add_to_pile(item_id: String) -> void:
 	pile_added.emit(item_id)
 
 
+# ---- the text vault (M1-38) ---------------------------------------------------
+## A line from a pool, never the same twice until the pool is spent (then reshuffled, and
+## never the one just drawn). `key` names the pool for the run. A String passes through.
+func pick(key: String, pool) -> String:
+	if pool is String:
+		return pool
+	if not (pool is Array) or pool.is_empty():
+		return ""
+	return String(pool[pick_i(key, pool.size())])
+
+
+## The index form of pick(), for pools of dictionaries.
+func pick_i(key: String, n: int) -> int:
+	if n <= 1:
+		return 0
+	var bag: Array = _bags.get(key, [])
+	if bag.is_empty() or bag.max() >= n:
+		bag = range(n)
+		bag.shuffle()
+		if bag[-1] == _bags.get(key + "#last", -1):
+			bag.push_front(bag.pop_back())   # drawn from the back: the last one never comes first
+	var i: int = bag.pop_back()
+	_bags[key] = bag
+	_bags[key + "#last"] = i
+	return i
+
+
+## The next Ping thread or Postbox mail. Story items wait for their day and go stale after
+## their "until"; the oldest story item due comes first, then anything unplayed, then the
+## least recently played. `kind` is "ping" or "mail".
+func next_story(kind: String, items: Array) -> Dictionary:
+	if items.is_empty():
+		return {}
+	var seen: Array = seen_story.get(kind, [])
+	var due := items.filter(func(t): return int(t.get("day", 1)) <= day and int(t.get("until", 99)) >= day)
+	var fresh := due.filter(func(t): return not seen.has(t["id"]))
+	var story := fresh.filter(func(t): return t.get("arc", false))
+	var t: Dictionary
+	if not story.is_empty():
+		story.sort_custom(func(a, b): return int(a.get("day", 1)) < int(b.get("day", 1)))
+		t = story[0]
+	elif not fresh.is_empty():
+		t = fresh[randi() % fresh.size()]
+	else:
+		var old := due.filter(func(x): return not x.get("arc", false))
+		if old.is_empty():
+			old = due if not due.is_empty() else items
+		old.sort_custom(func(a, b): return seen.find(a["id"]) < seen.find(b["id"]))
+		t = old[0]
+	seen.erase(t["id"])
+	seen.append(t["id"])
+	seen_story[kind] = seen
+	return t
+
+
+## Fill {name} {first} {word} {role} and the crush's details ({coffee}, {weekend}...).
+func fill(line: String) -> String:
+	if crush.is_empty() or line.find("{") < 0:
+		return line
+	var n := String(crush.get("name", ""))
+	var p: Dictionary = crush_data().get("people", {}).get(n, {})
+	line = line.replace("{name}", n).replace("{first}", n.get_slice(" ", 0)) \
+		.replace("{word}", String(crush.get("word", "great"))).replace("{role}", String(crush.get("role", "")))
+	for k in p.get("details", {}):
+		line = line.replace("{" + k + "}", String(p["details"][k]))
+	return line
+
+
 # ---- crushes (M1-36) ----------------------------------------------------------
 func crush_data() -> Dictionary:
 	if _crush_data.is_empty():
@@ -598,9 +689,29 @@ func crush_heat() -> int:
 
 
 func crush_line(key: String) -> String:
-	var lines = crush_data().get(key, [""])
-	var l: String = lines if lines is String else lines[randi() % lines.size()]
-	return l.replace("{name}", String(crush.get("name", ""))).replace("{word}", String(crush.get("word", "great")))
+	return fill(pick("crush." + key, crush_data().get(key, [""])))
+
+
+func crush_person() -> Dictionary:
+	return crush_data().get("people", {}).get(String(crush.get("name", "")), {})
+
+
+## What she reads tonight (M1-38): a new thought each night, from the rung of the ladder
+## her heat has reached: noticing (2), orbiting (4), consumed (6), the story (8).
+func crush_moment_line() -> String:
+	var ladder: Dictionary = crush_data().get("moments", {})
+	var rung := ""
+	for k in ladder:
+		if int(k) <= crush_heat() and (rung == "" or int(k) > int(rung)):
+			rung = k
+	return fill(pick("crush.moments." + rung, ladder.get(rung, []))) if rung != "" else ""
+
+
+## Their posts up to today, newest first (M1-38): a profile has something new most days.
+func crush_posts(n: int = 3) -> Array:
+	var out: Array = crush_person().get("posts", []).filter(func(p): return p.size() < 3 or int(p[2]) <= day)
+	out.reverse()
+	return out.slice(0, n)
 
 
 ## The kind word in a reply, if any ("legend", "thank you!"), longest match first, whole words only.
@@ -668,8 +779,10 @@ func lurk() -> String:
 	next_day_debt += 0.5
 	feed_crush(1)
 	count("lurked")
-	var r: Array = crush_data().get("readings", [""])
-	return r[randi() % r.size()]
+	var own: Array = crush_person().get("readings", [])
+	if not own.is_empty() and randf() < 0.4:
+		return fill(pick("crush.readings." + String(crush["name"]), own))
+	return fill(pick("crush.readings", crush_data().get("readings", [""])))
 
 
 ## 18:00 and they're still online. Staying is unpaid time for a feeling.
@@ -678,14 +791,14 @@ func stay_late(stay: bool) -> String:
 	if not stay:
 		if not crush.is_empty():
 			crush["heat"] = maxi(crush_heat() - 1, 1)
-		return String(late.get("leave", ""))
+		return fill(pick("crush.leave", late.get("leave", "")))
 	count("late")
 	next_day_debt += 3.0
 	feed_crush(1)
 	var outs: Array = late.get("stay", [])
-	var o: Dictionary = outs[randi() % outs.size()]
+	var o: Dictionary = outs[pick_i("crush.late", outs.size())]
 	add_mood(1.0 + float(o["m"]))
-	return String(o["t"]).replace("{name}", String(crush.get("name", "")))
+	return fill(String(o["t"]))
 
 
 ## Threadbare: one more reply. Hope feeds it, cold cools it, toxic makes her doubt herself,
@@ -722,7 +835,41 @@ func forum_read_more() -> Dictionary:
 
 
 func forum_open(i: int) -> void:
-	forum = {"thread": i, "shown": 0}
+	var read: Array = forum.get("read", [])
+	if not read.has(i):
+		read.append(i)
+	forum = {"thread": i, "shown": 0, "read": read}
+
+
+## The thread the forum offers her (M1-38): the hottest one she hasn't read that her heat has
+## reached, on `board` if given. The forum gets darker as the crush grows.
+func forum_pick(board: String = "") -> int:
+	var ts: Array = crush_data().get("forum", {}).get("threads", [])
+	var read: Array = forum.get("read", [])
+	var best := -1
+	var heat := maxi(crush_heat(), 2)
+	for i in ts.size():
+		if board != "" and ts[i]["board"] != board:
+			continue
+		if int(ts[i].get("heat", 2)) > heat or read.has(i):
+			continue
+		if best < 0 or int(ts[i].get("heat", 2)) > int(ts[best].get("heat", 2)):
+			best = i
+	if best < 0 and board != "":   # the board's all read: the one she read last there
+		for i in ts.size():
+			if ts[i]["board"] == board and int(ts[i].get("heat", 2)) <= heat:
+				best = i
+	return best
+
+
+## Opening the forum tab: a fresh thread if the one she was on has run out.
+func forum_fresh() -> void:
+	var t := forum_thread()
+	if int(forum["shown"]) < t.get("replies", []).size() and forum.get("read", []).has(int(forum["thread"])):
+		return
+	var i := forum_pick()
+	if i >= 0:
+		forum_open(i)
 
 
 ## Nights: unfed, it cools; cold enough, it fades. Hot, it can meet a small piece of reality.
@@ -731,7 +878,8 @@ func _crush_night(roll: float = -1.0) -> void:
 		return
 	var r := randf() if roll < 0.0 else roll
 	if crush_heat() >= 5 and r < CRUSH_REALITY:
-		crush_news.append(crush_line("reality"))
+		var own: Array = crush_person().get("reality", [])
+		crush_news.append(fill(pick("crush.reality." + String(crush["name"]), own)) if not own.is_empty() and randf() < 0.6 else crush_line("reality"))
 		add_mood(-6.0)
 		add_doubt()
 		_end_crush()
@@ -742,6 +890,10 @@ func _crush_night(roll: float = -1.0) -> void:
 			crush_news.append(crush_line("fade"))
 			add_mood(1.0)
 			_end_crush()
+			return
+	var m := crush_moment_line()   # every night it survives, it has a new thought for her
+	if m != "":
+		crush_news.append(m)
 
 
 func _end_crush() -> void:

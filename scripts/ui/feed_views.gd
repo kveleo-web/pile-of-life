@@ -23,7 +23,7 @@ const REEL_UP_NEXT := [
 	["desk setup tour 2026", 1], ["a calm morning routine (no 5am)", 3], ["what I eat in a week", 3],
 	["closet clear-out, 40 pieces gone", 4], ["evening reset, candles on", 6],
 ]
-const HOBBY_ROOM := {"reading": 5, "style": 4, "fitness": 3, "music": 1}   # a seed video's room (M1-35)
+const HOBBY_ROOM := {"reading": 5, "style": 4, "fitness": 3, "music": 1, "organizing": 2, "trading": 1}   # a seed video's room (M1-35)
 const SCENTS := [
 	["Fig Leaf No. 3", 89], ["Paper & Smoke", 124], ["Clean Linen", 62], ["Iris, Late", 140],
 	["Second Skin", 98], ["Rainroom", 76], ["Orange Peel Tea", 54], ["Velvet Hours", 165],
@@ -176,6 +176,7 @@ class ThreadbareView extends Control:
 		_main = Control.new()
 		_main.position = Vector2(0, 20)
 		add_child(_main)
+		GameState.forum_fresh()   # M1-38: a thread she hasn't read, as dark as her heat
 		_draw()
 
 	func _draw() -> void:
@@ -196,35 +197,38 @@ class ThreadbareView extends Control:
 			var btn := UI.text(_main, b["name"], Vector2(9, y), "dusk" if on else ("alert_red" if b["toxic"] else "ink"))
 			btn.mouse_filter = Control.MOUSE_FILTER_STOP
 			btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			var idx := -1
-			for k in threads.size():
-				if threads[k]["board"] == b["id"]:
-					idx = k
+			var bid: String = b["id"]
 			btn.gui_input.connect(func(e: InputEvent):
-				if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and idx >= 0:
+				if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+					var idx := GameState.forum_pick(bid)
+					if idx < 0:
+						return   # nothing there for her yet
 					Sfx.play("click")
 					GameState.forum_open(idx)
 					_draw())
 		UI.rect(_main, Vector2(104, 0), Vector2(1, H - 24), "ink")
 		# the thread
 		var word := String(GameState.crush.get("word", "great"))
-		var title := UI.text(_main, String(cur.get("title", "")).replace("{word}", word), Vector2(112, 0), "ink", 320, false, true)
+		var title := UI.text(_main, GameState.fill(String(cur.get("title", ""))).replace("{word}", word).replace("{role}", "coworker"), Vector2(112, 0), "ink", 320, false, true)
 		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var shown := int(GameState.forum["shown"])
 		var reps: Array = cur.get("replies", [])
 		UI.text(_main, "%d replies · %d read" % [reps.size() * 37 + 12, shown], Vector2(112, 30), "mauve")
 		var y := 46.0
-		for i in mini(shown, reps.size()):
+		# the last three she read, two lines each (M1-38); older ones scroll away
+		var first := maxi(0, mini(shown, reps.size()) - 3)
+		if first > 0:
+			UI.text(_main, "%d earlier" % first, Vector2(380, 30), "mauve")
+		for i in range(first, mini(shown, reps.size())):
 			var rep: Dictionary = reps[i]
 			var bad: bool = rep["k"] == "toxic"
-			UI.plate(_main, Vector2(110, y), Vector2(326, 30))
-			UI.rect(_main, Vector2(111, y + 1), Vector2(3, 28), "alert_red" if bad else "ink")
+			UI.plate(_main, Vector2(110, y), Vector2(326, 41))
+			UI.rect(_main, Vector2(111, y + 1), Vector2(3, 39), "alert_red" if bad else "ink")
 			UI.text(_main, "%s · %d pts" % [rep["u"], 3 + (i * 17) % 41], Vector2(118, y), "mauve")
-			var t := UI.text(_main, rep["t"], Vector2(118, y + 13), "ink")
-			t.clip_text = true
-			t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			t.size.x = 312.0
-			y += 33.0
+			var t := UI.text(_main, GameState.fill(String(rep["t"])), Vector2(118, y + 12), "ink", 312)
+			t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			t.max_lines_visible = 2
+			y += 44.0
 		if shown < reps.size():
 			FeedViews.tag_button(_main, "more replies · 5 min", Vector2(112, y + 2), func():
 				GameState.forum_read_more()

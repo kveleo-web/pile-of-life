@@ -42,8 +42,15 @@ func _ready() -> void:
 	UI.dither(body, Vector2(87, 0), Vector2(5, body.size.y))
 	UI.rect(body, Vector2(92, 0), Vector2(1, body.size.y), "ink")
 	var y := 4.0
-	for t in threads():
-		var is_cur: bool = t["id"] == thread.get("id", "")
+	# recent chats, newest first (M1-38): the current one on top, then who wrote lately
+	var who := [[thread["contact"], thread["role"]]]
+	for c in GameState.ping_recent:
+		if c[0] != thread["contact"] and who.size() < 8:
+			who.append(c)
+	GameState.ping_recent = who.duplicate()
+	for i in who.size():
+		var t := {"contact": who[i][0], "role": who[i][1]}
+		var is_cur: bool = i == 0
 		if is_cur:
 			UI.plate(body, Vector2(1, y - 4), Vector2(84, 26))
 		UI.rect(body, Vector2(4, y + 1), Vector2(8, 8), "sketch_ink_light" if is_cur else "mauve_dark")

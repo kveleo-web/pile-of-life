@@ -1,61 +1,1272 @@
 {
-  "_doc": "Crushes (M1-36). A kind word from a person at work (Ping or Postbox) can stick: she reads it again, and it grows. Nothing ever happens: no romance, no reply that means what she hopes. Each kind word from them feeds it (a lift, now); each reply without one stings. It spreads into private-mode profile visits on Connectinn, the Threadbare forum (invented, its boards invented), and staying late in case they write. It fades when nothing feeds it, or ends on a small piece of reality. People, boards and posts are invented.",
-  "kind_words": ["legend", "you're the best", "perfect", "amazing", "great", "thank you", "thanks", "thx", "yay", "fair"],
-  "seed_line": "'{word}.' she reads it again.",
-  "fed_lines": ["'{word}.' she reads it four times.", "'{word}.' she screenshots it. for no reason.", "'{word}.' the day is better now. it shouldn't be."],
-  "cold_lines": ["no '{word}' this time. what did she do?", "just that. she rereads her own message for the mistake."],
+  "_doc": "Crushes (M1-36, deepened M1-38). A kind word from a person at work (Ping or Postbox) can stick: she reads it again, and it grows. Nothing ever happens: no romance, no reply that means what she hopes. Each kind word from them feeds it; each reply without one stings. It spreads into private-mode profile visits on Connectinn, the Threadbare forum (invented, its boards invented), and staying late in case they write. Every night it has a new thought for her ('moments', by heat: noticing, orbiting, consumed, the story), so it visibly escalates. It fades when nothing feeds it, or ends on a small piece of reality, often that person's own. Placeholders: {name} {first} {word} {role} and each person's details {coffee} {weekend} {thing}. Posts are [text, likes, first day]. People, boards and posts are invented.",
+  "kind_words": [
+    "legend",
+    "you're the best",
+    "you're a star",
+    "perfect",
+    "amazing",
+    "great",
+    "thank you",
+    "thanks",
+    "thx",
+    "yay",
+    "fair",
+    "excellent",
+    "brilliant",
+    "lifesaver",
+    "there you go",
+    "you did it",
+    "well done",
+    "nice one",
+    "a star",
+    "spot on"
+  ],
+  "seed_line": [
+    "'{word}.' she reads it again.",
+    "'{word}.' she looks at it a while.",
+    "'{word}.' huh. she reads it again."
+  ],
+  "fed_lines": [
+    "'{word}.' she reads it four times.",
+    "'{word}.' she screenshots it. for no reason.",
+    "'{word}.' the day is better now. it shouldn't be.",
+    "'{word}.' did anyone else get one? probably not.",
+    "'{word}.' she's smiling at a spreadsheet.",
+    "'{word}.' sent at 14:07. a good minute.",
+    "'{word}.' into the notes app. the list is long.",
+    "'{word}.' that one was for her. it had to be.",
+    "'{word}.' three emails answered, glowing.",
+    "'{word}.' she reads it again in a nicer voice."
+  ],
+  "cold_lines": [
+    "no '{word}' this time. what did she do?",
+    "just that. she rereads her message for the mistake.",
+    "no '{word}'. was it her full stop?",
+    "nothing warm. three theories before lunch.",
+    "{first} replied in four words. still four.",
+    "nothing kind. busy, probably. probably.",
+    "'ok'. she reads the 'ok' for a tone.",
+    "no '{word}'. she was fine today. was.",
+    "a normal reply. she knows. she rereads it.",
+    "nothing. {first} is just busy. right?"
+  ],
   "people": {
-    "Hendrik Vos": {"role": "team lead", "headline": "Head of Delivery · I build teams that ship · ex-Brightwell", "endorsed": "stakeholder management", "posts": [["so proud of my team for shipping on a Saturday!", 212], ["leadership is saying 'great' and meaning it.", 88], ["5am. gym. inbox zero. coffee. let's go.", 341]]},
-    "Mara Lind": {"role": "designer", "headline": "Product designer · ceramics on weekends · she/her", "endorsed": "kindness in reviews", "posts": [["new mug from the kiln! it's wonky. I love it.", 64], ["reminder that 'no' is a full sentence :)", 129], ["two years at the company today! thank you all", 97]]},
-    "Jonas Beck": {"role": "engineer", "headline": "Backend · bouldering · bad at replying, sorry", "endorsed": "migrations", "posts": [["back from leave. 1,412 unread. hello.", 51], ["new crag this weekend. hands destroyed.", 38], ["shoutout to everyone who covered for me. you know who you are.", 73]]},
-    "Dana Okafor": {"role": "client lead", "headline": "Client Lead · Okafor Consulting · results, not slides", "endorsed": "negotiation", "posts": [["the best decks are three slides.", 156], ["grateful for partners who deliver. you know who you are.", 203], ["speaking at Northlight Summit next month!", 88]]}
+    "Hendrik Vos": {
+      "role": "team lead",
+      "headline": "Head of Delivery · I build teams that ship · ex-Brightwell",
+      "endorsed": "stakeholder management",
+      "details": {
+        "coffee": "a double espresso, standing up",
+        "weekend": "his road bike",
+        "thing": "the 'world's okayest boss' mug"
+      },
+      "posts": [
+        [
+          "so proud of my team for shipping on a Saturday!",
+          212,
+          1
+        ],
+        [
+          "leadership is saying 'great' and meaning it.",
+          88,
+          1
+        ],
+        [
+          "5am. gym. inbox zero. coffee. let's go.",
+          341,
+          1
+        ],
+        [
+          "big things coming. can't say more. but big.",
+          140,
+          3
+        ],
+        [
+          "120 km this weekend. the hills don't care about your job title.",
+          97,
+          5
+        ],
+        [
+          "hard decisions are part of the job. so is empathy.",
+          233,
+          7
+        ],
+        [
+          "grateful for a team that embraces change.",
+          176,
+          9
+        ],
+        [
+          "new chapter loading... Lisbon, see you soon",
+          402,
+          12
+        ]
+      ],
+      "readings": [
+        "he liked a cycling post at 05:12. he doesn't sleep either.",
+        "'hard decisions.' she wonders which. she wonders if she was one."
+      ],
+      "reality": [
+        "{first} called the whole floor 'legends' at the all-hands. 212 people.",
+        "{first} posted a photo from the Lisbon office. a balcony, two coffees. two."
+      ]
+    },
+    "Mara Lind": {
+      "role": "people & culture",
+      "headline": "People & Culture · ceramics on weekends · she/her",
+      "endorsed": "conflict resolution",
+      "details": {
+        "coffee": "an oat flat white",
+        "weekend": "the kiln",
+        "thing": "her wonky mug"
+      },
+      "posts": [
+        [
+          "new mug from the kiln! it's wonky. I love it.",
+          64,
+          1
+        ],
+        [
+          "reminder that 'no' is a full sentence :)",
+          129,
+          1
+        ],
+        [
+          "two years at the company today! thank you all",
+          97,
+          1
+        ],
+        [
+          "change is a door, not a wall :)",
+          88,
+          4
+        ],
+        [
+          "Biscuit discovered the sofa. we have lost.",
+          211,
+          6
+        ],
+        [
+          "a reminder to drink some water today. that's the post.",
+          59,
+          8
+        ],
+        [
+          "hard week. be gentle with each other.",
+          143,
+          10
+        ],
+        [
+          "class showcase this weekend! come see my bowls (they're bowls)",
+          77,
+          13
+        ]
+      ],
+      "readings": [
+        "Biscuit is a greyhound. she knows that now. she has never been told.",
+        "'be gentle with each other.' she decides it was written to her."
+      ],
+      "reality": [
+        "{first}'s girlfriend picked her up from work. they were laughing at something.",
+        "{first} sent the same ':)' to the whole floor. she counted 31."
+      ]
+    },
+    "Jonas Beck": {
+      "role": "engineer",
+      "headline": "Backend · bouldering · bad at replying, sorry",
+      "endorsed": "migrations",
+      "details": {
+        "coffee": "whatever is left in the pot",
+        "weekend": "bouldering",
+        "thing": "his taped-up headphones"
+      },
+      "posts": [
+        [
+          "back from leave. 1,412 unread. hello.",
+          51,
+          1
+        ],
+        [
+          "new crag this weekend. hands destroyed.",
+          38,
+          1
+        ],
+        [
+          "shoutout to everyone who covered for me. you know who you are.",
+          73,
+          1
+        ],
+        [
+          "the new platform is a cathedral built on a car park.",
+          66,
+          4
+        ],
+        [
+          "some news: after four years, I'm starting something new.",
+          288,
+          6
+        ],
+        [
+          "last week at the old place. they gave me a cactus.",
+          104,
+          8
+        ],
+        [
+          "first day. nobody knows my name. it's wonderful.",
+          191,
+          10
+        ],
+        [
+          "hiring! small team, no 'quick ones'.",
+          137,
+          13
+        ]
+      ],
+      "readings": [
+        "'you know who you are.' does she?",
+        "his new company's photo: nine people on a roof. she zooms in. she doesn't know why."
+      ],
+      "reality": [
+        "{first} wrote 'thanks for everything' in her card. it was in all the cards. she checked.",
+        "{first} has a new team photo. she isn't anyone there."
+      ]
+    },
+    "Dana Okafor": {
+      "role": "client lead",
+      "headline": "Client Lead · Okafor Consulting · results, not slides",
+      "endorsed": "negotiation",
+      "details": {
+        "coffee": "hot water with lemon, never coffee",
+        "weekend": "rowing at six",
+        "thing": "the fountain pen nobody else may touch"
+      },
+      "posts": [
+        [
+          "the best decks are three slides.",
+          156,
+          1
+        ],
+        [
+          "grateful for partners who deliver. you know who you are.",
+          203,
+          1
+        ],
+        [
+          "speaking at Northlight Summit next month!",
+          88,
+          1
+        ],
+        [
+          "a date is a promise. treat it like one.",
+          190,
+          5
+        ],
+        [
+          "I don't do 'circle back'.",
+          245,
+          7
+        ],
+        [
+          "rowed 10k before the board meeting. we got the budget.",
+          312,
+          9
+        ],
+        [
+          "we're hiring a delivery lead. people who say what they mean, apply.",
+          410,
+          11
+        ],
+        [
+          "proud of this team. nothing else to say.",
+          198,
+          13
+        ]
+      ],
+      "readings": [
+        "'people who say what they mean.' she rewrites one email four times.",
+        "she liked the rowing post. then unliked it. then liked it."
+      ],
+      "reality": [
+        "{first} mentioned her husband on the board call. twice. casually.",
+        "{first} wrote 'Perfect.' to the vendor too. full stop and everything."
+      ]
+    },
+    "Teo Marchetti": {
+      "role": "IT support",
+      "headline": "IT Support · fixing things, mostly printers · old radios",
+      "endorsed": "troubleshooting",
+      "details": {
+        "coffee": "two sugars from the machine",
+        "weekend": "fixing old radios",
+        "thing": "the 'have you tried' sticker"
+      },
+      "posts": [
+        [
+          "PSA: your password cannot be 'Password2'. we can see it.",
+          58,
+          1
+        ],
+        [
+          "restored a 1962 radio this weekend. it plays one station. perfect.",
+          44,
+          2
+        ],
+        [
+          "closed 61 tickets this week. 12 were the printer.",
+          71,
+          3
+        ],
+        [
+          "phishing test results are in. I'm not angry. I'm disappointed.",
+          132,
+          5
+        ],
+        [
+          "the server room is the only quiet room in this building.",
+          49,
+          7
+        ],
+        [
+          "budget freeze means laptops held together with tape. it's an art.",
+          86,
+          9
+        ],
+        [
+          "nice one to whoever restarted before opening a ticket.",
+          63,
+          11
+        ],
+        [
+          "radio fair on Sunday. bring me your broken things.",
+          40,
+          13
+        ]
+      ],
+      "readings": [
+        "'bring me your broken things.' she reads it more times than a radio post needs.",
+        "the only quiet room. she thinks about the server room for a whole meeting."
+      ],
+      "reality": [
+        "{first} says 'there you go, you did it' to everyone. it's in his ticket template.",
+        "{first} closed her ticket and sent a survey. the survey was automatic."
+      ]
+    },
+    "Ruth Adeyemi": {
+      "role": "finance",
+      "headline": "Finance · Controller · alto in a choir",
+      "endorsed": "compliance",
+      "details": {
+        "coffee": "black coffee, at 7:58 exactly",
+        "weekend": "choir practice",
+        "thing": "the calculator with the paper roll"
+      },
+      "posts": [
+        [
+          "Reminder: Q3 receipts are due Friday. All of them.",
+          22,
+          1
+        ],
+        [
+          "Choir concert on Sunday. We've rehearsed since March.",
+          61,
+          2
+        ],
+        [
+          "Thank you for the birthday plant. I have named it Accrual.",
+          158,
+          4
+        ],
+        [
+          "Excellent quarter. Expenses down 12%.",
+          37,
+          6
+        ],
+        [
+          "A budget is a moral document.",
+          94,
+          8
+        ],
+        [
+          "Accrual has a new leaf.",
+          120,
+          10
+        ],
+        [
+          "Choir cancelled. I sang anyway, alone, in the car.",
+          77,
+          12
+        ],
+        [
+          "Year-end close begins. See you all in January.",
+          30,
+          14
+        ]
+      ],
+      "readings": [
+        "Ruth named a plant Accrual. she laughed out loud in the open office.",
+        "'alone, in the car.' she pictures it. she shouldn't."
+      ],
+      "reality": [
+        "{first} writes 'Excellent.' to everyone. she found it in forty expense replies.",
+        "{first} rejected her taxi receipt. no exception. not even for her."
+      ]
+    },
+    "Felix Brandt": {
+      "role": "account manager · Corvane",
+      "headline": "Account Manager · Corvane · let's hop on a call",
+      "endorsed": "relationship building",
+      "details": {
+        "coffee": "an oat latte, extra shot",
+        "weekend": "five-a-side football",
+        "thing": "the Corvane lanyard he wears everywhere"
+      },
+      "posts": [
+        [
+          "brilliant week with brilliant partners!",
+          88,
+          1
+        ],
+        [
+          "cold calls are dead. warm calls are back. call me.",
+          34,
+          2
+        ],
+        [
+          "XMLX. it's a format. it's our format. we're proud of it.",
+          12,
+          4
+        ],
+        [
+          "Corvane at the trade fair! stand 14. free socks.",
+          51,
+          6
+        ],
+        [
+          "five-a-side final. we lost. brilliant game though.",
+          69,
+          8
+        ],
+        [
+          "11 years at Corvane. still brilliant.",
+          140,
+          10
+        ],
+        [
+          "big news: Corvane is joining the Halvorsen group!",
+          220,
+          12
+        ],
+        [
+          "new title, same phone number. call me.",
+          47,
+          14
+        ]
+      ],
+      "readings": [
+        "he posts at 22:00 too. she knew that. she likes knowing it.",
+        "'warm calls are back.' she lets her phone ring once, for practice."
+      ],
+      "reality": [
+        "{first} said 'brilliant' 31 times on one call. she counted. she was one of them.",
+        "{first}'s out-of-office: 'on honeymoon. brilliant things ahead.'"
+      ]
+    },
+    "Lotte Smit": {
+      "role": "PM · platform",
+      "headline": "Product Manager · Platform · half marathons",
+      "endorsed": "roadmapping",
+      "details": {
+        "coffee": "a cold brew she forgets on the windowsill",
+        "weekend": "long runs",
+        "thing": "the notebook with colour tabs"
+      },
+      "posts": [
+        [
+          "the best meetings are the ones you cancel.",
+          120,
+          1
+        ],
+        [
+          "half marathon done. 1:58. legs: gone.",
+          98,
+          3
+        ],
+        [
+          "planning season. send help. and coffee.",
+          74,
+          5
+        ],
+        [
+          "'you're a star.' I say it because people forget.",
+          133,
+          7
+        ],
+        [
+          "new team, new structure, same Lotte.",
+          108,
+          9
+        ],
+        [
+          "Saturday kick-off! breakfast provided :)",
+          52,
+          11
+        ],
+        [
+          "proud to be leading the platform team from next month.",
+          240,
+          13
+        ],
+        [
+          "a lifesaver is someone who says yes when it's hard.",
+          166,
+          14
+        ]
+      ],
+      "readings": [
+        "'I say it because people forget.' she hasn't forgotten one.",
+        "1:58. she looks up what a good time is. it's a good time."
+      ],
+      "reality": [
+        "{first} calls everyone a star. the team channel is a whole sky.",
+        "{first} asked her for the Q4 doc, not a coffee. it was always the doc."
+      ]
+    }
   },
-  "readings": ["they liked a post at 23:14. so they were awake.", "'you know who you are.' does she?", "the endorsement is for everyone. she endorsed them back anyway.", "she counts the people in their photos. she's in none of them.", "their headline changed since last week. why?", "she knows their dog's name now. she has never been told."],
+  "readings": [
+    "they liked a post at 23:14. so they were awake.",
+    "the endorsement is for everyone. she endorsed them back anyway.",
+    "she counts the people in their photos. she's in none of them.",
+    "their headline changed since last week. why?",
+    "'viewed by 3 people at your company.' she's one of the 3.",
+    "they endorsed six people this week. it's a list. she knows.",
+    "she scrolled back to 2019. a different haircut. someone in every photo.",
+    "they liked a post about burnout. she makes it about her for a while.",
+    "nothing new since yesterday. she checks anyway, like the fridge.",
+    "a new connection: someone from their gym. she looks at that one too."
+  ],
+  "moments": {
+    "2": [
+      "she knows how {first} takes coffee now: {coffee}.",
+      "she replayed '{word}' on the tram. it still worked.",
+      "she wore the green top today. in case.",
+      "{first} types in lowercase. she has started typing in lowercase.",
+      "she took the long way past the kitchen. {first} wasn't there.",
+      "she read {first}'s message out loud in {first}'s voice. it sounded nicer.",
+      "a green dot next to {first}'s name. nothing else. she checked twice.",
+      "she's told no one. there's nothing to tell. that's the point.",
+      "she saved '{word}' in her notes, with the date.",
+      "{first} is into {weekend}. she didn't ask. it was in a photo."
+    ],
+    "4": [
+      "she timed her coffee to {first}'s. {coffee}. she said 'oh, hi' like it was nothing.",
+      "she has a theory about why {first} put a full stop after '{word}'.",
+      "she rehearsed a joke about {thing} in the shower. she didn't use it.",
+      "she looked up {weekend} near her flat. there's a beginners' course. €140.",
+      "she asked a question in the meeting so {first} would answer it.",
+      "she knows {first}'s calendar better than her own. Tuesdays are bad for them.",
+      "she dreamt about the office. {first} was there. nothing happened. she woke up happy.",
+      "she typed a message to {first}, deleted it, and sent 'quick question' to someone else.",
+      "she typed '{first}' into the search bar of three apps before nine.",
+      "she leaves the house later on the days {first} works from home."
+    ],
+    "6": [
+      "{thing} is still on {first}'s desk. she checks it like a weather report.",
+      "she has a folder now. screenshots, with dates. she calls it 'reference'.",
+      "she imagined {first} reading her self-assessment. she rewrote it.",
+      "she couldn't sleep. she reread the whole chat from the start. it took an hour.",
+      "she bought {coffee} today. she doesn't like it. she drank all of it.",
+      "she found {first}'s posts from 2019. she wasn't looking. she was looking.",
+      "she said '{first}' to her mother by accident. 'a colleague.' 'just a colleague.'",
+      "she plans her whole day around two minutes of {first} in the stand-up.",
+      "she's been nicer to everyone, in case {first} hears about it.",
+      "she read about attachment styles until 1am. she's all of them."
+    ],
+    "8": [
+      "she has imagined the whole thing: the drinks, the walk home, the reason. it's very detailed.",
+      "she wrote {first} a long message. it lives in drafts. it's good. it can never go.",
+      "she checks {first}'s green dot the way other people check the weather.",
+      "she's sure {first} knows. she's sure {first} doesn't. both, every hour.",
+      "she has a playlist. it has no name. the name is the name.",
+      "she stayed online until {first} went offline. 23:12. she slept fine. she didn't.",
+      "she knows it isn't real. she knows it the way you know the oven is off.",
+      "she thought about quitting, and her first thought was: where would she see {first}?",
+      "she gave {first} a whole personality. most of it is hers.",
+      "she can't remember what she thought about before {first}."
+    ]
+  },
   "forum": {
     "boards": [
-      {"id": "readingintoit", "name": "t/readingintoit", "toxic": false},
-      {"id": "officelife", "name": "t/officelife", "toxic": false},
-      {"id": "signs", "name": "t/signs", "toxic": false},
-      {"id": "hardtruths", "name": "t/hardtruths", "toxic": true},
-      {"id": "fixyourself", "name": "t/fixyourself", "toxic": true}
+      {
+        "id": "readingintoit",
+        "name": "t/readingintoit",
+        "toxic": false
+      },
+      {
+        "id": "officelife",
+        "name": "t/officelife",
+        "toxic": false
+      },
+      {
+        "id": "signs",
+        "name": "t/signs",
+        "toxic": false
+      },
+      {
+        "id": "limerence",
+        "name": "t/limerence",
+        "toxic": false
+      },
+      {
+        "id": "outofmyhead",
+        "name": "t/outofmyhead",
+        "toxic": false
+      },
+      {
+        "id": "hardtruths",
+        "name": "t/hardtruths",
+        "toxic": true
+      },
+      {
+        "id": "fixyourself",
+        "name": "t/fixyourself",
+        "toxic": true
+      },
+      {
+        "id": "glowup90",
+        "name": "t/glowup90",
+        "toxic": true
+      }
     ],
     "threads": [
-      {"board": "readingintoit", "title": "a coworker said '{word}' after I covered for them. what does it mean?", "replies": [
-        {"u": "u/latte_math", "t": "people don't say that to everyone. that's a sign.", "k": "hope"},
-        {"u": "u/grey_cardigan", "t": "it means thanks. it's a work chat.", "k": "cold"},
-        {"u": "u/nightowl_44", "t": "check if they viewed your profile. that's the real tell.", "k": "spiral"},
-        {"u": "u/ok_but_why", "t": "you're writing a novel about one word. go outside.", "k": "toxic"}]},
-      {"board": "signs", "title": "they always reply within a minute. but only to me?? (long)", "replies": [
-        {"u": "u/softlaunch", "t": "only to you = sign. post an update!!", "k": "hope"},
-        {"u": "u/deskplant", "t": "or they have notifications on. like everyone.", "k": "cold"},
-        {"u": "u/throwaway_9917", "t": "I thought this for two years. they were married. just saying.", "k": "toxic"},
-        {"u": "u/nightowl_44", "t": "screenshot the timestamps. compare. you'll know.", "k": "spiral"}]},
-      {"board": "officelife", "title": "is it weird to stay late because someone might still be online", "replies": [
-        {"u": "u/excel_witch", "t": "everyone does this. it's not weird. it's a little weird.", "k": "hope"},
-        {"u": "u/grey_cardigan", "t": "you're working unpaid hours for a feeling.", "k": "cold"},
-        {"u": "u/hustle_daddy", "t": "stay late, get promoted, problem solved.", "k": "toxic"},
-        {"u": "u/latte_math", "t": "did they say anything after? update us", "k": "spiral"}]},
-      {"board": "hardtruths", "title": "hard truth: if they wanted to, they would", "replies": [
-        {"u": "u/coldbrew_truth", "t": "they don't. you're a colleague who's useful. that's it.", "k": "toxic"},
-        {"u": "u/ok_but_why", "t": "people who need this sub need therapy, not upvotes.", "k": "toxic"},
-        {"u": "u/softlaunch", "t": "unless they're shy?? some people are shy", "k": "hope"},
-        {"u": "u/coldbrew_truth", "t": "they're not shy. they're not into you. next.", "k": "toxic"}]},
-      {"board": "fixyourself", "title": "fix yourself first. then they'll notice.", "replies": [
-        {"u": "u/glow_protocol", "t": "skin, gym, wardrobe. 90 days. post before and after.", "k": "toxic"},
-        {"u": "u/deskplant", "t": "or don't change for someone who said 'great' once", "k": "cold"},
-        {"u": "u/glow_protocol", "t": "nobody notices someone who looks tired.", "k": "toxic"},
-        {"u": "u/excel_witch", "t": "she said she's fine. let her be fine.", "k": "hope"}]}
+      {
+        "board": "readingintoit",
+        "heat": 2,
+        "title": "a coworker said '{word}' after I covered for them. what does it mean?",
+        "replies": [
+          {
+            "u": "u/latte_math",
+            "t": "people don't say that to everyone. that's a sign.",
+            "k": "hope"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "it means thanks. it's a work chat.",
+            "k": "cold"
+          },
+          {
+            "u": "u/nightowl_44",
+            "t": "check if they viewed your profile. that's the real tell.",
+            "k": "spiral"
+          },
+          {
+            "u": "u/ok_but_why",
+            "t": "you're writing a novel about one word. go outside.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/slow_tuesday",
+            "t": "it can mean thanks AND be nice to hear. both.",
+            "k": "cold"
+          }
+        ]
+      },
+      {
+        "board": "officelife",
+        "heat": 2,
+        "title": "how do you tell if a coworker is just nice or NICE nice",
+        "replies": [
+          {
+            "u": "u/latte_math",
+            "t": "NICE nice remembers small things. do they remember small things?",
+            "k": "hope"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "they're nice at work. where they are paid to be.",
+            "k": "cold"
+          },
+          {
+            "u": "u/tea_and_tabs",
+            "t": "count their exclamation marks to you vs others. I made a spreadsheet once",
+            "k": "spiral"
+          },
+          {
+            "u": "u/ok_but_why",
+            "t": "the fact that you're asking means it's just nice.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/slow_tuesday",
+            "t": "both can be true and it can still be nothing. that's ok.",
+            "k": "cold"
+          }
+        ]
+      },
+      {
+        "board": "signs",
+        "heat": 3,
+        "title": "they always reply within a minute. but only to me?? (long)",
+        "replies": [
+          {
+            "u": "u/softlaunch",
+            "t": "only to you = sign. post an update!!",
+            "k": "hope"
+          },
+          {
+            "u": "u/deskplant",
+            "t": "or they have notifications on. like everyone.",
+            "k": "cold"
+          },
+          {
+            "u": "u/throwaway_9917",
+            "t": "I thought this for two years. they were married. just saying.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/nightowl_44",
+            "t": "screenshot the timestamps. compare. you'll know.",
+            "k": "spiral"
+          },
+          {
+            "u": "u/excel_witch",
+            "t": "fast replies mean a fast person. still nice though.",
+            "k": "hope"
+          }
+        ]
+      },
+      {
+        "board": "officelife",
+        "heat": 3,
+        "title": "is it weird to stay late because someone might still be online",
+        "replies": [
+          {
+            "u": "u/excel_witch",
+            "t": "everyone does this. it's not weird. it's a little weird.",
+            "k": "hope"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "you're working unpaid hours for a feeling.",
+            "k": "cold"
+          },
+          {
+            "u": "u/hustle_daddy",
+            "t": "stay late, get promoted, problem solved.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/latte_math",
+            "t": "did they say anything after? update us",
+            "k": "spiral"
+          },
+          {
+            "u": "u/slow_tuesday",
+            "t": "go home. if it's real, it'll still be real at 9.",
+            "k": "cold"
+          }
+        ]
+      },
+      {
+        "board": "readingintoit",
+        "heat": 3,
+        "title": "my {role} put a full stop after '{word}'. good or bad",
+        "replies": [
+          {
+            "u": "u/softlaunch",
+            "t": "full stop = they meant it. you got the full stop!!",
+            "k": "hope"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "it's a keyboard.",
+            "k": "cold"
+          },
+          {
+            "u": "u/nightowl_44",
+            "t": "compare it to their other messages. there's always a pattern",
+            "k": "spiral"
+          },
+          {
+            "u": "u/coldbrew_truth",
+            "t": "you're analysing punctuation from someone who doesn't know your birthday.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/excel_witch",
+            "t": "honestly? a full stop from a {role} is basically a hug",
+            "k": "hope"
+          }
+        ]
+      },
+      {
+        "board": "limerence",
+        "heat": 4,
+        "title": "is it limerence or am I just bored at work",
+        "replies": [
+          {
+            "u": "u/slow_tuesday",
+            "t": "if it goes away on holiday, it was the job.",
+            "k": "cold"
+          },
+          {
+            "u": "u/deskplant",
+            "t": "most of us here were bored at work. just saying.",
+            "k": "cold"
+          },
+          {
+            "u": "u/latte_math",
+            "t": "or it's real and you're scared. both happen",
+            "k": "hope"
+          },
+          {
+            "u": "u/tea_and_tabs",
+            "t": "list every interaction since day one. then decide",
+            "k": "spiral"
+          },
+          {
+            "u": "u/ok_but_why",
+            "t": "you're bored. get a hobby. a different one.",
+            "k": "toxic"
+          }
+        ]
+      },
+      {
+        "board": "hardtruths",
+        "heat": 4,
+        "title": "hard truth: if they wanted to, they would",
+        "replies": [
+          {
+            "u": "u/coldbrew_truth",
+            "t": "they don't. you're a useful colleague. that's it.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/ok_but_why",
+            "t": "people who need this board need therapy, not upvotes.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/softlaunch",
+            "t": "unless they're shy?? some people are shy",
+            "k": "hope"
+          },
+          {
+            "u": "u/coldbrew_truth",
+            "t": "they're not shy. they're not into you. next.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/deskplant",
+            "t": "this board makes everyone feel worse. including the posters.",
+            "k": "cold"
+          }
+        ]
+      },
+      {
+        "board": "signs",
+        "heat": 4,
+        "title": "they viewed my profile privately. does that count",
+        "replies": [
+          {
+            "u": "u/nightowl_44",
+            "t": "go premium for a week and see who viewed yours. it's a free trial",
+            "k": "spiral"
+          },
+          {
+            "u": "u/softlaunch",
+            "t": "private viewing is still viewing!!!",
+            "k": "hope"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "you can't know it was them. you know it was you, on theirs.",
+            "k": "cold"
+          },
+          {
+            "u": "u/throwaway_9917",
+            "t": "I went premium for this once. it was a recruiter.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/excel_witch",
+            "t": "you're in private mode too. think about what that means.",
+            "k": "cold"
+          }
+        ]
+      },
+      {
+        "board": "readingintoit",
+        "heat": 5,
+        "title": "they said '{word}' to me and 'thanks' to everyone else. right?",
+        "replies": [
+          {
+            "u": "u/latte_math",
+            "t": "that's a difference. a small one. but a difference",
+            "k": "hope"
+          },
+          {
+            "u": "u/tea_and_tabs",
+            "t": "go back through the channel and count. I'll wait",
+            "k": "spiral"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "you're comparing two words like they're two love letters.",
+            "k": "cold"
+          },
+          {
+            "u": "u/coldbrew_truth",
+            "t": "they say it to the barista too. you just weren't there.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/slow_tuesday",
+            "t": "what would it change if you were right?",
+            "k": "cold"
+          }
+        ]
+      },
+      {
+        "board": "fixyourself",
+        "heat": 5,
+        "title": "fix yourself first. then they'll notice.",
+        "replies": [
+          {
+            "u": "u/glow_protocol",
+            "t": "skin, gym, wardrobe. 90 days. post a before and after.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/deskplant",
+            "t": "or don't change for someone who said 'great' once",
+            "k": "cold"
+          },
+          {
+            "u": "u/glow_protocol",
+            "t": "nobody notices someone who looks tired.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/excel_witch",
+            "t": "she said she's fine. let her be fine.",
+            "k": "hope"
+          },
+          {
+            "u": "u/hustle_daddy",
+            "t": "fix your salary first. then nobody needs to notice.",
+            "k": "toxic"
+          }
+        ]
+      },
+      {
+        "board": "glowup90",
+        "heat": 5,
+        "title": "90 days to make them notice. day 1 is tomorrow",
+        "replies": [
+          {
+            "u": "u/glow_protocol",
+            "t": "4:30 alarm, cold shower, no sugar, new wardrobe. post progress.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/ok_but_why",
+            "t": "they won't notice. that's not what the 90 days are for.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/deskplant",
+            "t": "or sleep eight hours and see if you still care",
+            "k": "cold"
+          },
+          {
+            "u": "u/hustle_daddy",
+            "t": "make them regret not noticing. that's the real glow up",
+            "k": "toxic"
+          },
+          {
+            "u": "u/softlaunch",
+            "t": "you're already glowing if you're posting at 2am <3",
+            "k": "hope"
+          }
+        ]
+      },
+      {
+        "board": "officelife",
+        "heat": 6,
+        "title": "I started buying their coffee order to 'try it'. now I drink it every day",
+        "replies": [
+          {
+            "u": "u/excel_witch",
+            "t": "this is so specific and I respect it",
+            "k": "hope"
+          },
+          {
+            "u": "u/deskplant",
+            "t": "you can stop. nobody's checking. that's kind of the point",
+            "k": "cold"
+          },
+          {
+            "u": "u/nightowl_44",
+            "t": "do they notice you have the same cup? test it",
+            "k": "spiral"
+          },
+          {
+            "u": "u/ok_but_why",
+            "t": "saddest thing I've read today and I read hardtruths",
+            "k": "toxic"
+          },
+          {
+            "u": "u/slow_tuesday",
+            "t": "buy your own coffee tomorrow. see how it feels.",
+            "k": "cold"
+          }
+        ]
+      },
+      {
+        "board": "limerence",
+        "heat": 6,
+        "title": "I have a folder of screenshots. how long before it's a problem",
+        "replies": [
+          {
+            "u": "u/slow_tuesday",
+            "t": "the folder is the problem. not how long it is.",
+            "k": "cold"
+          },
+          {
+            "u": "u/throwaway_9917",
+            "t": "mine had 400. they moved to another office. delete it.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/tea_and_tabs",
+            "t": "sort them by date and find the warmest week. there's always a warmest week",
+            "k": "spiral"
+          },
+          {
+            "u": "u/latte_math",
+            "t": "a folder means it matters to you. that's allowed",
+            "k": "hope"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "what's in there that you'd show a friend?",
+            "k": "cold"
+          }
+        ]
+      },
+      {
+        "board": "hardtruths",
+        "heat": 7,
+        "title": "am I the only one who'd quit if they quit",
+        "replies": [
+          {
+            "u": "u/coldbrew_truth",
+            "t": "you'd quit for someone who doesn't know your last name.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/hustle_daddy",
+            "t": "quit for money, not feelings. feelings don't pay rent",
+            "k": "toxic"
+          },
+          {
+            "u": "u/excel_witch",
+            "t": "if you'd quit anyway, quit for you.",
+            "k": "cold"
+          },
+          {
+            "u": "u/throwaway_9917",
+            "t": "I followed one to a new company. they didn't recognise me.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/softlaunch",
+            "t": "you're not the only one. not even close",
+            "k": "hope"
+          }
+        ]
+      },
+      {
+        "board": "outofmyhead",
+        "heat": 7,
+        "title": "how did you stop?",
+        "replies": [
+          {
+            "u": "u/slow_tuesday",
+            "t": "I stopped checking for one day. then two. it was boring. boring is good.",
+            "k": "cold"
+          },
+          {
+            "u": "u/deskplant",
+            "t": "I told one friend out loud. it sounded smaller out loud.",
+            "k": "cold"
+          },
+          {
+            "u": "u/excel_witch",
+            "t": "something with my hands. clay, climbing. it filled the space.",
+            "k": "hope"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "it faded. it does that if you stop feeding it.",
+            "k": "cold"
+          },
+          {
+            "u": "u/nightowl_44",
+            "t": "I didn't. I just found someone new to check on",
+            "k": "spiral"
+          }
+        ]
+      },
+      {
+        "board": "signs",
+        "heat": 8,
+        "title": "they said 'see you tomorrow'. they NEVER say that. ??",
+        "replies": [
+          {
+            "u": "u/softlaunch",
+            "t": "tomorrow!!! they're thinking about tomorrow!!!",
+            "k": "hope"
+          },
+          {
+            "u": "u/tea_and_tabs",
+            "t": "what time did they say it? compare it to their usual log-off. trust me",
+            "k": "spiral"
+          },
+          {
+            "u": "u/ok_but_why",
+            "t": "they're thinking about tomorrow because they work tomorrow.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "it's what people say on a Thursday.",
+            "k": "cold"
+          },
+          {
+            "u": "u/coldbrew_truth",
+            "t": "the 'see you' was for the team. you're in the team. that's it.",
+            "k": "toxic"
+          }
+        ]
+      },
+      {
+        "board": "fixyourself",
+        "heat": 8,
+        "title": "should I tell them? (throwaway)",
+        "replies": [
+          {
+            "u": "u/hustle_daddy",
+            "t": "shoot your shot. worst case HR. best case also HR",
+            "k": "toxic"
+          },
+          {
+            "u": "u/slow_tuesday",
+            "t": "tell a friend first. see if you still want to tell them after.",
+            "k": "cold"
+          },
+          {
+            "u": "u/glow_protocol",
+            "t": "not until you're the best version of yourself. you're not yet",
+            "k": "toxic"
+          },
+          {
+            "u": "u/throwaway_9917",
+            "t": "I told mine. we had a meeting about it. a meeting.",
+            "k": "toxic"
+          },
+          {
+            "u": "u/deskplant",
+            "t": "you know the answer. that's why you used a throwaway.",
+            "k": "cold"
+          }
+        ]
+      }
     ]
   },
   "late": {
-    "ask": "it's 18:00. they might still write.",
-    "stay": [
-      {"t": "{name} logged off at 18:04. no message.", "m": -2},
-      {"t": "{name} posted in the team channel: 'thanks all, great week!' she counts herself in.", "m": 1},
-      {"t": "{name} reacted to her message with a thumbs-up at 19:12. she looked at it all the way home.", "m": 2}
+    "ask": [
+      "it's 18:00. {first} might still write.",
+      "18:00. {first} is still online.",
+      "everyone's gone. {first}'s dot is still green.",
+      "18:02. {first} is typing in another channel.",
+      "she could log off. {first} hasn't."
     ],
-    "leave": "she logged off. she checked on the tram anyway."
+    "stay": [
+      {
+        "t": "{first} logged off at 18:04. no message.",
+        "m": -2
+      },
+      {
+        "t": "{first} posted in the team channel: 'thanks all, great week!' she counts herself in.",
+        "m": 1
+      },
+      {
+        "t": "{first} reacted to her message with a thumbs-up at 19:12. she looked at it all the way home.",
+        "m": 2
+      },
+      {
+        "t": "she finished the Q4 doc while she waited. {first} went offline at 18:40. the doc is very good.",
+        "m": -1
+      },
+      {
+        "t": "{first} wrote 'night all'. all. she was in the all.",
+        "m": 1
+      },
+      {
+        "t": "the cleaner switched the lights off around her. {first} had been offline for an hour.",
+        "m": -2
+      },
+      {
+        "t": "{first} asked the channel for the vendor's number. she answered in nine seconds. 'thx'.",
+        "m": 2
+      },
+      {
+        "t": "{first}'s dot went yellow, then grey. she stayed ten more minutes, for the grey.",
+        "m": -2
+      },
+      {
+        "t": "she stayed until 19:30. she got one 'great', from someone else.",
+        "m": -1
+      },
+      {
+        "t": "{first} sent the team a voice note. 41 seconds. she played it at home with headphones on.",
+        "m": 2
+      },
+      {
+        "t": "{first} logged off. she noticed the sunset over the car park. then she checked again.",
+        "m": -1
+      },
+      {
+        "t": "{first} was in a call until 19:00. she knows because she waited outside it, in the chat.",
+        "m": -2
+      }
+    ],
+    "leave": [
+      "she logged off. she checked on the tram anyway.",
+      "she logged off. her phone stayed face down for eleven minutes. a record.",
+      "she went home. {first} posted nothing. she'd have missed nothing.",
+      "she logged off and walked. cold air, and nobody needed anything.",
+      "she left at 18:01. it felt like skipping a class."
+    ]
   },
-  "fade": ["she can't remember what was so special about '{word}'.", "{name} said 'great' today. it was just a word.", "she noticed she hasn't checked in two days. it feels like air."],
-  "reality": ["{name} posted their wedding photos. 300 likes. she liked them too.", "{name} says '{word}' to everyone. she saw it in the team channel today.", "{name} called her by the wrong name in the stand-up.", "{name} is moving to the Lisbon office. the farewell card is going round."]
+  "fade": [
+    "she can't remember what was so special about '{word}'.",
+    "{first} said '{word}' today. it was just a word.",
+    "she noticed she hasn't checked in two days. it feels like air.",
+    "she walked past {first}'s desk and thought about the printer instead.",
+    "'{word}' is just a word again. she's almost sorry.",
+    "she deleted the screenshots. kept one. then that one too, a day later.",
+    "{first} was funny in the stand-up. that's all it was. funny.",
+    "she forgot to check. then she forgot she'd forgotten."
+  ],
+  "reality": [
+    "{first} posted wedding photos. 300 likes. she liked them too.",
+    "{first} says '{word}' to everyone. she saw it in the team channel today.",
+    "{first} called her by the wrong name in the stand-up.",
+    "{first} mentioned 'my partner' in passing. in passing. she wasn't passing.",
+    "{first} asked her name again in the lift. kindly.",
+    "{first} is moving to another office. the farewell card is going round."
+  ]
 }

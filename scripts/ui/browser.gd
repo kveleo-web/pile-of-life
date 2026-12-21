@@ -178,6 +178,8 @@ func _show_view(kind: String) -> void:
 	_view = FeedViews.build(kind, rng)
 	_content.add_child(_view)
 	_address.text = ADDRESS.get(kind, "")
+	if kind == "threadbare":   # the board she's actually on (M1-38)
+		_address.text = "threadbare › t/" + String(GameState.forum_thread().get("board", "readingintoit"))
 	if _guilt:
 		_content.move_child(_guilt, -1)
 

@@ -95,27 +95,27 @@ func crush_moment(name: String, reply: String, at: Vector2) -> String:
 	add_child(card)
 	var word := GameState.kind_word(reply)
 	if what == "seed":
-		UI.rect(card, Vector2(3, 3), Vector2(196, 44), "ink")
-		UI.plate(card, Vector2.ZERO, Vector2(196, 44))
-		var data := GameState.crush_data()
-		UI.text(card, String(data.get("seed_line", "")).replace("{word}", word), Vector2(6, 1), "ink", 186, false, true)
-		UI.button(card, "read it again", Vector2(6, 24), 86, func():
+		UI.rect(card, Vector2(3, 3), Vector2(196, 50), "ink")
+		UI.plate(card, Vector2.ZERO, Vector2(196, 50))
+		var seed := GameState.pick("crush.seed", GameState.crush_data().get("seed_line", "")).replace("{word}", word)
+		var st := UI.text(card, seed, Vector2(6, 1), "ink", 186, false, true)
+		st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		st.max_lines_visible = 2
+		UI.button(card, "read it again", Vector2(6, 30), 86, func():
 			GameState.start_crush(name, word)
 			Juice.win(self, at + Vector2(98, 10), "again")
 			card.queue_free(), 15)
-		UI.button(card, "it's just a word", Vector2(96, 24), 94, func():
+		UI.button(card, "it's just a word", Vector2(96, 30), 94, func():
 			GameState.add_mood(0.5)
 			card.queue_free(), 15)
 		return what
-	UI.rect(card, Vector2(3, 3), Vector2(196, 18), "ink")
-	UI.plate(card, Vector2.ZERO, Vector2(196, 18))
 	var line := GameState.crush_line("fed_lines" if what == "fed" else "cold_lines")
-	if what == "cold":
-		line = line.replace("{word}", String(GameState.crush.get("word", "great")))
+	var two := UI.text_width(line) > 186.0   # a longer line gets a second row (M1-38)
+	UI.rect(card, Vector2(3, 3), Vector2(196, 29 if two else 18), "ink")
+	UI.plate(card, Vector2.ZERO, Vector2(196, 29 if two else 18))
 	var l := UI.text(card, line, Vector2(6, 1), "ink" if what == "fed" else "alert_red", 186)
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.clip_text = true
-	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.max_lines_visible = 2
 	l.size.x = 186.0
 	var tw := card.create_tween()
 	tw.tween_interval(3.5)

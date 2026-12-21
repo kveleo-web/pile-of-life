@@ -363,7 +363,7 @@ func _ready() -> void:
 	GameState.hobby = {}
 	GameState.hobbies_dropped.clear()
 	GameState.hobby_cool = 0
-	check(GameState.hobby_open_ids().size() == 4, "four hobbies a video could plant")
+	check(GameState.hobby_open_ids().size() == GameState.hobby_defs().size() and GameState.hobby_defs().size() >= 6, "every hobby a video could plant")
 	check(GameState.start_hobby("reading") and not GameState.start_hobby("music"), "one hobby at a time")
 	GameState.set_mood(50.0)
 	GameState.set_balance(500.0)
@@ -440,11 +440,17 @@ func _ready() -> void:
 	var lh := GameState.crush_heat()
 	check(cn.view_profile() != "" and GameState.clock_min >= lclk + 15.0 and GameState.crush_heat() == lh + 1, "private mode: 15 minutes, more heat")
 	cn.free()
-	GameState.forum_open(3)
+	var toxic_i := 0
+	var fts: Array = GameState.crush_data()["forum"]["threads"]
+	for i in fts.size():
+		if fts[i]["replies"][0]["k"] == "toxic":
+			toxic_i = i
+			break
+	GameState.forum_open(toxic_i)
 	var dbt := GameState.doubt
 	var rep := GameState.forum_read_more()
 	check(rep.get("k", "") == "toxic" and GameState.doubt == dbt + 1, "a toxic board makes her doubt herself")
-	for i in 3:
+	for i in fts[toxic_i]["replies"].size() - 1:
 		GameState.forum_read_more()
 	check(GameState.forum_read_more().is_empty(), "the thread runs out; no answer")
 	var sl := StayLate.new()
@@ -563,6 +569,8 @@ func _ready() -> void:
 	nj.restart.emit()
 	check(await wait_state(S.DESKTOP_IDLE) and GameState.applications.is_empty(), "start over from the new job")
 
+	_text_vault()
+
 	print("\n%d checks, %d failed" % [checks, failures.size()])
 	for f in failures:
 		print("  - ", f)
@@ -659,3 +667,62 @@ func _nothing_floats(run: int) -> bool:
 				grid[px.y * W + px.x] = 1
 	p.queue_free()
 	return ok
+
+
+## The text vault (M1-38): no repeats, a week with a story, a crush that escalates.
+func _text_vault() -> void:
+	GameState.reset_run()
+	var pool := ["a", "b", "c", "d", "e"]
+	var got := {}
+	for i in pool.size():
+		got[GameState.pick("test.pool", pool)] = true
+	check(got.size() == pool.size(), "a pool gives every line once before any comes back")
+	var ts := PingGame.threads()
+	var first := GameState.next_story("ping", ts)
+	check(first.get("arc", false) and int(first.get("day", 1)) == 1, "day 1 opens with the story")
+	var seen := {first["id"]: true}
+	var early := true
+	for i in 6:
+		var t := GameState.next_story("ping", ts)
+		seen[t["id"]] = true
+		early = early and int(t.get("day", 1)) <= 1 and int(t.get("until", 99)) >= 1
+	check(early, "nothing comes before its day")
+	check(ts.size() >= 30 and PostboxGame.mails().size() >= 18, "the office has a week of things to say")
+	GameState.day = 10
+	var t10 := GameState.next_story("ping", ts)
+	check(t10["id"] != "portal_password" and int(t10.get("day", 1)) <= 10, "old news stays old")
+	GameState.day = 3
+	GameState.start_crush("Teo Marchetti", "there you go")
+	GameState.crush["heat"] = 6
+	var m := GameState.crush_moment_line()
+	var rung6: Array = GameState.crush_data()["moments"]["6"]
+	var from6 := false
+	for l in rung6:
+		from6 = from6 or GameState.fill(l) == m
+	check(m != "" and not m.contains("{") and from6, "at heat 6 the thoughts come from the third rung, filled in")
+	var posts := GameState.crush_posts(3)
+	check(posts.size() == 3 and int(posts[0][2]) <= 3 and int(posts[0][2]) >= int(posts[1][2]), "their posts up to today, newest first")
+	GameState.crush["heat"] = 2
+	GameState.forum = {"thread": 0, "shown": 0, "read": []}
+	var fi := GameState.forum_pick()
+	check(int(GameState.crush_data()["forum"]["threads"][fi]["heat"]) <= 2, "the forum starts mild")
+	GameState.crush["heat"] = 8
+	check(int(GameState.crush_data()["forum"]["threads"][GameState.forum_pick()]["heat"]) == 8, "and gets darker with her")
+	GameState.crush = {}
+	GameState.start_hobby("trading")
+	var bal := GameState.balance
+	GameState.hobby_session(true)
+	check(is_equal_approx(GameState.balance, bal + 12.0) and GameState.hobby_muse() != "", "trading: a small win first, and a thought about it at night")
+	GameState.hobby = {}
+	GameState.hobbies_dropped.append("trading")
+	GameState.start_hobby("organizing")
+	GameState.hobby["stage"] = 1
+	var pile_n := GameState.pile.size()
+	GameState.hobby_session(true)
+	check(GameState.pile.size() == pile_n + 1, "organizing: the system needs boxes, and the boxes go on the heap")
+	for t in ts:
+		for r in t["rounds"]:
+			for k in ["in", "calm", "fold", "sharp", "ai"]:
+				if not r.has(k):
+					check(false, "ping thread %s has %s" % [t["id"], k])
+	GameState.reset_run()
