@@ -65,7 +65,7 @@ func _ready() -> void:
 	debug.force_game.connect(func(g): _force(g))
 	debug.force_end_day.connect(func(): GameState.clock_min = GameState.DAY_END_MIN)
 	debug.force_collapse.connect(func(): GameState.set_mood(0.0))
-	debug.spawn_tab.connect(func(): monitor.browser.open_tab())
+	debug.spawn_tab.connect(func(kind): monitor.browser.open_tab(kind))
 	debug.show_tutorial.connect(func(): show_tutorial())
 	_start_run()
 
@@ -136,6 +136,16 @@ func show_tutorial() -> void:
 	monitor.windows.add_child(t)
 
 
+## Which tab opens itself next. With a crush running hot, sometimes it's the forum (M1-36).
+func _next_tab_kind() -> String:
+	if GameState.crush_heat() >= 3 and rng.randf() < 0.35:
+		for t in monitor.browser.tabs:
+			if t.kind == "threadbare":
+				return ""
+		return "threadbare"
+	return ""
+
+
 func _on_hobby_started(id: String) -> void:
 	var d: Dictionary = GameState.hobby_defs().get(id, {})
 	monitor.show_toast("icon_files", "Projects", d.get("seeded", ""), 3.5)
@@ -170,7 +180,7 @@ func _tick_desktop(delta: float) -> void:
 	GameState.tick_desktop(delta, monitor.browser.tabs.size())
 	_tab_in -= delta
 	if _tab_in <= 0.0:
-		monitor.browser.open_tab("", true)
+		monitor.browser.open_tab(_next_tab_kind(), true)
 		var pace := lerpf(0.55, 1.0, GameState.mood01()) / (1.0 + 0.12 * (GameState.day - 1))
 		_tab_in = rng.randf_range(13.0, 19.0) * pace
 	if GameState.day_over():
@@ -329,6 +339,8 @@ func _open_game(game: int, payload: Dictionary) -> void:
 			w = BreakGame.new()
 		G.PROJECTS:
 			w = ProjectsGame.new()
+		G.LATE:
+			w = StayLate.new()
 		G.JOBS:
 			var rg := ConnectinnGame.new()
 			rg.accepted.connect(_new_job)
@@ -352,6 +364,11 @@ func _close_window() -> void:
 func _on_game_finished() -> void:
 	if GameState.state != S.MINIGAME:
 		return
+	if GameState.game == G.LATE:   # she stayed or she didn't; the room is waiting either way
+		_close_window()
+		GameState.transition(S.DESKTOP_IDLE)
+		_open_game(G.REPACK, {})
+		return
 	_close_window()
 	monitor.browser.set_interactive(true)
 	if _evening:
@@ -365,6 +382,9 @@ func _end_of_workday() -> void:
 	_evening = true
 	_pending.clear()
 	monitor.dock.clear_badges()
+	if GameState.crush_heat() >= 3:   # they're still online (M1-36)
+		_open_game(G.LATE, {})
+		return
 	monitor.show_toast("icon_home", "18:00", "log off. the room is waiting.", 2.5)
 	_open_game(G.REPACK, {})
 
@@ -402,6 +422,9 @@ func _morning() -> void:
 	for l in GameState.hobby_news:
 		queue.append(["icon_files", "Projects", l])
 	GameState.hobby_news.clear()
+	for l in GameState.crush_news:
+		queue.append(["icon_ping", "her head", l])
+	GameState.crush_news.clear()
 	for q in queue:
 		monitor.show_toast(q[0], q[1], q[2], 3.5)
 		await get_tree().create_timer(3.8).timeout

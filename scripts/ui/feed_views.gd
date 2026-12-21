@@ -126,6 +126,8 @@ static func build(kind: String, rng: RandomNumberGenerator) -> Control:
 			return ScentVaultView.new(rng)
 		"cartgrave":
 			return CartGraveView.new(rng)
+		"threadbare":
+			return ThreadbareView.new()
 	return EmptyView.new()
 
 
@@ -159,6 +161,77 @@ class EmptyView extends Control:
 		UI.plate(self, Vector2(132, 92), Vector2(180, 14))
 		UI.text(self, "search or type an address", Vector2(137, 94), "mauve")
 		UI.text(self, "no tabs open.", Vector2(186, 116), "mauve")
+
+
+class ThreadbareView extends Control:
+	## Threadbare (M1-36): an invented forum where her question about one kind word gets every
+	## answer but the one she wants. Boards on the left, a thread on the right; more replies cost
+	## five minutes each. Some feed the crush, some cool it, some make her doubt herself.
+	var _main: Control
+
+	func _init() -> void:
+		size = Vector2(W, H)
+		UI.rect(self, Vector2.ZERO, size, "dusk")
+		FeedViews.shop_sign(self, "THREADBARE", "everyone has an opinion")
+		_main = Control.new()
+		_main.position = Vector2(0, 20)
+		add_child(_main)
+		_draw()
+
+	func _draw() -> void:
+		for c in _main.get_children():
+			c.free()
+		var data: Dictionary = GameState.crush_data().get("forum", {})
+		var boards: Array = data.get("boards", [])
+		var threads: Array = data.get("threads", [])
+		var cur: Dictionary = GameState.forum_thread()
+		# boards
+		UI.text(_main, "BOARDS", Vector2(8, 2), "mauve", 0, true)
+		for i in boards.size():
+			var b: Dictionary = boards[i]
+			var on: bool = cur.get("board", "") == b["id"]
+			var y := 16.0 + i * 16.0
+			if on:
+				UI.rect(_main, Vector2(6, y + 1), Vector2(92, 13), "ink")
+			var btn := UI.text(_main, b["name"], Vector2(9, y), "dusk" if on else ("alert_red" if b["toxic"] else "ink"))
+			btn.mouse_filter = Control.MOUSE_FILTER_STOP
+			btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			var idx := -1
+			for k in threads.size():
+				if threads[k]["board"] == b["id"]:
+					idx = k
+			btn.gui_input.connect(func(e: InputEvent):
+				if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and idx >= 0:
+					Sfx.play("click")
+					GameState.forum_open(idx)
+					_draw())
+		UI.rect(_main, Vector2(104, 0), Vector2(1, H - 24), "ink")
+		# the thread
+		var word := String(GameState.crush.get("word", "great"))
+		var title := UI.text(_main, String(cur.get("title", "")).replace("{word}", word), Vector2(112, 0), "ink", 320, false, true)
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var shown := int(GameState.forum["shown"])
+		var reps: Array = cur.get("replies", [])
+		UI.text(_main, "%d replies · %d read" % [reps.size() * 37 + 12, shown], Vector2(112, 30), "mauve")
+		var y := 46.0
+		for i in mini(shown, reps.size()):
+			var rep: Dictionary = reps[i]
+			var bad: bool = rep["k"] == "toxic"
+			UI.plate(_main, Vector2(110, y), Vector2(326, 30))
+			UI.rect(_main, Vector2(111, y + 1), Vector2(3, 28), "alert_red" if bad else "ink")
+			UI.text(_main, "%s · %d pts" % [rep["u"], 3 + (i * 17) % 41], Vector2(118, y), "mauve")
+			var t := UI.text(_main, rep["t"], Vector2(118, y + 13), "ink")
+			t.clip_text = true
+			t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			t.size.x = 312.0
+			y += 33.0
+		if shown < reps.size():
+			FeedViews.tag_button(_main, "more replies · 5 min", Vector2(112, y + 2), func():
+				GameState.forum_read_more()
+				Sfx.play("pickup", 0.9)
+				_draw())
+		else:
+			UI.text(_main, "thread locked. no answer.", Vector2(112, y + 2), "mauve")
 
 
 class ClipTokView extends Control:

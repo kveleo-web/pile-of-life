@@ -409,6 +409,63 @@ func _ready() -> void:
 	GameState.hobbies_dropped.clear()
 	GameState.hobby_news.clear()
 
+	print("== crushes")
+	GameState.crush = {}
+	GameState.crushes_over.clear()
+	check(GameState.kind_word("legend. sending you his notes now") == "legend" and GameState.kind_word("let's not do this in chat. 1:1 at 4?") == "", "kind words, whole words only")
+	check(GameState.kind_word("thanks, you're the best") == "you're the best", "the longest kind word wins")
+	check(GameState.notice_reply("#q3-rollout", "Sabine: thx") == "", "a channel isn't a person")
+	seed(3)
+	var seeded := false
+	for i in 20:
+		if GameState.notice_reply("Mara Lind", "amazing, thank you!!") == "seed":
+			seeded = true
+			break
+	check(seeded, "a kind word from a person can stick")
+	var cm0 := GameState.mood
+	check(GameState.start_crush("Mara Lind", "amazing") and GameState.crush_heat() == 2 and GameState.mood > cm0, "read it again: it's a thing now")
+	check(GameState.notice_reply("Jonas Beck", "thanks!!") == "", "one at a time")
+	var cm1 := GameState.mood
+	check(GameState.notice_reply("Mara Lind", "yay thank you!") == "fed" and GameState.crush_heat() == 3 and GameState.mood > cm1, "their kind word feeds it")
+	var cm2 := GameState.mood
+	check(GameState.notice_reply("Mara Lind", "ok! noted :)") == "cold" and GameState.mood < cm2, "anything else stings")
+	var pg := PingGame.new()
+	pg.setup(PingGame.threads()[3] if PingGame.threads().size() > 3 else PingGame.threads()[0])
+	add_child(pg)
+	check(pg.crush_moment("Mara Lind", "perfect, thank you!", Vector2(10, 10)) == "fed", "the moment shows in a window")
+	pg.free()
+	var cn := ConnectinnGame.new()
+	add_child(cn)
+	var lclk := GameState.clock_min
+	var lh := GameState.crush_heat()
+	check(cn.view_profile() != "" and GameState.clock_min >= lclk + 15.0 and GameState.crush_heat() == lh + 1, "private mode: 15 minutes, more heat")
+	cn.free()
+	GameState.forum_open(3)
+	var dbt := GameState.doubt
+	var rep := GameState.forum_read_more()
+	check(rep.get("k", "") == "toxic" and GameState.doubt == dbt + 1, "a toxic board makes her doubt herself")
+	for i in 3:
+		GameState.forum_read_more()
+	check(GameState.forum_read_more().is_empty(), "the thread runs out; no answer")
+	var sl := StayLate.new()
+	add_child(sl)
+	var deb := GameState.next_day_debt
+	check(sl.choose(true) != "" and GameState.next_day_debt >= deb + 3.0, "staying late costs tomorrow")
+	sl.free()
+	var cdsave := GameState.day
+	GameState.crush["heat"] = 6
+	GameState._crush_night(0.1)
+	check(GameState.crush.is_empty() and GameState.crushes_over.has("Mara Lind") and GameState.crush_news.size() == 1, "reality ends it; nothing happens")
+	check(GameState.notice_reply("Mara Lind", "perfect, thank you!") == "", "and it doesn't come back")
+	GameState.start_crush("Jonas Beck", "thanks")
+	GameState.crush["heat"] = 1
+	GameState.crush["fed_day"] = GameState.day - 3
+	GameState._crush_night(0.9)
+	check(GameState.crush.is_empty() and GameState.crush_news.size() == 2, "unfed, it fades")
+	GameState.crush_news.clear()
+	GameState.crushes_over.clear()
+	GameState.day = cdsave
+
 	print("== connectinn")
 	var ops := ConnectinnGame.openings(GameState.day)
 	check(ops.size() == 3 and ConnectinnGame.openings(GameState.day) == ops, "three openings a day, the same all day")
@@ -442,8 +499,16 @@ func _ready() -> void:
 
 	print("== day end")
 	GameState.set_mood(60.0)
+	GameState.crushes_over.clear()
+	GameState.start_crush("Hendrik Vos", "legend")
+	GameState.crush["heat"] = 4
 	GameState.clock_min = GameState.DAY_END_MIN
-	check(await wait_state(S.MINIGAME), "18:00 forces the evening room")
+	check(await wait_state(S.MINIGAME) and main._window is StayLate, "18:00 with a crush running hot: they're still online")
+	main._window.choose(false)
+	main._window.finish()
+	await wait(0.2)
+	check(await wait_state(S.MINIGAME) and main._window is RepackGame, "then the room, either way")
+	GameState.crush = {}
 	main._window.finish()
 	check(await wait_state(S.DAY_SUMMARY), "evening room -> DAY_SUMMARY")
 	var summary: DaySummary = null

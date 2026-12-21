@@ -15,10 +15,11 @@ const TITLES := {
 	"reeltube": ["ReelTube · rain on a tent, 10 h", "ReelTube · how I plan my week", "ReelTube · why everything feels", "ReelTube · cozy reset"],
 	"scentvault": ["ScentVault · wishlist (14)", "ScentVault · Fig Leaf No. 3", "ScentVault · discovery sets"],
 	"cartgrave": ["CartGrave · cart (4)", "CartGrave · storage boxes", "CartGrave · deals for you"],
+	"threadbare": ["Threadbare · what does it mean", "Threadbare · t/signs", "Threadbare · t/hardtruths"],
 }
 const ADDRESS := {
 	"cliptok": "cliptok › for you", "reeltube": "reeltube › watch", "scentvault": "scentvault › wishlist",
-	"cartgrave": "cartgrave › cart", "": "new tab",
+	"cartgrave": "cartgrave › cart", "threadbare": "threadbare › t/readingintoit", "": "new tab",
 }
 const MAX_TABS := 16
 const STRIP_W := 436.0

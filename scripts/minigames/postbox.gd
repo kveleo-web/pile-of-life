@@ -172,6 +172,7 @@ func _on_send() -> void:
 		Sfx.play("notify", 1.1)
 		UI.text(_reply_area, mail["from"] + ":", Vector2(4, 0), "white")
 		UI.text(_reply_area, reply, Vector2(4, 11), "lilac_light", 428)
+		crush_moment(mail["from"], reply, Vector2(W - 214, 120))   # M1-36
 	else:
 		UI.text(_reply_area, "(no reply)", Vector2(4, 0), "mauve")
 	UI.button(body, "back to work", Vector2(340, 222), 96, finish, 16)

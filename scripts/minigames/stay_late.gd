@@ -1,0 +1,38 @@
+class_name StayLate
+extends Minigame
+## 18:00, and the person she can't stop thinking about is still online (M1-36). Staying is unpaid
+## time for a feeling; it feeds the crush and costs tomorrow. Leaving cools it a little.
+
+var _line: Label
+var _done_choice := false
+
+
+func _ready() -> void:
+	build_frame("PING · 18:00")
+	var name := String(GameState.crush.get("name", ""))
+	UI.plate(body, Vector2(80, 40), Vector2(278, 120))
+	UI.rect(body, Vector2(92, 56), Vector2(8, 8), "alert_red")   # the online dot
+	UI.text(body, name, Vector2(106, 52), "ink", 0, false, true)
+	UI.text(body, String(GameState.crush.get("role", "")), Vector2(106, 64), "mauve")
+	UI.text(body, "online", Vector2(300, 52), "alert_red", 0, true)
+	_line = UI.text(body, String(GameState.crush_data().get("late", {}).get("ask", "")).replace("{name}", name), Vector2(92, 84), "ink", 254)
+	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	UI.button(body, "stay a bit longer", Vector2(92, 132), 120, func(): choose(true), 16)
+	UI.button(body, "log off", Vector2(220, 132), 70, func(): choose(false), 16)
+
+
+func choose(stay: bool) -> String:
+	if _done_choice:
+		return ""
+	_done_choice = true
+	for c in body.get_children():
+		if c is Button:
+			c.queue_free()
+	var line := GameState.stay_late(stay)
+	_line.text = line
+	if stay:
+		Sfx.play("notify", 0.8)
+	else:
+		Sfx.play("let_go")
+	UI.button(body, "go home", Vector2(184, 176), 70, finish, 16)
+	return line

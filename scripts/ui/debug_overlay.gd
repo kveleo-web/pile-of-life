@@ -6,7 +6,7 @@ extends CanvasLayer
 signal force_game(game: int)
 signal force_end_day
 signal force_collapse
-signal spawn_tab
+signal spawn_tab(kind: String)
 signal show_tutorial
 
 var _panel: Control
@@ -39,7 +39,7 @@ func _ready() -> void:
 	UI.button(_panel, "ping", Vector2(6, 94), 40, func(): force_game.emit(GameState.Game.PING))
 	UI.button(_panel, "postbox", Vector2(48, 94), 50, func(): force_game.emit(GameState.Game.POSTBOX))
 	UI.button(_panel, "room", Vector2(100, 94), 40, func(): force_game.emit(GameState.Game.REPACK))
-	UI.button(_panel, "+tab", Vector2(142, 94), 28, func(): spawn_tab.emit())
+	UI.button(_panel, "+tab", Vector2(142, 94), 28, func(): spawn_tab.emit(""))
 	UI.button(_panel, "end day", Vector2(6, 112), 52, func(): force_end_day.emit())
 	UI.button(_panel, "collapse", Vector2(60, 112), 58, func(): force_collapse.emit())
 	UI.button(_panel, "mute", Vector2(120, 112), 50, func(): Sfx.toggle_mute())
@@ -69,6 +69,12 @@ func _ready() -> void:
 		if not GameState.hobby.is_empty():
 			GameState.hobby["gear"] = true
 			GameState.hobby["stage"] = mini(GameState.hobby_stage() + 1, GameState.HOBBY_TOP))
+	UI.button(_panel, "crush", Vector2(114, 166), 56, func():   # a crush running hot, and the forum (M1-36)
+		if GameState.crush.is_empty():
+			GameState.crushes_over.clear()
+			GameState.start_crush("Hendrik Vos", "legend")
+		GameState.crush["heat"] = 4
+		spawn_tab.emit("threadbare"))
 	UI.text(_panel, "F1 / ` toggles  ·  M mutes", Vector2(6, 184), "mauve")
 
 

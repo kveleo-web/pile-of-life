@@ -21,6 +21,7 @@ var _feed: Label
 var _interview: Dictionary = {}
 var _q := 0
 var _qs: Array = []
+var _profile := false   # private mode on the person she can't stop thinking about (M1-36)
 var rng := RandomNumberGenerator.new()
 
 
@@ -100,17 +101,68 @@ func _draw() -> void:
 	if not _interview.is_empty():
 		_draw_interview()
 		return
-	UI.text(_right, "YOUR APPLICATIONS", Vector2(0, 0), "mauve", 0, true)
+	if _profile and not GameState.crush.is_empty():
+		_draw_profile()
+		return
+	var y0 := 0.0
+	if not GameState.crush.is_empty():
+		# no reason to look. she looks.
+		var who := String(GameState.crush["name"])
+		_one_line(_right, who, Vector2(0, 0), "ink", 194, true)
+		UI.button(_right, "view their profile · private mode", Vector2(0, 14), 194, func(): view_profile(), 15)
+		UI.rect(_right, Vector2(0, 34), Vector2(194, 1), "ink")
+		y0 = 40.0
+	UI.text(_right, "YOUR APPLICATIONS", Vector2(0, y0), "mauve", 0, true)
 	var apps := GameState.applications.duplicate()
 	apps.reverse()
 	if apps.is_empty():
-		UI.text(_right, "none yet.", Vector2(0, 16), "mauve")
-	var y := 14.0
+		UI.text(_right, "none yet.", Vector2(0, y0 + 16), "mauve")
+	var y := y0 + 14.0
 	for a in apps.slice(0, 6):
 		_application(a, y)
 		y += 32.0 if a["status"] in ["interview", "offer"] else 14.0
 		if y > 160.0:
 			break
+
+
+## 15 minutes in private mode. Their posts, their likes, and what she reads into them.
+func view_profile() -> String:
+	var line := GameState.lurk()
+	if line == "":
+		return ""
+	_profile = true
+	_line.text = line
+	Sfx.play("pickup", 0.8)
+	_draw()
+	return line
+
+
+func _draw_profile() -> void:
+	var name := String(GameState.crush["name"])
+	var p: Dictionary = GameState.crush_data().get("people", {}).get(name, {})
+	var w := UI.text_width("PRIVATE MODE") + 6
+	UI.rect(_right, Vector2(0, 1), Vector2(w, 11), "ink")
+	UI.text(_right, "PRIVATE MODE", Vector2(3, -1), "dusk", 0, true)
+	UI.text(_right, "they won't see you", Vector2(w + 6, 0), "mauve")
+	UI.text(_right, name, Vector2(0, 16), "ink", 0, false, true)
+	var hl := UI.text(_right, p.get("headline", ""), Vector2(0, 28), "mauve", 194)
+	hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hl.max_lines_visible = 2
+	var y := 60.0
+	for post in p.get("posts", []):
+		UI.plate(_right, Vector2(0, y), Vector2(194, 28))
+		var t := UI.text(_right, post[0], Vector2(4, y), "ink", 186)
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		t.max_lines_visible = 1
+		t.clip_text = true
+		t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		UI.text(_right, "%d likes" % int(post[1]), Vector2(4, y + 13), "mauve")
+		y += 30.0
+	_one_line(_right, "endorsed for: " + String(p.get("endorsed", "")), Vector2(0, y), "mauve", 194)
+	UI.button(_right, "close it", Vector2(0, y + 14), 60, func():
+		_profile = false
+		_draw(), 13)
+	UI.button(_right, "look again · 15 min", Vector2(64, y + 14), 110, func(): view_profile(), 13)
 
 
 func _opening(job: Dictionary, at: Vector2) -> void:

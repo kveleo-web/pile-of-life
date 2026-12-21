@@ -5,7 +5,7 @@ extends Node
 ## Any state except BOOT may go to COLLAPSE_ENDING. COLLAPSE_ENDING -> BOOT restarts the run.
 
 enum State { BOOT, DESKTOP_IDLE, INTERRUPT_TRANSITION, MINIGAME, DAY_SUMMARY, COLLAPSE_ENDING, NEW_JOB }
-enum Game { NONE, PING, POSTBOX, REPACK, RESALE, BREAK, JOBS, PROJECTS }
+enum Game { NONE, PING, POSTBOX, REPACK, RESALE, BREAK, JOBS, PROJECTS, LATE }
 
 const TRANSITIONS := {
 	State.BOOT: [State.DESKTOP_IDLE],
@@ -58,6 +58,11 @@ const HOBBY_TOP := 4                                # deeper than this is the cr
 const DRAIN_PER_HOBBY_STAGE := 0.01                 # per stage past the line's eve
 const HOBBY_HERS_DAYS := 3                          # kept small this many days: it's hers
 const HOBBY_NIGHT_PULL := 0.5                       # chance a night pulls her a stage deeper
+# crushes (M1-36): a kind word grows in her head. nothing ever happens.
+const CRUSH_SEED := 0.6                             # chance a kind word sticks, if no crush yet
+const CRUSH_MAX := 10
+const CRUSH_REALITY := 0.3                          # chance a night at heat 5+ brings reality
+const DRAIN_PER_HEAT := 0.002                       # rumination, from heat 4
 
 signal state_changed(from: int, to: int)
 signal mood_changed(value: float, tier: int)
@@ -91,6 +96,11 @@ var hobbies_dropped: Array = []   # ids she burned out on; they don't come back 
 var hobby_news: Array = []     # this morning's lines from her project
 var hobby_cool := 0            # no new hobby before this day (the day after a crash)
 var _hobby_defs := {}
+var crush := {}                # (M1-36) {"name", "role", "word", "heat", "since", "fed_day", "lurks_day", "lurks"}
+var crushes_over: Array = []   # names: once it's over, it's over
+var crush_news: Array = []
+var forum := {"thread": 0, "shown": 0}   # Threadbare: which thread, how many replies she's read
+var _crush_data := {}
 const APPLY_ODDS := {"own": 0.4, "hat": 0.12, "easy": 0.05}   # chance of an interview
 const OFFER_ODDS := [0.1, 0.4, 0.75]                          # by own answers in the interview
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
@@ -125,6 +135,10 @@ func reset_run() -> void:
 	hobbies_dropped.clear()
 	hobby_news.clear()
 	hobby_cool = 0
+	crush = {}
+	crushes_over.clear()
+	crush_news.clear()
+	forum = {"thread": 0, "shown": 0}
 	set_balance(BALANCE_START)
 	start_day()
 
@@ -204,7 +218,8 @@ func tick_desktop(delta: float, open_tabs: int) -> void:
 	var drain := DRAIN_BASE + DRAIN_PER_DAY * (day - 1) + DRAIN_PER_TAB * open_tabs \
 		+ DRAIN_PER_PILE_ITEM * pile.size() + DRAIN_PER_CLUTTER * clutter() + DRAIN_PER_DOUBT * doubt \
 		+ (DRAIN_IN_RED if balance < 0.0 else 0.0) \
-		+ DRAIN_PER_HOBBY_STAGE * maxf(0.0, hobby_stage() - (HOBBY_LINE - 1))
+		+ DRAIN_PER_HOBBY_STAGE * maxf(0.0, hobby_stage() - (HOBBY_LINE - 1)) \
+		+ (DRAIN_PER_HEAT * crush_heat() if crush_heat() >= 4 else 0.0)
 	drain *= 1.0 - HABIT_EASE * habits_kept()
 	add_mood(-drain * delta)
 	var before := int(clock_min)
@@ -244,6 +259,7 @@ func end_day_and_sleep() -> float:
 	resolve_jobs()
 	settle_money()
 	_hobby_night()
+	_crush_night()
 	# the morning: each new thing gets used once more; after its second use it is just stuff
 	for o in owned:
 		if o["uses"] > 0:
@@ -535,3 +551,170 @@ func add_to_pile(item_id: String) -> void:
 	pile.append(item_id)
 	count("pile_added")
 	pile_added.emit(item_id)
+
+
+# ---- crushes (M1-36) ----------------------------------------------------------
+func crush_data() -> Dictionary:
+	if _crush_data.is_empty():
+		var f := FileAccess.open("res://data/crushes.json", FileAccess.READ)
+		if f:
+			var d = JSON.parse_string(f.get_as_text())
+			if d is Dictionary:
+				_crush_data = d
+	return _crush_data
+
+
+func crush_heat() -> int:
+	return int(crush.get("heat", 0)) if not crush.is_empty() else 0
+
+
+func crush_line(key: String) -> String:
+	var lines = crush_data().get(key, [""])
+	var l: String = lines if lines is String else lines[randi() % lines.size()]
+	return l.replace("{name}", String(crush.get("name", ""))).replace("{word}", String(crush.get("word", "great")))
+
+
+## The kind word in a reply, if any ("legend", "thank you!"), longest match first, whole words only.
+func kind_word(text: String) -> String:
+	var t := " " + text.to_lower() + " "
+	for p in ".,!?:;()'\"":
+		t = t.replace(p, " ")
+	var words: Array = crush_data().get("kind_words", []).duplicate()
+	words.sort_custom(func(a, b): return a.length() > b.length())
+	for w in words:
+		if t.contains(" " + String(w).replace("'", " ") + " "):
+			return w
+	return ""
+
+
+## A reply from a person. Returns what it does to her:
+## "seed" (a kind word that could stick: the window asks), "fed", "cold", or "".
+func notice_reply(name: String, text: String) -> String:
+	if name.begins_with("#") or not crush_data().get("people", {}).has(name):
+		return ""
+	var w := kind_word(text)
+	if crush.get("name", "") == name:
+		crush["fed_day"] = day
+		if w != "":
+			crush["word"] = w
+			crush["heat"] = mini(crush_heat() + 1, CRUSH_MAX)
+			add_mood(2.0)
+			count("crush_fed")
+			return "fed"
+		add_mood(-2.0)
+		return "cold"
+	if w != "" and crush.is_empty() and not crushes_over.has(name) and randf() < CRUSH_SEED:
+		return "seed"
+	return ""
+
+
+## She read it again. Now it's a thing.
+func start_crush(name: String, word: String) -> bool:
+	if not crush.is_empty() or crushes_over.has(name):
+		return false
+	var p: Dictionary = crush_data().get("people", {}).get(name, {})
+	crush = {"name": name, "role": p.get("role", ""), "word": word, "heat": 2, "since": day, "fed_day": day, "lurks_day": 0, "lurks": 0}
+	count("crushes")
+	add_mood(3.0)
+	return true
+
+
+func feed_crush(n: int = 1) -> void:
+	if crush.is_empty():
+		return
+	crush["heat"] = mini(crush_heat() + n, CRUSH_MAX)
+	crush["fed_day"] = day
+
+
+## Private mode on Connectinn: 15 minutes, a rush that gets smaller each time today, more heat.
+func lurk() -> String:
+	if crush.is_empty():
+		return ""
+	if int(crush["lurks_day"]) != day:
+		crush["lurks_day"] = day
+		crush["lurks"] = 0
+	crush["lurks"] = int(crush["lurks"]) + 1
+	clock_min = minf(clock_min + 15.0, DAY_END_MIN)
+	add_mood(maxf(-1.0, 3.0 - crush["lurks"]))
+	next_day_debt += 0.5
+	feed_crush(1)
+	count("lurked")
+	var r: Array = crush_data().get("readings", [""])
+	return r[randi() % r.size()]
+
+
+## 18:00 and they're still online. Staying is unpaid time for a feeling.
+func stay_late(stay: bool) -> String:
+	var late: Dictionary = crush_data().get("late", {})
+	if not stay:
+		if not crush.is_empty():
+			crush["heat"] = maxi(crush_heat() - 1, 1)
+		return String(late.get("leave", ""))
+	count("late")
+	next_day_debt += 3.0
+	feed_crush(1)
+	var outs: Array = late.get("stay", [])
+	var o: Dictionary = outs[randi() % outs.size()]
+	add_mood(1.0 + float(o["m"]))
+	return String(o["t"]).replace("{name}", String(crush.get("name", "")))
+
+
+## Threadbare: one more reply. Hope feeds it, cold cools it, toxic makes her doubt herself,
+## and a spiral sends her somewhere worse. Returns the reply, or {} when the thread has run out.
+func forum_thread() -> Dictionary:
+	var ts: Array = crush_data().get("forum", {}).get("threads", [])
+	return ts[int(forum["thread"]) % ts.size()] if not ts.is_empty() else {}
+
+
+func forum_read_more() -> Dictionary:
+	var t := forum_thread()
+	var rs: Array = t.get("replies", [])
+	if int(forum["shown"]) >= rs.size():
+		return {}
+	var rep: Dictionary = rs[int(forum["shown"])]
+	forum["shown"] = int(forum["shown"]) + 1
+	clock_min = minf(clock_min + 5.0, DAY_END_MIN)
+	count("forum_read")
+	match rep["k"]:
+		"hope":
+			add_mood(1.5)
+			feed_crush(1)
+		"cold":
+			add_mood(-0.5)
+			if not crush.is_empty():
+				crush["heat"] = maxi(crush_heat() - 1, 1)
+		"toxic":
+			add_mood(-2.0)
+			add_doubt()
+		"spiral":
+			add_mood(0.5)
+			feed_crush(1)
+	return rep
+
+
+func forum_open(i: int) -> void:
+	forum = {"thread": i, "shown": 0}
+
+
+## Nights: unfed, it cools; cold enough, it fades. Hot, it can meet a small piece of reality.
+func _crush_night(roll: float = -1.0) -> void:
+	if crush.is_empty():
+		return
+	var r := randf() if roll < 0.0 else roll
+	if crush_heat() >= 5 and r < CRUSH_REALITY:
+		crush_news.append(crush_line("reality"))
+		add_mood(-6.0)
+		add_doubt()
+		_end_crush()
+		return
+	if int(crush["fed_day"]) < day - 1:
+		crush["heat"] = crush_heat() - 1
+		if crush_heat() <= 0:
+			crush_news.append(crush_line("fade"))
+			add_mood(1.0)
+			_end_crush()
+
+
+func _end_crush() -> void:
+	crushes_over.append(crush["name"])
+	crush = {}

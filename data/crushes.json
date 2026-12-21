@@ -1,0 +1,61 @@
+{
+  "_doc": "Crushes (M1-36). A kind word from a person at work (Ping or Postbox) can stick: she reads it again, and it grows. Nothing ever happens: no romance, no reply that means what she hopes. Each kind word from them feeds it (a lift, now); each reply without one stings. It spreads into private-mode profile visits on Connectinn, the Threadbare forum (invented, its boards invented), and staying late in case they write. It fades when nothing feeds it, or ends on a small piece of reality. People, boards and posts are invented.",
+  "kind_words": ["legend", "you're the best", "perfect", "amazing", "great", "thank you", "thanks", "thx", "yay", "fair"],
+  "seed_line": "'{word}.' she reads it again.",
+  "fed_lines": ["'{word}.' she reads it four times.", "'{word}.' she screenshots it. for no reason.", "'{word}.' the day is better now. it shouldn't be."],
+  "cold_lines": ["no '{word}' this time. what did she do?", "just that. she rereads her own message for the mistake."],
+  "people": {
+    "Hendrik Vos": {"role": "team lead", "headline": "Head of Delivery · I build teams that ship · ex-Brightwell", "endorsed": "stakeholder management", "posts": [["so proud of my team for shipping on a Saturday!", 212], ["leadership is saying 'great' and meaning it.", 88], ["5am. gym. inbox zero. coffee. let's go.", 341]]},
+    "Mara Lind": {"role": "designer", "headline": "Product designer · ceramics on weekends · she/her", "endorsed": "kindness in reviews", "posts": [["new mug from the kiln! it's wonky. I love it.", 64], ["reminder that 'no' is a full sentence :)", 129], ["two years at the company today! thank you all", 97]]},
+    "Jonas Beck": {"role": "engineer", "headline": "Backend · bouldering · bad at replying, sorry", "endorsed": "migrations", "posts": [["back from leave. 1,412 unread. hello.", 51], ["new crag this weekend. hands destroyed.", 38], ["shoutout to everyone who covered for me. you know who you are.", 73]]},
+    "Dana Okafor": {"role": "client lead", "headline": "Client Lead · Okafor Consulting · results, not slides", "endorsed": "negotiation", "posts": [["the best decks are three slides.", 156], ["grateful for partners who deliver. you know who you are.", 203], ["speaking at Northlight Summit next month!", 88]]}
+  },
+  "readings": ["they liked a post at 23:14. so they were awake.", "'you know who you are.' does she?", "the endorsement is for everyone. she endorsed them back anyway.", "she counts the people in their photos. she's in none of them.", "their headline changed since last week. why?", "she knows their dog's name now. she has never been told."],
+  "forum": {
+    "boards": [
+      {"id": "readingintoit", "name": "t/readingintoit", "toxic": false},
+      {"id": "officelife", "name": "t/officelife", "toxic": false},
+      {"id": "signs", "name": "t/signs", "toxic": false},
+      {"id": "hardtruths", "name": "t/hardtruths", "toxic": true},
+      {"id": "fixyourself", "name": "t/fixyourself", "toxic": true}
+    ],
+    "threads": [
+      {"board": "readingintoit", "title": "a coworker said '{word}' after I covered for them. what does it mean?", "replies": [
+        {"u": "u/latte_math", "t": "people don't say that to everyone. that's a sign.", "k": "hope"},
+        {"u": "u/grey_cardigan", "t": "it means thanks. it's a work chat.", "k": "cold"},
+        {"u": "u/nightowl_44", "t": "check if they viewed your profile. that's the real tell.", "k": "spiral"},
+        {"u": "u/ok_but_why", "t": "you're writing a novel about one word. go outside.", "k": "toxic"}]},
+      {"board": "signs", "title": "they always reply within a minute. but only to me?? (long)", "replies": [
+        {"u": "u/softlaunch", "t": "only to you = sign. post an update!!", "k": "hope"},
+        {"u": "u/deskplant", "t": "or they have notifications on. like everyone.", "k": "cold"},
+        {"u": "u/throwaway_9917", "t": "I thought this for two years. they were married. just saying.", "k": "toxic"},
+        {"u": "u/nightowl_44", "t": "screenshot the timestamps. compare. you'll know.", "k": "spiral"}]},
+      {"board": "officelife", "title": "is it weird to stay late because someone might still be online", "replies": [
+        {"u": "u/excel_witch", "t": "everyone does this. it's not weird. it's a little weird.", "k": "hope"},
+        {"u": "u/grey_cardigan", "t": "you're working unpaid hours for a feeling.", "k": "cold"},
+        {"u": "u/hustle_daddy", "t": "stay late, get promoted, problem solved.", "k": "toxic"},
+        {"u": "u/latte_math", "t": "did they say anything after? update us", "k": "spiral"}]},
+      {"board": "hardtruths", "title": "hard truth: if they wanted to, they would", "replies": [
+        {"u": "u/coldbrew_truth", "t": "they don't. you're a colleague who's useful. that's it.", "k": "toxic"},
+        {"u": "u/ok_but_why", "t": "people who need this sub need therapy, not upvotes.", "k": "toxic"},
+        {"u": "u/softlaunch", "t": "unless they're shy?? some people are shy", "k": "hope"},
+        {"u": "u/coldbrew_truth", "t": "they're not shy. they're not into you. next.", "k": "toxic"}]},
+      {"board": "fixyourself", "title": "fix yourself first. then they'll notice.", "replies": [
+        {"u": "u/glow_protocol", "t": "skin, gym, wardrobe. 90 days. post before and after.", "k": "toxic"},
+        {"u": "u/deskplant", "t": "or don't change for someone who said 'great' once", "k": "cold"},
+        {"u": "u/glow_protocol", "t": "nobody notices someone who looks tired.", "k": "toxic"},
+        {"u": "u/excel_witch", "t": "she said she's fine. let her be fine.", "k": "hope"}]}
+    ]
+  },
+  "late": {
+    "ask": "it's 18:00. they might still write.",
+    "stay": [
+      {"t": "{name} logged off at 18:04. no message.", "m": -2},
+      {"t": "{name} posted in the team channel: 'thanks all, great week!' she counts herself in.", "m": 1},
+      {"t": "{name} reacted to her message with a thumbs-up at 19:12. she looked at it all the way home.", "m": 2}
+    ],
+    "leave": "she logged off. she checked on the tram anyway."
+  },
+  "fade": ["she can't remember what was so special about '{word}'.", "{name} said 'great' today. it was just a word.", "she noticed she hasn't checked in two days. it feels like air."],
+  "reality": ["{name} posted their wedding photos. 300 likes. she liked them too.", "{name} says '{word}' to everyone. she saw it in the team channel today.", "{name} called her by the wrong name in the stand-up.", "{name} is moving to the Lisbon office. the farewell card is going round."]
+}

@@ -247,6 +247,8 @@ func _choose(kind: String) -> void:
 		await _incoming(reply, 0.9, false)
 	if not is_inside_tree():
 		return
+	if reply != "":
+		crush_moment(thread["contact"], reply, Vector2(W - 214, 30))   # M1-36
 	if more:
 		await get_tree().create_timer(0.6).timeout
 		if is_inside_tree():

@@ -80,3 +80,45 @@ func finish() -> void:
 ## Mood tier read at the moment of the choice, not at window open.
 func tier() -> int:
 	return GameState.tier
+
+
+## A reply from a person, read the way she reads it (M1-36). A kind word can stick: a small card
+## asks "read it again" or "it's just a word". From the person she has a crush on, a kind word
+## feeds it and anything else stings. Returns what happened: "seed", "fed", "cold" or "".
+func crush_moment(name: String, reply: String, at: Vector2) -> String:
+	var what := GameState.notice_reply(name, reply)
+	if what == "":
+		return ""
+	var card := Control.new()
+	card.position = at
+	card.z_index = 10
+	add_child(card)
+	var word := GameState.kind_word(reply)
+	if what == "seed":
+		UI.rect(card, Vector2(3, 3), Vector2(196, 44), "ink")
+		UI.plate(card, Vector2.ZERO, Vector2(196, 44))
+		var data := GameState.crush_data()
+		UI.text(card, String(data.get("seed_line", "")).replace("{word}", word), Vector2(6, 1), "ink", 186, false, true)
+		UI.button(card, "read it again", Vector2(6, 24), 86, func():
+			GameState.start_crush(name, word)
+			Juice.win(self, at + Vector2(98, 10), "again")
+			card.queue_free(), 15)
+		UI.button(card, "it's just a word", Vector2(96, 24), 94, func():
+			GameState.add_mood(0.5)
+			card.queue_free(), 15)
+		return what
+	UI.rect(card, Vector2(3, 3), Vector2(196, 18), "ink")
+	UI.plate(card, Vector2.ZERO, Vector2(196, 18))
+	var line := GameState.crush_line("fed_lines" if what == "fed" else "cold_lines")
+	if what == "cold":
+		line = line.replace("{word}", String(GameState.crush.get("word", "great")))
+	var l := UI.text(card, line, Vector2(6, 1), "ink" if what == "fed" else "alert_red", 186)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.clip_text = true
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.size.x = 186.0
+	var tw := card.create_tween()
+	tw.tween_interval(3.5)
+	tw.tween_property(card, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(card.queue_free)
+	return what

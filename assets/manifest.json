@@ -2274,6 +2274,28 @@
       }
     },
     {
+      "id": "fav_threadbare",
+      "file": "sprites/fav_threadbare.png",
+      "raw": "raw/fav_threadbare.png",
+      "size": [
+        8,
+        8
+      ],
+      "batch": "m1-crush",
+      "category": "favicon",
+      "prompt": "tiny favicon for the Threadbare forum: a paper spool wound with accent thread on an ink tile, the loose end trailing off the edge. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_343a49fc",
+        "script": "tools/pixelwright/ink/fav_threadbare.js (run_script); export_build png checked pixel by pixel against it",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
       "id": "hobby_reading",
       "file": "sprites/hobby_reading.png",
       "raw": "raw/hobby_reading.png",
