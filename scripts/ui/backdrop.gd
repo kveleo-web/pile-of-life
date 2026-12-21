@@ -17,6 +17,11 @@ func _ready() -> void:
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), Assets.col("screen_deep"))     # wall
 	draw_rect(Rect2(0, DESK_Y, 640, 44), Assets.col("void"))         # floor shadow beyond the desk end
+	if Assets.entries.has("desk_monitor_back"):
+		# Pixelwright (M1-14): desk, stand and monitor body as one back-layer sprite, same geometry
+		# as the IsoArt boxes below, which stay as the fallback
+		draw_texture(Assets.tex("desk_monitor_back"), Vector2.ZERO)
+		return
 	IsoArt.outlined(self, DESK_FRONT, 0, DESK_DEPTH, "mood_7_rot", "wood", "mood_7_rot")
 	IsoArt.lip(self, DESK_FRONT, 0, "skin_mid")
 	# wood grain: a few long 1-px streaks on the top face, following the 2:1 depth rows

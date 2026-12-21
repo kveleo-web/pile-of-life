@@ -53,9 +53,10 @@ func _ready() -> void:
 ## behind/around the front bezel, which stays axis-aligned so the screen keeps its pixel layout.
 ## Flat palette colours, 1-px void outline, no shadows or gradients (pixel lock, M1-10/11).
 func _build_bezel() -> void:
-	var body := IsoBody.new()
-	body.size = SIZE
-	add_child(body)
+	if not Assets.entries.has("desk_monitor_back"):   # else the backdrop sprite draws the body
+		var body := IsoBody.new()
+		body.size = SIZE
+		add_child(body)
 	_flat(Rect2(Vector2.ZERO, SIZE), "dusk")
 	_flat(Rect2(0, 0, SIZE.x, 1), "mauve_dark")
 	_flat(Rect2(0, 1, 1, SIZE.y - 1), "mauve_dark")
