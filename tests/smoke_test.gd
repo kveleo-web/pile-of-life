@@ -98,7 +98,10 @@ func _ready() -> void:
 	check(GameState.mood > mood_before, "closing a tab recovers mood")
 	check(GameState.pile.size() == pile_before + 1 and GameState.pile[-1] == "pile_tab", "closed tab lands on the pile")
 	check(main.pile.items.size() > 0 and main.pile.items[-1].texture == Assets.tex("pile_tab_lg"), "the heap shows the double-size drawing of a dropped item")
-	check(_nothing_floats(), "a heap of 40 dropped items rests on itself: every item touches what is under it")
+	var calm := true
+	for run in 6:
+		calm = _nothing_floats(run) and calm
+	check(calm, "six heaps of 40 random drops rest on themselves: every item touches what is under it")
 	GameState.set_mood(15.0)
 	b.open_tab("cliptok")
 	var t: BrowserTab = b.tabs[-1]
@@ -300,13 +303,15 @@ func _missing_glyphs() -> Array:
 
 ## Drops 40 items on a fresh heap, paints every opaque pixel of the base, the stack and the
 ## items into one grid, and checks each item's lowest pixels sit on something within 2 px.
-func _nothing_floats() -> bool:
+func _nothing_floats(run: int) -> bool:
 	var p := Pile.new()
 	p.size = Vector2(160, 334)
 	add_child(p)
 	var ids := ["pile_tab", "pile_mail", "pile_notif", "pile_shard", "pile_bag", "pile_plush", "pile_perfume", "pile_gift", "pile_book", "pile_decor"]
+	var pick := RandomNumberGenerator.new()
+	pick.seed = 77 + run
 	for i in 40:
-		p.add_item(ids[i % ids.size()], false)
+		p.add_item(ids[i % ids.size()] if run == 0 else ids[pick.randi() % ids.size()], false)
 	var W := 160
 	var H := 334
 	var grid := PackedByteArray()
@@ -340,7 +345,7 @@ func _nothing_floats() -> bool:
 				held += 1
 		if n is TextureRect and held < 2:
 			ok = false
-			print("  floating: %s at %s (%d columns touch)" % [n.texture.resource_path.get_file(), n.position, held])
+			print("  run %d floating: %s at %s (%d columns touch)" % [run, n.texture.resource_path.get_file(), n.position, held])
 		if n.position.y < 0:
 			ok = false
 			print("  above the screen: %s at %s" % [n, n.position])

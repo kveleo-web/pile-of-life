@@ -106,18 +106,28 @@ class ClipTokView extends Control:
 		var acc: String = accents[_rng.randi() % accents.size()]
 		var thumb_h := CARD_H - 32.0
 		UI.rect(c, Vector2.ZERO, Vector2(COL_W, thumb_h), acc)
-		# a person talking to camera: hair, face, neck, shirt (flat palette blocks)
+		# a person talking to camera: a Pixelwright portrait (M1-14), flat blocks as the fallback
 		var fx := float(_rng.randi_range(40, 84))
-		var shirts := ["lilac_light", "ink", "screen_dark", "amber_light", "sketch_ink_light"]
-		var hair: String = ["wood", "void", "peach", "mood_7_rot"][_rng.randi() % 4]
-		UI.rect(c, Vector2(fx - 2, thumb_h - 50), Vector2(20, 22), hair)            # hair
-		UI.rect(c, Vector2(fx, thumb_h - 46), Vector2(16, 18), "skin_light")       # face
-		UI.rect(c, Vector2(fx, thumb_h - 46), Vector2(16, 3), hair)                # fringe
-		UI.rect(c, Vector2(fx + 4, thumb_h - 39), Vector2(2, 2), "ink")            # eyes
-		UI.rect(c, Vector2(fx + 10, thumb_h - 39), Vector2(2, 2), "ink")
-		UI.rect(c, Vector2(fx + 6, thumb_h - 33), Vector2(4, 1), "skin_mid")       # mouth
-		UI.rect(c, Vector2(fx + 5, thumb_h - 28), Vector2(6, 4), "skin_mid")       # neck
-		UI.rect(c, Vector2(fx - 12, thumb_h - 24), Vector2(40, 24), shirts[_rng.randi() % shirts.size()])
+		var who := "clip_person_%s" % ["a", "b", "c", "d"][_rng.randi() % 4]
+		if Assets.entries.has(who):
+			var face := TextureRect.new()
+			face.texture = Assets.tex(who)
+			face.size = face.texture.get_size()
+			face.position = Vector2(fx - 14, thumb_h - face.size.y)
+			face.flip_h = _rng.randf() < 0.5 and who != "clip_person_b"
+			face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			c.add_child(face)
+		else:
+			var shirts := ["lilac_light", "ink", "screen_dark", "amber_light", "sketch_ink_light"]
+			var hair: String = ["wood", "void", "peach", "mood_7_rot"][_rng.randi() % 4]
+			UI.rect(c, Vector2(fx - 2, thumb_h - 50), Vector2(20, 22), hair)            # hair
+			UI.rect(c, Vector2(fx, thumb_h - 46), Vector2(16, 18), "skin_light")       # face
+			UI.rect(c, Vector2(fx, thumb_h - 46), Vector2(16, 3), hair)                # fringe
+			UI.rect(c, Vector2(fx + 4, thumb_h - 39), Vector2(2, 2), "ink")            # eyes
+			UI.rect(c, Vector2(fx + 10, thumb_h - 39), Vector2(2, 2), "ink")
+			UI.rect(c, Vector2(fx + 6, thumb_h - 33), Vector2(4, 1), "skin_mid")       # mouth
+			UI.rect(c, Vector2(fx + 5, thumb_h - 28), Vector2(6, 4), "skin_mid")       # neck
+			UI.rect(c, Vector2(fx - 12, thumb_h - 24), Vector2(40, 24), shirts[_rng.randi() % shirts.size()])
 		UI.rect(c, Vector2(3, thumb_h - 13), Vector2(6, 6), "alert_red")     # like count
 		UI.text(c, "%d.%dk" % [_rng.randi_range(1, 980), _rng.randi_range(0, 9)], Vector2(11, thumb_h - 16), "white")
 		UI.rect(c, Vector2(0, thumb_h), Vector2(COL_W, 32), "void")

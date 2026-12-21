@@ -15,6 +15,7 @@ const STAGES := [[0, "pile_base_1"], [10, "pile_base_2"], [24, "pile_base_3"]]
 const KINDS := ["carton", "books", "carton", "bag", "bottle", "carton", "books", "bottle", "bag", "carton"]
 
 var heights := PackedFloat32Array()
+var _last_score := 0.0          # score of the last _place: 500 and up means no good spot
 var _solid := PackedByteArray()   # every opaque pixel so far; row 0 is the bottom row
 var items: Array[TextureRect] = []
 var stack: Array[Control] = []
@@ -81,7 +82,7 @@ func _update_stage(count: int) -> void:
 				break
 		heights[x] = maxf(heights[x], img.get_height() - top - 3.0)
 	var shape := _outline(t, false)
-	_paint(0, 0.0, shape[0], shape[1])
+	_paint(0, 0.0, shape[2], t.get_width())
 
 
 ## Lowest resting place among a few candidates, biased toward the right edge so the heap
@@ -90,40 +91,53 @@ func _update_stage(count: int) -> void:
 ## so a swan's neck or a bag's knot never props up what lands next.
 func _place(foot: PackedInt32Array) -> Vector2:
 	var w := foot.size()
-	var best_x := WIDTH - w
-	var best := INF
-	var best_top := 0.0
+	var best := Vector3(WIDTH - w, 0.0, INF)   # x, top, score
 	for c in 12:
 		var x := int(clampf(WIDTH - w - absf(rng.randfn(0.0, 64.0)), 0.0, WIDTH - w))
-		var top := 0.0
-		for i in w:
-			if foot[i] >= 0:
-				top = maxf(top, heights[x + i] - foot[i])
-		var score := top - float(x) * 0.3   # mild lean to the wall side; valleys fill first
-		# support: at least 70 % of the solid columns must rest within 3 px, or it would float
-		var held := 0
-		var solid := 0
-		for i in w:
-			if foot[i] >= 0:
-				solid += 1
-				if heights[x + i] - foot[i] >= top - 3.0:
-					held += 1
-		if float(held) < solid * 0.7:
-			score += 500.0
-		if top > MAX_TOP:
-			score += 1000.0
-		if score < best:
-			best = score
-			best_x = x
-			best_top = top
-	return Vector2(best_x, best_top)
+		var s := _score(x, foot)
+		if s.y < best.z:
+			best = Vector3(x, s.x, s.y)
+	if best.z >= 500.0:
+		# every candidate would balance on a point or float: look at every column instead
+		for x in range(0, WIDTH - w + 1):
+			var s := _score(x, foot)
+			if s.y < best.z:
+				best = Vector3(x, s.x, s.y)
+	_last_score = best.z
+	return Vector2(best.x, best.y)
+
+
+## Resting height and score of a thing at column x: low and toward the wall is good; less than
+## 70 % of its base held, fewer than two columns in real contact, or past the ceiling is bad.
+func _score(x: int, foot: PackedInt32Array) -> Vector2:
+	var w := foot.size()
+	var top := 0.0
+	for i in w:
+		if foot[i] >= 0:
+			top = maxf(top, heights[x + i] - foot[i])
+	var score := top - float(x) * 0.3   # mild lean to the wall side; valleys fill first
+	var held := 0
+	var solid := 0
+	var touching := 0   # columns in real contact: a ball balanced on one pixel would roll off
+	for i in w:
+		if foot[i] >= 0:
+			solid += 1
+			if heights[x + i] - foot[i] >= top - 3.0:
+				held += 1
+			if heights[x + i] - foot[i] >= top - 1.0:
+				touching += 1
+	if float(held) < solid * 0.7 or touching < 2:
+		score += 500.0
+	if top > MAX_TOP:
+		score += 1000.0
+	return Vector2(top, score)
 
 
 ## Full heap: nothing more fits under the top of the screen, so the thing lands in front of
 ## the heap's face instead, resting on what is already there. The height map stays as it is:
 ## it is in front, not on top.
 func _full(at: Vector2, h: float) -> bool:
-	return at.y + h > MAX_TOP
+	return at.y + h > MAX_TOP or _last_score >= 500.0
 
 
 ## Once the heap is full a thing falls in front of it: from a random height it drops until
@@ -148,13 +162,16 @@ func _in_front(foot: PackedInt32Array, h: float) -> Vector2:
 	return Vector2(x, b)
 
 
-func _paint(x: int, bottom: float, foot: PackedInt32Array, crown: PackedInt32Array) -> void:
+func _paint(x: int, bottom: float, mask: PackedByteArray, w: int) -> void:
 	var rows := int(size.y)
-	for i in foot.size():
-		if foot[i] < 0 or x + i < 0 or x + i >= WIDTH:
+	var h := mask.size() / maxi(1, w)
+	for k in h:
+		var gy := int(bottom) + k
+		if gy < 0 or gy >= rows:
 			continue
-		for k in range(int(bottom) + foot[i], mini(rows, int(bottom) + crown[i])):
-			_solid[k * WIDTH + x + i] = 1
+		for i in w:
+			if mask[k * w + i] != 0 and x + i >= 0 and x + i < WIDTH:
+				_solid[gy * WIDTH + x + i] = 1
 
 
 ## Column outline of a texture: per column, the rows of air under it (foot) and its top
@@ -168,48 +185,85 @@ static func _outline(t: Texture2D, flip: bool) -> Array:
 	crown.resize(w)
 	foot.fill(-1)
 	crown.fill(-1)
+	var mask := PackedByteArray()   # opaque pixels, row 0 = the bottom row
+	mask.resize(w * h)
 	var img := t.get_image()
 	if img == null:
 		foot.fill(0)
 		crown.fill(h)
-		return [foot, crown]
+		mask.fill(1)
+		return [foot, crown, mask]
 	if img.is_compressed():
 		img.decompress()
 	for x in w:
 		var col := w - 1 - x if flip else x
 		for y in range(h - 1, -1, -1):
 			if img.get_pixel(col, y).a > 0.5:
+				mask[(h - 1 - y) * w + x] = 1
 				if foot[x] < 0:
 					foot[x] = h - 1 - y
 				crown[x] = h - y
-	return [foot, crown]
+	return [foot, crown, mask]
 
 
 func _rest(x: int, top: float, crown: PackedInt32Array) -> void:
 	for i in crown.size():
 		if crown[i] >= 0:
-			heights[x + i] = maxf(heights[x + i], top + crown[i] - 1.0)
+			heights[x + i] = maxf(heights[x + i], top + crown[i])   # next thing sits on, not in, the top pixel
 
 
+const PROP_SPRITES := {
+	"carton": ["prop_carton_a", "prop_carton_b", "prop_carton_c"],
+	"books": ["prop_books_a", "prop_books_b"],
+	"bottle": ["prop_bottle_a", "prop_bottle_b"],
+	"bag": ["prop_bag_a", "prop_bag_b"],
+}
+
+
+## One stacked object: a Pixelwright prop sprite (M1-14); the rect-drawn PixelProp is the fallback.
 func _add_stack_object(animate: bool) -> void:
-	var p := PixelProp.new()
-	p.kind = KINDS[stack.size() % KINDS.size()]
-	p.seed_v = rng.randi()
-	p.setup()
-	var foot := PackedInt32Array()
-	var crown := PackedInt32Array()
-	foot.resize(int(p.size.x))
-	crown.resize(int(p.size.x))
-	foot.fill(0)
-	crown.fill(int(p.size.y))
+	var kind: String = KINDS[stack.size() % KINDS.size()]
+	var seed_v := rng.randi()
+	var ids: Array = PROP_SPRITES[kind]
+	var id: String = ids[seed_v % ids.size()]
+	var n: Control
+	var foot: PackedInt32Array
+	var crown: PackedInt32Array
+	var mask: PackedByteArray
+	if Assets.entries.has(id):
+		var t := Assets.tex(id)
+		var r := TextureRect.new()
+		r.texture = t
+		r.size = t.get_size()
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var shape := _outline(t, false)
+		foot = shape[0]
+		crown = shape[1]
+		mask = shape[2]
+		n = r
+	else:
+		var p := PixelProp.new()
+		p.kind = kind
+		p.seed_v = seed_v
+		p.setup()
+		foot = PackedInt32Array()
+		crown = PackedInt32Array()
+		foot.resize(int(p.size.x))
+		crown.resize(int(p.size.x))
+		foot.fill(0)
+		crown.fill(int(p.size.y))
+		mask.resize(int(p.size.x) * int(p.size.y))
+		mask.fill(1)
+		n = p
+	var h := n.size.y
 	var at := _place(foot)
-	if _full(at, p.size.y):
-		at = _in_front(foot, p.size.y)
+	if _full(at, h):
+		at = _in_front(foot, h)
 	else:
 		_rest(int(at.x), at.y, crown)
-	_paint(int(at.x), at.y, foot, crown)
-	_land(p, Vector2(at.x, size.y - at.y - p.size.y), animate)
-	stack.append(p)
+	_paint(int(at.x), at.y, mask, foot.size())
+	_land(n, Vector2(at.x, size.y - at.y - h), animate)
+	stack.append(n)
 
 
 func _land(n: Control, target: Vector2, animate: bool) -> void:
@@ -235,7 +289,7 @@ func add_item(id: String, animate: bool = true) -> void:
 		at = _in_front(shape[0], h)
 	else:
 		_rest(int(at.x), at.y, shape[1])
-	_paint(int(at.x), at.y, shape[0], shape[1])
+	_paint(int(at.x), at.y, shape[2], t.get_width())
 	var r := TextureRect.new()
 	r.texture = t
 	r.size = t.get_size()
