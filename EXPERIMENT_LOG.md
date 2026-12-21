@@ -292,3 +292,24 @@ User request: draw the bezel too.
   - Pipeline: 73 sprites, 63 strict.
   - Web build, 9 scenes: 0 off-palette pixels, 0 non-uniform 2×2 blocks.
   - Smoke test: 59/59.
+
+## M1-16 · Style test: three inks, retro-OS windows (not in the game)
+
+The user sent reference boards: two- and three-ink posters, halftone dots, old-OS window frames, close-up crops of faces. They asked for one test screen before anything in the game changes.
+
+- **Sprite.** `style_test_tritone` (spr_174613c2) is 444×278, the game's screen size. It uses three inks from the current palette: paper `skin_light`, red `alert_red` and ink `ink`. It has four layers:
+  - `wallpaper`: a red dot grid that thins out downward, plus a checker band (`tools/pixelwright/tritone/wallpaper.js`).
+  - `windows`: three windows with ruled red title bars, boxy buttons and hard drop shadows — ClipTok, zoom.gif and Ping — plus the dock (`windows.js`).
+  - `art`: the poster card's bust (`bust.js`).
+  - `panel`: her eyes cropped at 2× in zoom.gif, and two sparkles (`crop.js`).
+- **Bust.** Drafted in `tools/pixelwright/drafts/tritone_bust.py` (polygons without anti-aliasing, hand-made eye, brow, nose and mouth stamps) and sent as a run-length-encoded script. Fixes along the way:
+  - The first pass read as a helmet, and hair worn in a bun can't hang below the jaw. The hair now goes up into a bun with a red tie, and the ears and neck show.
+  - The eyes were too small for this style; they are now 16 px wide.
+  - The jaw shadow first landed on the chin and read as a beard. It now follows the jaw.
+  - The cheek shade ran as a uniform stripe from the hairline. It now starts under the eyes and widens toward the jaw.
+  
+  The references taught the rest: tone comes from dot fields, and black masses get paper strands for highlights.
+- **Audit.** About 1,900 findings, nearly all from the style itself: every halftone dot counts as a stray pixel and every black mass as an "ink blob". The studio only accepts these one by one, so they stay unaccepted. Six jaggies on the dock's start button are real slips.
+- **Result.** `docs/style_tests/tritone_in_monitor.png` shows the test composited into the real monitor at 2×; `tritone_screen_1x.png` is the bare screen.
+  - The game's red is pinker and its paper more peach than the references' vermilion and beige; matching them would mean changing two palette entries.
+  - The teal mood frame clashes with the warm screen.
