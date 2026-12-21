@@ -529,3 +529,14 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - **Verify.**
   - Smoke test 72/72, with new checks for the deal, the miss, toasts, drops, the it bottle, edition phases and the two uses before clutter.
   - Web screenshots of ScentVault (edition row, it bottle, a live price drop), CartGrave (deal clock) and ClipTok trend cards.
+
+## M1-22c · Playable artifact
+- **Ask.** "Show me a playable artifact as soon as possible."
+- **Build.** The Web export is published as a claude.ai artifact, "Pile of Life".
+- **Failure and fallback.** The host serves no `.pck` files.
+  - `tools/make_artifact.py` turns the pack into `pack.js` (base64).
+  - It adds a fetch shim to `index.html` that answers the loader's request for `index.pck` from memory.
+  - It also adds the page's title and search description.
+- **Verify.**
+  - The staged folder ran locally in headless Chromium: the desktop rendered with no console errors.
+  - Not yet checked inside the claude.ai viewer frame.
