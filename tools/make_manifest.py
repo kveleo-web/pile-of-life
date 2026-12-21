@@ -162,24 +162,17 @@ PIXELWRIGHT = {
     **{u: ("spr_c6086099", "tools/pixelwright/ink/icon_ai.js (run_script; one sheet from export_build png, sliced by 16-px slot)")
        for u in ["icon_ai_off", "icon_ai_on"]},
     "desk_monitor_back": ("spr_f462a50a", "tools/pixelwright/ink/desk_monitor.js (run_script; raw from export_build png)"),
-    **{n: ("spr_253c9713", "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)")
-       for n in ["prop_carton_a", "prop_carton_b", "prop_carton_c", "prop_books_a", "prop_books_b",
-                 "prop_bottle_a", "prop_bottle_b", "prop_bag_a", "prop_bag_b"]},
     **{n: ("spr_9e5505ac", "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)")
-       for n in ["pile_tab", "pile_mail", "pile_notif", "pile_shard", "pile_bag", "pile_plush", "pile_perfume",
-                 "pile_gift", "pile_book", "pile_decor", "fav_cliptok", "fav_reeltube", "fav_scentvault",
+       for n in ["fav_cliptok", "fav_reeltube", "fav_scentvault",
                  "fav_cartgrave", "lab_player", "lab_bin", "lab_trash"]},
     **{n: ("spr_db9326b3", "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)")
        for n in ["icon_postbox", "icon_ping", "icon_files", "icon_sheets", "icon_home", "icon_start",
                  "icon_alert", "icon_speaker_on", "icon_speaker_off"]},
-    **{f"pile_{n}_lg": ("spr_8f13f6bd", "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)")
-       for n in ["tab", "mail", "notif", "shard", "bag", "plush", "perfume", "gift", "book", "decor"]},
     "lab_floor": ("spr_256dc900", "pixels_write + draw_ops replace (see EXPERIMENT_LOG M1-07)"),
     "lab_wall": ("spr_4951497b", "pixels_write (see EXPERIMENT_LOG M1-07)"),
-    "pile_base_0": ("spr_cb93875b", "tools/pixelwright/pile.js"),
-    "pile_base_1": ("spr_5f91a12c", "tools/pixelwright/pile.js"),
-    "pile_base_2": ("spr_fc1fd78d", "tools/pixelwright/pile.js"),
-    "pile_base_3": ("spr_eb2ab3a9", "tools/pixelwright/pile.js"),
+    # heap in three inks (M1-20): one studio sheet, converted from the earlier studio art by ink/convert.py
+    **{n: ("spr_0e852a0c", "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py")
+       for n in json.loads((pathlib.Path(__file__).parent / "pixelwright/ink/heap_slots.json").read_text())},
 }
 # Pixel lock (M1-10): every live sprite is palette-strict (32 colours, binary alpha, nearest).
 # The UI-chrome batch and the mood noise were box-filtered "free" art with hundreds of off-palette

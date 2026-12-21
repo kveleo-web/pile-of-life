@@ -450,3 +450,20 @@ The user asked for clips richer in personal backgrounds that signal lives never 
   - Web build crops of Ping, Postbox, the maze title and the collapse card.
   - Smoke test 59/59.
 - **References queued.** A street-front scene, a media-player window with transport buttons, a system-config screen, a four-tile menu, a stone-button HUD and a checkbox task list. They are for the day summary and the shop screens; no compositions copied.
+
+## M1-20 · The heap in three inks
+- **Ask.** "The heap and after it the shop". The heap's 33 sprites are the four pile bases, ten items at 1× and large, and nine props.
+- **Method.**
+  - `tools/pixelwright/ink/convert.py` maps each sprite's studio colours to paper, accent, ink or a fixed dot pattern of two of them. A before/after contact sheet showed where the default map failed, and those got new maps:
+    - Cartons, which make up most of the pile bases: paper top, ink/paper checker front, solid ink side, paper label with ink lines, accent tape (`CARTON`). Before, every face became dotted paper and the boxes stopped reading as boxes.
+    - Book stacks: one ink per spine (paper, accent, ink, checker, accent dots), pages paper.
+    - Crumpled mail: dotted shade, checker creases, ink deep folds.
+  - `heap_pack.py` packs all 33 onto one studio sheet, `spr_0e852a0c` "heap_ink_sheet" (652×164; `heap_slots.json`), as run-length `run_script` chunks under 20,000 characters. Agent ag_865f7611 wrote it in three calls.
+- **Failure and repair.** The chunks are long run-length strings carried through the tool call. Checking the export against the local conversion found 3 bases off in their bottom-right corners, from a copying slip. A generated repair repainted those rows, and a one-row patch fixed the last 6 pixels. `heap_slice.py` now refuses to write any slot that differs from `convert.py`. All 33 were exact before slicing.
+- **Pipeline.** The old dumps for the 33 ids moved to `tools/pixelwright/ink/src/` (the converter's input) so the importer no longer overwrites the studio export. The manifest's `mcp` block points the 33 ids at `spr_0e852a0c`.
+- **Verify.**
+  - Pipeline: 95 sprites, 91 strict.
+  - Web build screenshots of the starting heap and a grown heap show boxes with checker fronts, ink sides and accent tape, and the bear, mail, gift and bags in the same inks.
+  - Smoke test 59/59.
+- **Audit.** PX003/PX007/PX022 notes on the sheet come from the dot patterns and from carton edges touching inside the bases. They are left unaccepted, as with the room art.
+- **References queued.** A pizzeria-style shop counter, a street front, a cosy cluttered bedroom, guide pages with stat tables and a dungeon map. Ideas only for the shop and summary passes: checker floors, a counter with a sign board, stat tables in ruled boxes. No characters, titles or layouts copied.

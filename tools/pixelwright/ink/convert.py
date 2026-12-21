@@ -30,6 +30,7 @@ DEFAULT = {
     'mood.0': 'A', 'mood.1': 'A', 'mood.2': 'A', 'mood.3': 'A', 'mood.4': 'A', 'mood.5': 'A',
     'mood.6': 'AK', 'mood.7': 'K',
 }
+CARTON = {'warm.2': 'P', 'warm.1': 'KP', 'warm.0': 'K', 'plum.7': 'P', 'plum.6': 'A', 'plum.4': 'K'}
 POT = {'warm.0': 'KP', 'warm.1': 'Ad', 'warm.2': 'P', 'warm.3': 'P'}
 OVERRIDES = {
     # healthy leaves: ink masses with paper dots, veins in paper
@@ -39,16 +40,20 @@ OVERRIDES = {
     'plant_tier_2': {**POT, 'mood.4': 'A', 'mood.3': 'AP', 'amber': 'P'},
     'plant_tier_1': {**POT, 'mood.3': 'AP', 'mood.4': 'A'},
     'plant_tier_0': {**POT, 'mood.6': 'K', 'mood.3': 'A'},
-    # cartons: paper top, dotted front, checker side
-    **{f'prop_carton_{c}': {'warm.2': 'P', 'warm.1': 'Ad', 'warm.0': 'KP', 'plum.7': 'P', 'plum.6': 'P', 'plum.4': 'Kd'}
-       for c in 'abc'},
+    # cartons (M1-20): paper top, checker front, solid ink side, paper label with ink lines, accent tape;
+    # the pile bases are mostly cartons and take the same map
+    **{n: CARTON for n in ('prop_carton_a', 'prop_carton_b', 'prop_carton_c',
+                           'pile_base_0', 'pile_base_1', 'pile_base_2', 'pile_base_3')},
+    # book stacks: each spine its own ink, pages paper
+    **{n: {'amber': 'P', 'red': 'A', 'screen.2': 'K', 'ink.1': 'KP', 'mood.4': 'Ad', 'screen.1': 'K',
+           'ink.0': 'K', 'plum.3': 'KP', 'warm.3': 'P'} for n in ('prop_books_a', 'prop_books_b')},
     'prop_bag_a': {'red': 'A', 'pink': 'AP', 'plum.3': 'KP'},
     'prop_bag_b': {'amber': 'Ad', 'mood.4': 'KP', 'plum.7': 'P'},
     'pile_plush_lg': {'warm.1': 'Ad', 'warm.3': 'P', 'warm.0': 'KP', 'warm.2': 'P'},
     'pile_plush': {'warm.1': 'Ad', 'warm.3': 'P', 'warm.0': 'KP', 'warm.2': 'P'},
     'pile_book_lg': {'mood.0': 'A', 'ink.0': 'K'},
     # crumpled paper: shade in dots, deep creases in checker
-    **{n: {'plum.5': 'Kd', 'plum.4': 'KP', 'plum.6': 'P', 'plum.7': 'P'} for n in ('pile_mail', 'pile_mail_lg')},
+    **{n: {'plum.6': 'Kd', 'plum.5': 'KP', 'plum.4': 'K', 'plum.7': 'P'} for n in ('pile_mail', 'pile_mail_lg')},
     # swan: dotted shade, checker wing lines, accent beak
     **{n: {'plum.6': 'Kd', 'plum.5': 'KP', 'warm.2': 'A'} for n in ('pile_decor', 'pile_decor_lg')},
     # bin bag: dotted body, solid creases, checker sheen
