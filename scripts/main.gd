@@ -15,6 +15,7 @@ var pile: Pile
 var plant: TextureRect
 var debug: DebugOverlay
 var tone: Tone
+var backdrop: Backdrop
 var rng := RandomNumberGenerator.new()
 var plant_kind := "plant"
 
@@ -89,7 +90,8 @@ func _ready() -> void:
 
 
 func _build() -> void:
-	add_child(Backdrop.new())
+	backdrop = Backdrop.new()
+	add_child(backdrop)
 	monitor = Monitor.new()
 	add_child(monitor)
 	frame = ColorRect.new()
@@ -112,7 +114,7 @@ func _build() -> void:
 	move_child(pile, plant.get_index())   # pile behind, plant in front of it
 	debug = DebugOverlay.new()
 	add_child(debug)
-	tone = Tone.new()   # three-ink look over everything, overlays included (M1-17)
+	tone = Tone.new()   # the mood grade over everything, overlays included (M2-01)
 	add_child(tone)
 
 
@@ -185,6 +187,7 @@ func _process(delta: float) -> void:
 	_shown_mood = move_toward(_shown_mood, GameState.mood01(), delta * 0.6)
 	(frame.material as ShaderMaterial).set_shader_parameter("mood", _shown_mood)
 	tone.update(_shown_mood, _evening, GameState.state == S.COLLAPSE_ENDING, delta)
+	backdrop.update(GameState.clock_min, _evening, GameState.tier_for(GameState.mood) <= 1, delta)
 	if GameState.state != S.COLLAPSE_ENDING:
 		Sfx.update_drone(_shown_mood)
 	monitor.dock.set_clock(GameState.day, GameState.clock_text())

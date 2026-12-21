@@ -1,51 +1,35 @@
 class_name Tone
 extends CanvasLayer
-## The three-ink look (M1-17): paper, accent and ink, picked by mood and status, applied by
-## shaders/tone_remap.gdshader over everything drawn below this layer.
-##
-## Art is drawn in three slot colours (skin_light = paper, alert_red = accent, ink = ink); the
-## shader also maps every other palette colour to a role, so code-drawn screens and any art not
-## yet redrawn follow the same three inks, mid tones as fixed dot patterns.
+## The mood grade (M2-01): a 32-colour table per mood, applied by shaders/tone_remap.gdshader to
+## everything drawn below this layer. The art keeps its own colours; her mood changes the light:
+## clear when she's fine, warm and close when it's a strain, cold and drained when it's bad.
+## The three accent slots (accent, its dark, its pale) are set outright per mood, so the UI's
+## one signal colour still tells the mood at a glance.
 
-const PAPER := 0
-const ACCENT := 1
-const INK := 2
-const INK_PAPER_50 := 3
-const INK_DOTS := 4
-const PAPER_DOTS := 5
-const ACCENT_PAPER_50 := 6
-const ACCENT_INK_50 := 7
-const ACCENT_DOTS := 8
+const ACCENT := "alert_red"
+const ACCENT_DARK := "sketch_ink"
+const ACCENT_PALE := "sketch_ink_light"
+## what the screen's UI is made of: graded at a third of the strength, so text stays readable
+const PAPER_SLOTS := ["skin_light", "white", "mauve", "dusk", "ink", "void", "mauve_dark"]
 
-## palette name -> role
-const ROLES := {
-	"void": INK, "ink": INK, "shadow": PAPER_DOTS, "dusk": INK_PAPER_50, "mauve_dark": INK_PAPER_50,
-	"mauve": INK_DOTS, "paper_lilac": PAPER, "lilac_light": PAPER, "white": PAPER,
-	"sketch_ink": ACCENT, "sketch_ink_light": ACCENT_PAPER_50,
-	"screen_deep": INK, "screen_dark": PAPER_DOTS, "screen_mid": ACCENT, "screen_light": ACCENT_PAPER_50,
-	"screen_glare": PAPER, "amber_light": ACCENT_PAPER_50, "alert_red": ACCENT, "peach": ACCENT_PAPER_50,
-	"skin_light": PAPER, "skin_mid": ACCENT_DOTS, "wood": ACCENT_INK_50, "perfume_pink": ACCENT_PAPER_50,
-	"leaf": ACCENT, "mood_0_mint": ACCENT, "mood_1_green": ACCENT, "mood_2_yellow": ACCENT,
-	"mood_3_amber": ACCENT, "mood_4_orange": ACCENT, "mood_5_red": ACCENT, "mood_6_blood": ACCENT_INK_50,
-	"mood_7_rot": INK,
-}
-
-## mood step (0 calm .. 5 worst, the same steps as the mood frame) -> [paper, accent, ink]
-const MOOD_SETS := [
-	["screen_glare", "screen_mid", "screen_deep"],   # calm: blueprint blue
-	["lilac_light", "sketch_ink", "ink"],            # fine: teal
-	["skin_light", "mood_4_orange", "ink"],          # strained: orange
-	["skin_light", "alert_red", "ink"],              # stressed: red
-	["skin_light", "mood_5_red", "mood_7_rot"],      # critical: deep red on rot
-	["skin_light", "mood_6_blood", "mood_7_rot"],    # breaking: blood
+## mood step (0 calm .. 5 worst, the same steps as the mood frame)
+## acc / dark / pale: the accent slots; tint: multiplied in; sat: 1 = as painted; dim: 1 = as painted
+const MOODS := [
+	{"acc": "2f8f97", "dark": "1d5c66", "pale": "bfe0dc", "tint": "ffffff", "sat": 1.0, "dim": 1.0},
+	{"acc": "3f7fb0", "dark": "234e78", "pale": "c4dcec", "tint": "fdfaf6", "sat": 0.96, "dim": 0.99},
+	{"acc": "d9822b", "dark": "8a4a1c", "pale": "fbdcae", "tint": "fff0d6", "sat": 0.92, "dim": 0.97},
+	{"acc": "d8573f", "dark": "86302c", "pale": "f8cdbd", "tint": "f8dcd6", "sat": 0.82, "dim": 0.92},
+	{"acc": "c23a44", "dark": "6b1f30", "pale": "efc0c0", "tint": "ccd2e6", "sat": 0.6, "dim": 0.84},
+	{"acc": "a32638", "dark": "511524", "pale": "e3aaa6", "tint": "d8a8b0", "sat": 0.52, "dim": 0.68},
 ]
-const EVENING_PAPER := "paper_lilac"                 # status: after hours the paper dims
-const COLLAPSE_SET := ["mood_6_blood", "mood_5_red", "mood_7_rot"]
+const EVENING := {"tint": "c9bfe6", "sat": 0.9, "dim": 0.84}   # after hours: on top of the mood
+const COLLAPSE := ["1a0b10", "3d1019", "7a1f29", "b8453c"]      # dark to light, by brightness
 const SWAP_SECONDS := 0.5
 
 var rect: ColorRect
-var current: Array = []
+var current := ""
 var _t := 1.0
+var _old := ""
 
 
 func _ready() -> void:
@@ -56,18 +40,18 @@ func _ready() -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/tone_remap.gdshader")
 	var pal := PackedVector3Array()
-	var roles := PackedInt32Array()
-	var names: Array = Assets.palette_names.keys()
 	for i in 32:
-		var c: Color = Assets.palette[i] if i < Assets.palette.size() else Color.BLACK
-		pal.append(Vector3(c.r, c.g, c.b))
-		roles.append(ROLES.get(names[i] if i < names.size() else "", PAPER))
+		pal.append(_v(Assets.palette[i] if i < Assets.palette.size() else Color.BLACK))
 	mat.set_shader_parameter("pal", pal)
-	mat.set_shader_parameter("roles", roles)
 	rect.material = mat
 	add_child(rect)
-	current = MOOD_SETS[3]
-	_apply(current, current, 1.0)
+	current = key_for(1.0, false, false)
+	_old = current
+	_apply()
+
+
+static func _v(c: Color) -> Vector3:
+	return Vector3(c.r, c.g, c.b)
 
 
 static func mood_step(mood01: float) -> int:
@@ -75,42 +59,62 @@ static func mood_step(mood01: float) -> int:
 	return mini(int(floor(pow(stress, 1.3) * 6.0 + 0.0001)), 5)
 
 
-static func set_for(mood01: float, evening: bool, collapsed: bool) -> Array:
-	if collapsed:
-		return COLLAPSE_SET
-	var s: Array = MOOD_SETS[mood_step(mood01)].duplicate()
-	if evening:
-		s[0] = EVENING_PAPER
-	return s
+static func key_for(mood01: float, evening: bool, collapsed: bool) -> String:
+	return "x" if collapsed else str(mood_step(mood01)) + ("e" if evening else "")
 
 
-## Called every frame by the director; a new set dissolves in over SWAP_SECONDS.
+static func _grade(c: Color, tint: Color, sat: float, dim: float, k: float) -> Color:
+	var l := c.get_luminance()
+	var s := lerpf(1.0, sat, k)
+	var out := Color(lerpf(l, c.r, s), lerpf(l, c.g, s), lerpf(l, c.b, s))
+	out = out * Color.WHITE.lerp(tint, k) * lerpf(1.0, dim, k)
+	out.a = 1.0
+	return out.clamp()
+
+
+## The 32 colours shown for a key, in palette order.
+static func table(key: String) -> PackedColorArray:
+	var out := PackedColorArray()
+	var names: Array = Assets.palette_names.keys()
+	for i in 32:
+		var c: Color = Assets.palette[i] if i < Assets.palette.size() else Color.BLACK
+		var n: String = names[i] if i < names.size() else ""
+		if key == "x":
+			var l := c.get_luminance()
+			out.append(Color.html(COLLAPSE[0 if l < 0.2 else (1 if l < 0.42 else (2 if l < 0.72 else 3))]))
+			continue
+		var m: Dictionary = MOODS[int(key.left(1))]
+		var k := 0.34 if n in PAPER_SLOTS else 1.0
+		match n:
+			ACCENT: c = Color.html(m["acc"])
+			ACCENT_DARK: c = Color.html(m["dark"])
+			ACCENT_PALE: c = Color.html(m["pale"])
+			_: c = _grade(c, Color.html(m["tint"]), m["sat"], m["dim"], k)
+		if key.ends_with("e"):
+			var ek := 0.0 if n == ACCENT else k
+			c = _grade(c, Color.html(EVENING["tint"]), EVENING["sat"], EVENING["dim"], ek)
+		out.append(c)
+	return out
+
+
+## Called every frame by the director; a new table dissolves in over SWAP_SECONDS.
 func update(mood01: float, evening: bool, collapsed: bool, delta: float) -> void:
-	var want := set_for(mood01, evening, collapsed)
+	var want := key_for(mood01, evening, collapsed)
 	if want != current:
-		var shown := _shown()
+		_old = current
 		current = want
 		_t = 0.0
-		_apply(current, shown, 0.0)
+		_apply()
 	elif _t < 1.0:
 		_t = minf(_t + delta / SWAP_SECONDS, 1.0)
 		(rect.material as ShaderMaterial).set_shader_parameter("swap", _t)
 
 
-var _old: Array = []
-
-
-func _shown() -> Array:
-	return current if _t >= 1.0 or _old.is_empty() else _old
-
-
-func _apply(new_set: Array, old_set: Array, t: float) -> void:
-	_old = old_set
+func _apply() -> void:
 	var m := rect.material as ShaderMaterial
-	for i in 3:
-		var key: String = ["paper", "accent", "ink"][i]
-		var c := Assets.raw(new_set[i])
-		var o := Assets.raw(old_set[i])
-		m.set_shader_parameter(key, Vector3(c.r, c.g, c.b))
-		m.set_shader_parameter("old_" + key, Vector3(o.r, o.g, o.b))
-	m.set_shader_parameter("swap", t)
+	for pair in [["lut", current], ["old_lut", _old]]:
+		var v := PackedVector3Array()
+		for c in table(pair[1]):
+			v.append(_v(c))
+		m.set_shader_parameter(pair[0], v)
+	m.set_shader_parameter("swap", _t)

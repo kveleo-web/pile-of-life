@@ -27,21 +27,28 @@ static func rect(parent: Node, pos: Vector2, size: Vector2, color_name: String) 
 	return r
 
 
-## Where text sits (M1-19b): a solid paper plate in a 1-px ink frame. The dither moves off the
-## text into a 2-px checker drop shadow down and right, so texty screens keep their texture.
+## Where text sits (M1-19b): a solid paper plate in a 1-px ink frame, with a 2-px shade down and
+## right. Dither stays off the text.
 static func plate(parent: Node, pos: Vector2, size: Vector2, framed: bool = true) -> ColorRect:
 	var sh := rect(parent, pos + Vector2(2, 2), size, "dusk")
-	sh.color = Assets.raw("dusk")            # the tone layer draws this as an ink/paper checker
+	sh.color = Assets.raw("dusk")
 	if framed:
 		rect(parent, pos, size, "ink")
 		return rect(parent, pos + Vector2.ONE, size - Vector2(2, 2), "dusk")
 	return rect(parent, pos, size, "dusk")
 
 
-## A dither band (gutter, rule, shade) that never carries text.
-static func dither(parent: Node, pos: Vector2, size: Vector2, checker: bool = false) -> ColorRect:
-	var r := rect(parent, pos, size, "dusk")
-	r.color = Assets.raw("dusk" if checker else "shadow")
+## A dither band (gutter, rule, shade) that never carries text: two neighbouring tones woven on
+## the pixel grid. checker = every other pixel; otherwise one in four.
+static func dither(parent: Node, pos: Vector2, size: Vector2, checker: bool = false, a: String = "mauve", b: String = "dusk") -> ColorRect:
+	var r := DitherRect.new()
+	r.position = pos
+	r.size = size
+	r.color = Assets.raw(a)
+	r.dots = Assets.raw(b)
+	r.checker = checker
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(r)
 	return r
 
 

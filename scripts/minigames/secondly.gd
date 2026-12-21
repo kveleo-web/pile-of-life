@@ -110,7 +110,7 @@ func _bubble(text: String, outgoing: bool) -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_END if outgoing else BoxContainer.ALIGNMENT_BEGIN
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", UI.flat("sketch_ink", 3) if outgoing else UI.paper_box(3))
+	p.add_theme_stylebox_override("panel", UI.flat("sketch_ink_light", 3) if outgoing else UI.paper_box(3))
 	var l := Assets.label(text, "white" if outgoing else "lilac_light")
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size.x = minf(UI.text_width(text) + 2.0, 230.0)

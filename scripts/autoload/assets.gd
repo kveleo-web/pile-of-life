@@ -47,14 +47,21 @@ func _load_palette() -> void:
 			palette.append(Color.html("#" + line))
 
 
-## Three-ink UI (M1-17): code-drawn screens were dark panels with light text. In the three-ink
-## look they turn over: panels are paper (or dotted paper), text and lines are ink. Accents keep
-## their names; tone_remap.gdshader turns them all into the current accent.
+## Paper UI (M1-17, recoloured in M2-01): code-drawn screens were dark panels with light text;
+## they turn over: panels are paper or a light tint, text and lines are ink, side notes a softer
+## ink. Every signal colour a screen asks for becomes the mood's accent, so the UI keeps exactly
+## one accent while the art keeps its own colours (those go through raw()).
 const INK_UI := {
 	"void": "skin_light", "dusk": "skin_light", "screen_deep": "skin_light",
 	"shadow": "mauve", "screen_dark": "mauve",
-	"mauve_dark": "ink", "mauve": "ink", "paper_lilac": "ink", "lilac_light": "ink",
+	"mauve_dark": "mauve_dark", "mauve": "mauve_dark", "paper_lilac": "ink", "lilac_light": "ink",
 	"white": "ink", "screen_glare": "ink",
+	"screen_mid": "alert_red", "leaf": "alert_red", "sketch_ink": "alert_red",
+	"screen_light": "sketch_ink_light", "amber_light": "sketch_ink_light", "peach": "sketch_ink_light",
+	"perfume_pink": "sketch_ink_light", "skin_mid": "sketch_ink_light", "wood": "sketch_ink",
+	"mood_0_mint": "alert_red", "mood_1_green": "alert_red", "mood_2_yellow": "alert_red",
+	"mood_3_amber": "alert_red", "mood_4_orange": "alert_red", "mood_5_red": "alert_red",
+	"mood_6_blood": "sketch_ink", "mood_7_rot": "ink",
 }
 
 
