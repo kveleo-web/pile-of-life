@@ -249,3 +249,26 @@ User review:
   - Smoke test 59/59. A new check drops 40 items, then tests each against only what landed before it: at least 2 columns must touch, and nothing may sit above the screen.
   - With the fall loop disabled on purpose, the check fails, naming two floating items.
   - The Web desktop and the grown heap: 0 off-palette pixels, 0 non-uniform 2×2 blocks.
+
+## M1-14 · Every live sprite drawn in Pixelwright
+
+User request: "redraw all art" in Pixelwright.
+
+- **Procedural sprites → studio sheets.** 26 sprites were still made by `gen_raw_assets.py`. Each group was drafted as text rows in studio palette tokens (`tools/pixelwright/drafts/`), previewed at 8× in the game palette, then written into one studio sheet per group with `pixels_write`, audited, read back and sliced. `tools/pixelwright/sheets.md` maps the sheets.
+  - `dock_icons` (spr_db9326b3): 16 px app tiles with a 2 px chamfer, a lit top row and a shaded bottom row — envelope, two chat bubbles, folder, grid, house; the start orb, the bell, speaker on/muted.
+  - `maze_sprites` (spr_9e5505ac): the 1× maze items, matched to the 2× heap drawings (the swan with the new head); favicons (play wedge, film reel, bottle, cart — the first cart read as a trophy and was redrawn); her from above, the bin (it read as an empty screen until it got a lit rim and paper inside), the takeaway trash.
+  - The 10 that stay procedural are the quarantined ones the game never loads.
+- **In-engine rects → sprites** (`heap_props_people`, spr_253c9713, drafts `props.py`, `people.py`).
+  - 9 heap props: three cartons with a 2:1 top face, tape and a label; two book stacks (a skewed top face on the books looked broken and was dropped); two bottles; two shopping bags.
+  - 4 ClipTok portraits replace the flat block figures: long hair, short hair with a phone, ginger bob, bun with a mug. The first pass shaded the hair as a stray block; it now follows the face's light.
+  - `PixelProp` and the block figures stay as fallbacks when a sprite is missing.
+- **Desk, stand, monitor body** (`desk_monitor_back`, spr_f462a50a): one 640×360 back-layer sprite drawn by `run_script` (`tools/pixelwright/desk_monitor.js`), a port of `IsoArt` with the same geometry, plus grain, a coffee ring, a cable out of the stand and vent slots on the housing side. Vent slots first drawn on the housing's top face landed on the body front, where that face is hidden; removed. The bezel stays code-drawn, so the screen layout and the mood band are unchanged; the IsoArt boxes are the fallback.
+- **Export path.** The proxy blocked the studio's export host until the user allowed `api.pixelwright.app` for this environment. The first export was compared with the text-dump slices: identical pixels. Big sheets now come over as `export_build` PNGs (manifest `mcp.export`); small ones keep the dump record.
+- **Case-insensitive keys.** The studio rejects write keys that differ only by case (`A` and `a`); the drafts send uppercase design letters as symbols.
+- **Heap physics, again.** With sprite props, a random-order test (six heaps of 40 drops) found items hanging:
+  - The occupancy grid filled each column from foot to crown, so the empty loop inside a bag handle counted as support. It now paints the real alpha.
+  - Heights were the row of an item's top pixel, so the next item overlapped it by a row and, on a 1 px handle, hung over the hole. It now sits on top of that pixel.
+  - With every random spot bad, the least bad was used: a floating spot under the ceiling scored better than a supported spot over it. Placement now scans every column, and any spot still penalised goes to the in-front fall, which checks real pixels.
+- **Verification.**
+  - Smoke test 59/59 (the floating check now runs six random drop orders).
+  - Web build, 10 scenes (desktop, grown heap, Ping ×2, Postbox ×2, room, debug, desktop tier 1, collapse): 0 off-palette pixels, 0 non-uniform 2×2 blocks.
