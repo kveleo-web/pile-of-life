@@ -1884,6 +1884,182 @@
         "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
         "dump": "raw/pixelwright/clip_person_d.txt"
       }
+    },
+    {
+      "id": "clip_scene_0",
+      "file": "sprites/clip_scene_0.png",
+      "raw": "raw/clip_scene_0.png",
+      "size": [
+        140,
+        76
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "designer living room: floor-to-ceiling window on the skyline, long low sofa, framed art, floor lamp, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_609ad933",
+        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "clip_scene_1",
+      "file": "sprites/clip_scene_1.png",
+      "raw": "raw/clip_scene_1.png",
+      "size": [
+        140,
+        76
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "corner office over the skyline at sunrise: glass walls, slim desk, monitor, orchid, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_609ad933",
+        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "clip_scene_2",
+      "file": "sprites/clip_scene_2.png",
+      "raw": "raw/clip_scene_2.png",
+      "size": [
+        140,
+        76
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "home gym: slatted wall, tall mirror, dumbbells sorted by size, plant, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_609ad933",
+        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "clip_scene_3",
+      "file": "sprites/clip_scene_3.png",
+      "raw": "raw/clip_scene_3.png",
+      "size": [
+        140,
+        76
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "marble kitchen: island with veins, three pendants, matching labelled jars, fruit bowl, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_609ad933",
+        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "clip_scene_4",
+      "file": "sprites/clip_scene_4.png",
+      "raw": "raw/clip_scene_4.png",
+      "size": [
+        140,
+        76
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "walk-in wardrobe: rails of evenly spaced clothes, lit shoe shelves, handbags on display, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_609ad933",
+        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "clip_scene_5",
+      "file": "sprites/clip_scene_5.png",
+      "raw": "raw/clip_scene_5.png",
+      "size": [
+        140,
+        76
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "library with spines sorted by colour, rolling ladder, armchair, reading lamp, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_609ad933",
+        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "clip_scene_6",
+      "file": "sprites/clip_scene_6.png",
+      "raw": "raw/clip_scene_6.png",
+      "size": [
+        140,
+        76
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "spa bathroom: freestanding tub, wide window on the sea, folded towels, candles, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_609ad933",
+        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "clip_scene_7",
+      "file": "sprites/clip_scene_7.png",
+      "raw": "raw/clip_scene_7.png",
+      "size": [
+        140,
+        76
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "infinity pool terrace over the sea at sunset: loungers with folded towels, palm, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_609ad933",
+        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
+      }
     }
   ]
 }

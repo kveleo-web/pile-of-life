@@ -4,17 +4,17 @@ class_name FeedViews
 const W := 444.0
 const H := 222.0
 
-const CLIP_CAPTIONS := [
-	"POV: it's sunday 23:40 and you remember monday",
-	"day in my life (corporate edition)",
-	"5 signs you're not lazy, just tired",
-	"organizing my fridge for 40 minutes",
-	"he said 'you seem stressed' so I",
-	"what I eat in a day when I forget to eat",
-	"rating office snacks 1-10",
-	"this sound but it's my inbox",
-	"quiet quitting? I'm loud staying",
-	"tiny apartment reset, no talking",
+# Each clip is a room from a life the player never lived (clip_scene_N, M1-18), with a caption
+# that sells it: wealth and order, all of it effortless.
+const CLIPS := [
+	[0, "sunday reset in the new place"], [0, "how I styled my living room (no budget)"],
+	[1, "6am, corner office, oat flat white"], [1, "day in my life as a creative director"],
+	[2, "home gym tour: finally finished"], [2, "my 5am routine (I love it here)"],
+	[3, "restocking the pantry, so satisfying"], [3, "meal prep for the week, all organic"],
+	[4, "closet reorganisation, colour-coded"], [4, "what I'd wear to a gallery opening"],
+	[5, "my reading year: 112 books"], [5, "a slow evening in, no phone"],
+	[6, "my 9-step evening wind-down"], [6, "sunday bath, sea view, no notifications"],
+	[7, "quit corporate. this is a tuesday."], [7, "remote work from the terrace again"],
 ]
 const REEL_UP_NEXT := [
 	"how I plan my week (realistic)", "why does everything feel harder lately",
@@ -68,6 +68,7 @@ class ClipTokView extends Control:
 	var _cols: Array = []          # per column: Array[Control]
 	var _rng: RandomNumberGenerator
 	var _feed: Control
+	var _recent: Array[int] = []   # rooms of the last few cards, so neighbours differ
 	const TOP := 16.0
 	const GAP := 6.0
 	const COL_W := 140.0           # 3 * 140 + 4 * 6 = 444
@@ -105,7 +106,23 @@ class ClipTokView extends Control:
 		var accents := ["screen_mid", "mood_5_red", "wood", "sketch_ink", "mauve_dark", "mood_3_amber", "perfume_pink"]
 		var acc: String = accents[_rng.randi() % accents.size()]
 		var thumb_h := CARD_H - 32.0
-		UI.rect(c, Vector2.ZERO, Vector2(COL_W, thumb_h), acc)
+		var pick := _rng.randi() % CLIPS.size()
+		while _recent.has(int(CLIPS[pick][0])):   # no room twice among the last few cards
+			pick = (pick + 1 + _rng.randi() % 3) % CLIPS.size()
+		var clip: Array = CLIPS[pick]
+		_recent.append(int(clip[0]))
+		if _recent.size() > 4:
+			_recent.pop_front()
+		var scene := "clip_scene_%d" % clip[0]
+		if Assets.entries.has(scene):
+			var room := TextureRect.new()
+			room.texture = Assets.tex(scene)
+			room.size = Vector2(COL_W, thumb_h)
+			room.stretch_mode = TextureRect.STRETCH_KEEP
+			room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			c.add_child(room)
+		else:
+			UI.rect(c, Vector2.ZERO, Vector2(COL_W, thumb_h), acc)
 		# a person talking to camera: a Pixelwright portrait (M1-14), flat blocks as the fallback
 		var fx := float(_rng.randi_range(40, 84))
 		var who := "clip_person_%s" % ["a", "b", "c", "d"][_rng.randi() % 4]
@@ -131,7 +148,7 @@ class ClipTokView extends Control:
 		UI.rect(c, Vector2(3, thumb_h - 13), Vector2(6, 6), "alert_red")     # like count
 		UI.text(c, "%d.%dk" % [_rng.randi_range(1, 980), _rng.randi_range(0, 9)], Vector2(11, thumb_h - 16), "white")
 		UI.rect(c, Vector2(0, thumb_h), Vector2(COL_W, 32), "void")
-		var cap := UI.text(c, CLIP_CAPTIONS[_rng.randi() % CLIP_CAPTIONS.size()], Vector2(3, thumb_h + 1), "lilac_light", COL_W - 6)
+		var cap := UI.text(c, clip[1], Vector2(3, thumb_h + 1), "lilac_light", COL_W - 6)
 		cap.size = Vector2(COL_W - 6, 30)
 		cap.max_lines_visible = 2
 		cap.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

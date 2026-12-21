@@ -348,3 +348,28 @@ The user liked the M1-16 test and asked for every item, asset and screen in that
   - The tab bar and title bar boxes are still ink.
   - Heap, screen sprites and the code screens are not yet in three inks.
   - New references (old-OS error dialogs, cascaded windows, halftone-dither figures) are for the window restyle. Japanese lettering and the slogans are not to be copied.
+
+## M1-18 · ClipTok clips show the lives the player never lived
+
+The user asked for clips richer in personal backgrounds that signal lives never lived, then narrowed it mid-work: "beautiful living room/office/gym spaces which are oozing of wealth and order".
+
+- **First pass, dropped.** Beach, sunlit flat, summit, café abroad, dinner for friends, van trip, concert front row and snowed-in cabin, drafted on one preview sheet. That draft also had "balls on sticks" plants and identical pawn guests.
+- **Shipped.** Eight interiors, each 140 × 76 in the three studio inks, from `tools/pixelwright/ink/clip_scenes.js`. They were written with one run_script onto the sheet spr_609ad933, exported as PNG and sliced by slot into `clip_scene_0..7`. The sheet is kept in `tools/pixelwright/ink/src/clip_scenes_sheet.png`.
+  - designer living room
+  - corner office over the skyline
+  - home gym with dumbbells sorted by size
+  - marble kitchen with matching labelled jars
+  - walk-in wardrobe
+  - library with spines sorted by colour
+  - spa bathroom with a sea view
+  - infinity-pool terrace
+- **Composition.** The clip person stands in front at the bottom centre, so each room keeps its story at the edges and above the head: windows, shelves, art, lamps.
+- **Preview.** Iterated locally: node runs the same script into a pixel list and PIL renders it with a portrait on top. Only the final pass went to the studio, which saved large round trips.
+- **Fixes during the draft.** The gym's round blobs became bar-and-plate dumbbells. The kitchen jars got bigger, with labels. The pool terrace was simplified into calm bands. An arc lamp that crossed the painting became a floor lamp.
+- **Game.** `FeedViews.CLIPS` pairs each room with two captions. The captions sell effortless wealth and order: "quit corporate. this is a tuesday.", "closet reorganisation, colour-coded". A card avoids the rooms of the last four cards. The old flat-colour thumbnail stays as the fallback.
+- **Checks.**
+  - Pipeline: 91 sprites, 81 strict.
+  - Web build screenshot shows the rooms behind the clip people in the calm blue set.
+  - Smoke test 59/59.
+- **Known.** Clip people in paper-coloured tops can merge with paper rooms. A 1-px ink outline on the busts would fix it, and belongs to the portrait redraw (#8).
+- **References for later.** These cover hatching, scan-line shading and dense food dither: diagonal hatching as a wall or shadow material, broken scan-lines for tables and water, a diary-style panel with an inventory box.

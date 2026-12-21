@@ -118,6 +118,15 @@ assets = [
     a("desk_monitor_back", (640, 360), "m1-room", "scene", "three-ink semi-isometric desk top with grain and a coffee ring, wide monitor stand foot and neck, monitor body and rear housing with vents; drawn behind the bezel", "3d3546"),
     a("monitor_front", (464, 306), "m1-room", "ui", "front bezel at screen size: paper face with dotted shade bands, ink recess and chamfers, chin seam, vent slots, power key and accent LED", "3d3546"),
     a("clip_person_d", (44, 52), "m1-feed", "ui", "bust, dark bun, teal top, holding a mug", "34d399"),
+    # rooms of lives the player never lived, behind the clip people (M1-18)
+    a("clip_scene_0", (140, 76), "m1-feed", "ui", "designer living room: floor-to-ceiling window on the skyline, long low sofa, framed art, floor lamp, three inks", "f6d6c8"),
+    a("clip_scene_1", (140, 76), "m1-feed", "ui", "corner office over the skyline at sunrise: glass walls, slim desk, monitor, orchid, three inks", "f6d6c8"),
+    a("clip_scene_2", (140, 76), "m1-feed", "ui", "home gym: slatted wall, tall mirror, dumbbells sorted by size, plant, three inks", "f6d6c8"),
+    a("clip_scene_3", (140, 76), "m1-feed", "ui", "marble kitchen: island with veins, three pendants, matching labelled jars, fruit bowl, three inks", "f6d6c8"),
+    a("clip_scene_4", (140, 76), "m1-feed", "ui", "walk-in wardrobe: rails of evenly spaced clothes, lit shoe shelves, handbags on display, three inks", "f6d6c8"),
+    a("clip_scene_5", (140, 76), "m1-feed", "ui", "library with spines sorted by colour, rolling ladder, armchair, reading lamp, three inks", "f6d6c8"),
+    a("clip_scene_6", (140, 76), "m1-feed", "ui", "spa bathroom: freestanding tub, wide window on the sea, folded towels, candles, three inks", "f6d6c8"),
+    a("clip_scene_7", (140, 76), "m1-feed", "ui", "infinity pool terrace over the sea at sunset: loungers with folded towels, palm, three inks", "f6d6c8"),
 ]
 
 # Assets drawn with the Pixelwright pixel-art MCP (project prj_568b5225dba5f03a). Their raw PNGs
@@ -139,6 +148,8 @@ PIXELWRIGHT = {
     "avocado_tier_2": ("spr_62d5b32d", "tools/pixelwright/ink/avocado_2.js (run_script, from drafts/avocado.py; raw from export_build png)"),
     "avocado_tier_1": ("spr_ad89c9e5", "tools/pixelwright/ink/avocado_1.js (run_script, from drafts/avocado.py; raw from export_build png)"),
     "avocado_tier_0": ("spr_1f6717cd", "tools/pixelwright/ink/avocado_0.js (run_script, from drafts/avocado.py; raw from export_build png)"),
+    **{f"clip_scene_{n}": ("spr_609ad933", "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)")
+       for n in range(8)},
     "monitor_front": ("spr_7deedacd", "tools/pixelwright/ink/bezel.js (run_script; raw from export_build png)"),
     "desk_monitor_back": ("spr_f462a50a", "tools/pixelwright/ink/desk_monitor.js (run_script; raw from export_build png)"),
     **{n: ("spr_253c9713", "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)")
