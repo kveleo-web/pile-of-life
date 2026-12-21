@@ -572,6 +572,7 @@ func _ready() -> void:
 	_text_vault()
 	_stage()
 	_reveal()
+	await _meetings()
 
 	print("\n%d checks, %d failed" % [checks, failures.size()])
 	for f in failures:
@@ -756,6 +757,63 @@ func _reveal() -> void:
 	check(counts.values().all(func(v): return v), "every prop kind has its own reveals")
 	for k in ["prop_tag_shown", "pile_lid", "pile_postit"]:
 		check(Assets.entries.has(k) and Assets.entries.has(k + "_lg") or k == "prop_tag_shown" and Assets.entries.has(k), "sprite %s" % k)
+	GameState.reset_run()
+
+
+## Meetings (M1-43): one to three a day; drifting through the key slide costs her later.
+func _meetings() -> void:
+	GameState.reset_run()
+	var counts_ok := true
+	var arcs := {}
+	for d in range(1, 15):
+		GameState.day = d
+		var ms := GameState.meetings_today()
+		counts_ok = counts_ok and ms.size() >= 1 and ms.size() <= 3 and ms[0]["id"] == "standup"
+		for m in ms:
+			if m.get("arc", false):
+				arcs[m["id"]] = true
+				GameState.meeting_done(m, false)
+		GameState.as_discussed.clear()
+	check(counts_ok, "one to three meetings a day, stand-up first")
+	check(arcs.size() >= 7, "the week's story meetings all come round (%d)" % arcs.size())
+	GameState.reset_run()
+	GameState.start_crush("Lotte Smit", "you're a star")
+	var su := GameState.standup()
+	check(su["cast"].has("Lotte Smit") and su["slides"].size() == 4 and String(su["discussed"]["line"]) != "", "the stand-up: their update, and an ask at the end")
+	var ms1 := GameState.meetings_today()
+	check(ms1.all(func(m): return (m["cast"] as Array).has("Lotte Smit")), "they're in every meeting")
+	var mg := MeetingGame.new()
+	mg.setup(ms1[0])
+	add_child(mg)
+	await get_tree().process_frame
+	check(mg._mode_btns.has("watch"), "with them in it, she can watch their tile")
+	mg.set_mode("drift")
+	var m0 := GameState.mood
+	var c0 := GameState.clock_min
+	while not mg._over:
+		mg._end_slide()
+		mg._next_slide()
+	check(mg.missed and GameState.mood > m0, "drifting through it: a lift, and she missed the ask")
+	check(GameState.as_discussed.size() == 1 and GameState.clock_min > c0, "the clock moved on; something waits to land")
+	var debt0 := GameState.next_day_debt
+	var p0 := GameState.pile.size()
+	var d := GameState.land_discussed()
+	check(String(d.get("line", "")).begins_with("as discussed") and GameState.next_day_debt > debt0 and GameState.pile.size() == p0 + 1,
+		"'as discussed': it costs tomorrow, and lands on the heap")
+	mg.queue_free()
+	var mg2 := MeetingGame.new()
+	mg2.setup(GameState.standup())
+	add_child(mg2)
+	await get_tree().process_frame
+	while not mg2._over:
+		mg2._end_slide()
+		mg2._next_slide()
+	check(not mg2.missed and GameState.as_discussed.is_empty(), "listening, she catches it")
+	mg2.queue_free()
+	var line := GameState.meeting_drift_line()
+	check(line != "" and not line.contains("{"), "her head has somewhere to go")
+	for k in ["meet_mute", "meet_chart_up", "meet_arrows"]:
+		check(Assets.entries.has(k), "sprite %s" % k)
 	GameState.reset_run()
 
 

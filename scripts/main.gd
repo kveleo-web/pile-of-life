@@ -28,6 +28,8 @@ var _buyer_i := 0
 var _overlay: Control
 var _collapse_t := 0.0
 var _last_shop_toast := -100000
+var _meetings: Array = []  # (M1-43) today's meetings still to come, each with "at" (minute of the day)
+var _discussed_in := -1.0   # seconds until a missed ask lands as "as discussed"
 var _shop_toast := ""       # the shop whose toast is up, so pressing it opens that tab (M1-22)
 
 
@@ -65,6 +67,11 @@ func _ready() -> void:
 	debug.force_collapse.connect(func(): GameState.set_mood(0.0))
 	debug.spawn_tab.connect(func(kind): monitor.browser.open_tab(kind))
 	debug.show_tutorial.connect(func(): show_tutorial())
+	debug.force_meeting.connect(func():
+		if GameState.state == S.DESKTOP_IDLE:
+			var ms := GameState.meetings_today()
+			_pending.clear()
+			_open_game(G.MEET, ms[ms.size() - 1]))
 	debug.force_reveal.connect(func(roll: float):   # (M1-42) the newest waiting prop has its day now
 		if GameState.crush.is_empty():
 			return
@@ -168,6 +175,7 @@ func _begin_day() -> void:
 	_pending.clear()
 	_tab_in = rng.randf_range(4.0, 7.0)
 	_interrupt_in = rng.randf_range(10.0, 16.0)
+	_meetings = GameState.meetings_today()
 	if monitor.browser.tabs.is_empty():
 		monitor.browser.open_tab("reeltube", false)
 		monitor.browser.open_tab("cliptok", true)
@@ -197,6 +205,13 @@ func _tick_desktop(delta: float) -> void:
 	if GameState.day_over():
 		_end_of_workday()
 		return
+	if _pending.is_empty() and not _meetings.is_empty() and GameState.clock_min >= float(_meetings[0]["at"]):
+		_raise_meeting(_meetings.pop_front())   # (M1-43) the calendar wins
+		return
+	if _pending.is_empty() and _discussed_in > 0.0:
+		_discussed_in -= delta
+		if _discussed_in <= 0.0:
+			_land_discussed()
 	if _pending.is_empty():
 		_interrupt_in -= delta
 		if _interrupt_in <= 0.0:
@@ -240,6 +255,24 @@ func _on_fomo(kind: String, line: String) -> void:
 	_shop_toast = kind
 	Sfx.play("notify", 1.25)
 	monitor.show_toast(kind, "CartGrave" if kind == "cartgrave" else "ScentVault", line, 3.0)
+
+
+## A meeting is starting (M1-43). Join now, or a few seconds late (and they notice).
+func _raise_meeting(m: Dictionary) -> void:
+	_shop_toast = ""
+	_pending = {"game": G.MEET, "payload": m, "t": NOTIFY_SECONDS}
+	monitor.show_toast("icon_alert", "starting now", String(m.get("title", "meeting")), NOTIFY_SECONDS)
+
+
+## "As discussed" (M1-43): the ask she missed lands, in the voice of whoever made it.
+func _land_discussed() -> void:
+	var d := GameState.land_discussed()
+	if d.is_empty():
+		return
+	Sfx.play("conflict")
+	monitor.show_toast("icon_ping", String(d.get("from", "")), String(d.get("line", "")), 6.0)
+	if not GameState.as_discussed.is_empty():
+		_discussed_in = rng.randf_range(14.0, 24.0)
 
 
 func _raise_notification(game: int) -> void:
@@ -344,6 +377,10 @@ func _open_game(game: int, payload: Dictionary) -> void:
 			w = ProjectsGame.new()
 		G.LATE:
 			w = StayLate.new()
+		G.MEET:
+			var mg := MeetingGame.new()
+			mg.setup(payload)
+			w = mg
 		G.JOBS:
 			var rg := ConnectinnGame.new()
 			rg.accepted.connect(_new_job)
@@ -378,6 +415,8 @@ func _on_game_finished() -> void:
 		_show_summary()
 	else:
 		_interrupt_in = rng.randf_range(18.0, 28.0) / (1.0 + 0.1 * (GameState.day - 1))
+		if not GameState.as_discussed.is_empty() and _discussed_in <= 0.0:
+			_discussed_in = rng.randf_range(10.0, 20.0)
 		GameState.transition(S.DESKTOP_IDLE)
 
 
@@ -430,6 +469,9 @@ func _morning() -> void:
 		if GameState.balance < 0.0:
 			line += ". payday in %d days." % GameState.days_to_pay()
 		queue.append(["icon_alert", "Bank", line])
+	while not GameState.as_discussed.is_empty():   # (M1-43) yesterday's meetings, catching up with her
+		var d := GameState.land_discussed()
+		queue.append(["icon_ping", String(d.get("from", "")), String(d.get("line", ""))])
 	for l in GameState.hobby_news:
 		queue.append(["icon_files", "Projects", l])
 	GameState.hobby_news.clear()

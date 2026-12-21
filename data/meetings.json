@@ -1,0 +1,775 @@
+{
+  "_doc": "Meetings (M1-43, docs/DESIGN.md 4.4). The meeting window plays slides in real time with camera tiles; one tile is the crush when there is one. She can listen (dull; she catches the key ask), watch their tile (warmth, a chance of a glimmer) or drift off (a lift; a daydream line until M1-44's vignettes). Missing the key slide means an 'as discussed' message later: `debt` is mood owed tomorrow, `mood` is the sting when it lands. `meetings` are scheduled like Ping threads (day, until, arc); a stand-up opens every day, built from `standup` pools. All names are invented.",
+  "meetings": [
+    {
+      "id": "allhands",
+      "day": 3,
+      "arc": true,
+      "title": "All-hands: Our Next Chapter",
+      "min": 45,
+      "cast": [
+        "Annelies Rook",
+        "Hendrik Vos",
+        "Mara Lind",
+        "Ruth Adeyemi",
+        "Lotte Smit"
+      ],
+      "slides": [
+        {
+          "title": "Our Next Chapter",
+          "bullets": [
+            "a journey, not a destination",
+            "with you, for you, through you"
+          ],
+          "who": "Annelies Rook",
+          "says": "before we start: I want this to feel like a conversation."
+        },
+        {
+          "title": "Where we are",
+          "bullets": [
+            "record quarter",
+            "record headwinds"
+          ],
+          "who": "Annelies Rook",
+          "says": "we've never been stronger. which is why everything has to change.",
+          "diagram": "chart_up"
+        },
+        {
+          "title": "Where we're going",
+          "bullets": [
+            "one team",
+            "one roadmap",
+            "one more reorg"
+          ],
+          "who": "Annelies Rook",
+          "says": "I won't call it a reorg. it's a re-imagining of the org.",
+          "diagram": "arrows"
+        },
+        {
+          "title": "Your questions",
+          "bullets": [
+            "submitted anonymously",
+            "answered selectively"
+          ],
+          "who": "Mara Lind",
+          "says": "great question about weekends. thanks to everyone who's already put their name down for launch Saturdays!"
+        },
+        {
+          "title": "Thank you",
+          "bullets": [
+            "the survey is now open",
+            "the survey is anonymous*"
+          ],
+          "who": "Annelies Rook",
+          "says": "and remember: our people are our greatest asset."
+        }
+      ],
+      "key": 3,
+      "discussed": {
+        "noted": "noted: launch Saturdays are 'voluntary'. I didn't volunteer. I said that out loud, to my room.",
+        "from": "Mara Lind",
+        "line": "as discussed at the all-hands, thanks for volunteering for launch Saturday! you're on the 14th.",
+        "debt": 5,
+        "mood": 2
+      }
+    },
+    {
+      "id": "reorg",
+      "day": 4,
+      "arc": true,
+      "title": "Org update: platform & ops",
+      "min": 30,
+      "cast": [
+        "Hendrik Vos",
+        "Lotte Smit",
+        "Jonas Beck",
+        "Ruth Adeyemi"
+      ],
+      "slides": [
+        {
+          "title": "Why we're changing",
+          "bullets": [
+            "customers want more",
+            "we want more customers"
+          ],
+          "who": "Hendrik Vos",
+          "says": "nothing changes day to day. except the days."
+        },
+        {
+          "title": "The new shape",
+          "bullets": [
+            "solid lines",
+            "dotted lines",
+            "a double line (typo)"
+          ],
+          "who": "Lotte Smit",
+          "says": "so the dotted line goes to me, the solid one to Hendrik, and the double one is a typo.",
+          "diagram": "arrows"
+        },
+        {
+          "title": "Ownership",
+          "bullets": [
+            "clear owners",
+            "fewer handovers"
+          ],
+          "who": "Hendrik Vos",
+          "says": "the vendor handover needs an owner. I'll put a name next to it after this. you know who you are."
+        },
+        {
+          "title": "Timeline",
+          "bullets": [
+            "Q1: transition",
+            "Q2: transition",
+            "Q3: steady state (transition)"
+          ],
+          "who": "Ruth Adeyemi",
+          "says": "budget follows structure. structure follows budget. it's very elegant."
+        },
+        {
+          "title": "Any questions?",
+          "bullets": [
+            "(there are no questions)"
+          ],
+          "who": "Hendrik Vos",
+          "says": "great, no questions. that's what alignment looks like."
+        }
+      ],
+      "key": 2,
+      "discussed": {
+        "noted": "noted: the vendor handover needs a name. if I stay quiet, the name is mine. I'm writing an email first.",
+        "from": "Hendrik Vos",
+        "line": "as discussed: the vendor handover is yours now. Jonas will brief you before he goes. he goes on Friday.",
+        "debt": 4,
+        "mood": 2
+      }
+    },
+    {
+      "id": "synergo",
+      "day": 4,
+      "until": 7,
+      "arc": true,
+      "title": "Synergo: working smarter (mandatory)",
+      "min": 30,
+      "cast": [
+        "Teo Marchetti",
+        "Mara Lind",
+        "Lotte Smit"
+      ],
+      "slides": [
+        {
+          "title": "Meet your new colleague",
+          "bullets": [
+            "Synergo drafts your emails",
+            "Synergo drafts your thoughts"
+          ],
+          "who": "Teo Marchetti",
+          "says": "if it freezes, restart. if it freezes again, restart again. there you go."
+        },
+        {
+          "title": "Use cases",
+          "bullets": [
+            "summarise this meeting",
+            "summarise the summary"
+          ],
+          "who": "Teo Marchetti",
+          "says": "Synergo now joins every meeting. it's in this one. hi, Synergo."
+        },
+        {
+          "title": "Adoption targets",
+          "bullets": [
+            "80% weekly use",
+            "tracked per person"
+          ],
+          "who": "Mara Lind",
+          "says": "usage will be part of your self-assessment. not in a scary way.",
+          "diagram": "chart_up"
+        },
+        {
+          "title": "Q&A",
+          "bullets": [
+            "Synergo is taking questions"
+          ],
+          "who": "Teo Marchetti",
+          "says": "Synergo says it can't answer that right now. neither can I."
+        }
+      ],
+      "key": 2,
+      "discussed": {
+        "noted": "noted: they count the AI usage. I'll ask it something every morning. 'how are you.'",
+        "from": "Mara Lind",
+        "line": "as discussed: your Synergo usage is at 4%. let's find time to talk about your journey with it.",
+        "debt": 2,
+        "mood": 3
+      }
+    },
+    {
+      "id": "freeze",
+      "day": 5,
+      "arc": true,
+      "title": "Budget freeze: what it means",
+      "min": 30,
+      "cast": [
+        "Ruth Adeyemi",
+        "Hendrik Vos",
+        "Dana Okafor"
+      ],
+      "slides": [
+        {
+          "title": "The freeze",
+          "bullets": [
+            "no new spend",
+            "no new hires",
+            "no new pens"
+          ],
+          "who": "Ruth Adeyemi",
+          "says": "existing pens are fine. use both ends."
+        },
+        {
+          "title": "Exceptions",
+          "bullets": [
+            "strategic",
+            "urgent",
+            "Dana's"
+          ],
+          "who": "Ruth Adeyemi",
+          "says": "exceptions need two approvals and a reason. the reason can't be 'need'."
+        },
+        {
+          "title": "More with less",
+          "bullets": [
+            "same targets",
+            "fewer people",
+            "more heart"
+          ],
+          "who": "Hendrik Vos",
+          "says": "Sabine's reports will need a temporary home. temporary.",
+          "diagram": "chart_up"
+        },
+        {
+          "title": "Thanks",
+          "bullets": [
+            "questions: Ruth",
+            "feelings: offline"
+          ],
+          "who": "Ruth Adeyemi",
+          "says": "any questions? good. any feelings? also good. offline."
+        }
+      ],
+      "key": 2,
+      "discussed": {
+        "noted": "noted: Sabine's reports need a 'temporary home'. temporary means mine, unless I move first.",
+        "from": "Hendrik Vos",
+        "line": "as discussed, the weekly reporting sits with you 'for now'. Sabine's notes are in a folder called FINAL_v2_real.",
+        "debt": 4,
+        "mood": 2
+      }
+    },
+    {
+      "id": "headcount",
+      "day": 7,
+      "arc": true,
+      "title": "Headcount review (15 min)",
+      "min": 20,
+      "cast": [
+        "Hendrik Vos",
+        "Mara Lind"
+      ],
+      "slides": [
+        {
+          "title": "Context",
+          "bullets": [
+            "the market",
+            "the other market"
+          ],
+          "who": "Mara Lind",
+          "says": "first: nobody should read anything into this meeting."
+        },
+        {
+          "title": "Principles",
+          "bullets": [
+            "fair",
+            "transparent",
+            "fast"
+          ],
+          "who": "Mara Lind",
+          "says": "we'll be transparent about the process. not the outcome. or the process."
+        },
+        {
+          "title": "Next steps",
+          "bullets": [
+            "1:1s this week",
+            "please keep calendars open"
+          ],
+          "who": "Hendrik Vos",
+          "says": "self-assessments by Thursday, please. three pages. make it sing."
+        },
+        {
+          "title": "Thank you",
+          "bullets": [
+            "(cameras off)"
+          ],
+          "who": "Mara Lind",
+          "says": "thanks all. please take care of yourselves. and your calendars."
+        }
+      ],
+      "key": 2,
+      "discussed": {
+        "noted": "noted: three pages about myself by Thursday. singing.",
+        "from": "Hendrik Vos",
+        "line": "as discussed, self-assessment due tomorrow 9:00. three pages. it should sing.",
+        "debt": 5,
+        "mood": 3
+      }
+    },
+    {
+      "id": "handover",
+      "day": 10,
+      "arc": true,
+      "title": "Reporting handover",
+      "min": 40,
+      "cast": [
+        "Sabine Wolter",
+        "Ruth Adeyemi",
+        "Hendrik Vos"
+      ],
+      "slides": [
+        {
+          "title": "What I did",
+          "bullets": [
+            "14 weekly reports",
+            "6 nobody reads",
+            "1 the CEO reads"
+          ],
+          "who": "Sabine Wolter",
+          "says": "I'll go fast. I've got until five."
+        },
+        {
+          "title": "The spreadsheet",
+          "bullets": [
+            "don't touch column K",
+            "nobody knows why"
+          ],
+          "who": "Sabine Wolter",
+          "says": "column K is load-bearing. I'm serious.",
+          "diagram": "arrows"
+        },
+        {
+          "title": "Who owns what",
+          "bullets": [
+            "you: all of it"
+          ],
+          "who": "Ruth Adeyemi",
+          "says": "so just to confirm, the Monday numbers start this Monday."
+        },
+        {
+          "title": "Bye",
+          "bullets": [
+            "it's been a journey"
+          ],
+          "who": "Sabine Wolter",
+          "says": "good luck. genuinely. don't let them give you the Friday ones too."
+        }
+      ],
+      "key": 2,
+      "discussed": {
+        "noted": "noted: the Monday numbers are mine, by 8:30. column K is load-bearing.",
+        "from": "Ruth Adeyemi",
+        "line": "as discussed, Monday numbers by 8:30! Sabine said you're all set. Excellent.",
+        "debt": 6,
+        "mood": 3
+      }
+    },
+    {
+      "id": "kickoff",
+      "day": 12,
+      "arc": true,
+      "title": "Q4 kick-off (offsite, online)",
+      "min": 45,
+      "cast": [
+        "Annelies Rook",
+        "Hendrik Vos",
+        "Dana Okafor",
+        "Lotte Smit"
+      ],
+      "slides": [
+        {
+          "title": "Energy check",
+          "bullets": [
+            "how are we feeling?",
+            "rate 1-5 in the chat"
+          ],
+          "who": "Annelies Rook",
+          "says": "I see a lot of 3s. let's turn those 3s into 4s."
+        },
+        {
+          "title": "Wins",
+          "bullets": [
+            "Corvane renewed",
+            "thanks to all of you"
+          ],
+          "who": "Dana Okafor",
+          "says": "honestly, this was the team. the team stayed late a lot. you know who you are.",
+          "diagram": "chart_up"
+        },
+        {
+          "title": "Q4 big rocks",
+          "bullets": [
+            "migration",
+            "launch",
+            "the other launch"
+          ],
+          "who": "Hendrik Vos",
+          "says": "and someone will need to cover my 1:1s while I settle into Lisbon."
+        },
+        {
+          "title": "Closing",
+          "bullets": [
+            "we're a family",
+            "(at work)"
+          ],
+          "who": "Annelies Rook",
+          "says": "we're like a family. and like a family, some of us will move on."
+        }
+      ],
+      "key": 2,
+      "discussed": {
+        "noted": "noted: Hendrik's 1:1s need a cover. nine people. I'm suddenly very busy in Q4.",
+        "from": "Hendrik Vos",
+        "line": "as discussed, you're covering my 1:1s while I'm in Lisbon. it's only nine people. you're a star.",
+        "debt": 6,
+        "mood": 3
+      }
+    },
+    {
+      "id": "sync",
+      "day": 2,
+      "title": "quick sync (5 min)",
+      "min": 25,
+      "cast": [
+        "Lotte Smit",
+        "Jonas Beck"
+      ],
+      "slides": [
+        {
+          "title": "Agenda",
+          "bullets": [
+            "status",
+            "next steps",
+            "next next steps"
+          ],
+          "who": "Lotte Smit",
+          "says": "this'll be quick. I've got a hard stop. I've had a hard stop since March."
+        },
+        {
+          "title": "Actions",
+          "bullets": [
+            "update the tracker",
+            "track the updates"
+          ],
+          "who": "Lotte Smit",
+          "says": "can someone pop the notes in the tracker? amazing."
+        },
+        {
+          "title": "Wrap-up",
+          "bullets": [
+            "we ran over"
+          ],
+          "who": "Jonas Beck",
+          "says": "sorry, one more thing. it's a big thing."
+        }
+      ],
+      "key": 1,
+      "discussed": {
+        "noted": "noted: 'someone' pops the notes in the tracker. I looked at Jonas until he said 'I'll do it'.",
+        "from": "Lotte Smit",
+        "line": "as discussed, could you drop the sync notes in the tracker? you're a star",
+        "debt": 1.5,
+        "mood": 1
+      }
+    },
+    {
+      "id": "corvane",
+      "day": 2,
+      "title": "Corvane weekly",
+      "min": 30,
+      "cast": [
+        "Felix Brandt",
+        "Dana Okafor",
+        "Hendrik Vos"
+      ],
+      "slides": [
+        {
+          "title": "Status",
+          "bullets": [
+            "green",
+            "green-ish",
+            "green (amber)"
+          ],
+          "who": "Felix Brandt",
+          "says": "brilliant, so we're broadly aligned on the alignment."
+        },
+        {
+          "title": "Asks",
+          "bullets": [
+            "one small favour"
+          ],
+          "who": "Dana Okafor",
+          "says": "could your side send the numbers Sunday night? just so they're there Monday."
+        },
+        {
+          "title": "AOB",
+          "bullets": [
+            "any other business"
+          ],
+          "who": "Felix Brandt",
+          "says": "nothing from me. well. one thing."
+        }
+      ],
+      "key": 1,
+      "discussed": {
+        "noted": "noted: numbers on Sunday night. I typed 'Monday 9:00?' in the chat. Dana gave it a thumbs up. I think.",
+        "from": "Dana Okafor",
+        "line": "as discussed: numbers on Sunday night, so they're there Monday. thank you!!",
+        "debt": 5,
+        "mood": 2
+      }
+    },
+    {
+      "id": "retro",
+      "day": 3,
+      "title": "Retro",
+      "min": 30,
+      "cast": [
+        "Lotte Smit",
+        "Teo Marchetti",
+        "Jonas Beck"
+      ],
+      "slides": [
+        {
+          "title": "What went well",
+          "bullets": [
+            "we shipped",
+            "we survived"
+          ],
+          "who": "Teo Marchetti",
+          "says": "the release went well. we only had to restart once. per person."
+        },
+        {
+          "title": "What didn't",
+          "bullets": [
+            "everything else"
+          ],
+          "who": "Lotte Smit",
+          "says": "let's keep it constructive. what's the opposite of 'on fire'?"
+        },
+        {
+          "title": "Actions",
+          "bullets": [
+            "an owner for everything"
+          ],
+          "who": "Lotte Smit",
+          "says": "I'll put a name on each action. don't worry, it's random."
+        }
+      ],
+      "key": 2,
+      "discussed": {
+        "noted": "noted: the names are 'random'. I unmuted and said 'happy to take the small one'. it worked.",
+        "from": "Lotte Smit",
+        "line": "as discussed in the retro, you own 'improve communication'. by when, do you think?",
+        "debt": 2,
+        "mood": 2
+      }
+    },
+    {
+      "id": "wellbeing",
+      "day": 5,
+      "title": "Wellbeing check-in",
+      "min": 20,
+      "cast": [
+        "Mara Lind",
+        "Ruth Adeyemi"
+      ],
+      "slides": [
+        {
+          "title": "How are we?",
+          "bullets": [
+            "1: on fire",
+            "5: thriving"
+          ],
+          "who": "Mara Lind",
+          "says": "remember, you can be honest. it's anonymous. I just see the names."
+        },
+        {
+          "title": "Resources",
+          "bullets": [
+            "a webinar on resilience",
+            "at 19:00"
+          ],
+          "who": "Mara Lind",
+          "says": "the resilience webinar is at 19:00, so it doesn't eat into work."
+        },
+        {
+          "title": "Commitments",
+          "bullets": [
+            "one small habit each"
+          ],
+          "who": "Mara Lind",
+          "says": "let's all commit to one wellbeing action. I'll follow up!"
+        }
+      ],
+      "key": 2,
+      "discussed": {
+        "noted": "noted: one wellbeing action. mine is 'leave this meeting'.",
+        "from": "Mara Lind",
+        "line": "as discussed, how's your wellbeing action going? please log it in the wellbeing tracker. it's quick!",
+        "debt": 1,
+        "mood": 1.5
+      }
+    }
+  ],
+  "standup": {
+    "title": "stand-up",
+    "min": 15,
+    "cast": [
+      "Hendrik Vos",
+      "Jonas Beck",
+      "Lotte Smit",
+      "Teo Marchetti"
+    ],
+    "yesterday": [
+      "the deck",
+      "the other deck",
+      "aligned with Corvane",
+      "chased the tracker",
+      "a meeting about this meeting",
+      "inbox zero (briefly)",
+      "the migration doc",
+      "calls"
+    ],
+    "today": [
+      "the deck, but final",
+      "unblocking things",
+      "deep work (in theory)",
+      "the migration",
+      "following up on the follow-up",
+      "more of the same, faster",
+      "the numbers",
+      "more calls"
+    ],
+    "blockers": [
+      "none",
+      "none (lying)",
+      "waiting on Corvane",
+      "waiting on IT",
+      "the printer",
+      "time",
+      "Synergo",
+      "the tracker"
+    ],
+    "says": [
+      "all good from me. keep it brief.",
+      "nothing major. well, one major thing.",
+      "I'll take the rest offline.",
+      "quick one, then I have to drop.",
+      "just echoing what Jonas said.",
+      "I'm on mute. no I'm not. sorry.",
+      "same as yesterday, honestly.",
+      "I'll keep it short. (eleven minutes)",
+      "no blockers. well, one. it's me."
+    ],
+    "asks": [
+      {
+        "says": "who's free for the Corvane follow-up? great, thanks.",
+        "noted": "noted: someone 'took' the Corvane follow-up. I kept my eyes on Jonas. it worked.",
+        "from": "Hendrik Vos",
+        "line": "as discussed in stand-up, thanks for taking the Corvane follow-up! they'd like it today.",
+        "debt": 2,
+        "mood": 1.5
+      },
+      {
+        "says": "can someone cover the 8:00 call tomorrow? amazing.",
+        "noted": "noted: the 8:00 needs a body. I said 'I've got a clash'. I have a clash with 8:00.",
+        "from": "Hendrik Vos",
+        "line": "as discussed, you've got the 8:00 tomorrow. dial-in's in the invite. it's at 7:45 now.",
+        "debt": 3,
+        "mood": 1.5
+      },
+      {
+        "says": "we need a volunteer for the slide refresh. I'll take silence as a yes.",
+        "noted": "noted: silence is a yes. I said 'not me' very fast. a world record.",
+        "from": "Hendrik Vos",
+        "line": "as discussed, the slide refresh is yours. silence is a yes!",
+        "debt": 2,
+        "mood": 1.5
+      },
+      {
+        "says": "the new intern needs a buddy this week.",
+        "noted": "noted: Pim needs a buddy. I pointed at Lotte with my whole face.",
+        "from": "Hendrik Vos",
+        "line": "as discussed, you're Pim's buddy this week! he has a lot of questions. he's started.",
+        "debt": 2,
+        "mood": 1
+      },
+      {
+        "says": "someone's got the minutes, right? perfect.",
+        "noted": "noted: 'someone' has the minutes. I said 'Synergo does!'. everyone laughed. it was a save.",
+        "from": "Hendrik Vos",
+        "line": "as discussed, could you send round the minutes? from all of them, ideally?",
+        "debt": 1.5,
+        "mood": 1
+      },
+      {
+        "says": "tracker updated by end of day, please. by 'please' I mean someone.",
+        "noted": "noted: tracker by end of day. I typed 'on it!' and didn't mean it. nobody checks.",
+        "from": "Hendrik Vos",
+        "line": "as discussed, tracker by EOD please. you're the 'someone'. legend.",
+        "debt": 2,
+        "mood": 1.5
+      }
+    ]
+  },
+  "glimmers": [
+    "{first} nodded when I unmuted. I hadn't said anything yet. a pre-nod.",
+    "{first} laughed at the same moment I did. we're on the same wavelength. the wavelength is the CEO's jokes.",
+    "{first} said 'good point' after I spoke. I had said 'you're on mute'.",
+    "{first} changed their background. it's a beach. I'm going to that beach.",
+    "{first} looked into the camera. at everyone. at me.",
+    "{first}'s cat walked across the keyboard. I know their cat now. that's basically family.",
+    "{first} wrote 'agree' in the chat, right after my message. agree.",
+    "{first} stayed on after the call ended. so did I. for one second. it was a lot.",
+    "{first} said my name in the chat. it was to give me an action. still.",
+    "{first} has a mug from a place I've been. a sign."
+  ],
+  "drift": {
+    "none": [
+      "the sea. any sea. no wifi.",
+      "I quit, in my head, by fax. the fax goes on for pages.",
+      "I'm a baker. it's 5am. nobody needs anything from me but bread.",
+      "a train somewhere. I don't check where. I don't check anything."
+    ],
+    "2": [
+      "I'm in the lift. {first} is in the lift. the lift gets stuck. we're both very calm about it.",
+      "{first} asks what I'm reading. I've read all of it. I have opinions. good ones.",
+      "coffee. just coffee. {first} insists on paying. I let them."
+    ],
+    "4": [
+      "drinks after work. {first} saved me a seat. the bar's loud, so we lean in.",
+      "the walk home goes the long way. {first} says 'this is nice'. about the evening. about me.",
+      "{first} laughs at my joke in this meeting. everyone turns. I'm modest about it."
+    ],
+    "6": [
+      "a weekend away. a window. {first} reads me the menu in a terrible accent.",
+      "{first}'s mum likes me. she calls me 'grounded'. I am, in here.",
+      "we have a song now. not on purpose. it just became ours."
+    ],
+    "8": [
+      "the speech at our wedding: 'they met in a meeting'. everyone laughs. I cry.",
+      "our flat has a reading corner. {first} built it. badly. I love it.",
+      "we tell people we met in a meeting. people say 'aw'. we say 'it was a long meeting'."
+    ]
+  },
+  "after": {
+    "caught": "meeting over. {noted}",
+    "missed": "meeting over. something got decided on slide {n}. I wasn't there for it. I was there. I wasn't there."
+  }
+}

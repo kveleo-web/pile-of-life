@@ -1,0 +1,213 @@
+class_name MeetingGame
+extends Minigame
+## A meeting (M1-43). Slides crawl by on their own; camera tiles on the right, one of them theirs.
+## Three ways to sit through it: listen (dull, but she catches the ask that matters), watch their
+## tile (warmth, and now and then a glimmer) or drift off (a lift, a daydream, and she misses
+## things). Miss the key slide and an "as discussed" lands later. Effects apply per slide.
+
+const SLIDE_SECONDS := 4.5
+const FACES := ["clip_person_a", "clip_person_b", "clip_person_c", "clip_person_d", "clip_person_e", "clip_person_f"]
+const SLIDE := Rect2(6, 4, 284, 150)
+const TILE := Vector2(64, 52)
+
+var meeting := {}
+var mode := "listen"
+var slide_i := -1
+var missed := false
+var glimmers: Array = []
+var _t := 0.0
+var _over := false
+var _slide_box: Control
+var _caption: Label
+var _drift_box: Control
+var _drift_line: Label
+var _tiles: Array[Control] = []
+var _cast: Array = []
+var _mode_btns := {}
+var _mode_marks := {}
+
+
+func setup(m: Dictionary) -> void:
+	meeting = m
+
+
+func _ready() -> void:
+	build_frame("MEETING · " + String(meeting.get("title", "sync")))
+	_cast = meeting.get("cast", [])
+	_slide_box = Control.new()
+	_slide_box.position = SLIDE.position
+	_slide_box.size = SLIDE.size
+	body.add_child(_slide_box)
+	# the caption: who is talking, and what they're saying
+	UI.plate(body, Vector2(6, 158), Vector2(284, 40))
+	UI.rect(body, Vector2(7, 159), Vector2(3, 38), "alert_red")
+	_caption = UI.text(body, "", Vector2(14, 160), "ink", 272)
+	_caption.max_lines_visible = 2
+	_build_tiles()
+	_drift_box = Control.new()
+	_drift_box.position = SLIDE.position
+	_drift_box.size = SLIDE.size
+	_drift_box.visible = false
+	body.add_child(_drift_box)
+	var veil := UI.dither(_drift_box, Vector2.ZERO, SLIDE.size, true)
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI.plate(_drift_box, Vector2(24, 44), Vector2(236, 62))
+	UI.text(_drift_box, "SOMEWHERE ELSE", Vector2(32, 46), "alert_red", 0, true)
+	_drift_line = UI.text(_drift_box, "", Vector2(32, 58), "ink", 220)
+	_drift_line.max_lines_visible = 3
+	var modes := [["listen", "listen", 6.0, 70.0]]
+	if not GameState.crush.is_empty() and _cast.has(GameState.crush["name"]):
+		modes.append(["watch", "watch " + String(GameState.crush["name"]).get_slice(" ", 0), 82.0, 100.0])
+	modes.append(["drift", "drift off", 82.0 + (106.0 if modes.size() > 1 else 0.0), 76.0])
+	for md in modes:
+		var k: String = md[0]
+		_mode_btns[k] = UI.button(body, md[1], Vector2(md[2], 206), md[3], func(): set_mode(k), 16)
+		_mode_marks[k] = UI.rect(body, Vector2(md[2], 224), Vector2(md[3], 2), "alert_red")
+	_next_slide()
+	_update_mode()
+
+
+func _build_tiles() -> void:
+	var people: Array = ["me"]
+	for c in _cast:
+		if people.size() < 6:
+			people.append(c)
+	for i in people.size():
+		var who: String = people[i]
+		var t := Control.new()
+		t.position = Vector2(298 + (i % 2) * 68, 4 + (i / 2) * 56)
+		t.size = TILE
+		t.set_meta("who", who)
+		body.add_child(t)
+		UI.rect(t, Vector2.ZERO, TILE, "ink")
+		if who == "me":   # her camera is off; it has been off since March
+			UI.rect(t, Vector2.ONE, TILE - Vector2(2, 2), "ink")
+			UI.text(t, "cam off", Vector2(14, 16), "dusk")
+		else:
+			UI.rect(t, Vector2.ONE, TILE - Vector2(2, 2), "dusk")
+			var face: String = FACES[absi(who.hash()) % FACES.size()]
+			if Assets.entries.has(face):
+				var spr := UI.sprite(t, face, Vector2(10, 0))
+				spr.size = Vector2(44, 51)
+				spr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				spr.stretch_mode = TextureRect.STRETCH_KEEP
+		UI.rect(t, Vector2(1, TILE.y - 12), Vector2(TILE.x - 2, 11), "ink")
+		UI.text(t, "me" if who == "me" else who.get_slice(" ", 0), Vector2(4, TILE.y - 14), "dusk")
+		if Assets.entries.has("meet_mute"):
+			var mute := UI.sprite(t, "meet_mute", Vector2(TILE.x - 11, TILE.y - 11))
+			mute.name = "mute"
+		var ring := Control.new()   # speaking, or watched: an accent frame of four bars, the face shows through
+		ring.size = TILE
+		ring.name = "ring"
+		ring.visible = false
+		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		t.add_child(ring)
+		for r in [Rect2(0, 0, TILE.x, 2), Rect2(0, TILE.y - 2, TILE.x, 2), Rect2(0, 0, 2, TILE.y), Rect2(TILE.x - 2, 0, 2, TILE.y)]:
+			UI.rect(ring, r.position, r.size, "alert_red")
+		_tiles.append(t)
+
+
+func _speaker() -> String:
+	var ss: Array = meeting.get("slides", [])
+	return String(ss[slide_i].get("who", "")) if slide_i >= 0 and slide_i < ss.size() else ""
+
+
+func _process(delta: float) -> void:
+	if _over:
+		return
+	_t += delta
+	if _t >= SLIDE_SECONDS:
+		_t = 0.0
+		_end_slide()
+		_next_slide()
+
+
+## The slide that just ended counts in the mode she was in at its end.
+func _end_slide() -> void:
+	if slide_i < 0:
+		return
+	if slide_i == int(meeting.get("key", -1)) and mode != "listen":
+		missed = true
+	var g := GameState.meeting_slide(mode)
+	if g != "":
+		glimmers.append(g)
+		_caption.text = g
+		Sfx.play("notify", 1.4)
+	if mode == "drift" and slide_i % 2 == 1:
+		_drift_line.text = GameState.meeting_drift_line()
+
+
+func _next_slide() -> void:
+	var ss: Array = meeting.get("slides", [])
+	slide_i += 1
+	if slide_i >= ss.size():
+		_end()
+		return
+	_draw_slide(ss[slide_i], ss.size())
+	var who := _speaker()
+	if glimmers.size() == 0 or not _caption.text in glimmers:
+		_caption.text = "%s: %s" % [who.get_slice(" ", 0), GameState.fill(String(ss[slide_i].get("says", "")))] \
+			if mode == "listen" else ("%s is talking. I'm not." % who.get_slice(" ", 0) if mode == "drift" else "%s is talking. I'm watching %s." % [who.get_slice(" ", 0), String(GameState.crush.get("name", "")).get_slice(" ", 0)])
+	else:
+		glimmers.clear()
+	_update_mode()
+	set_title("MEETING · %s · %d/%d" % [String(meeting.get("title", "")), slide_i + 1, ss.size()])
+
+
+func _draw_slide(sl: Dictionary, n: int) -> void:
+	for c in _slide_box.get_children():
+		c.queue_free()
+	UI.rect(_slide_box, Vector2.ZERO, SLIDE.size, "ink")
+	UI.rect(_slide_box, Vector2.ONE, SLIDE.size - Vector2(2, 2), "dusk")
+	UI.rect(_slide_box, Vector2(1, 1), Vector2(SLIDE.size.x - 2, 3), "alert_red")   # the template's band
+	UI.text(_slide_box, String(sl.get("title", "")), Vector2(10, 9), "ink", 0, false, true)
+	var dg := String(sl.get("diagram", ""))
+	var has_dg := dg != "" and Assets.entries.has("meet_" + dg)
+	var y := 30.0
+	for b in sl.get("bullets", []):
+		UI.rect(_slide_box, Vector2(12, y + 6), Vector2(3, 3), "alert_red")
+		UI.text(_slide_box, String(b), Vector2(20, y), "ink", 150.0 if has_dg else 252.0)
+		y += 16.0 * maxf(1.0, Monitor.wrap_count(String(b), 150.0 if has_dg else 252.0))
+	if has_dg:
+		UI.sprite(_slide_box, "meet_" + dg, Vector2(SLIDE.size.x - 80, 34), 1)
+	UI.text(_slide_box, "HALVORSEN GROUP · INTERNAL · %d/%d" % [slide_i + 1, n], Vector2(10, SLIDE.size.y - 16), "mauve", 0, true)
+
+
+func set_mode(m: String) -> void:
+	if _over or not _mode_btns.has(m):
+		return
+	mode = m
+	Sfx.play("click")
+	_update_mode()
+	if m == "drift" and _drift_line.text == "":
+		_drift_line.text = GameState.meeting_drift_line()
+
+
+func _update_mode() -> void:
+	for k in _mode_marks:
+		_mode_marks[k].visible = k == mode
+	_drift_box.visible = mode == "drift"
+	var crush_name := String(GameState.crush.get("name", ""))
+	for t in _tiles:
+		var w: String = t.get_meta("who")
+		t.get_node("ring").visible = w == _speaker() or (mode == "watch" and w == crush_name)
+		if t.has_node("mute"):
+			t.get_node("mute").visible = w != _speaker()   # everyone's muted but whoever's talking
+
+
+func _end() -> void:
+	_over = true
+	_drift_box.visible = false
+	var line := GameState.meeting_done(meeting, missed)
+	for c in _slide_box.get_children():
+		c.queue_free()
+	UI.rect(_slide_box, Vector2.ZERO, SLIDE.size, "ink")
+	UI.rect(_slide_box, Vector2.ONE, SLIDE.size - Vector2(2, 2), "dusk")
+	UI.text(_slide_box, "THE MEETING HAS ENDED", Vector2(10, 9), "alert_red", 0, true)
+	var l := UI.text(_slide_box, line, Vector2(10, 30), "ink", 264)
+	l.max_lines_visible = 5
+	_caption.text = "%d minutes. it could have been an email. it was an email, too." % int(meeting.get("min", 30))
+	for k in _mode_btns:
+		_mode_btns[k].queue_free()
+		_mode_marks[k].queue_free()
+	UI.button(body, "leave meeting", Vector2(6, 206), 104, finish, 16)

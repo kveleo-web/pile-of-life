@@ -9,6 +9,7 @@ signal force_collapse
 signal spawn_tab(kind: String)
 signal show_tutorial
 signal force_reveal(roll: float)
+signal force_meeting
 
 var _panel: Control
 var _info: Label
@@ -43,7 +44,7 @@ func _ready() -> void:
 	UI.button(_panel, "+tab", Vector2(142, 94), 28, func(): spawn_tab.emit(""))
 	UI.button(_panel, "end day", Vector2(6, 112), 52, func(): force_end_day.emit())
 	UI.button(_panel, "collapse", Vector2(60, 112), 58, func(): force_collapse.emit())
-	UI.button(_panel, "mute", Vector2(120, 112), 50, func(): Sfx.toggle_mute())
+	UI.button(_panel, "meeting", Vector2(120, 112), 50, func(): force_meeting.emit())   # M mutes
 	_freeze = UI.button(_panel, "freeze mood: off", Vector2(6, 130), 110, _toggle_freeze)
 	UI.button(_panel, "+pile", Vector2(118, 130), 52, func():   # six random things land on the heap
 		var ids := ["pile_tab", "pile_mail", "pile_notif", "pile_shard", "pile_bag", "pile_plush", "pile_perfume", "pile_gift", "pile_book", "pile_decor"]

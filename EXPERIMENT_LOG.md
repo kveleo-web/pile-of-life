@@ -803,3 +803,19 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Found on screen: wide toasts (M1-38) never wrapped. The label had no width when it entered the tree, and its line count was read before layout, so every toast was one clipped line. The label now gets its width up front, and the toast is fitted to the real line count after layout.
 - Debug: "reveal: nothing / crumb / blow" plays a reveal on the newest waiting prop now. The panel grew 18 px.
 - Smoke test 175/175 (15 new checks). Text lint ok.
+
+## M1-43 — meetings: listen, watch them, or drift off
+
+- Request: build M1-43 from docs/DESIGN.md. Calls arrive on the clock; she can listen, watch the crush's tile, or drift off.
+- Schedule (GameState.meetings_today): a stand-up at 09:30 every day; the next due arc meeting at 14:00 (all-hands d3, reorg d4, the Synergo call d4–7, the freeze d5, headcount d7, the handover d10, the kickoff d12); a filler at 11:00 on some days (sync, the Corvane call, the retro, the wellbeing session). If a crush is on, they join every call. When the clock reaches the slot, a "starting now" toast comes up and the meeting window opens.
+- The window (scripts/minigames/meeting.gd): the slide deck on the left (a red band, bullets, optional diagram, the footer "HALVORSEN GROUP · INTERNAL · i/n"), a caption strip under it, and camera tiles on the right. Her own tile says "cam off". The speaker's tile has an accent ring, and everyone else shows a mute icon. Each slide runs 4.5 s.
+  - **Listen:** mood −0.35 per slide. She catches the key slide.
+  - **Watch <crush>:** mood +0.4 per slide, the crush's tile lights as well, and 15% of slides bring a glimmer (+3, "he laughs at my joke in this meeting...").
+  - **Drift off:** the slide is veiled in dither and a "SOMEWHERE ELSE" card shows a daydream line that gets worse with heat (rungs 2/4/6/8). Mood +1.2 per slide. M1-44 replaces it with real daydreams.
+  - Not listening on the key slide misses it. The end card says so ("something got decided on slide 4. I wasn't there for it. I was there. I wasn't there.").
+- As discussed: a missed decision comes back 10–20 s after the call, or the next morning, as a toast from the person who owns it ("as discussed in the sync —"). It adds debt to tomorrow and costs mood.
+- Text: data/meetings.json holds 7 arc decks and 4 filler decks, stand-up pools (yesterday, today, blockers, says, asks), 10 glimmers, drift lines by heat and the end lines. Text lint ok.
+- Art: Pixelwright sprite spr_e3d0da09 "meeting_kit", drawn by tools/pixelwright/ink/meeting_kit.py -> meeting_kit.js (run_script). It holds the mute icon (9×10) and two slide diagrams, a chart going up and the arrows-in-a-circle (64×40 each). Audit: 16 PX007 findings, all deliberate flat fills in the three-ink style. A group accept was refused, so they were accepted one by one by key. export_build png sliced by ink/meeting_kit_slice.py: 0 mismatched pixels. Manifest 130 sprites, 126 strict.
+- Found on screen: "camera off" ran out of the 64 px tile; it is now "cam off". The mute icon was drawn once, so it stayed on whoever spoke next; it now follows the speaker.
+- Debug: a "meeting" button (it replaces "mute") starts the stand-up now.
+- Smoke test 188/188 (13 new checks). The balance sim does not model meetings yet.

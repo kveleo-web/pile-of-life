@@ -5,7 +5,7 @@ extends Node
 ## Any state except BOOT may go to COLLAPSE_ENDING. COLLAPSE_ENDING -> BOOT restarts the run.
 
 enum State { BOOT, DESKTOP_IDLE, INTERRUPT_TRANSITION, MINIGAME, DAY_SUMMARY, COLLAPSE_ENDING, NEW_JOB }
-enum Game { NONE, PING, POSTBOX, REPACK, RESALE, BREAK, JOBS, PROJECTS, LATE }
+enum Game { NONE, PING, POSTBOX, REPACK, RESALE, BREAK, JOBS, PROJECTS, LATE, MEET }
 
 const TRANSITIONS := {
 	State.BOOT: [State.DESKTOP_IDLE],
@@ -41,6 +41,12 @@ const PROP_WAIT_LIFT := 0.5                       # each morning, per prop still
 const PROP_WAIT_LIFT_MAX := 2.0
 const PROP_GONE_DOOR_LIFT := 4.0                  # letting go of a prop for someone gone (Repack)
 const DRAIN_PER_SHOWN_PROP := 0.004               # (M1-42) it had its day and nothing happened
+const MEET_LISTEN := -0.35                        # (M1-43) per slide: meetings are dull
+const MEET_WATCH := 0.4                           # per slide, watching their tile
+const MEET_DRIFT := 1.2                           # per slide, somewhere else entirely
+const MEET_GLIMMER := 0.15                        # per slide watched: they nodded, they laughed
+const MEET_GLIMMER_LIFT := 3.0
+const MEET_SLOTS := {"standup": 570, "filler": 660, "story": 840, "late": 960}   # minutes of the day
 const REVEAL_DAYS := [1, 3]                       # a promise comes due this many days after the prop
 const REVEAL_CRUMB := 0.25                        # the odds of a crumb; blow below; nothing the rest
 const REVEAL_BLOW := 0.05
@@ -140,6 +146,8 @@ var props := {}        # (M1-41) uid -> {"uid", "item", "name", "for", "promise"
 var pile_prop: Array = []   # parallel to `pile`: the prop uid of each heap item, 0 if it is just stuff
 var _next_prop := 1
 var _props_data := {}
+var as_discussed: Array = []   # (M1-43) asks she missed in meetings; they land later as messages
+var _meet_data := {}
 var reveal_news: Array = []   # (M1-42) this morning's reveal: [{"uid", "outcome", "line", "who"}]
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
 
@@ -160,6 +168,7 @@ func reset_run() -> void:
 	props = {}
 	_next_prop = 1
 	reveal_news.clear()
+	as_discussed.clear()
 	next_day_debt = 0.0
 	run_stats = _blank_stats()
 	shop = {}
@@ -1107,3 +1116,138 @@ func prop_card(uid: int) -> String:
 func prop_backstage(uid: int, where: String) -> String:
 	var b: Dictionary = props_data().get("backstage", {}).get(prop_state(uid), {})
 	return prop_line(uid, String(b.get(where, "")))
+
+
+# ---- meetings (M1-43) ----------------------------------------------------------
+func meetings_data() -> Dictionary:
+	if _meet_data.is_empty():
+		var f := FileAccess.open("res://data/meetings.json", FileAccess.READ)
+		if f:
+			var d = JSON.parse_string(f.get_as_text())
+			if d is Dictionary:
+				_meet_data = d
+	return _meet_data
+
+
+## Today's meetings, in order, each with "at" (minute of the day): the stand-up every day, the
+## week's story meeting when one is due, a filler sync some days. One to three.
+func meetings_today() -> Array:
+	var out: Array = [standup()]
+	out[0]["at"] = MEET_SLOTS["standup"]
+	var ms: Array = meetings_data().get("meetings", [])
+	var seen: Array = seen_story.get("meeting", [])
+	var story := {}
+	for m in ms:
+		if m.get("arc", false) and int(m.get("day", 1)) <= day and int(m.get("until", 99)) >= day and not seen.has(m["id"]):
+			story = m.duplicate(true)
+			break
+	if day % 2 == 0 or (day >= 5 and day % 3 == 2) or story.is_empty():
+		var fill_ms: Array = ms.filter(func(m): return not m.get("arc", false))
+		var f := next_story("meeting_filler", fill_ms)
+		if not f.is_empty() and day >= int(f.get("day", 1)):
+			f = f.duplicate(true)
+			f["at"] = MEET_SLOTS["filler"] if not story.is_empty() or day % 2 == 0 else MEET_SLOTS["late"]
+			out.append(f)
+	if not story.is_empty():
+		story["at"] = MEET_SLOTS["story"]
+		out.append(story)
+	out.sort_custom(func(a, b): return int(a["at"]) < int(b["at"]))
+	for m in out:
+		_with_crush(m)
+	return out
+
+
+## They're in it. Of course they're in it.
+func _with_crush(m: Dictionary) -> void:
+	if crush.is_empty():
+		return
+	var cast: Array = m.get("cast", [])
+	if not cast.has(crush["name"]):
+		cast.insert(mini(1, cast.size()), String(crush["name"]))
+	m["cast"] = cast
+
+
+## The stand-up: three updates and the ask at the end.
+func standup() -> Dictionary:
+	var sd: Dictionary = meetings_data().get("standup", {})
+	var cast: Array = (sd.get("cast", []) as Array).duplicate()
+	if day > 6:
+		cast.erase("Jonas Beck")   # he left on Friday
+	if not crush.is_empty() and not cast.has(crush["name"]):
+		cast.insert(1, String(crush["name"]))
+	var slides: Array = []
+	for i in mini(3, cast.size()):
+		var who: String = cast[i]
+		slides.append({"title": "%s · update" % who.get_slice(" ", 0), "who": who,
+			"bullets": ["yesterday: " + pick("meet.y", sd.get("yesterday", [""])), "today: " + pick("meet.t", sd.get("today", [""])),
+				"blockers: " + pick("meet.b", sd.get("blockers", [""]))],
+			"says": pick("meet.says", sd.get("says", [""]))})
+	var asks: Array = sd.get("asks", [])
+	var a: Dictionary = asks[pick_i("meet.ask", asks.size())] if not asks.is_empty() else {}
+	slides.append({"title": "anything else?", "bullets": ["(there's always something else)"], "who": "Hendrik Vos",
+		"says": String(a.get("says", ""))})
+	return {"id": "standup", "title": String(sd.get("title", "stand-up")), "min": int(sd.get("min", 15)), "cast": cast,
+		"slides": slides, "key": slides.size() - 1,
+		"discussed": {"noted": a.get("noted", ""), "from": a.get("from", "Hendrik Vos"), "line": a.get("line", ""),
+			"debt": float(a.get("debt", 2)), "mood": float(a.get("mood", 1))}}
+
+
+## One slide's worth of meeting in a mode: "listen", "watch" or "drift". Returns a glimmer line
+## when watching them paid off.
+func meeting_slide(mode: String) -> String:
+	match mode:
+		"watch":
+			add_mood(MEET_WATCH)
+			if not crush.is_empty() and randf() < MEET_GLIMMER:
+				add_mood(MEET_GLIMMER_LIFT)
+				feed_crush(1)
+				count("glimmers")
+				return fill(pick("meet.glimmer", meetings_data().get("glimmers", [])))
+		"drift":
+			add_mood(MEET_DRIFT)
+			count("drifted")
+		_:
+			add_mood(MEET_LISTEN)
+	return ""
+
+
+## Where her head goes: by heat, the boldest rung she has reached; somewhere else entirely without a crush.
+func meeting_drift_line() -> String:
+	var dr: Dictionary = meetings_data().get("drift", {})
+	if crush.is_empty():
+		return pick("meet.drift.none", dr.get("none", [""]))
+	var rung := "2"
+	for k in ["2", "4", "6", "8"]:
+		if crush_heat() >= int(k):
+			rung = k
+	return fill(pick("meet.drift." + rung, dr.get(rung, [""])))
+
+
+## The meeting is over: the clock moves on (work, not time away), and a missed ask waits to land.
+func meeting_done(m: Dictionary, missed: bool) -> String:
+	clock_min = minf(clock_min + float(m.get("min", 30)), DAY_END_MIN)
+	clock_changed.emit(int(clock_min))
+	count("meetings")
+	var seen: Array = seen_story.get("meeting", [])
+	seen.append(m.get("id", ""))
+	seen_story["meeting"] = seen
+	var d: Dictionary = m.get("discussed", {})
+	var after: Dictionary = meetings_data().get("after", {})
+	if missed:
+		count("asks_missed")
+		as_discussed.append(d)
+		return String(after.get("missed", "")).replace("{n}", str(int(m.get("key", 0)) + 1))
+	return String(after.get("caught", "")).replace("{noted}", String(d.get("noted", "")))
+
+
+## "As discussed": the ask she missed lands, with a sting now and a debt on tomorrow.
+func land_discussed() -> Dictionary:
+	if as_discussed.is_empty():
+		return {}
+	var d: Dictionary = as_discussed.pop_front()
+	next_day_debt += float(d.get("debt", 2))
+	add_mood(-float(d.get("mood", 1)))
+	count("as_discussed")
+	add_to_pile("pile_notif")
+	return d
+
