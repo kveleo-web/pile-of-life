@@ -132,6 +132,7 @@ assets = [
     a("clip_scene_6", (140, 76), "m1-feed", "ui", "spa bathroom: freestanding tub, wide window on the sea, folded towels, candles, three inks", "f6d6c8"),
     a("clip_scene_7", (140, 76), "m1-feed", "ui", "infinity pool terrace over the sea at sunset: loungers with folded towels, palm, three inks", "f6d6c8"),
     # ---- shop thumbnails (M1-21), three inks --------------------------------
+    a("scent_it_bottle", (16, 28), "m1-shop", "ui", "ScentVault's it bottle: soft pebble flask, big round accent cap, oval label with one accent dash, three inks", "f6d6c8"),
     a("cart_boxes", (24, 24), "m1-shop", "ui", "cart thumbnail: three stacked storage boxes with lids and hand holes, three inks", "f6d6c8"),
     a("cart_bedding", (24, 24), "m1-shop", "ui", "cart thumbnail: three folded linen sheets tied with a band, three inks", "f6d6c8"),
     a("cart_lamp", (24, 24), "m1-shop", "ui", "cart thumbnail: jointed desk lamp with a cone shade and a dim glow, three inks", "f6d6c8"),
@@ -183,6 +184,7 @@ PIXELWRIGHT = {
     "lab_floor": ("spr_256dc900", "pixels_write + draw_ops replace (see EXPERIMENT_LOG M1-07)"),
     "lab_wall": ("spr_4951497b", "pixels_write (see EXPERIMENT_LOG M1-07)"),
     # heap in three inks (M1-20): one studio sheet, converted from the earlier studio art by ink/convert.py
+    "scent_it_bottle": ("spr_ab3da07a", "tools/pixelwright/ink/shop_items.py -> shop_it.js (run_script); export_build png checked by ink/shop_slice.py"),
     **{n: ("spr_13e5e8ca", "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py")
        for n in json.loads((pathlib.Path(__file__).parent / "pixelwright/ink/shop_slots.json").read_text())},
     **{n: ("spr_0e852a0c", "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py")

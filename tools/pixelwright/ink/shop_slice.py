@@ -27,6 +27,14 @@ def main():
                 if got[3]:
                     out.putpixel((x, y), got)
         out.save(ROOT / "assets/raw" / (n + ".png"))
+    # the it bottle has its own studio sprite (M1-22b)
+    it = Image.open(pathlib.Path(__file__).parent / "src/scent_it_bottle.png").convert("RGBA")
+    for y, r in enumerate(si.it_bottle().rows()):
+        for x, ch in enumerate(r):
+            got = it.getpixel((x, y))
+            if (ch not in COL and got[3] != 0) or (ch in COL and got != COL[ch]):
+                bad += 1
+    it.save(ROOT / "assets/raw/scent_it_bottle.png")
     print("mismatched pixels:", bad)
     sys.exit(1 if bad else 0)
 

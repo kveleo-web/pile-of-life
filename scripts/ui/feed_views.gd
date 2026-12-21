@@ -26,6 +26,86 @@ const SCENTS := [
 	["Second Skin", 98], ["Rainroom", 76], ["Orange Peel Tea", 54], ["Velvet Hours", 165],
 	["Salt Hair", 71], ["Quiet Office", 49],
 ]
+# CartGrave's flash-deal carousel (M1-22): [thumbnail, pitch, price, what lands on the heap]
+# ScentVault's winter edition (M1-22b): sold as never coming back, on every feed at once, and
+# back on day 5 under a new name, in a new bottle, with almost no reviews.
+# [name, price, reviews, bottle] -> on return [name, bottle]
+const EDITION := [
+	["Hex & Honey", 118, 2341, 1, "Honey Hex", 3],
+	["Frost Altar", 104, 1876, 4, "Thaw Altar", 0],
+	["Coven Smoke", 132, 3102, 0, "Hearth Smoke", 2],
+	["Plum Ritual", 96, 1408, 2, "Plum Rite", 4],
+	["Midnight Moss", 89, 987, 3, "Dawn Moss", 1],
+]
+const EDITION_LAST_DAY := 3
+const EDITION_RETURN_DAY := 5
+const TREND := {
+	"live": ["%s is THE scent of this winter", "buying %s before it's gone forever", "my witchy winter scent wardrobe ft. %s", "%s: the hype is real"],
+	"gone": ["RIP %s. never forget", "I'd pay double for %s now", "still not over losing %s"],
+	"return": ["%s vs the original: NOT the same", "they brought %s back but changed it??", "the original %s had 3000 reviews. just saying"],
+}
+const TREND_REEL := {
+	"live": ["%s review: worth the hype? (limited)", "every brand has a witchy winter scent now"],
+	"gone": ["%s is gone. what to buy instead", "the winter edition sold out in 3 days"],
+	"return": ["%s 2.0 vs the original: honest comparison", "is it a dupe of itself?"],
+}
+
+
+## "live" on days 1-3, "gone" on day 4, "return" from day 5.
+static func edition_phase() -> String:
+	if GameState.day <= EDITION_LAST_DAY:
+		return "live"
+	return "gone" if GameState.day < EDITION_RETURN_DAY else "return"
+
+
+## Workday minutes until the edition ends, as "2 d 06:12" or "06:12".
+static func edition_countdown() -> String:
+	var span := GameState.DAY_END_MIN - GameState.DAY_START_MIN
+	var m := maxi(0, int(GameState.DAY_END_MIN - GameState.clock_min))
+	var d := EDITION_LAST_DAY - GameState.day
+	return ("%d d %02d:%02d" % [d, m / 60, m % 60]) if d > 0 else ("%02d:%02d" % [m / 60, m % 60])
+
+
+## A random edition scent as the feeds talk about it: [caption, bottle]. The feeds keep
+## the original's name and bottle, even after the shop has renamed it.
+static func trend_clip(rng: RandomNumberGenerator, reel := false) -> Array:
+	if rng.randf() < 0.4:
+		var it: String = IT_LINES[rng.randi() % IT_LINES.size()]
+		return [it % IT_NAME, "scent_it_bottle"]
+	var ph := edition_phase()
+	var e: Array = EDITION[rng.randi() % EDITION.size()]
+	var lines: Array = (TREND_REEL if reel else TREND)[ph]
+	var line: String = lines[rng.randi() % lines.size()]
+	var nm: String = e[4] if (ph == "return" and reel and line.begins_with("%s 2.0")) else e[0]
+	return [line % nm if line.contains("%s") else line, "scent_bottle_%d" % e[3]]
+
+
+## Card i of ScentVault: 0-4 the edition row, 5-9 the wishlist. [name, price, reviews, bottle]
+static func scent(i: int) -> Array:
+	if i < 5:
+		var e: Array = EDITION[i]
+		if edition_phase() == "return":
+			return [e[4], roundi(e[1] * 1.12), 3 + (i * 7) % 17, e[5]]
+		return [e[0], e[1], e[2], e[3]]
+	return [SCENTS[i - 5][0], SCENTS[i - 5][1], 0, -1]
+
+
+# The it bottle (M1-22b): every house sells something that smells the same, but only this
+# bottle is on the feeds. Owning a dupe does not count.
+const IT_CARD := 9
+const IT_NAME := "Second Skin"
+const IT_REVIEWS := 38211
+const IT_LINES := ["everyone has %s and I get why", "%s dupes ranked: none come close",
+	"POV: someone asks what you're wearing (it's %s)", "the %s bottle on my shelf, finally"]
+const DEALS := [
+	["scent_bottle_3", "smells like %s. 1/4 the price" % "Second Skin", 21.00, "pile_perfume", "dupe"],
+	["cart_boxes", "a box for your boxes", 24.99, "pile_gift"],
+	["cart_lamp", "a lamp for the other desk", 39.00, "pile_decor"],
+	["cart_planner", "a planner for the planner", 14.50, "pile_book"],
+	["cart_bedding", "a second set, same sage", 79.00, "pile_gift"],
+	["cart_headphones", "the newer ones", 229.00, "pile_gift"],
+	["cart_footrest", "one for the sofa too", 27.99, "pile_gift"],
+]
 const CART := [
 	["storage boxes, set of 6", 1, 34.99], ["linen bedding, sage", 1, 89.00],
 	["desk lamp, warm dim", 1, 45.98], ["ergonomic footrest", 1, 29.99],
@@ -110,6 +190,9 @@ class ClipTokView extends Control:
 		while _recent.has(int(CLIPS[pick][0])):   # no room twice among the last few cards
 			pick = (pick + 1 + _rng.randi() % 3) % CLIPS.size()
 		var clip: Array = CLIPS[pick]
+		var trend: Array = FeedViews.trend_clip(_rng) if _rng.randf() < 0.3 else []
+		if not trend.is_empty():
+			clip = [clip[0], trend[0]]
 		_recent.append(int(clip[0]))
 		if _recent.size() > 4:
 			_recent.pop_front()
@@ -124,7 +207,7 @@ class ClipTokView extends Control:
 		else:
 			UI.rect(c, Vector2.ZERO, Vector2(COL_W, thumb_h), acc)
 		# a person talking to camera: a Pixelwright portrait (M1-14), flat blocks as the fallback
-		var fx := float(_rng.randi_range(40, 84))
+		var fx := float(_rng.randi_range(40, 84) if trend.is_empty() else _rng.randi_range(30, 48))  # leave room for the bottle
 		var who := "clip_person_%s" % ["a", "b", "c", "d", "e", "f"][_rng.randi() % 6]
 		if Assets.entries.has(who):
 			var face := TextureRect.new()
@@ -145,6 +228,9 @@ class ClipTokView extends Control:
 			UI.rect(c, Vector2(fx + 6, thumb_h - 33), Vector2(4, 1), "skin_mid")       # mouth
 			UI.rect(c, Vector2(fx + 5, thumb_h - 28), Vector2(6, 4), "skin_mid")       # neck
 			UI.rect(c, Vector2(fx - 12, thumb_h - 24), Vector2(40, 24), shirts[_rng.randi() % shirts.size()])
+		if not trend.is_empty():
+			# the product held up to camera: the edition's own bottle, the one the shop sells
+			UI.sprite(c, trend[1], Vector2(COL_W - 40, thumb_h - 58), 2)
 		UI.rect(c, Vector2(3, thumb_h - 13), Vector2(6, 6), "alert_red")     # like count
 		UI.text(c, "%d.%dk" % [_rng.randi_range(1, 980), _rng.randi_range(0, 9)], Vector2(11, thumb_h - 16), "white")
 		UI.rect(c, Vector2(0, thumb_h), Vector2(COL_W, 32), "void")
@@ -186,13 +272,22 @@ class ReelTubeView extends Control:
 			_rain.append(Vector2(rng.randf_range(0, PLAYER.size.x), rng.randf_range(0, PLAYER.size.y)))
 		UI.rect(self, Vector2(8, 171), Vector2(290, 2), "dusk")
 		_bar = UI.rect(self, Vector2(8, 171), Vector2(290 * _progress, 2), "alert_red")
-		UI.text(self, REEL_UP_NEXT[rng.randi() % REEL_UP_NEXT.size()], Vector2(8, 177), "white", 290)
+		var title: String = REEL_UP_NEXT[rng.randi() % REEL_UP_NEXT.size()]
+		if rng.randf() < 0.45:
+			# a review of the edition, the bottle filling the frame
+			var tr := FeedViews.trend_clip(rng, true)
+			title = tr[0]
+			UI.sprite(self, tr[1], PLAYER.position + Vector2(121, 16), 3)
+		UI.text(self, title, Vector2(8, 177), "white", 290)
 		UI.text(self, "%d views · %d days ago" % [rng.randi_range(12, 900) * 1000, rng.randi_range(2, 60)], Vector2(8, 189), "mauve")
 		UI.text(self, "UP NEXT", Vector2(308, 6), "paper_lilac", 0, true)
 		for i in 4:
 			var y := 20 + i * 44
 			UI.rect(self, Vector2(308, y), Vector2(44, 25), ["screen_mid", "mood_2_yellow", "sketch_ink", "wood"][i])
-			UI.text(self, REEL_UP_NEXT[(i * 3 + rng.randi()) % REEL_UP_NEXT.size()], Vector2(356, y - 1), "lilac_light", 84)
+			var nx: String = REEL_UP_NEXT[(i * 3 + rng.randi()) % REEL_UP_NEXT.size()]
+			if i == 1:
+				nx = FeedViews.trend_clip(rng, true)[0]
+			UI.text(self, nx, Vector2(356, y - 1), "lilac_light", 84)
 		UI.text(self, "autoplay on", Vector2(308, 200), "mauve")
 
 	func _process(delta: float) -> void:
@@ -214,44 +309,170 @@ class ReelTubeView extends Control:
 
 
 ## Shop sign (M1-21): an ink band with the name in paper and a checker awning edge under it.
-static func shop_sign(parent: Control, name: String, right: String) -> void:
+static func shop_sign(parent: Control, name: String, right: String) -> Label:
 	UI.rect(parent, Vector2.ZERO, Vector2(W, 16), "ink")
 	UI.text(parent, name, Vector2(8, 2), "dusk", 0, true, true)
-	UI.text(parent, right, Vector2(W - 8 - UI.text_width(right), 2), "dusk")
+	var r := UI.text(parent, right, Vector2(W - 8 - UI.text_width(right), 2), "dusk")
 	UI.dither(parent, Vector2(0, 16), Vector2(W, 3), true)
+	return r
+
+
+## A clickable accent tag (M1-22): paper text on the accent, ink when hovered.
+static func tag_button(parent: Control, s: String, pos: Vector2, cb: Callable, width: float = 0.0) -> Button:
+	var b := Button.new()
+	b.theme = Assets.theme
+	b.text = s
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for st in ["normal", "pressed", "focus"]:
+		var sb := UI.flat("alert_red", 3)
+		sb.set_corner_radius_all(0)
+		b.add_theme_stylebox_override(st, sb)
+	var hv := UI.flat("ink", 3)
+	hv.set_corner_radius_all(0)
+	b.add_theme_stylebox_override("hover", hv)
+	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(c, Assets.col("dusk"))
+	b.pressed.connect(func():
+		Sfx.play("pickup")
+		cb.call())
+	parent.add_child(b)
+	var w := width if width > 0.0 else UI.text_width(s) + 8
+	b.custom_minimum_size = Vector2(w, 12)
+	b.position = pos
+	b.size = Vector2(w, 12)
+	return b
 
 
 class ScentVaultView extends Control:
+	var _tags: Array[Control] = []
+	var _sign_right: Label
+	var _banner: Label
+	var _seen_v := -1
+	var _phase := ""
+
 	func _init(rng: RandomNumberGenerator) -> void:
 		size = Vector2(W, H)
+		_phase = FeedViews.edition_phase()
 		UI.rect(self, Vector2.ZERO, size, "dusk")
-		FeedViews.shop_sign(self, "SCENTVAULT", "wishlist (14)")
-		# the tally under the sign: saving is the hobby, buying never happens
-		UI.text(self, "14 saved · 0 bought · 3 price drops this week", Vector2(8, 20), "ink")
+		_sign_right = FeedViews.shop_sign(self, "SCENTVAULT", "")
+		# the edition banner: accent while it lasts, ink once it is gone, accent again when it "returns"
+		UI.rect(self, Vector2(8, 20), Vector2(W - 16, 12), "ink" if _phase == "gone" else "alert_red")
+		_banner = UI.text(self, "", Vector2(12, 20), "dusk", 0, false, true)
 		var shape := rng.randi() % 5
 		for i in 10:
-			var p := Vector2(8 + (i % 5) * 87, 34 + (i / 5) * 94)
-			UI.plate(self, p, Vector2(82, 91))
+			var sc := FeedViews.scent(i)
+			var p := Vector2(8 + (i % 5) * 87, 36 + (i / 5) * 93)
+			UI.plate(self, p, Vector2(82, 89))
 			# the bottle stands in a dotted display niche on an ink shelf; text stays on paper
 			UI.dither(self, p + Vector2(4, 4), Vector2(74, 54)).color = Assets.raw("mauve")  # ink dots on paper
-			UI.sprite(self, "scent_bottle_%d" % ((shape + i * 2 + i / 5) % 5), p + Vector2(10, 2), 2)
+			var bottle: int = sc[3] if sc[3] >= 0 else (shape + i * 2 + i / 5) % 5
+			UI.sprite(self, "scent_it_bottle" if i == IT_CARD else "scent_bottle_%d" % bottle, p + Vector2(10, 2), 2)
 			UI.rect(self, p + Vector2(4, 57), Vector2(74, 2), "ink")
-			UI.text(self, SCENTS[i][0], p + Vector2(4, 61), "ink", 74)
-			# the price hangs on the shelf as an accent tag, so two-line names keep their room
-			var price := "€%d" % SCENTS[i][1]
-			var pw := UI.text_width(price, Assets.BODY_SIZE, true) + 6
-			UI.rect(self, p + Vector2(77 - pw, 45), Vector2(pw, 12), "alert_red")
-			UI.text(self, price, p + Vector2(80 - pw, 45), "dusk", 0, false, true)
-			if i == 0:
+			UI.text(self, sc[0], p + Vector2(4, 60), "ink", 74)
+			if i < 5:
+				# reviews: thousands for the original, a handful for the comeback
+				UI.text(self, "%d reviews" % sc[2], p + Vector2(4, 74), "alert_red" if _phase != "return" else "ink")
+			if i == IT_CARD:
+				UI.text(self, "%d reviews" % IT_REVIEWS, p + Vector2(4, 74), "alert_red")
+			if i == 5:
 				var tag := "back in stock"
-				UI.rect(self, p + Vector2(3, 76), Vector2(UI.text_width(tag) + 6, 13), "alert_red")
-				UI.text(self, tag, p + Vector2(6, 76), "dusk")
+				UI.rect(self, p + Vector2(3, 74), Vector2(UI.text_width(tag) + 6, 13), "alert_red")
+				UI.text(self, tag, p + Vector2(6, 74), "dusk")
+			var holder := Control.new()
+			holder.position = p
+			holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(holder)
+			_tags.append(holder)
+
+	func _process(_d: float) -> void:
+		var sh := GameState.shop
+		var drops: Dictionary = sh.get("drops", {})
+		if sh.get("v", 0) != _seen_v:
+			_seen_v = sh.get("v", 0)
+			_rebuild(drops)
+		for i in drops:
+			var l: Label = _tags[i].get_node_or_null("left")
+			if l:
+				l.text = "%d s" % ceili(drops[i])
+		var r := "%d bought · wishlist (14)" % (sh.get("bought", {}).size() + sh.get("edition_bought", {}).size())
+		_sign_right.text = r
+		_sign_right.position.x = W - 8 - UI.text_width(r)
+		match _phase:
+			"live":
+				_banner.text = "WINTER EDITION · never coming back · ends in " + FeedViews.edition_countdown()
+			"gone":
+				_banner.text = "THE WINTER EDITION IS GONE. FOREVER."
+			_:
+				_banner.text = "NEW · SPRING RITUALS · back by popular demand"
+
+	func _rebuild(drops: Dictionary) -> void:
+		var sh := GameState.shop
+		var bought: Dictionary = sh.get("bought", {})
+		var ed: Dictionary = sh.get("edition_bought", {})
+		for h in _tags:
+			for c in h.get_children():
+				c.queue_free()
+		for i in _tags.size():
+			var h := _tags[i]
+			var price: int = FeedViews.scent(i)[1]
+			if bought.has(i) or (i < 5 and ed.has(i)):
+				var bw := UI.text_width("in your bag") + 6
+				UI.rect(h, Vector2(77 - bw, 45), Vector2(bw, 12), "ink")
+				UI.text(h, "in your bag", Vector2(80 - bw, 45), "dusk")
+			elif i < 5 and _phase == "gone":
+				var gw := UI.text_width("gone") + 6
+				UI.rect(h, Vector2(77 - gw, 45), Vector2(gw, 12), "ink")
+				UI.text(h, "gone", Vector2(80 - gw, 45), "dusk")
+			elif i < 5:
+				# the edition is always one click away
+				var s := "€%d" % price
+				FeedViews.tag_button(h, s, Vector2(77 - UI.text_width(s) - 8, 45), func(): _buy(i, price))
+			elif i == IT_CARD:
+				# the it bottle: never on sale, always one click away
+				var s := "€%d" % price
+				FeedViews.tag_button(h, s, Vector2(77 - UI.text_width(s) - 8, 45), func(): _buy(i, price))
+			elif drops.has(i):
+				# a price drop: the tag becomes a button, with its own clock above it
+				var now := roundi(price * 0.8)
+				var s := "-20%% €%d" % now
+				var w := UI.text_width(s) + 8
+				FeedViews.tag_button(h, s, Vector2(77 - w, 45), func(): _buy(i, now))
+				UI.rect(h, Vector2(77 - 26, 31), Vector2(26, 12), "dusk")
+				var l := UI.text(h, "", Vector2(77 - 24, 31), "alert_red")
+				l.name = "left"
+			else:
+				var s := "€%d" % price
+				var pw := UI.text_width(s, Assets.BODY_SIZE, true) + 6
+				UI.rect(h, Vector2(77 - pw, 45), Vector2(pw, 12), "alert_red")
+				UI.text(h, s, Vector2(80 - pw, 45), "dusk", 0, false, true)
+
+	func _buy(i: int, price: int) -> void:
+		var sh := GameState.shop
+		sh["drops"].erase(i)
+		if i < 5:
+			sh["edition_bought"][i] = true
+		else:
+			sh["bought"][i] = true
+		if i == IT_CARD and not sh.get("has_it", false):
+			sh["has_it"] = true                   # finally: the bottle from the feed
+			GameState.buy("pile_perfume", price, GameState.BUY_LIFT * 2.0)
+		else:
+			GameState.buy("pile_perfume", price)
 
 
 class CartGraveView extends Control:
 	const THUMBS := ["cart_boxes", "cart_bedding", "cart_lamp", "cart_footrest", "cart_headphones", "cart_planner"]
+	var _rng: RandomNumberGenerator
+	var _clock: Label
+	var _stock: Label
+	var _deal: Control
+	var _seen_v := -1
+	var _viewers := 14
+	var _viewers_in := 0.0
 
 	func _init(rng: RandomNumberGenerator) -> void:
+		_rng = rng
 		size = Vector2(W, H)
 		UI.rect(self, Vector2.ZERO, size, "dusk")
 		var n := 4 + rng.randi() % 3
@@ -282,15 +503,57 @@ class CartGraveView extends Control:
 		UI.dither(self, Vector2(336, 56), Vector2(92, 7), true)
 		UI.rect(self, Vector2(336, 56), Vector2(floorf(92.0 * total / goal), 7), "alert_red")
 		UI.text(self, "€%.2f to go" % (goal - total), Vector2(335, 66), "alert_red")
-		# urgency: an accent alert box
+		# urgency: live stock, and strangers looking at the same thing
 		UI.plate(self, Vector2(330, 94), Vector2(104, 50))
 		UI.rect(self, Vector2(331, 95), Vector2(102, 13), "alert_red")
 		UI.text(self, "! LOW STOCK", Vector2(335, 96), "dusk", 0, false, true)
-		UI.text(self, "2 items almost sold out", Vector2(335, 109), "ink", 94)
-		# the recommendation: more storage, for the storage
-		UI.plate(self, Vector2(330, 152), Vector2(104, 62))
-		UI.text(self, "also bought", Vector2(335, 155), "ink", 0, false, true)
-		UI.dither(self, Vector2(334, 168), Vector2(96, 1), true)
-		UI.sprite(self, "cart_boxes", Vector2(334, 172))
-		UI.text(self, "a box for your boxes", Vector2(361, 171), "ink", 70)
-		UI.text(self, "€24.99", Vector2(361, 197), "alert_red", 0, false, true)
+		_stock = UI.text(self, "", Vector2(335, 109), "ink", 94)
+		# the flash deal: a clock, one thing, one button; a new one the moment this one ends
+		UI.plate(self, Vector2(330, 152), Vector2(104, 64))
+		UI.rect(self, Vector2(331, 153), Vector2(102, 13), "ink")
+		UI.text(self, "DEAL", Vector2(335, 154), "dusk", 0, false, true)
+		_clock = UI.text(self, "", Vector2(395, 154), "dusk", 0, false, true)
+		_deal = Control.new()
+		_deal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_deal)
+
+	func _process(delta: float) -> void:
+		var sh := GameState.shop
+		var left := maxf(0.0, sh.get("deal_left", 0.0))
+		_clock.text = "0:%02d" % ceili(left)
+		_clock.modulate.a = 1.0 if left > 10.0 or fmod(left, 0.5) > 0.25 else 0.0
+		_viewers_in -= delta
+		if _viewers_in <= 0.0:
+			_viewers_in = _rng.randf_range(1.2, 2.6)
+			_viewers = clampi(_viewers + _rng.randi_range(-2, 3), 6, 41)
+		var stock: int = sh.get("stock", 0)
+		_stock.text = ("only %d left\n%d people viewing" % [stock, _viewers]) if stock > 0 \
+			else "sold out.\n2 similar saved."
+		if sh.get("v", 0) != _seen_v:
+			_seen_v = sh.get("v", 0)
+			_build_deal(sh.get("deal", 0))
+
+	func _build_deal(k: int) -> void:
+		for c in _deal.get_children():
+			c.queue_free()
+		var d: Array = DEALS[k % DEALS.size()]
+		UI.sprite(_deal, d[0], Vector2(334, 169))
+		UI.text(_deal, d[1], Vector2(361, 168), "ink", 70)
+		UI.text(_deal, "€%.2f" % d[2], Vector2(335, 198), "alert_red", 0, false, true)
+		FeedViews.tag_button(_deal, "buy now", Vector2(390, 199), func(): FeedViews.buy_deal(), 40)
+
+
+## Buy the current CartGrave deal; the next one starts at once (M1-22).
+static func buy_deal() -> void:
+	var d: Array = DEALS[GameState.shop.get("deal", 0) % DEALS.size()]
+	# a dupe smells the same and does almost nothing: it is not the bottle from the feed
+	GameState.buy(d[3], d[2], 1.0 if d.size() > 4 else GameState.BUY_LIFT)
+	next_deal()
+
+
+static func next_deal() -> void:
+	var sh := GameState.shop
+	sh["deal"] = sh.get("deal", 0) + 1
+	sh["deal_left"] = GameState.DEAL_SECONDS
+	sh["warned"] = false
+	sh["v"] = sh.get("v", 0) + 1

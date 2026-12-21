@@ -28,6 +28,7 @@ var _ping_i := 0
 var _mail_i := 0
 var _overlay: Control
 var _collapse_t := 0.0
+var _shop_toast := ""       # the shop whose toast is up, so pressing it opens that tab (M1-22)
 
 
 func _ready() -> void:
@@ -37,7 +38,14 @@ func _ready() -> void:
 	_build()
 	GameState.pile_added.connect(func(id): pile.add_item(id))
 	GameState.tier_changed.connect(func(_o, n): plant.texture = Assets.tex("%s_tier_%d" % [plant_kind, n]))
-	monitor.toast_pressed.connect(func(): _answer_pending(true))
+	monitor.toast_pressed.connect(func():
+		if _pending.is_empty() and _shop_toast != "":
+			monitor.hide_toast()
+			monitor.browser.focus_kind(_shop_toast)
+			_shop_toast = ""
+		else:
+			_answer_pending(true))
+	monitor.browser.fomo.connect(_on_fomo)
 	monitor.dock.app_pressed.connect(_on_app)
 	monitor.dock.alert_pressed.connect(func():
 		if not _pending.is_empty():
@@ -157,7 +165,17 @@ func _payload(game: int) -> Dictionary:
 	return {}
 
 
+## A shop calls you back. Work notifications always win the toast slot.
+func _on_fomo(kind: String, line: String) -> void:
+	if not _pending.is_empty() or GameState.state != S.DESKTOP_IDLE:
+		return
+	_shop_toast = kind
+	Sfx.play("notify", 1.25)
+	monitor.show_toast(kind, "CartGrave" if kind == "cartgrave" else "ScentVault", line, 3.0)
+
+
 func _raise_notification(game: int) -> void:
+	_shop_toast = ""
 	var p := _payload(game)
 	if p.is_empty():
 		_interrupt_in = 20.0

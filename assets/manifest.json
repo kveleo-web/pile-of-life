@@ -2186,6 +2186,28 @@
       }
     },
     {
+      "id": "scent_it_bottle",
+      "file": "sprites/scent_it_bottle.png",
+      "raw": "raw/scent_it_bottle.png",
+      "size": [
+        16,
+        28
+      ],
+      "batch": "m1-shop",
+      "category": "ui",
+      "prompt": "ScentVault's it bottle: soft pebble flask, big round accent cap, oval label with one accent dash, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_ab3da07a",
+        "script": "tools/pixelwright/ink/shop_items.py -> shop_it.js (run_script); export_build png checked by ink/shop_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
       "id": "cart_boxes",
       "file": "sprites/cart_boxes.png",
       "raw": "raw/cart_boxes.png",

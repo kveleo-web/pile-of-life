@@ -28,6 +28,13 @@ const DRAIN_BASE := 0.10                           # mood / s on the desktop
 const DRAIN_PER_DAY := 0.035
 const DRAIN_PER_TAB := 0.035
 const DRAIN_PER_PILE_ITEM := 0.0015
+const DEAL_SECONDS := 40.0                         # a CartGrave flash deal
+const DROP_SECONDS := 25.0                         # a ScentVault price drop
+const BUY_LIFT := 3.0                              # the hit of buying, now
+const BUY_DEBT := 1.5                              # and what it costs tomorrow
+const BUY_USES := 2                                # a purchase lifts you twice more, the next two mornings
+const USE_LIFT := 1.5
+const DRAIN_PER_CLUTTER := 0.006                   # then it is clutter: 4x a heap item's drain
 
 signal state_changed(from: int, to: int)
 signal mood_changed(value: float, tier: int)
@@ -44,6 +51,8 @@ var clock_min: float = DAY_START_MIN
 var pile: Array[String] = []
 var next_day_debt: float = 0.0   # mood owed tomorrow (e.g. an AI reply that agreed to Saturday)
 var debug_freeze_mood := false
+var shop := {}        # FOMO state of the two shops (M1-22), see start_day() and buy()
+var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
 
 var stats := {}       # per-day counters, reset by start_day()
 var run_stats := {}   # whole-run counters
@@ -60,19 +69,25 @@ func reset_run() -> void:
 	pile.clear()
 	next_day_debt = 0.0
 	run_stats = _blank_stats()
+	shop = {}
+	owned.clear()
 	start_day()
 
 
 func _blank_stats() -> Dictionary:
 	return {"tabs_closed": 0, "tabs_left": 0, "replies_self": 0, "replies_ai": 0,
 		"conflicts": 0, "folded": 0, "drafts_abandoned": 0, "notifications_missed": 0,
-		"items_binned": 0, "items_kept": 0, "items_piled": 0, "pile_added": 0, "mood_start": 0.0}
+		"items_binned": 0, "items_kept": 0, "items_piled": 0, "pile_added": 0, "mood_start": 0.0,
+		"purchases": 0, "deals_missed": 0, "spent": 0.0, "things_used": 0, "things_to_clutter": 0}
 
 
 func start_day() -> void:
 	stats = _blank_stats()
 	stats["mood_start"] = mood
 	clock_min = DAY_START_MIN
+	# the deal carousel keeps its place across days; stock and price drops are new every morning
+	shop = {"deal": shop.get("deal", 0), "edition_bought": shop.get("edition_bought", {}), "has_it": shop.get("has_it", false), "it_in": 30.0, "deal_left": DEAL_SECONDS, "warned": false,
+		"stock": 3, "stock_in": 9.0, "drops": {}, "bought": {}, "drop_in": 10.0, "v": 0}
 
 
 # ---- state machine --------------------------------------------------------
@@ -131,7 +146,7 @@ func mood01() -> float:
 
 func tick_desktop(delta: float, open_tabs: int) -> void:
 	var drain := DRAIN_BASE + DRAIN_PER_DAY * (day - 1) + DRAIN_PER_TAB * open_tabs \
-		+ DRAIN_PER_PILE_ITEM * pile.size()
+		+ DRAIN_PER_PILE_ITEM * pile.size() + DRAIN_PER_CLUTTER * clutter()
 	add_mood(-drain * delta)
 	var before := int(clock_min)
 	clock_min = minf(clock_min + delta * (DAY_END_MIN - DAY_START_MIN) / DAY_REAL_SECONDS, DAY_END_MIN)
@@ -156,6 +171,14 @@ func end_day_and_sleep() -> float:
 	next_day_debt = 0.0
 	day += 1
 	start_day()
+	# the morning: each new thing gets used once more; after its second use it is just stuff
+	for o in owned:
+		if o["uses"] > 0:
+			o["uses"] -= 1
+			add_mood(o["lift"])
+			count("things_used")
+			if o["uses"] == 0:
+				count("things_to_clutter")
 	return mood - before
 
 
@@ -163,6 +186,27 @@ func end_day_and_sleep() -> float:
 func count(key: String, n: int = 1) -> void:
 	stats[key] = stats.get(key, 0) + n
 	run_stats[key] = run_stats.get(key, 0) + n
+
+
+## Buying (M1-22): mood up now, a little debt on tomorrow, the thing on the heap.
+func buy(pile_id: String, price: float, lift: float = BUY_LIFT) -> void:
+	add_mood(lift)
+	next_day_debt += BUY_DEBT
+	count("purchases")
+	stats["spent"] = stats.get("spent", 0.0) + price
+	run_stats["spent"] = run_stats.get("spent", 0.0) + price
+	add_to_pile(pile_id)
+	owned.append({"uses": BUY_USES, "lift": USE_LIFT * lift / BUY_LIFT})
+	shop["v"] = shop.get("v", 0) + 1
+
+
+## Purchases whose lift is used up: they only weigh on the room now.
+func clutter() -> int:
+	var n := 0
+	for o in owned:
+		if o["uses"] <= 0:
+			n += 1
+	return n
 
 
 func add_to_pile(item_id: String) -> void:

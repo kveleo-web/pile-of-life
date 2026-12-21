@@ -119,6 +119,64 @@ func _ready() -> void:
 	b._dismiss_guilt(t, true)
 	check(not b.tabs.has(t), "guilt prompt: leave anyway closes")
 
+	print("== shop fomo")
+	GameState.set_mood(60.0)
+	var pile0 := GameState.pile.size()
+	var debt0 := GameState.next_day_debt
+	var deal0: int = GameState.shop["deal"]
+	FeedViews.buy_deal()
+	check(GameState.pile.size() == pile0 + 1 and GameState.stats["purchases"] >= 1, "buying the deal puts it on the heap and counts it")
+	check(GameState.mood > 60.0 and GameState.next_day_debt > debt0, "buying lifts mood now and adds debt for tomorrow")
+	check(GameState.shop["deal"] == deal0 + 1, "a new deal starts the moment one is bought")
+	b.open_tab("cartgrave")
+	var missed0: int = GameState.stats["deals_missed"]
+	var told := []
+	var on_fomo := func(k, _l): told.append(k)
+	b.fomo.connect(on_fomo)
+	GameState.shop["deal_left"] = 0.05
+	b.tick_shops(0.1)
+	check(GameState.stats["deals_missed"] == missed0 + 1 and GameState.shop["deal_left"] > 30.0, "a deal that runs out counts as missed and restarts")
+	check(told.has("cartgrave"), "a missed deal calls the player back")
+	b.open_tab("scentvault")
+	b.open_tab("cliptok")
+	GameState.shop["drop_in"] = 0.0
+	b.tick_shops(0.01)
+	check(GameState.shop["drops"].size() >= 1 and told.has("scentvault"), "ScentVault drops a price and calls the player back")
+	GameState.shop["it_in"] = 0.0
+	GameState.shop["has_it"] = false
+	b.open_tab("cliptok")
+	told.clear()
+	b.tick_shops(0.01)
+	check(told.has("scentvault"), "the feed keeps calling while the it bottle is not yours")
+	var sv := FeedViews.ScentVaultView.new(RandomNumberGenerator.new())
+	var m1 := GameState.mood
+	sv._buy(FeedViews.IT_CARD, 98)
+	check(GameState.shop["has_it"] and GameState.mood - m1 > GameState.BUY_LIFT, "the it bottle lifts more than an ordinary buy")
+	sv.free()
+	GameState.shop["has_it"] = true
+	GameState.shop["it_in"] = 0.0
+	GameState.shop["drop_in"] = 99.0
+	told.clear()
+	b.tick_shops(0.01)
+	check(not told.has("scentvault"), "owning it quiets the feed's call")
+	check(FeedViews.edition_phase() == "live" and FeedViews.scent(0)[2] > 1000, "the winter edition is live with thousands of reviews on day 1")
+	var day0 := GameState.day
+	GameState.day = FeedViews.EDITION_RETURN_DAY
+	check(FeedViews.scent(0)[0] != FeedViews.EDITION[0][0] and FeedViews.scent(0)[2] < 50, "the edition comes back renamed, with a handful of reviews")
+	GameState.day = day0
+	var owned0 := GameState.owned.size()
+	GameState.buy("pile_gift", 10.0)
+	var o: Dictionary = GameState.owned[-1]
+	check(GameState.owned.size() == owned0 + 1 and o["uses"] == GameState.BUY_USES and GameState.clutter() >= 0, "a purchase starts with two uses of lift")
+	var c0 := GameState.clutter()
+	o["uses"] = 1
+	var m2 := GameState.mood
+	GameState.end_day_and_sleep()
+	check(o["uses"] == 0 and GameState.clutter() == c0 + 1, "after its second use a purchase turns into clutter")
+	GameState.day = day0
+	GameState.start_day()
+	b.fomo.disconnect(on_fomo)
+
 	print("== ping")
 	GameState.set_mood(85.0)
 	main._force(G.PING)

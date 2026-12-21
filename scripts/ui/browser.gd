@@ -4,6 +4,7 @@ extends Control
 ## small, available relief, unless mood is low: then the x resists and the shops guilt-trip.
 
 signal tab_closed(kind: String)
+signal fomo(kind: String, line: String)   # a shop wants you back (M1-22); main shows it as a toast
 
 const KINDS := ["cliptok", "reeltube", "scentvault", "cartgrave"]
 const TITLES := {
@@ -52,6 +53,80 @@ func _ready() -> void:
 	_content.clip_contents = true
 	add_child(_content)
 	_show_view("")
+
+
+func _process(delta: float) -> void:
+	if interactive and GameState.state == GameState.State.DESKTOP_IDLE:
+		tick_shops(delta)
+
+
+## The shops keep running while their tabs are open, looked at or not (M1-22).
+func tick_shops(delta: float) -> void:
+	var sh := GameState.shop
+	var looking := active.kind if active and is_instance_valid(active) else ""
+	if has_kind("cartgrave"):
+		sh["deal_left"] -= delta
+		if sh["deal_left"] <= 10.0 and not sh["warned"] and looking != "cartgrave":
+			sh["warned"] = true
+			fomo.emit("cartgrave", "your deal ends in 10 seconds.")
+		if sh["deal_left"] <= 0.0:
+			GameState.count("deals_missed")
+			GameState.add_mood(-1.0)
+			FeedViews.next_deal()
+			fomo.emit("cartgrave", "you missed it. a new deal just started.")
+		if looking == "cartgrave" and sh["stock"] > 0:
+			sh["stock_in"] -= delta
+			if sh["stock_in"] <= 0.0:
+				sh["stock"] -= 1
+				sh["stock_in"] = rng.randf_range(6.0, 13.0)
+				sh["v"] += 1
+				if sh["stock"] == 0:
+					GameState.add_mood(-1.0)
+	# the feeds keep showing the bottle you do not have
+	if not sh.get("has_it", false) and (looking == "cliptok" or looking == "reeltube"):
+		sh["it_in"] -= delta
+		if sh["it_in"] <= 0.0:
+			sh["it_in"] = rng.randf_range(35.0, 50.0)
+			fomo.emit("scentvault", "everyone on your feed wears %s." % FeedViews.IT_NAME)
+	if has_kind("scentvault"):
+		var drops: Dictionary = sh["drops"]
+		for i in drops.keys():
+			drops[i] -= delta
+			if drops[i] <= 0.0:
+				drops.erase(i)
+				GameState.count("deals_missed")
+				GameState.add_mood(-0.5)
+				sh["v"] += 1
+		sh["drop_in"] -= delta
+		if sh["drop_in"] <= 0.0:
+			sh["drop_in"] = rng.randf_range(14.0, 22.0)
+			var free: Array = []
+			for i in range(5, FeedViews.IT_CARD):   # the it bottle is never on sale
+				if not drops.has(i) and not sh["bought"].has(i):
+					free.append(i)
+			if not free.is_empty():
+				var i: int = free[rng.randi() % free.size()]
+				drops[i] = GameState.DROP_SECONDS
+				sh["drops_seen"] = sh.get("drops_seen", 0) + 1
+				sh["v"] += 1
+				if looking != "scentvault":
+					fomo.emit("scentvault", "%s is 20%% off. for now." % FeedViews.scent(i)[0])
+
+
+func has_kind(kind: String) -> bool:
+	for t in tabs:
+		if t.kind == kind:
+			return true
+	return false
+
+
+## A shop toast was pressed: bring its tab to the front.
+func focus_kind(kind: String) -> void:
+	for t in tabs:
+		if t.kind == kind:
+			_on_activate(t)
+			return
+	open_tab(kind)     # no tab for it yet: the toast opens one
 
 
 func open_tab(kind: String = "", focus: bool = true) -> void:
@@ -169,10 +244,16 @@ func _show_guilt(t: BrowserTab) -> void:
 	var line2: String
 	if t.kind == "cartgrave":
 		line1 = "Leave your cart?"
-		line2 = "4 items · €%.2f\n2 of them are almost sold out. Prices may change." % FeedViews.cart_total(4)
+		var left: int = GameState.shop.get("stock", 0)
+		line2 = "4 items · €%.2f\n%s Your deal ends in %d s." % [FeedViews.cart_total(4),
+			"Only %d left of the storage boxes." % left if left > 0 else "The storage boxes just sold out.",
+			ceili(GameState.shop.get("deal_left", 0.0))]
 	else:
 		line1 = "Leave your wishlist?"
 		line2 = "14 scents saved.\nFig Leaf No. 3 is back in stock, for now."
+		if FeedViews.edition_phase() == "live":
+			line1 = "Leave the winter edition?"
+			line2 = "It is never coming back.\nEnds in %s." % FeedViews.edition_countdown()
 	UI.text(_guilt, line1, Vector2(122, 82), "white")
 	UI.text(_guilt, line2, Vector2(122, 96), "paper_lilac", 200)
 	UI.button(_guilt, "keep browsing", Vector2(122, 140), 96, func(): _dismiss_guilt(t, false))
