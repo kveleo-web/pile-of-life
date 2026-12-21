@@ -264,9 +264,9 @@ func _answer_pending(by_player: bool) -> void:
 	monitor.hide_toast()
 	monitor.dock.clear_badges()
 	if by_player:
-		GameState.add_mood(1.0)
+		GameState.add_mood(GameState.ANSWER_LIFT)
 	else:
-		GameState.add_mood(-3.0)
+		GameState.add_mood(GameState.MISS_HIT)
 		GameState.count("notifications_missed")
 		GameState.add_to_pile("pile_notif")
 	_open_game(p["game"], p["payload"])

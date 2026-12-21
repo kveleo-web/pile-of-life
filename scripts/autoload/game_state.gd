@@ -25,22 +25,40 @@ const TIER_NAMES := ["collapsed", "rotting", "bruised", "frayed", "steady"]
 const DAY_START_MIN := 9 * 60
 const DAY_END_MIN := 18 * 60
 const DAY_REAL_SECONDS := 150.0                    # one workday of desktop time
-const DRAIN_BASE := 0.10                           # mood / s on the desktop
-const DRAIN_PER_DAY := 0.035
-const DRAIN_PER_TAB := 0.035
-const DRAIN_PER_PILE_ITEM := 0.0015
+const DRAIN_BASE := 0.19                           # mood / s on the desktop
+const DRAIN_PER_DAY := 0.015
+const DRAIN_PER_TAB := 0.02
+const DRAIN_PER_PILE_ITEM := 0.001
 const DEAL_SECONDS := 60.0                         # a CartGrave flash deal
 const DROP_SECONDS := 25.0                         # a ScentVault price drop
 const BUY_LIFT := 3.0                              # the hit of buying, now
-const BUY_DEBT := 1.5                              # and what it costs tomorrow
+const BUY_DEBT := 3.0                              # and what it costs tomorrow
 const BUY_USES := 2                                # a purchase lifts you twice more, the next two mornings
-const USE_LIFT := 1.5
-const DRAIN_PER_CLUTTER := 0.006                   # then it is clutter: 4x a heap item's drain
+const USE_LIFT := 0.75
+const DRAIN_PER_CLUTTER := 0.01                   # then it is clutter: 4x a heap item's drain
 const DRAIN_PER_DOUBT := 0.004                     # each time a buyer made her doubt herself (M1-29)
-const HABIT_EASE := 0.06                           # each self-care habit (a 2+ day streak) eases the drain 6% (M1-31)
+const HABIT_EASE := 0.03                           # each self-care habit (a 2+ day streak) eases the drain 3% (M1-31, M1-37)
 const HABITS := ["water", "walk", "cook", "call"]
+# the mood economy of a workday (M1-37): one place, so the balance sim and the game agree
+const TAB_CLOSE_LIFT := [0.0, 0.15, 0.3, 0.4, 0.4]   # closing a tab, by tier
+const ANSWER_LIFT := 0.3                            # answering a notification yourself
+const MISS_HIT := -3.0                              # letting it time out
+const PING_CALM := 1.0                              # a calm reply in her own words, per round
+const PING_FOLD := -2.0
+const PING_BACKFIRE := -5.0                         # at tier 2, calm can come out short
+const PING_SHARP := -8.0
+const MAIL_OWN := 2.0                               # a mail in her own words
+const MAIL_HEDGED := 0.5
+const RESTORE := 26.0                               # a night's sleep
+const RESTORE_PER_PILE := 0.12                      # less of it for each thing on the heap
+const RESTORE_MIN := 4.0
+## a night can only bring her back so far; the rest of a good day is spent
+const MORNING_CAP := 0.8                            # no morning starts above this
+const AWAY_FREE := 30.0                             # minutes a day away from work that nobody notices
+const AWAY_DEBT := 0.08                             # past that, each minute waits for her tomorrow
+const REJECT_HIT := {"own": -2.0, "hat": -1.0, "easy": -0.5}   # a no hurts more the more of her was in it
 # money (M1-33): a small balance, rent before payday, an overdraft that weighs on her
-const BALANCE_START := 260.0
+const BALANCE_START := 520.0
 const RENT := 420.0                                # rent and bills, day 3 and every 7 days after
 const PAY := 700.0                                 # pay, day 5 and every 7 days after
 const RENT_DAY := 3
@@ -50,14 +68,14 @@ const OVERDRAFT_FEE := 8.0                         # each morning in the red
 const DRAIN_IN_RED := 0.012                        # the drain while the balance is below zero
 # hobbies (M1-35): five stages; past the gear (stage 3+) it takes more than it gives
 const HOBBY_SMALL_LIFT := [3.0, 3.0, 2.0, 0.0, -1.0]   # "a little", by stage
-const HOBBY_DEEP_LIFT := [5.0, 5.0, 6.0, 3.0, -2.0]    # "go deeper", by the stage it leaves
+const HOBBY_DEEP_LIFT := [4.0, 4.0, 5.0, 2.0, -3.0]    # "go deeper", by the stage it leaves
 const HOBBY_SMALL_MIN := 20.0
 const HOBBY_DEEP_MIN := 45.0
 const HOBBY_LINE := 3                               # the thin line: from here it drains
 const HOBBY_TOP := 4                                # deeper than this is the crash
-const DRAIN_PER_HOBBY_STAGE := 0.01                 # per stage past the line's eve
+const DRAIN_PER_HOBBY_STAGE := 0.02                 # per stage past the line's eve
 const HOBBY_HERS_DAYS := 3                          # kept small this many days: it's hers
-const HOBBY_NIGHT_PULL := 0.5                       # chance a night pulls her a stage deeper
+const HOBBY_NIGHT_PULL := 0.6                       # chance a night pulls her a stage deeper
 # crushes (M1-36): a kind word grows in her head. nothing ever happens.
 const CRUSH_SEED := 0.6                             # chance a kind word sticks, if no crush yet
 const CRUSH_MAX := 10
@@ -101,8 +119,8 @@ var crushes_over: Array = []   # names: once it's over, it's over
 var crush_news: Array = []
 var forum := {"thread": 0, "shown": 0}   # Threadbare: which thread, how many replies she's read
 var _crush_data := {}
-const APPLY_ODDS := {"own": 0.4, "hat": 0.12, "easy": 0.05}   # chance of an interview
-const OFFER_ODDS := [0.1, 0.4, 0.75]                          # by own answers in the interview
+const APPLY_ODDS := {"own": 0.15, "hat": 0.04, "easy": 0.012}   # chance of an interview
+const OFFER_ODDS := [0.05, 0.25, 0.5]                          # by own answers in the interview
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
 
 var stats := {}       # per-day counters, reset by start_day()
@@ -228,6 +246,17 @@ func tick_desktop(delta: float, open_tabs: int) -> void:
 		clock_changed.emit(int(clock_min))
 
 
+## Time away from work (M1-37): a break, her hobby, an application, a profile. The clock jumps;
+## past AWAY_FREE minutes a day the work waits, and tomorrow starts with it.
+func spend_minutes(m: float) -> void:
+	var before := float(stats.get("away_min", 0.0))
+	stats["away_min"] = before + m
+	var over := maxf(0.0, before + m - AWAY_FREE) - maxf(0.0, before - AWAY_FREE)
+	next_day_debt += over * AWAY_DEBT
+	clock_min = minf(clock_min + m, DAY_END_MIN)
+	clock_changed.emit(int(clock_min))
+
+
 func day_over() -> bool:
 	return clock_min >= DAY_END_MIN
 
@@ -240,8 +269,8 @@ func clock_text() -> String:
 ## Night: sleep restores some mood, less with a bigger pile, minus any debt.
 func end_day_and_sleep() -> float:
 	var before := mood
-	var restore := maxf(4.0, 26.0 - pile.size() * 0.25)
-	set_mood(minf(mood + restore - next_day_debt, MOOD_MAX * 0.92))
+	var restore := maxf(RESTORE_MIN, RESTORE - pile.size() * RESTORE_PER_PILE)
+	set_mood(minf(mood + restore - next_day_debt, MOOD_MAX * MORNING_CAP))
 	next_day_debt = 0.0
 	# self-care streaks (M1-31): a day with it adds a day, a day without breaks the streak
 	for h in HABITS:
@@ -384,7 +413,7 @@ func resolve_jobs(roll: float = -1.0) -> void:
 				else:
 					a["status"] = "rejected"
 					count("rejections")
-					add_mood(-2.0)
+					add_mood(float(REJECT_HIT.get(a["style"], -1.0)))
 					job_news.append(["rejected", a])
 			"waiting":
 				if r < float(OFFER_ODDS[clampi(int(a["score"]), 0, 2)]):
@@ -464,7 +493,7 @@ func hobby_session(deep: bool) -> String:
 	var stg: Dictionary = d["stages"][st]
 	hobby["done_day"] = day
 	count("hobby_sessions")
-	clock_min = minf(clock_min + (HOBBY_DEEP_MIN if deep else HOBBY_SMALL_MIN), DAY_END_MIN)
+	spend_minutes(HOBBY_DEEP_MIN if deep else HOBBY_SMALL_MIN)
 	if not deep:
 		add_mood(HOBBY_SMALL_LIFT[st])
 		return stg["small"]
@@ -634,7 +663,7 @@ func lurk() -> String:
 		crush["lurks_day"] = day
 		crush["lurks"] = 0
 	crush["lurks"] = int(crush["lurks"]) + 1
-	clock_min = minf(clock_min + 15.0, DAY_END_MIN)
+	spend_minutes(15.0)
 	add_mood(maxf(-1.0, 3.0 - crush["lurks"]))
 	next_day_debt += 0.5
 	feed_crush(1)
@@ -673,7 +702,7 @@ func forum_read_more() -> Dictionary:
 		return {}
 	var rep: Dictionary = rs[int(forum["shown"])]
 	forum["shown"] = int(forum["shown"]) + 1
-	clock_min = minf(clock_min + 5.0, DAY_END_MIN)
+	spend_minutes(5.0)
 	count("forum_read")
 	match rep["k"]:
 		"hope":

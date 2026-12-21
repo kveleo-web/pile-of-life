@@ -709,3 +709,31 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Debug: "crush" starts one at heat 4 and opens the forum. Day summary: "stayed late for someone".
 - Failures: the forum view had no ground of its own (ink text on the dark screen); the profile button grew past the window; the headline crowded the first post. Fixed after screenshots.
 - Smoke test 136/136.
+
+## M1-37 — balancing the week
+
+- Request: tune the numbers so the systems pull against each other over a week.
+- Tool: tests/balance_sim.gd (+ .tscn), a headless simulation that drives GameState directly with ten scripted players, 300 runs × 14 days each, 1 s steps. Bots: drifter (does nothing), worker (answers everything, nothing else), shopper, carer (all self-care), maniac (goes deeper every day), steady (keeps one hobby small), limerent (feeds every crush, stays late), hunter (applies in her own words), clicker (easy apply only), balanced. `BOT=name TRACE=1` prints a day-by-day trace. Run: `godot --headless --path . res://tests/balance_sim.tscn` (~20 s). No MCP calls.
+- Before: the worker sat at 99 mood all week (lifts from answering and closing tabs far outran the drain), the carer was untouchable, the maniac did better than the steady player, and hunters had an offer by day 5.
+- Targets: drifter gone by day 2-3; worker declining slowly and collapsing around day 8-9; steady better than worker; maniac, shopper and limerent worse; carer clearly better but not safe; a job in her own words possible in the second week; easy apply almost never.
+- Changes:
+  - Every mood lift and hit that was a literal in Ping, Postbox, notifications and tab closing is now a named constant in GameState ("mood economy").
+  - Base drain up (0.10 -> 0.19/s); per-day, per-tab and per-pile drain down, so a week declines instead of falling off a cliff.
+  - A night restores 26, minus 0.12 per heap item (at least 4), and no morning starts above 80. The cap is what stops self-care being a fortress: good days are spent, not banked.
+  - Time away from work: past 30 free minutes a day, each minute adds 0.08 to tomorrow's debt (spend_minutes, used by feeds, breaks, Connectinn, Projects, the forum).
+  - Buying: tomorrow's debt per purchase 1.5 -> 3; using a thing lifts 0.75 (was 1.5); clutter drains 0.01.
+  - Self-care: walk 3 -> 2, cook 3 -> 2, water 1 -> 0.5; habits ease the drain 3% each (was 6%).
+  - Hobbies: deep lifts one lower, drain past the line doubled (0.02/stage), night pull 60%.
+  - Jobs: interview odds own 15% / hat 4% / easy 1.2%; offer odds 5/25/50% by own answers; a rejection hurts by how much of her was in it (-2 / -1 / -0.5). Starting balance €520 so the first rent doesn't end the run on its own.
+- Final run (average last day; share collapsed by day 7; share alive at day 14; share with a new job; mood on evenings 1/3/5/7):
+  - drifter 2 · 100% · 0% · 0%
+  - worker 9 · 0% · 0% · 0% · 69/65/65/48
+  - shopper 7 · 64% · 0% · 0% · lowest balance -€229
+  - carer 15 · 0% · 69% · 0% · 81/82/85/78
+  - maniac 8 · 27% · 0% · 0%
+  - steady 10 · 0% · 0% · 0% · 73/68/70/61
+  - limerent 8 · 3% · 0% · 0%
+  - hunter 8 · 0% · 0% · 38%
+  - clicker 8 · 0% · 0% · 9%
+  - balanced 11 · 0% · 32% · 65%
+- Smoke test: three checks had the old numbers written in (deep lift ≥ 5, fixed dice rolls for interview and offer); they now read the constants. 136/136.

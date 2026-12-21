@@ -224,7 +224,7 @@ func close_tab(t: BrowserTab, reward: bool = true) -> void:
 	if reward:
 		Sfx.play("tab_close")
 		Juice.win(self, spot, "closed")
-		GameState.add_mood([0.0, 1.0, 2.0, 3.0, 3.0][GameState.tier])
+		GameState.add_mood(GameState.TAB_CLOSE_LIFT[GameState.tier])
 		GameState.count("tabs_closed")
 		GameState.add_to_pile("pile_tab")
 	tab_closed.emit(t.kind)

@@ -205,7 +205,7 @@ func apply(job: Dictionary, style: String) -> bool:
 	if _sent_today(job) != "" or (style == "own" and tier() <= 1):
 		return false
 	var mins := 25 if style == "own" else (5 if style == "hat" else 1)
-	GameState.clock_min = minf(GameState.clock_min + mins, GameState.DAY_END_MIN)
+	GameState.spend_minutes(mins)
 	GameState.apply_job(job, style)
 	if style == "own":
 		GameState.add_mood(-1.0)
@@ -239,7 +239,7 @@ func _application(a: Dictionary, y: float) -> void:
 
 
 func start_interview(a: Dictionary) -> void:
-	GameState.clock_min = minf(GameState.clock_min + 30.0, GameState.DAY_END_MIN)
+	GameState.spend_minutes(30.0)
 	_interview = a
 	_q = 0
 	a["score"] = 0

@@ -109,7 +109,7 @@ func take(id: String) -> bool:
 	var n := _done_today(a)
 	GameState.count("care_" + id)
 	GameState.count("breaks")
-	GameState.clock_min = minf(GameState.clock_min + float(a["minutes"]), GameState.DAY_END_MIN)
+	GameState.spend_minutes(float(a["minutes"]))
 	var spot := body.position + _cards[actions().find(a)].position + Vector2(50, 40)
 	var line := ""
 	if id == "call":

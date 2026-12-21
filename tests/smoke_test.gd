@@ -375,7 +375,7 @@ func _ready() -> void:
 	check(pj.session(true) == "", "one session a day")
 	GameState.hobby["done_day"] = 0
 	var hm1 := GameState.mood
-	check(pj.session(true) != "" and GameState.hobby_stage() == 1 and GameState.mood - hm1 >= 5.0, "go deeper: a stage, a bigger lift")
+	check(pj.session(true) != "" and GameState.hobby_stage() == 1 and GameState.mood - hm1 >= GameState.HOBBY_DEEP_LIFT[0], "go deeper: a stage, a bigger lift")
 	GameState.hobby["done_day"] = 0
 	pj.session(true)
 	GameState.hobby["done_day"] = 0
@@ -483,7 +483,7 @@ func _ready() -> void:
 	var own_app: Dictionary = GameState.applications[napps]
 	for a in GameState.applications:
 		a["due"] = GameState.day
-	GameState.resolve_jobs(0.2)
+	GameState.resolve_jobs(GameState.APPLY_ODDS["own"] * 0.5)
 	check(own_app["status"] == "interview" and GameState.applications[napps + 1]["status"] == "rejected", "own words get the interview, easy apply the no")
 	check(GameState.job_news.size() >= 2, "answers wait as morning news")
 	rg.start_interview(own_app)
@@ -491,7 +491,7 @@ func _ready() -> void:
 	rg.answer(false)
 	check(own_app["status"] == "waiting" and int(own_app["score"]) == 1, "interview: two questions, one in her own words")
 	own_app["due"] = GameState.day
-	GameState.resolve_jobs(0.3)
+	GameState.resolve_jobs(GameState.OFFER_ODDS[1] * 0.5)
 	check(own_app["status"] == "offer", "one honest answer: an offer is likely")
 	rg.free()
 	GameState.applications.clear()

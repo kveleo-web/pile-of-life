@@ -259,7 +259,7 @@ class ClipTokView extends Control:
 		Sfx.play("click")
 		var d: Dictionary = c.get_meta("clip")
 		GameState.add_mood(0.4)
-		GameState.clock_min = minf(GameState.clock_min + 2.0, GameState.DAY_END_MIN)
+		GameState.spend_minutes(2.0)
 		GameState.count("clips_watched")
 		_player = Control.new()
 		_player.position = Vector2(0, TOP)
@@ -593,7 +593,7 @@ class ReelTubeView extends Control:
 	func _play_next(k: int) -> void:
 		Sfx.play("click")
 		GameState.count("clips_watched")
-		GameState.clock_min = minf(GameState.clock_min + 4.0, GameState.DAY_END_MIN)
+		GameState.spend_minutes(4.0)
 		GameState.add_mood(0.3)
 		var v: Array = _next[k]
 		_next.remove_at(k)

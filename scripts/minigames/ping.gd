@@ -212,21 +212,21 @@ func _choose(kind: String) -> void:
 				_bubble(r["calm"], true)
 				await get_tree().create_timer(0.5).timeout
 				_system("it reads shorter than you meant it.")
-				_conflict(-5.0)
+				_conflict(GameState.PING_BACKFIRE)
 				reply_key = "after_sharp"
 			else:
 				_bubble(r["calm"], true)
-				GameState.add_mood(4.0)
+				GameState.add_mood(GameState.PING_CALM)
 				Juice.win(self, Vector2(W / 2.0, H - 40.0), "well said", true)
 				GameState.count("replies_self")
 		"fold":
 			_bubble(r["fold"], true)
-			GameState.add_mood(-2.0)
+			GameState.add_mood(GameState.PING_FOLD)
 			GameState.count("folded")
 			GameState.count("replies_self")
 		"sharp":
 			_bubble(r["sharp"], true)
-			_conflict(-8.0)
+			_conflict(GameState.PING_SHARP)
 		"ai":
 			_bubble(r["ai"], true, "ai")
 			GameState.add_mood(-1.0 if tier() >= 3 else 0.0)
