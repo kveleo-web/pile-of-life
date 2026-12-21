@@ -125,7 +125,7 @@ class ClipTokView extends Control:
 			UI.rect(c, Vector2.ZERO, Vector2(COL_W, thumb_h), acc)
 		# a person talking to camera: a Pixelwright portrait (M1-14), flat blocks as the fallback
 		var fx := float(_rng.randi_range(40, 84))
-		var who := "clip_person_%s" % ["a", "b", "c", "d"][_rng.randi() % 4]
+		var who := "clip_person_%s" % ["a", "b", "c", "d", "e", "f"][_rng.randi() % 6]
 		if Assets.entries.has(who):
 			var face := TextureRect.new()
 			face.texture = Assets.tex(who)

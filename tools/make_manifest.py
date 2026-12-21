@@ -112,12 +112,14 @@ assets = [
     a("prop_bottle_b", (14, 22), "m1-heap", "prop", "blue bottle, lilac cap, label", "7fa8ff"),
     a("prop_bag_a", (26, 28), "m1-heap", "prop", "red shopping bag, rope handle, tag, shaded gusset", "ff4d5e"),
     a("prop_bag_b", (24, 26), "m1-heap", "prop", "amber shopping bag, rope handle, tag", "ffc94a"),
-    a("clip_person_a", (44, 52), "m1-feed", "ui", "head-and-shoulders bust talking to camera, long brown hair, white top", "eceef7"),
-    a("clip_person_b", (44, 52), "m1-feed", "ui", "bust, short black hair, dark top, holding a phone up", "1b2b4a"),
-    a("clip_person_c", (44, 52), "m1-feed", "ui", "bust, ginger bob, amber top", "ffc94a"),
+    a("clip_person_a", (44, 52), "m1-feed", "ui", "bust that mogs the viewer, the heiress: glossy centre-part hair, gold hoop, red lips, black turtleneck, gold chain; hunter eyes, half-smile, three inks", "f6d6c8"),
+    a("clip_person_b", (44, 52), "m1-feed", "ui", "bust that mogs the viewer, the founder: swept-back hair, cut jaw with stubble, blazer over an open collar, chain, phone held up; hunter eyes, half-smile, three inks", "f6d6c8"),
+    a("clip_person_c", (44, 52), "m1-feed", "ui", "bust that mogs the viewer, the it-girl: slick high bun, sunglasses pushed up, drop earring, red lips, sharp-shouldered blazer; hunter eyes, half-smile, three inks", "f6d6c8"),
+    a("clip_person_d", (44, 52), "m1-feed", "ui", "bust that mogs the viewer, the wellness girl: blowout with side sweep, red lips, cashmere, matcha cup in both hands; hunter eyes, half-smile, three inks", "f6d6c8"),
+    a("clip_person_e", (44, 52), "m1-feed", "ui", "bust that mogs the viewer, the model: curtain hair, sharp jaw, coat over a turtleneck; hunter eyes, half-smile, three inks", "f6d6c8"),
+    a("clip_person_f", (44, 52), "m1-feed", "ui", "bust that mogs the viewer, old money: side part, polo collar, sweater knotted over the shoulders; hunter eyes, half-smile, three inks", "f6d6c8"),
     a("desk_monitor_back", (640, 360), "m1-room", "scene", "three-ink semi-isometric desk top with grain and a coffee ring, wide monitor stand foot and neck, monitor body and rear housing with vents; drawn behind the bezel", "3d3546"),
     a("monitor_front", (464, 306), "m1-room", "ui", "front bezel at screen size: paper face with dotted shade bands, ink recess and chamfers, chin seam, vent slots, power key and accent LED", "3d3546"),
-    a("clip_person_d", (44, 52), "m1-feed", "ui", "bust, dark bun, teal top, holding a mug", "34d399"),
     # rooms of lives the player never lived, behind the clip people (M1-18)
     a("clip_scene_0", (140, 76), "m1-feed", "ui", "designer living room: floor-to-ceiling window on the skyline, long low sofa, framed art, floor lamp, three inks", "f6d6c8"),
     a("clip_scene_1", (140, 76), "m1-feed", "ui", "corner office over the skyline at sunrise: glass walls, slim desk, monitor, orchid, three inks", "f6d6c8"),
@@ -148,14 +150,15 @@ PIXELWRIGHT = {
     "avocado_tier_2": ("spr_62d5b32d", "tools/pixelwright/ink/avocado_2.js (run_script, from drafts/avocado.py; raw from export_build png)"),
     "avocado_tier_1": ("spr_ad89c9e5", "tools/pixelwright/ink/avocado_1.js (run_script, from drafts/avocado.py; raw from export_build png)"),
     "avocado_tier_0": ("spr_1f6717cd", "tools/pixelwright/ink/avocado_0.js (run_script, from drafts/avocado.py; raw from export_build png)"),
+    **{f"clip_person_{c}": ("spr_e3717f0e", "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)")
+       for c in "abcdef"},
     **{f"clip_scene_{n}": ("spr_609ad933", "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)")
        for n in range(8)},
     "monitor_front": ("spr_7deedacd", "tools/pixelwright/ink/bezel.js (run_script; raw from export_build png)"),
     "desk_monitor_back": ("spr_f462a50a", "tools/pixelwright/ink/desk_monitor.js (run_script; raw from export_build png)"),
     **{n: ("spr_253c9713", "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)")
        for n in ["prop_carton_a", "prop_carton_b", "prop_carton_c", "prop_books_a", "prop_books_b",
-                 "prop_bottle_a", "prop_bottle_b", "prop_bag_a", "prop_bag_b",
-                 "clip_person_a", "clip_person_b", "clip_person_c", "clip_person_d"]},
+                 "prop_bottle_a", "prop_bottle_b", "prop_bag_a", "prop_bag_b"]},
     **{n: ("spr_9e5505ac", "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)")
        for n in ["pile_tab", "pile_mail", "pile_notif", "pile_shard", "pile_bag", "pile_plush", "pile_perfume",
                  "pile_gift", "pile_book", "pile_decor", "fav_cliptok", "fav_reeltube", "fav_scentvault",

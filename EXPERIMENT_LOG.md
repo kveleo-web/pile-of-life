@@ -373,3 +373,28 @@ The user asked for clips richer in personal backgrounds that signal lives never 
   - Smoke test 59/59.
 - **Known.** Clip people in paper-coloured tops can merge with paper rooms. A 1-px ink outline on the busts would fix it, and belongs to the portrait redraw (#8).
 - **References for later.** These cover hatching, scan-line shading and dense food dither: diagonal hatching as a wall or shadow material, broken scan-lines for tables and water, a diary-style panel with an inventory box.
+
+## M1-18b · ClipTok people mog the viewer
+- **Ask.** The clip faces were too plain and too nice. They should show off beauty and an unearned head start.
+- **Tool.** Pixelwright `run_script` (agent ag_6760e59f) drew six 44×52 busts on one new studio sheet, `spr_e3717f0e` "clip_people_sheet" (284×52, slot n·48). `export_build` png went to `tools/pixelwright/ink/src/clip_people_sheet.png`, sliced by slot into `assets/raw/clip_person_a..f.png`. Script: `tools/pixelwright/ink/clip_people.js`.
+- **Shared face kit.** Hunter-eye stamps with an iris shine, heavy brows, a shadow-side checker band, a few cheekbone pixels, a nose shadow, a half-smile or accent lips, and a 1-px ink outline so paper tops don't merge with paper rooms.
+- **People.**
+  - heiress: gold hoop, turtleneck, chain
+  - founder: stubble, blazer, phone up
+  - it-girl: slick bun, sunglasses up
+  - wellness girl: matcha in both hands
+  - model: curtain hair, coat
+  - old money: sweater knotted over the shoulders
+- **Iterations.** The first draft had long heads, eyes that looked closed, the mouth on the chin, and neck shading that read as a beard. Fixed with wider and shorter heads, a lower head (DY 3), an iris shine and a softer neck shadow. A cheek contour line read as a scar, so it became three pixels.
+- **Game.** `feed_views.gd` picks from six people. The old a–d dumps moved to `tools/pixelwright/ink/src/` so the importer no longer overwrites the studio export.
+- **Verify.**
+  - Manifest: 93 assets.
+  - Pipeline: 93 sprites, 83 strict.
+  - Web build feed screenshot shows the busts over the wealthy rooms.
+- **References queued.** More boards came in for later passes:
+  - one-bit forest, crystal ball, poster portrait, a dithered moon landscape;
+  - a red portal card with a caption;
+  - a pink OS window, a classic Scrapbook-style window;
+  - a grey dialogue portrait, a green shop interior with a clock HUD.
+  
+  Techniques to take from them: dark-paper night palettes, dither skies, image-in-window framing with a caption bar. No compositions or characters are copied.

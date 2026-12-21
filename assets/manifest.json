@@ -1763,16 +1763,16 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "head-and-shoulders bust talking to camera, long brown hair, white top. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "prompt": "bust that mogs the viewer, the heiress: glossy centre-part hair, gold hoop, red lips, black turtleneck, gold chain; hunter eyes, half-smile, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
-      "fallback_color": "eceef7",
+      "fallback_color": "f6d6c8",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_253c9713",
-        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
-        "dump": "raw/pixelwright/clip_person_a.txt"
+        "asset": "spr_e3717f0e",
+        "script": "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
       }
     },
     {
@@ -1785,16 +1785,16 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust, short black hair, dark top, holding a phone up. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "prompt": "bust that mogs the viewer, the founder: swept-back hair, cut jaw with stubble, blazer over an open collar, chain, phone held up; hunter eyes, half-smile, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
-      "fallback_color": "1b2b4a",
+      "fallback_color": "f6d6c8",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_253c9713",
-        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
-        "dump": "raw/pixelwright/clip_person_b.txt"
+        "asset": "spr_e3717f0e",
+        "script": "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
       }
     },
     {
@@ -1807,16 +1807,82 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust, ginger bob, amber top. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "prompt": "bust that mogs the viewer, the it-girl: slick high bun, sunglasses pushed up, drop earring, red lips, sharp-shouldered blazer; hunter eyes, half-smile, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
-      "fallback_color": "ffc94a",
+      "fallback_color": "f6d6c8",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_253c9713",
-        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
-        "dump": "raw/pixelwright/clip_person_c.txt"
+        "asset": "spr_e3717f0e",
+        "script": "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "clip_person_d",
+      "file": "sprites/clip_person_d.png",
+      "raw": "raw/clip_person_d.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "bust that mogs the viewer, the wellness girl: blowout with side sweep, red lips, cashmere, matcha cup in both hands; hunter eyes, half-smile, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_e3717f0e",
+        "script": "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "clip_person_e",
+      "file": "sprites/clip_person_e.png",
+      "raw": "raw/clip_person_e.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "bust that mogs the viewer, the model: curtain hair, sharp jaw, coat over a turtleneck; hunter eyes, half-smile, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_e3717f0e",
+        "script": "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "clip_person_f",
+      "file": "sprites/clip_person_f.png",
+      "raw": "raw/clip_person_f.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "bust that mogs the viewer, old money: side part, polo collar, sweater knotted over the shoulders; hunter eyes, half-smile, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_e3717f0e",
+        "script": "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)",
+        "export": "export_build preset png, 1x"
       }
     },
     {
@@ -1861,28 +1927,6 @@
         "asset": "spr_7deedacd",
         "script": "tools/pixelwright/ink/bezel.js (run_script; raw from export_build png)",
         "export": "export_build preset png, 1x"
-      }
-    },
-    {
-      "id": "clip_person_d",
-      "file": "sprites/clip_person_d.png",
-      "raw": "raw/clip_person_d.png",
-      "size": [
-        44,
-        52
-      ],
-      "batch": "m1-feed",
-      "category": "ui",
-      "prompt": "bust, dark bun, teal top, holding a mug. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
-      "fallback_color": "34d399",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_253c9713",
-        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
-        "dump": "raw/pixelwright/clip_person_d.txt"
       }
     },
     {
