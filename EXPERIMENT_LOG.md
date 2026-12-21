@@ -272,3 +272,23 @@ User request: "redraw all art" in Pixelwright.
 - **Verification.**
   - Smoke test 59/59 (the floating check now runs six random drop orders).
   - Web build, 10 scenes (desktop, grown heap, Ping ×2, Postbox ×2, room, debug, desktop tier 1, collapse): 0 off-palette pixels, 0 non-uniform 2×2 blocks.
+
+## M1-15 · Monitor bezel drawn in Pixelwright
+
+User request: draw the bezel too.
+
+- **Sprite.** `monitor_front` (spr_7deedacd), 464×306, drawn by `run_script` (`tools/pixelwright/bezel.js`). It has the same layout as the code bezel, so the screen does not move by a pixel: screen hole at (10,10,444,278), 2 px void recess, chin from y 291, LED at (442,297). What's new:
+  - a 1 px chamfer round the recess, lit at top and left, shaded at right and bottom;
+  - a shaded right edge;
+  - a lit lip under the chin seam;
+  - a recessed power slot;
+  - the LED sits in a dark socket.
+  
+  No logo, no gradient. The outer 2–4 px stay plain, because the mood frame shader draws over them.
+- **Audit.** Two PX020 notes ("parallel stripes") are the bevel on a straight moulding and the slot's lip. Accepted by key; nothing else was found.
+- **Id clash.** `monitor_bezel` is taken by the old quarantined 48×48 nine-slice. The first import overwrote its raw PNG; that was restored from git, and the new sprite got its own id.
+- **Fallback.** `monitor.gd` adds a TextureRect when the sprite is in the manifest. The flat ColorRects stay as the fallback.
+- **Verification.**
+  - Pipeline: 73 sprites, 63 strict.
+  - Web build, 9 scenes: 0 off-palette pixels, 0 non-uniform 2×2 blocks.
+  - Smoke test: 59/59.
