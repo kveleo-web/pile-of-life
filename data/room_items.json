@@ -1,15 +1,88 @@
 {
   "_doc": "Room chore (labyrinth) pickups. Sentimental items ask keep/bin; at mood tier <= 1 binning is blocked and the item goes onto the Pile of Life instead.",
   "sentimental": [
-    {"id": "plush", "short": "his plush", "sprite": "pile_plush", "name": "the first plush", "text": "The first plush he gave me. One ear is coming off."},
-    {"id": "mil_decor", "short": "the swan", "sprite": "pile_decor", "name": "the swan", "text": "A ceramic swan from his mother. It wasn't my taste in 2021 either."},
-    {"id": "mom_gift", "short": "mom's scarf", "sprite": "pile_gift", "name": "mom's gift", "text": "The scarf from my mom. It still has the tag on."},
-    {"id": "perfumes", "short": "perfumes", "sprite": "pile_perfume", "name": "the perfumes", "text": "Three perfumes, mostly full. I was saving them for something."},
-    {"id": "books", "short": "the books", "sprite": "pile_book", "name": "the books", "text": "Books I meant to start. The spines aren't cracked."}
+    {
+      "id": "plush",
+      "short": "his plush",
+      "sprite": "pile_plush",
+      "name": "the first plush",
+      "text": "The first plush he gave me. One ear is coming off."
+    },
+    {
+      "id": "mil_decor",
+      "short": "the swan",
+      "sprite": "pile_decor",
+      "name": "the swan",
+      "text": "A ceramic swan from his mother. It wasn't my taste in 2021 either."
+    },
+    {
+      "id": "mom_gift",
+      "short": "mom's scarf",
+      "sprite": "pile_gift",
+      "name": "mom's gift",
+      "text": "The scarf from my mom. It still has the tag on."
+    },
+    {
+      "id": "perfumes",
+      "short": "perfumes",
+      "sprite": "pile_perfume",
+      "name": "the perfumes",
+      "text": "Three perfumes, mostly full. I was saving them for something."
+    },
+    {
+      "id": "books",
+      "short": "the books",
+      "sprite": "pile_book",
+      "name": "the books",
+      "text": "Books I meant to start. The spines aren't cracked."
+    },
+    {
+      "id": "ex_key",
+      "short": "his key",
+      "sprite": "pile_mail",
+      "name": "the envelope",
+      "text": "A key in an envelope. He moved in 2022. It still fits something."
+    },
+    {
+      "id": "plush_two",
+      "short": "the other",
+      "sprite": "pile_plush",
+      "name": "the second plush",
+      "text": "I bought it so the first one wouldn't be alone. They face the same wall."
+    },
+    {
+      "id": "good_book",
+      "short": "the diary",
+      "sprite": "pile_book",
+      "name": "the diary",
+      "text": "A diary from that year. It stops on a Tuesday, in the middle of a"
+    },
+    {
+      "id": "wedding_gift",
+      "short": "for Anna",
+      "sprite": "pile_gift",
+      "name": "Anna's present",
+      "text": "A wedding present for Anna. Her daughter starts school in autumn."
+    }
   ],
-  "keep_lines": ["I put it back on the shelf.", "It stays."],
-  "bin_lines": ["Gone. The shelf looks bigger.", "I don't look at it on the way down."],
-  "blocked_lines": ["Not today.", "I hold it for a while."],
+  "keep_lines": [
+    "I put it back on the shelf.",
+    "It stays.",
+    "I'll decide when I'm someone else.",
+    "back it goes. it was looking at me."
+  ],
+  "bin_lines": [
+    "Gone. The shelf looks bigger.",
+    "I don't look at it on the way down.",
+    "it made a sound in the bin. I waited.",
+    "one less. the room holds its breath."
+  ],
+  "blocked_lines": [
+    "Not today.",
+    "I hold it for a while.",
+    "my hands say no.",
+    "I put it down exactly where it was. exactly."
+  ],
   "trash_count": 6,
   "bin_prompt": "did you trash anything?"
 }

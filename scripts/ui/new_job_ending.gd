@@ -23,7 +23,7 @@ func show_for(day: int, a: Dictionary, run: Dictionary, pile_total: int) -> void
 	var x := CARD.position.x + 14
 	UI.text(self, job["title"], Vector2(x, CARD.position.y + 22), "ink", 272, false, true)
 	UI.text(self, "%s · %s" % [job["company"], job["pay"]], Vector2(x, CARD.position.y + 35), "mauve", 272)
-	var l := UI.text(self, "I start on Monday. the heap comes with me. it's a start.", Vector2(x, CARD.position.y + 52), "ink", 272)
+	var l := UI.text(self, GameState.line_of("new_job"), Vector2(x, CARD.position.y + 52), "ink", 272)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	UI.rect(self, Vector2(x, CARD.position.y + 84), Vector2(272, 1), "ink")
 	var rows := [

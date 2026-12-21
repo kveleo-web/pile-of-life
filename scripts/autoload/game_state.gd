@@ -725,6 +725,19 @@ func fill(line: String) -> String:
 
 
 # ---- crushes (M1-36) ----------------------------------------------------------
+## A line for the end of something (M2-04), from data/lines.json; "day_end.worse" goes one level down.
+var _lines := {}
+func line_of(key: String) -> String:
+	if _lines.is_empty():
+		var f := FileAccess.open("res://data/lines.json", FileAccess.READ)
+		var d = JSON.parse_string(f.get_as_text()) if f else null
+		_lines = d if d is Dictionary else {"none": []}
+	var pool = _lines
+	for k in key.split("."):
+		pool = pool.get(k, {}) if pool is Dictionary else {}
+	return pick("lines." + key, pool)
+
+
 func crush_data() -> Dictionary:
 	if _crush_data.is_empty():
 		var f := FileAccess.open("res://data/crushes.json", FileAccess.READ)
@@ -830,7 +843,12 @@ func lurk() -> String:
 	next_day_debt += 0.5
 	feed_crush(1)
 	count("lurked")
-	var own: Array = crush_person().get("readings", [])
+	var own: Array = []   # a reading of a post waits for the post: [line, first day] (M2-04)
+	for r in crush_person().get("readings", []):
+		if r is String:
+			own.append(r)
+		elif int(r[1]) <= day:
+			own.append(r[0])
 	if not own.is_empty() and day >= 4 and randf() < 0.4:   # their own posts need a few days to exist
 		return fill(pick("crush.readings." + String(crush["name"]), own))
 	return fill(pick("crush.readings", crush_data().get("readings", [""])))

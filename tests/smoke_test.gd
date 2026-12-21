@@ -853,6 +853,24 @@ func _text_vault() -> void:
 	var from6 := false
 	for l in rung6:
 		from6 = from6 or GameState.fill(l) == m
+	# the ends of things (M2-04): every pool is there, and every evening line fits on its row
+	var ends := true
+	for k in ["day_end.worse", "day_end.same", "day_end.lighter", "collapse", "new_job", "heap"]:
+		ends = ends and GameState.line_of(k) != ""
+	for k in GameState._lines["day_end"]:
+		for l in GameState._lines["day_end"][k]:
+			ends = ends and UI.text_width(l, Assets.BODY_SIZE) <= 410
+	check(ends, "the evening, the collapse, the new job and the heap all have something to say, and it fits")
+	var early_read := false
+	for r in GameState.crush_person()["readings"]:
+		early_read = early_read or (r is Array and int(r[1]) > 0)
+	check(early_read, "a reading of a post waits for the post")
+	for n in GameState.crush_data()["people"]:
+		var last := 0
+		for q in GameState.crush_data()["people"][n]["posts"]:
+			if int(q[2]) < last:
+				check(false, "%s's posts are in order" % n)
+			last = int(q[2])
 	check(m != "" and not m.contains("{") and from6, "at heat 6 the thoughts come from the third rung, filled in")
 	var posts := GameState.crush_posts(3)
 	check(posts.size() == 3 and int(posts[0][2]) <= 3 and int(posts[0][2]) >= int(posts[1][2]), "their posts up to today, newest first")

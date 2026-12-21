@@ -900,6 +900,329 @@
           "after_ai": "brilliant"
         }
       ]
+    },
+    {
+      "id": "green_dot",
+      "contact": "Hendrik Vos",
+      "role": "team lead",
+      "toast": "you're online early",
+      "day": 3,
+      "rounds": [
+        {
+          "in": "you're online early! 7:12. love the energy",
+          "calm": "The laptop was updating. I was in the shower.",
+          "fold": "haha yes, getting a head start!",
+          "sharp": "That was the laptop, Hendrik. I was asleep.",
+          "ai": "Good morning! I'm excited to get started on today's priorities.",
+          "after_calm": "ha. ok. the dot looked keen though",
+          "after_fold": "legend. I'll mention it to Annelies",
+          "after_sharp": "noted. the dot is misleading then",
+          "after_ai": "love it"
+        },
+        {
+          "in": "quick q: does the dot go yellow when you go to the toilet? asking for a dashboard",
+          "calm": "I'd leave that off the dashboard.",
+          "fold": "I think so? I can check!",
+          "sharp": "You're building a toilet dashboard.",
+          "ai": "Great question! I'd be happy to look into status indicator behaviour.",
+          "after_calm": "fair. it's called 'presence insights' btw",
+          "after_fold": "amazing, thank you! let me know what you find",
+          "after_sharp": "it's called presence insights",
+          "after_ai": "perfect, by Thursday?"
+        }
+      ]
+    },
+    {
+      "id": "camera_on",
+      "contact": "Mara Lind",
+      "role": "people & culture",
+      "toast": "a tiny camera thing :)",
+      "day": 4,
+      "rounds": [
+        {
+          "in": "hi! tiny thing :) people have noticed your camera is always off. all good at home?",
+          "calm": "All good. I listen better without watching my own face.",
+          "fold": "sorry!! it's broken, I'll fix it",
+          "sharp": "I'm in the meeting. My face is a separate request.",
+          "ai": "Thank you for checking in! I will endeavour to be more visible.",
+          "after_calm": "that's fair. I look at my own hair the whole time",
+          "after_fold": "oh no! IT can bring you a new one. today :)",
+          "after_sharp": "ok :) I'll write 'prefers audio'",
+          "after_ai": "perfect :)"
+        }
+      ]
+    },
+    {
+      "id": "lift_music",
+      "contact": "Teo Marchetti",
+      "role": "IT support",
+      "toast": "question about your keyboard",
+      "day": 3,
+      "rounds": [
+        {
+          "in": "hi. odd one. your keyboard logs 340 backspaces an hour. the average is 40. is the key stuck?",
+          "calm": "The key's fine. I rewrite things.",
+          "fold": "oh sorry, I'll try to type better!",
+          "sharp": "Why do you know that, Teo?",
+          "ai": "Thank you for flagging this! I'll monitor my backspace usage.",
+          "after_calm": "ok. it's a good keyboard then. it can take it",
+          "after_fold": "no need to be sorry. it's a free key",
+          "after_sharp": "it's in the hardware report. I didn't ask for the report either",
+          "after_ai": "great"
+        }
+      ]
+    },
+    {
+      "id": "mug_gone",
+      "contact": "Ruth Adeyemi",
+      "role": "finance",
+      "toast": "A mug is missing.",
+      "day": 4,
+      "rounds": [
+        {
+          "in": "A mug is missing from the fourth-floor kitchen. White. My name is on it. On the bottom.",
+          "calm": "I haven't seen it. I'll check the dishwasher.",
+          "fold": "oh no, it might be me, I'm so sorry, I'll look!",
+          "sharp": "I have my own mug, Ruth.",
+          "ai": "I'm sorry to hear about your mug! I hope it turns up soon.",
+          "after_calm": "It was in the dishwasher. Upside down. Thank you.",
+          "after_fold": "It was not you. It was Hendrik. It is always Hendrik.",
+          "after_sharp": "So did I.",
+          "after_ai": "It did not 'turn up'. I found it."
+        }
+      ]
+    },
+    {
+      "id": "shared_doc",
+      "contact": "Sabine Wolter",
+      "role": "reporting",
+      "toast": "you're in the doc",
+      "day": 5,
+      "rounds": [
+        {
+          "in": "you're in the doc. I can see your cursor. it hasn't moved for nine minutes",
+          "calm": "I'm thinking about row 14.",
+          "fold": "sorry!! I'll get out of your way",
+          "sharp": "Mine is allowed to rest. Yours is underlining things.",
+          "ai": "Apologies for the delay! I'm currently reviewing the document.",
+          "after_calm": "row 14 is wrong. I've been waiting for someone to notice",
+          "after_fold": "no, stay. it's nice having someone in here",
+          "after_sharp": "fair. I'll stop looking at it",
+          "after_ai": "ok"
+        },
+        {
+          "in": "can I ask you something. do you ever make a chart just because it's the only thing that'll hold still",
+          "calm": "Yes. I made one about tabs.",
+          "fold": "haha you're funny! are you ok?",
+          "sharp": "It's 15:00, Sabine. I can't do that one at 15:00.",
+          "ai": "Data visualisation is a powerful tool for clarity!",
+          "after_calm": "send it to me. I'll do the axes",
+          "after_fold": "I'm fine. it's a good chart",
+          "after_sharp": "no. fair. after five then",
+          "after_ai": "that's not what I asked"
+        }
+      ],
+      "until": 9
+    },
+    {
+      "id": "star_chart",
+      "contact": "Lotte Smit",
+      "role": "PM · platform",
+      "toast": "I put you on the poster!",
+      "day": 5,
+      "rounds": [
+        {
+          "in": "don't be mad. I put you on the 'platform heroes' poster by the lifts",
+          "calm": "I'd rather not be on it. Could you take it down?",
+          "fold": "oh wow, thank you! I'm honoured",
+          "sharp": "I look like a missing person, Lotte.",
+          "ai": "What an honour! Thank you for the recognition.",
+          "after_calm": "of course, sorry, I should've asked. it's down",
+          "after_fold": "you're a star! literally. there's a star on your forehead",
+          "after_sharp": "oh god. you do. taking it down",
+          "after_ai": "yay!"
+        }
+      ]
+    },
+    {
+      "id": "snack_policy",
+      "contact": "Mara Lind",
+      "role": "people & culture",
+      "toast": "about the fruit basket",
+      "day": 6,
+      "rounds": [
+        {
+          "in": "hi! sad news: the fruit basket is now a fruit *moment*. Wednesdays, 10:00 to 10:15 :)",
+          "calm": "Thanks for the warning. I'll set an alarm for the banana.",
+          "fold": "that's still so nice! thank you for organising!",
+          "sharp": "Fifteen minutes. For a pear.",
+          "ai": "Thank you for the update on the fruit programme!",
+          "after_calm": "ha! I'll keep you one. don't tell Ruth",
+          "after_fold": "thank YOU. you're the only one who wrote back",
+          "after_sharp": "I know. I fought for twenty",
+          "after_ai": "you're welcome :)"
+        }
+      ]
+    },
+    {
+      "id": "corvane_socks",
+      "contact": "Felix Brandt",
+      "role": "account manager · Corvane",
+      "toast": "what's your shoe size",
+      "day": 6,
+      "rounds": [
+        {
+          "in": "random but brilliant: what's your shoe size? we're doing branded socks",
+          "calm": "39. Can I have the invoice corrected as well as the socks?",
+          "fold": "omg I'd love socks! 39!",
+          "sharp": "I need the export, Felix. Not socks.",
+          "ai": "Thank you for the kind offer! Unfortunately I must decline.",
+          "after_calm": "brilliant. socks today, invoice Friday. promise. nearly promise",
+          "after_fold": "brilliant!! two pairs for you",
+          "after_sharp": "fair. fair. export first. socks as an apology",
+          "after_ai": "no worries! they're in the post"
+        }
+      ]
+    },
+    {
+      "id": "wrong_window",
+      "contact": "Hendrik Vos",
+      "role": "team lead",
+      "toast": "ignore that!",
+      "day": 7,
+      "rounds": [
+        {
+          "in": "ignore that last message! wrong window",
+          "calm": "I didn't get one. Now I'd like to.",
+          "fold": "no worries at all!",
+          "sharp": "You didn't send anything, Hendrik. What was it about?",
+          "ai": "No problem! Consider it ignored.",
+          "after_calm": "ha. nothing. really. how's Thursday looking",
+          "after_fold": "thanks, you're the best",
+          "after_sharp": "let's pick it up in person",
+          "after_ai": "great"
+        }
+      ]
+    },
+    {
+      "id": "synergo_you",
+      "contact": "#general",
+      "role": "channel · 212 members",
+      "toast": "Synergo: a summary of you",
+      "day": 8,
+      "rounds": [
+        {
+          "in": "Synergo: weekly highlights! the most helpful colleague was... you, with 61 replies. 44 were written by me.",
+          "calm": "Please leave me out of the highlights.",
+          "fold": "aw thank you Synergo!! :)",
+          "sharp": "Then give the prize to yourself.",
+          "ai": "Thank you, Synergo! It's a pleasure collaborating with you.",
+          "after_calm": "Synergo: noted! I have highlighted that you wish not to be highlighted.",
+          "after_fold": "Synergo: you are welcome! that was reply 62.",
+          "after_sharp": "Synergo: thank you! I accept.",
+          "after_ai": "Synergo: thank you! It's a pleasure collaborating with me."
+        }
+      ]
+    },
+    {
+      "id": "window_seat",
+      "contact": "Ruth Adeyemi",
+      "role": "finance",
+      "toast": "The window.",
+      "day": 8,
+      "rounds": [
+        {
+          "in": "Your desk plant is blocking the emergency instructions. I have moved it eleven centimetres.",
+          "calm": "Thanks. Is it still in the light?",
+          "fold": "so sorry! I'll take it home",
+          "sharp": "You measured it.",
+          "ai": "Thank you for ensuring workplace safety!",
+          "after_calm": "It is. I checked at ten and at two. It leans towards you.",
+          "after_fold": "It does not need to go home. It needs eleven centimetres.",
+          "after_sharp": "Of course I measured it.",
+          "after_ai": "You are welcome."
+        }
+      ]
+    },
+    {
+      "id": "teo_night",
+      "contact": "Teo Marchetti",
+      "role": "IT support",
+      "toast": "are you still in the building?",
+      "day": 9,
+      "rounds": [
+        {
+          "in": "hi. the badge system says you never left yesterday. are you still in the building?",
+          "calm": "I left at 19:30. I held the door for someone and didn't badge.",
+          "fold": "haha sorry! I forgot to badge out",
+          "sharp": "In a way, Teo.",
+          "ai": "Thank you for your concern! I have left the building.",
+          "after_calm": "ok good. I walked round the fourth floor just in case. with a torch",
+          "after_fold": "no stress. I'll badge you out by hand. there, you're home",
+          "after_sharp": "yeah. me too",
+          "after_ai": "good to know"
+        }
+      ]
+    },
+    {
+      "id": "lotte_run",
+      "contact": "Lotte Smit",
+      "role": "PM · platform",
+      "toast": "come running?",
+      "day": 9,
+      "rounds": [
+        {
+          "in": "a few of us run on Thursdays! slow! you'd be great. you've got the shoes, I saw the box",
+          "calm": "I'd like to come once and walk most of it.",
+          "fold": "omg yes!! I run all the time",
+          "sharp": "The shoes are for looking at, Lotte.",
+          "ai": "I appreciate the invitation! I'll check my availability.",
+          "after_calm": "perfect! walking counts. I walk the bridge too, nobody knows",
+          "after_fold": "amazing! 10k ok?",
+          "after_sharp": "ha. mine were, for two years",
+          "after_ai": "great! it's 10k"
+        }
+      ]
+    },
+    {
+      "id": "the_plant",
+      "contact": "Mara Lind",
+      "role": "people & culture",
+      "toast": "who gets the plant?",
+      "day": 11,
+      "rounds": [
+        {
+          "in": "hi. Sabine's desk is being 'reallocated'. there's a cactus, a stapler and a very good chair. who should I ask?",
+          "calm": "Ask Sabine first. Then I'd like the cactus.",
+          "fold": "oh, whatever's easiest for you!",
+          "sharp": "She's been gone one day, Mara.",
+          "ai": "I recommend consulting the relevant stakeholders.",
+          "after_calm": "you're right. I'll call her. I should have called her",
+          "after_fold": "easiest is if nobody asks. sorry. forget I said that",
+          "after_sharp": "I know. I know. I hate this form",
+          "after_ai": "ok. there aren't any"
+        }
+      ]
+    },
+    {
+      "id": "ruth_leaves",
+      "contact": "Ruth Adeyemi",
+      "role": "finance",
+      "toast": "A question. Not finance.",
+      "day": 12,
+      "rounds": [
+        {
+          "in": "A question. Not finance. Do you sleep?",
+          "calm": "Not much this week. Thank you for asking.",
+          "fold": "like a baby! why?",
+          "sharp": "Is there a form for it?",
+          "ai": "Thank you for asking! I maintain a healthy routine.",
+          "after_calm": "I bring soup on Thursdays. There will be two spoons.",
+          "after_fold": "Babies wake every two hours. I have had three.",
+          "after_sharp": "No. I looked.",
+          "after_ai": "I see."
+        }
+      ]
     }
   ]
 }

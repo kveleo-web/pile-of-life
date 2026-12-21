@@ -1,15 +1,96 @@
 {
   "_doc": "Connectinn (M1-32), the job app. Three openings a day from this pool. An application in her own words costs 25 minutes and some effort and gets interviews far more often than the hat (5 min) or easy apply (1 min); at low mood her own words won't come. Answers arrive a day or two later as news on the next morning. An interview is two questions: her own answer or the polished one. Own answers make an offer likely; accepting an offer ends the run in a new job. Companies and people are invented.",
   "openings": [
-    {"title": "Operations Coordinator", "company": "Halvard & Bell", "line": "hybrid: four days in the office", "pay": "€46-52k"},
-    {"title": "Project Lead, Internal Tools", "company": "Northlight Freight", "line": "a small team. they mean it.", "pay": "€58-64k"},
-    {"title": "Content Strategist", "company": "Plume Studio", "line": "we're like a family here", "pay": "€41-45k"},
-    {"title": "Programme Manager", "company": "Civic Data Office", "line": "35 hours. no messages after six.", "pay": "€55k"},
-    {"title": "Senior Analyst", "company": "Brightwell Partners", "line": "fast-paced. wears many hats.", "pay": "€62-70k"},
-    {"title": "Team Lead, Support", "company": "Okto Housing Co-op", "line": "four-day week, trial until May", "pay": "€50k"},
-    {"title": "Product Owner", "company": "Vantage Loop", "line": "unlimited holiday (nobody takes it)", "pay": "€60-68k"},
-    {"title": "Office Manager", "company": "the city library", "line": "quiet. very quiet.", "pay": "€39k"},
-    {"title": "Planning Lead", "company": "Fenwick Rail", "line": "on-call one week a month", "pay": "€57-61k"}
+    {
+      "title": "Operations Coordinator",
+      "company": "Halvard & Bell",
+      "line": "hybrid: four days in the office",
+      "pay": "€46-52k"
+    },
+    {
+      "title": "Project Lead, Internal Tools",
+      "company": "Northlight Freight",
+      "line": "a small team. they mean it.",
+      "pay": "€58-64k"
+    },
+    {
+      "title": "Content Strategist",
+      "company": "Plume Studio",
+      "line": "we're like a family here",
+      "pay": "€41-45k"
+    },
+    {
+      "title": "Programme Manager",
+      "company": "Civic Data Office",
+      "line": "35 hours. no messages after six.",
+      "pay": "€55k"
+    },
+    {
+      "title": "Senior Analyst",
+      "company": "Brightwell Partners",
+      "line": "fast-paced. wears many hats.",
+      "pay": "€62-70k"
+    },
+    {
+      "title": "Team Lead, Support",
+      "company": "Okto Housing Co-op",
+      "line": "four-day week, trial until May",
+      "pay": "€50k"
+    },
+    {
+      "title": "Product Owner",
+      "company": "Vantage Loop",
+      "line": "unlimited holiday (nobody takes it)",
+      "pay": "€60-68k"
+    },
+    {
+      "title": "Office Manager",
+      "company": "the city library",
+      "line": "quiet. very quiet.",
+      "pay": "€39k"
+    },
+    {
+      "title": "Planning Lead",
+      "company": "Fenwick Rail",
+      "line": "on-call one week a month",
+      "pay": "€57-61k"
+    },
+    {
+      "title": "Data Steward",
+      "company": "Marlow Archive",
+      "line": "you won't have to talk to anyone",
+      "pay": "€44k"
+    },
+    {
+      "title": "Head of Calm",
+      "company": "Vantage Loop",
+      "line": "new role. we're not sure either",
+      "pay": "€64k"
+    },
+    {
+      "title": "Bakery Assistant",
+      "company": "Bread, mostly",
+      "line": "starts at 4:30. actually ends.",
+      "pay": "€27k"
+    },
+    {
+      "title": "Scheduling Lead",
+      "company": "Harbour Ferries",
+      "line": "the boats leave with or without you",
+      "pay": "€48k"
+    },
+    {
+      "title": "Service Designer",
+      "company": "Okto Housing Co-op",
+      "line": "slow everything. on purpose.",
+      "pay": "€52k"
+    },
+    {
+      "title": "Interim Manager",
+      "company": "Brightwell Partners",
+      "line": "'interim' since 2022",
+      "pay": "€72k"
+    }
   ],
   "feed": [
     "Jules Marten: thrilled to announce I'm starting as Head of Momentum at Vantage Loop!",
@@ -18,26 +99,80 @@
     "Hendrik Vos: so proud of my team for shipping on a Saturday!",
     "Mira Laine: day one at the new place. they have a nap room.",
     "Dana Okafor: open to new opportunities. she hasn't told anyone at work.",
-    "Sam Ruiz: I wake at 4:45. here's why you should too."
+    "Sam Ruiz: I wake at 4:45. here's why you should too.",
+    "Lotte Smit: PB this weekend! pain is just feedback.",
+    "Ben Ostrow: still humbled.",
+    "Priya Holt: I took a break. here are 9 slides about it.",
+    "Felix Brandt: brilliant catching up with brilliant people!",
+    "Tom Aske: fired today. so excited for this gift.",
+    "Annelies Rook: leadership is listening. (comments are off)",
+    "Mira Laine: the nap room is a meeting room now.",
+    "Jules Marten: day 40 as Head of Momentum. learning so much about stopping.",
+    "Sam Ruiz: update: 4:15 now.",
+    "a stranger in Leeds viewed your profile. eleven seconds."
   ],
   "questions": [
-    {"q": "tell us about a time you had too much on at once.",
-     "own": "Two handovers and a report in one week. I asked my lead which could wait, and it worked.",
-     "polished": "I thrive under pressure and always find a way to deliver."},
-    {"q": "why are you leaving your current role?",
-     "own": "I want work I can finish. Right now nothing gets finished.",
-     "polished": "I'm looking for new challenges and growth opportunities."},
-    {"q": "where do you see yourself in five years?",
-     "own": "Rested, honestly. And very good at one thing.",
-     "polished": "Leading a high-performing team in a fast-paced environment."}
+    {
+      "q": "tell us about a time you had too much on at once.",
+      "own": "Two handovers and a report in one week. I asked my lead which could wait, and it worked.",
+      "polished": "I thrive under pressure and always find a way to deliver."
+    },
+    {
+      "q": "why are you leaving your current role?",
+      "own": "I want work I can finish. Right now nothing gets finished.",
+      "polished": "I'm looking for new challenges and growth opportunities."
+    },
+    {
+      "q": "where do you see yourself in five years?",
+      "own": "Rested, honestly. And very good at one thing.",
+      "polished": "Leading a high-performing team in a fast-paced environment."
+    },
+    {
+      "q": "what would your colleagues say about you?",
+      "own": "That I answer. Not always fast, but I answer the thing they asked.",
+      "polished": "They'd call me a real team player with a can-do attitude."
+    },
+    {
+      "q": "what's your biggest weakness?",
+      "own": "I say yes, then I count the hours. I'm working on the order.",
+      "polished": "I'm a perfectionist, and I care too much."
+    },
+    {
+      "q": "do you have any questions for us?",
+      "own": "Yes. When did the last person leave, and what did they say?",
+      "polished": "No, you've covered everything so well!"
+    },
+    {
+      "q": "how do you handle conflict?",
+      "own": "I write the angry mail, wait a night, and send the second one.",
+      "polished": "I see every conflict as an opportunity for alignment."
+    }
   ],
   "news": {
-    "rejected": ["'after careful consideration, we have decided to move forward with other candidates.'",
-                 "'we were impressed by your profile, but...'",
-                 "no reply. the posting has quietly disappeared."],
-    "interview": ["'we'd love to have a chat. are you free this week?'"],
-    "offer": ["'we'd like to offer you the role.'"],
-    "no_offer": ["'it was close. we went with someone with more experience.'",
-                 "'you were great. the role went internal in the end.'"]
+    "rejected": [
+      "'after careful consideration, we have decided to move forward with other candidates.'",
+      "'we were impressed by your profile, but...'",
+      "no reply. the posting has quietly disappeared.",
+      "'you were our second choice.' they didn't have to say that.",
+      "'we'll keep your details on file.' I picture the file.",
+      "'due to the high quality of applicants.' so, not me.",
+      "a no at 23:58. someone else is up late too."
+    ],
+    "interview": [
+      "'we'd love to have a chat. are you free this week?'",
+      "'could you do a quick call? camera on.'",
+      "'your letter made us laugh. in a good way. Thursday?'"
+    ],
+    "offer": [
+      "'we'd like to offer you the role.'",
+      "'we'd love to have you. take a few days.' a few days!",
+      "'it's yours, if you want it.' I read it standing up."
+    ],
+    "no_offer": [
+      "'it was close. we went with someone with more experience.'",
+      "'you were great. the role went internal in the end.'",
+      "'we loved your answers. we hired someone's cousin.'",
+      "'the role no longer exists. it wasn't you. it was the role.'"
+    ]
   }
 }

@@ -25,7 +25,10 @@
   "seed_line": [
     "'{word}.' I read it again.",
     "'{word}.' I look at it a while.",
-    "'{word}.' huh. I read it again."
+    "'{word}.' huh. I read it again.",
+    "'{word}.' it's a normal word. I put it somewhere safe.",
+    "'{word}.' nobody else is looking, so I read it again.",
+    "'{word}.' the room's very quiet after it."
   ],
   "fed_lines": [
     "'{word}.' I read it four times.",
@@ -37,7 +40,12 @@
     "'{word}.' into the notes app. the list is long.",
     "'{word}.' that one was for me. it had to be.",
     "'{word}.' three emails answered, glowing.",
-    "'{word}.' I read it again in a nicer voice."
+    "'{word}.' I read it again in a nicer voice.",
+    "'{word}.' I said it out loud. the plant heard.",
+    "'{word}.' I'm fine. I'm so fine. look how fine.",
+    "'{word}.' with a full stop. a decision.",
+    "'{word}.' I turned the brightness up to read it.",
+    "'{word}.' I'd know that word anywhere."
   ],
   "cold_lines": [
     "no '{word}' this time. what did I do?",
@@ -49,7 +57,12 @@
     "'ok'. I read the 'ok' for a tone.",
     "no '{word}'. I was fine today. was.",
     "a normal reply. I know. I reread it.",
-    "nothing. {first} is just busy. right?"
+    "nothing. {first} is just busy. right?",
+    "nothing. I make the window smaller. then bigger.",
+    "the dot's green. the dot isn't for me.",
+    "'thanks', from someone else. I check it isn't from {first}.",
+    "{first} is typing. {first} isn't typing. that was it.",
+    "no '{word}'. I go back and look at the old one."
   ],
   "people": {
     "Hendrik Vos": {
@@ -83,14 +96,29 @@
           3
         ],
         [
+          "my door is always open. it's an open-plan office.",
+          88,
+          3
+        ],
+        [
           "120 km this weekend. the hills don't care about your job title.",
           97,
           5
         ],
         [
+          "taught my son to ride a bike today. he asked for a roadmap.",
+          241,
+          6
+        ],
+        [
           "hard decisions are part of the job. so is empathy.",
           233,
           7
+        ],
+        [
+          "silence in a meeting is agreement. change my mind.",
+          97,
+          8
         ],
         [
           "grateful for a team that embraces change.",
@@ -101,15 +129,29 @@
           "new chapter loading... Lisbon, see you soon",
           402,
           12
+        ],
+        [
+          "Lisbon tip: the light is different. so is the tax.",
+          130,
+          14
         ]
       ],
       "readings": [
         "he liked a cycling post at 05:12. he doesn't sleep either.",
-        "'hard decisions.' I wonder which. I wonder if I was one."
+        "'hard decisions.' I wonder which. I wonder if I was one.",
+        [
+          "'my door is always open.' I walk past it. there's no door.",
+          3
+        ],
+        [
+          "he has a son. I picture the bike. I picture holding the bike.",
+          6
+        ]
       ],
       "reality": [
         "{first} called the whole floor 'legends' at the all-hands. 212 people.",
-        "{first} posted a photo from the Lisbon office. a balcony, two coffees. two."
+        "{first} posted a photo from the Lisbon office. a balcony, two coffees. two.",
+        "{first} thanked 'the whole team, especially Lotte'. I was in the whole team."
       ]
     },
     "Mara Lind": {
@@ -138,9 +180,19 @@
           1
         ],
         [
+          "glazed forty tiles. dropped one. named it.",
+          61,
+          3
+        ],
+        [
           "change is a door, not a wall :)",
           88,
           4
+        ],
+        [
+          "you can't pour from an empty cup. you can however drop it.",
+          112,
+          5
         ],
         [
           "Biscuit discovered the sofa. we have lost.",
@@ -153,9 +205,19 @@
           8
         ],
         [
+          "Biscuit met a pigeon. they've agreed to disagree.",
+          174,
+          9
+        ],
+        [
           "hard week. be gentle with each other.",
           143,
           10
+        ],
+        [
+          "I cried in room Heron today. good acoustics. 10/10.",
+          206,
+          11
         ],
         [
           "class showcase this weekend! come see my bowls (they're bowls)",
@@ -165,11 +227,20 @@
       ],
       "readings": [
         "Biscuit is a greyhound. I know that now. nobody ever told me.",
-        "'be gentle with each other.' I decide it was written to me."
+        "'be gentle with each other.' I decide it was written to me.",
+        [
+          "she cried in room Heron. I booked room Heron. I just sat there.",
+          11
+        ],
+        [
+          "she named the broken tile. I'd like to know what.",
+          3
+        ]
       ],
       "reality": [
         "{first}'s girlfriend picked her up from work. they were laughing at something.",
-        "{first} sent the same ':)' to the whole floor. I counted 31."
+        "{first} sent the same ':)' to the whole floor. I counted 31.",
+        "{first}'s out-of-office: 'gone with my two favourites'. a woman and a greyhound."
       ]
     },
     "Jonas Beck": {
@@ -198,9 +269,24 @@
           1
         ],
         [
+          "fell off the same rock nine times. the rock is fine.",
+          44,
+          2
+        ],
+        [
           "the new platform is a cathedral built on a car park.",
           66,
           4
+        ],
+        [
+          "my headphones are 60% tape now. philosophers welcome.",
+          83,
+          4
+        ],
+        [
+          "deleted 4,000 lines of code. best day in years.",
+          151,
+          5
         ],
         [
           "some news: after four years, I'm starting something new.",
@@ -218,6 +304,11 @@
           10
         ],
         [
+          "nobody here says 'circle back'. I nearly cried.",
+          190,
+          12
+        ],
+        [
           "hiring! small team, no 'quick ones'.",
           137,
           13
@@ -225,11 +316,20 @@
       ],
       "readings": [
         "'you know who you are.' do I?",
-        "his new company's photo: nine people on a roof. I zoom in. I don't know why."
+        "his new company's photo: nine people on a roof. I zoom in. I don't know why.",
+        [
+          "nine times off the same rock. I understand that rock.",
+          2
+        ],
+        [
+          "60% tape. I have good tape. I know exactly how to bring that up.",
+          4
+        ]
       ],
       "reality": [
         "{first} wrote me 'thanks for everything'. it was in every goodbye message. I checked.",
-        "{first} has a new team photo. I'm not anyone there."
+        "{first} has a new team photo. I'm not anyone there.",
+        "{first} gave me his number. he gave everyone his number. it was on the whiteboard."
       ]
     },
     "Dana Okafor": {
@@ -258,14 +358,29 @@
           1
         ],
         [
+          "I asked 'what does that mean?' five times today. nobody knew.",
+          310,
+          3
+        ],
+        [
           "a date is a promise. treat it like one.",
           190,
           5
         ],
         [
+          "no.",
+          902,
+          6
+        ],
+        [
           "I don't do 'circle back'.",
           245,
           7
+        ],
+        [
+          "my lunch had an agenda. I approved it.",
+          145,
+          8
         ],
         [
           "rowed 10k before the board meeting. we got the budget.",
@@ -278,6 +393,11 @@
           11
         ],
         [
+          "the pen is back. whoever returned it: I know.",
+          128,
+          11
+        ],
+        [
           "proud of this team. nothing else to say.",
           198,
           13
@@ -285,11 +405,20 @@
       ],
       "readings": [
         "'people who say what they mean.' I rewrite one email four times.",
-        "I liked the rowing post. then unliked it. then liked it."
+        "I liked the rowing post. then unliked it. then liked it.",
+        [
+          "she posted 'no.' 902 likes. I say it to the mirror. mine comes with a question mark.",
+          6
+        ],
+        [
+          "'whoever returned it: I know.' it wasn't me. I wish it was me.",
+          11
+        ]
       ],
       "reality": [
         "{first} mentioned her husband on the board call. twice. casually.",
-        "{first} wrote 'Perfect.' to the vendor too. full stop and everything."
+        "{first} wrote 'Perfect.' to the vendor too. full stop and everything.",
+        "{first} got my name right and my job wrong. to her board."
       ]
     },
     "Teo Marchetti": {
@@ -313,9 +442,19 @@
           2
         ],
         [
+          "someone printed the internet again. page 1 of 940.",
+          73,
+          2
+        ],
+        [
           "closed 61 tickets this week. 12 were the printer.",
           71,
           3
+        ],
+        [
+          "got a 1958 set to hum. not play. hum.",
+          90,
+          4
         ],
         [
           "phishing test results are in. I'm not angry. I'm disappointed.",
@@ -328,9 +467,19 @@
           7
         ],
         [
+          "the wifi isn't slow. it's sad.",
+          212,
+          7
+        ],
+        [
           "budget freeze means laptops held together with tape. it's an art.",
           86,
           9
+        ],
+        [
+          "found a cable under the floor that isn't on any plan. left it alone.",
+          164,
+          10
         ],
         [
           "nice one to whoever restarted before opening a ticket.",
@@ -345,11 +494,20 @@
       ],
       "readings": [
         "'bring me your broken things.' I read it more times than a radio post needs.",
-        "the only quiet room. I think about the server room for a whole meeting."
+        "the only quiet room. I think about the server room for a whole meeting.",
+        [
+          "'the wifi isn't slow. it's sad.' I restart mine, gently.",
+          7
+        ],
+        [
+          "he found a cable that goes nowhere and let it be. I think about that a lot.",
+          10
+        ]
       ],
       "reality": [
         "{first} says 'there you go, you did it' to everyone. it's in his ticket template.",
-        "{first} closed my ticket and sent a survey. the survey was automatic."
+        "{first} closed my ticket and sent a survey. the survey was automatic.",
+        "{first} holds the torch for everyone. I saw him walk Ruth to her car."
       ]
     },
     "Ruth Adeyemi": {
@@ -378,14 +536,34 @@
           4
         ],
         [
+          "Someone has submitted a receipt for 'hope'. It was a bar.",
+          240,
+          4
+        ],
+        [
           "Excellent quarter. Expenses down 12%.",
           37,
+          6
+        ],
+        [
+          "The altos carried it. The altos always carry it.",
+          58,
           6
         ],
         [
           "A budget is a moral document.",
           94,
           8
+        ],
+        [
+          "Accrual is leaning. I have turned the pot by one degree.",
+          77,
+          9
+        ],
+        [
+          "I have found the cent.",
+          133,
+          9
         ],
         [
           "Accrual has a new leaf.",
@@ -405,11 +583,20 @@
       ],
       "readings": [
         "Ruth named a plant Accrual. I laughed out loud in the open office.",
-        "'alone, in the car.' I picture it. I shouldn't."
+        "'alone, in the car.' I picture it. I shouldn't.",
+        [
+          "she turned the pot by one degree. nobody has ever turned me by one degree.",
+          9
+        ],
+        [
+          "she found the cent. it was mine. we've shared a cent.",
+          9
+        ]
       ],
       "reality": [
         "{first} writes 'Excellent.' to everyone. I found it in forty expense replies.",
-        "{first} rejected my taxi receipt. no exception. not even for me."
+        "{first} rejected my taxi receipt. no exception. not even for me.",
+        "the soup was for the floor. there were eleven spoons."
       ]
     },
     "Felix Brandt": {
@@ -433,14 +620,29 @@
           2
         ],
         [
+          "took a call in a lift. lost the call. met a brilliant plumber.",
+          41,
+          3
+        ],
+        [
           "XMLX. it's a format. it's our format. we're proud of it.",
           12,
           4
         ],
         [
+          "my nan asked what I do. brilliant question.",
+          96,
+          5
+        ],
+        [
           "Corvane at the trade fair! stand 14. free socks.",
           51,
           6
+        ],
+        [
+          "unlimited socks, limited time!",
+          12,
+          7
         ],
         [
           "five-a-side final. we lost. brilliant game though.",
@@ -450,6 +652,11 @@
         [
           "11 years at Corvane. still brilliant.",
           140,
+          10
+        ],
+        [
+          "quiet weekend. phone off. phone back on.",
+          67,
           10
         ],
         [
@@ -465,11 +672,20 @@
       ],
       "readings": [
         "he posts at 22:00 too. I knew that. I like knowing it.",
-        "'warm calls are back.' I let my phone ring once, for practice."
+        "'warm calls are back.' I let my phone ring once, for practice.",
+        [
+          "'phone off. phone back on.' eleven minutes apart. I counted. for nobody.",
+          10
+        ],
+        [
+          "his nan doesn't know what he does. I do. I'd explain it to her. slowly.",
+          5
+        ]
       ],
       "reality": [
         "{first} said 'brilliant' 31 times on one call. I counted. I was one of them.",
-        "{first}'s out-of-office: 'on honeymoon. brilliant things ahead.'"
+        "{first}'s out-of-office: 'on honeymoon. brilliant things ahead.'",
+        "{first} called me 'mate' and then 'team' and then 'hello?'"
       ]
     },
     "Lotte Smit": {
@@ -493,14 +709,29 @@
           3
         ],
         [
+          "ran past the office at 6. a light was on. go home, whoever you are!",
+          119,
+          3
+        ],
+        [
           "planning season. send help. and coffee.",
           74,
+          5
+        ],
+        [
+          "rest day. I hate rest day.",
+          84,
           5
         ],
         [
           "'you're a star.' I say it because people forget.",
           133,
           7
+        ],
+        [
+          "cancelled three meetings. felt like a heist.",
+          233,
+          8
         ],
         [
           "new team, new structure, same Lotte.",
@@ -510,6 +741,11 @@
         [
           "Saturday kick-off! breakfast provided :)",
           52,
+          11
+        ],
+        [
+          "wrote 'breathe' in my planner. moved it to Friday.",
+          147,
           11
         ],
         [
@@ -525,11 +761,20 @@
       ],
       "readings": [
         "'I say it because people forget.' I haven't forgotten one.",
-        "1:58. I look up what a good time is. it's a good time."
+        "1:58. I look up what a good time is. it's a good time.",
+        [
+          "a light was on at 6, she wrote. it was mine. she ran past me.",
+          3
+        ],
+        [
+          "she moved 'breathe' to Friday. I've put it in my calendar. for both of us.",
+          11
+        ]
       ],
       "reality": [
         "{first} calls everyone a star. the team channel is a whole sky.",
-        "{first} asked me for the Q4 doc, not a coffee. it was always the doc."
+        "{first} asked me for the Q4 doc, not a coffee. it was always the doc.",
+        "the poster by the lifts has everyone on it. it's a big poster."
       ]
     }
   },
@@ -543,7 +788,12 @@
     "I scrolled back to 2019. a different haircut. someone in every photo.",
     "{they} liked a post about burnout. I make it about me for a while.",
     "nothing new since yesterday. I check anyway, like the fridge.",
-    "a new connection: someone from {their} gym. I look at that one too."
+    "a new connection: someone from {their} gym. I look at that one too.",
+    "{they} changed one comma in the headline. I found it. I'm not proud.",
+    "'people also viewed.' I look at who. I look at who they viewed.",
+    "{their} photo is cropped. there's a shoulder in it. whose shoulder.",
+    "{they} follow a page about soup. I follow it too now. we follow soup.",
+    "last active: 4 minutes ago. so we were both here."
   ],
   "moments": {
     "2": [
@@ -556,7 +806,11 @@
       "a green dot next to {first}'s name. nothing else. I checked twice.",
       "I've told no one. there's nothing to tell. that's the point.",
       "I saved '{word}' in my notes, with the date.",
-      "{first} is into {weekend}. I didn't ask. it was in a photo."
+      "{first} is into {weekend}. I didn't ask. it was in a photo.",
+      "{first} said 'morning'. I've been in a good mood since the 'm'.",
+      "I looked up from my screen at the same time as {first}. it was the fire drill.",
+      "{first} has a way of closing a laptop. nobody else closes one like that.",
+      "I corrected a typo in a message to {first}, then put it back. more human."
     ],
     "4": [
       "I timed my coffee to {first}'s. {coffee}. I said 'oh, hi' like it was nothing.",
@@ -568,7 +822,11 @@
       "I dreamt about the office. {first} was there. nothing happened. I woke up happy.",
       "I typed a message to {first}, deleted it, and sent 'quick question' to someone else.",
       "I typed '{first}' into the search bar of three apps before nine.",
-      "I leave the house later on the days {first} works from home."
+      "I leave the house later on the days {first} works from home.",
+      "I know which lift {first} takes. I know why. it's nearer.",
+      "someone said {first}'s name on the tram. different {first}. I got off a stop late.",
+      "I told {first} I love {weekend}. I'd now like to know what it is.",
+      "I keep my desk tidy on the side {first} walks past. the other side is weather."
     ],
     "6": [
       "{thing} is still on {first}'s desk. I check it like a weather report.",
@@ -580,7 +838,11 @@
       "I said '{first}' to my mother by accident. 'a colleague.' 'just a colleague.'",
       "I plan my whole day around two minutes of {first} in the stand-up.",
       "I've been nicer to everyone, in case {first} hears about it.",
-      "I read about attachment styles until 1am. I'm all of them."
+      "I read about attachment styles until 1am. I'm all of them.",
+      "I heard {first} laugh two rooms away. I laughed too. I was in a meeting.",
+      "I bought the same pen as {first}. it writes like any pen. it doesn't.",
+      "I've drawn the floor plan. it has one desk on it.",
+      "I counted. {first} has said 41 words to me this week. 9 were 'cheers'."
     ],
     "8": [
       "I have imagined the whole thing: the drinks, the walk home, the reason. it's very detailed.",
@@ -592,7 +854,11 @@
       "I know it isn't real. I know it the way you know the oven is off.",
       "I thought about quitting, and my first thought was: where would I see {first}?",
       "I gave {first} a whole personality. most of it is mine.",
-      "I can't remember what I thought about before {first}."
+      "I can't remember what I thought about before {first}.",
+      "I answered a question {first} hadn't asked yet. I'd been practising.",
+      "I leave a gap when I talk, where {first} would say something.",
+      "I looked in the window at night and fixed my hair. for the building opposite.",
+      "the room's ready. it's been ready for a while. it's only {first} who doesn't know there's a room."
     ]
   },
   "forum": {
@@ -1182,6 +1448,254 @@
             "k": "cold"
           }
         ]
+      },
+      {
+        "board": "signs",
+        "heat": 2,
+        "title": "they liked my message with the thumb. the THUMB",
+        "replies": [
+          {
+            "u": "u/soft_launch",
+            "t": "a thumb is a hug with one finger",
+            "k": "hope"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "a thumb means they've read it and want it to end.",
+            "k": "cold"
+          },
+          {
+            "u": "u/overthink_inc",
+            "t": "which skin tone though. that's the whole message",
+            "k": "spiral"
+          },
+          {
+            "u": "u/latte_math",
+            "t": "screenshot, zoom, enhance",
+            "k": "spiral"
+          },
+          {
+            "u": "u/hustle_daddy",
+            "t": "never accept less than a heart. walk away",
+            "k": "toxic"
+          }
+        ]
+      },
+      {
+        "board": "officelife",
+        "heat": 2,
+        "title": "what do I do with my face in the lift",
+        "replies": [
+          {
+            "u": "u/excel_witch",
+            "t": "look at the numbers. everyone loves the numbers",
+            "k": "hope"
+          },
+          {
+            "u": "u/slow_tuesday",
+            "t": "it's nine seconds. you can have a face for nine seconds.",
+            "k": "cold"
+          },
+          {
+            "u": "u/doorframe",
+            "t": "I practised in the lift at home. I live on the ground floor",
+            "k": "spiral"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "they're also wondering what to do with theirs.",
+            "k": "hope"
+          }
+        ]
+      },
+      {
+        "board": "outofmyhead",
+        "heat": 3,
+        "title": "what do you do on Sundays",
+        "replies": [
+          {
+            "u": "u/slow_tuesday",
+            "t": "laundry. it's warm and it ends.",
+            "k": "cold"
+          },
+          {
+            "u": "u/nightshift_nel",
+            "t": "I check if they're online, then I check if I'm hungry. it's usually the second one",
+            "k": "cold"
+          },
+          {
+            "u": "u/latte_math",
+            "t": "sundays are when I go through the archive",
+            "k": "spiral"
+          },
+          {
+            "u": "u/borrowed_pen",
+            "t": "I go to a café and read one page forty times. it's a good page",
+            "k": "hope"
+          }
+        ]
+      },
+      {
+        "board": "readingintoit",
+        "heat": 3,
+        "title": "they wrote 'np' instead of 'no problem'. are we closer now",
+        "replies": [
+          {
+            "u": "u/soft_launch",
+            "t": "shorter = closer. it's basically a nickname",
+            "k": "hope"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "they were in the lift.",
+            "k": "cold"
+          },
+          {
+            "u": "u/overthink_inc",
+            "t": "np could also mean 'not possible'. just saying",
+            "k": "spiral"
+          },
+          {
+            "u": "u/cold_brew_carl",
+            "t": "high-value people don't get abbreviated",
+            "k": "toxic"
+          }
+        ]
+      },
+      {
+        "board": "limerence",
+        "heat": 4,
+        "title": "I had a whole argument with them in the shower. I won",
+        "replies": [
+          {
+            "u": "u/doorframe",
+            "t": "did they apologise at least",
+            "k": "hope"
+          },
+          {
+            "u": "u/nightshift_nel",
+            "t": "I lost mine. in my own shower. to my own shampoo voice",
+            "k": "cold"
+          },
+          {
+            "u": "u/borrowed_pen",
+            "t": "mine cried and I comforted him and then the water went cold",
+            "k": "spiral"
+          },
+          {
+            "u": "u/slow_tuesday",
+            "t": "what did the real one do that day?",
+            "k": "cold"
+          }
+        ]
+      },
+      {
+        "board": "limerence",
+        "heat": 4,
+        "title": "does anyone else know their real one is a bit boring",
+        "replies": [
+          {
+            "u": "u/grey_cardigan",
+            "t": "yes. mine told me about parking for twenty minutes.",
+            "k": "cold"
+          },
+          {
+            "u": "u/overthink_inc",
+            "t": "boring is mysterious if you listen hard enough",
+            "k": "spiral"
+          },
+          {
+            "u": "u/borrowed_pen",
+            "t": "I know. and then he does the thing with his sleeve",
+            "k": "spiral"
+          },
+          {
+            "u": "u/excel_witch",
+            "t": "congratulations, you've met a person",
+            "k": "cold"
+          }
+        ]
+      },
+      {
+        "board": "glowup90",
+        "heat": 3,
+        "title": "day 31: nobody said anything about the hair",
+        "replies": [
+          {
+            "u": "u/cold_brew_carl",
+            "t": "they noticed. they're scared. go shorter",
+            "k": "toxic"
+          },
+          {
+            "u": "u/hustle_daddy",
+            "t": "hair is step 4. did you even do the jaw",
+            "k": "toxic"
+          },
+          {
+            "u": "u/soft_launch",
+            "t": "it looks great, I can tell from the post",
+            "k": "hope"
+          },
+          {
+            "u": "u/slow_tuesday",
+            "t": "do YOU like it?",
+            "k": "cold"
+          }
+        ]
+      },
+      {
+        "board": "hardtruths",
+        "heat": 4,
+        "title": "hard truth: you're a side quest",
+        "replies": [
+          {
+            "u": "u/cold_brew_carl",
+            "t": "facts. become the main quest. link in bio",
+            "k": "toxic"
+          },
+          {
+            "u": "u/nightshift_nel",
+            "t": "I'm a loading screen, thanks",
+            "k": "cold"
+          },
+          {
+            "u": "u/grey_cardigan",
+            "t": "nobody's a quest. they're at work.",
+            "k": "cold"
+          },
+          {
+            "u": "u/hustle_daddy",
+            "t": "this thread changed my life. day 1",
+            "k": "toxic"
+          }
+        ]
+      },
+      {
+        "board": "outofmyhead",
+        "heat": 4,
+        "title": "it's gone and I miss it. is that stupid",
+        "replies": [
+          {
+            "u": "u/nightshift_nel",
+            "t": "no. I still set two cups out once.",
+            "k": "hope"
+          },
+          {
+            "u": "u/slow_tuesday",
+            "t": "you miss being awake like that. the rest was a man called Paul.",
+            "k": "cold"
+          },
+          {
+            "u": "u/latte_math",
+            "t": "it can come back! mine came back!",
+            "k": "spiral"
+          },
+          {
+            "u": "u/doorframe",
+            "t": "no. it was yours. you made all of it",
+            "k": "hope"
+          }
+        ]
       }
     ]
   },
@@ -1191,7 +1705,10 @@
       "18:00. {first} is still online.",
       "everyone's gone. {first}'s dot is still green.",
       "18:02. {first} is typing in another channel.",
-      "I could log off. {first} hasn't."
+      "I could log off. {first} hasn't.",
+      "18:00. the street's dark. {first}'s dot isn't.",
+      "18:01. no goodnight from {first}. so it isn't night.",
+      "the lights went to half. {first} is still online."
     ],
     "stay": [
       {
@@ -1241,6 +1758,22 @@
       {
         "t": "{first} was in a call until 19:00. I know because I waited outside it, in the chat.",
         "m": -2
+      },
+      {
+        "t": "{first} wrote 'anyone still here?' in the channel. I counted to thirty. Lotte was faster.",
+        "m": -2
+      },
+      {
+        "t": "{first} sent me a link by mistake. it was a sofa. it's a nice sofa.",
+        "m": 1
+      },
+      {
+        "t": "the office across the street had one light on. so did we. I waved. nobody waved.",
+        "m": -1
+      },
+      {
+        "t": "{first} wrote 'go home!' with an exclamation mark. to me. only me. I checked.",
+        "m": 2
       }
     ],
     "leave": [
@@ -1248,7 +1781,10 @@
       "I logged off. my phone stayed face down for eleven minutes. a record.",
       "I went home. {first} posted nothing. I'd have missed nothing.",
       "I logged off and walked. cold air, and nobody needed anything.",
-      "I left at 18:01. it felt like skipping a class."
+      "I left at 18:01. it felt like skipping a class.",
+      "I logged off. the screen went black and there I was in it.",
+      "I left. the lift had a mirror. we didn't talk.",
+      "I went home the long way and thought about a sandwich. just a sandwich."
     ]
   },
   "fade": [
@@ -1259,7 +1795,11 @@
     "'{word}' is just a word again. I'm almost sorry.",
     "I deleted the screenshots. kept one. then that one too, a day later.",
     "{first} was funny in the stand-up. that's all it was. funny.",
-    "I forgot to check. then I forgot I'd forgotten."
+    "I forgot to check. then I forgot I'd forgotten.",
+    "{first}'s dot was green all day. I found out at six.",
+    "I heard the laugh two rooms away and thought: loud.",
+    "the notes app asked if I wanted to clear old notes. I said yes and made tea.",
+    "I threw out {coffee}. I never liked it. I'd forgotten I never liked it."
   ],
   "reality": [
     "{first} posted wedding photos. 300 likes. I liked them too.",
@@ -1267,6 +1807,9 @@
     "{first} called me by the wrong name in the stand-up.",
     "{first} mentioned 'my partner' in passing. in passing. I wasn't passing.",
     "{first} asked my name again in the lift. kindly.",
-    "{first} is moving to another office. the farewell card is going round."
+    "{first} is moving to another office. the farewell card is going round.",
+    "{first} introduced me to someone as 'from the other team'. I'm not from the other team.",
+    "{first} said 'you're so easy to talk to'. then talked to Lotte for an hour.",
+    "I saw {first} on the street on Saturday, carrying one end of a lamp. someone I don't know had the other end."
   ]
 }

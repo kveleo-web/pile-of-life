@@ -49,8 +49,10 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 	elif delta >= 6.0:
 		feel = "a bit lighter than this morning."
 	UI.text(self, "I feel " + feel, Vector2(22, y + 10), "lilac_light")
+	var end_kind := "worse" if delta <= -12.0 else ("lighter" if delta >= 6.0 else "same")
+	UI.text(self, GameState.line_of("day_end." + end_kind), Vector2(22, y + 22), "paper_lilac")   # M2-04
 	if debt > 0.0:
-		UI.text(self, "tomorrow already has something in it.", Vector2(22, y + 22), "mood_3_amber")
+		UI.text(self, "tomorrow already has something in it.", Vector2(22, y + 34), "mood_3_amber")
 	UI.button(self, "log off", Vector2(186, 226), 72, func(): log_off.emit(), 16)
 
 

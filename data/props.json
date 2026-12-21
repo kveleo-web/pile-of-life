@@ -4,12 +4,14 @@
     "pile_perfume": [
       "{prop}. if I wear it on a day {first} is in, maybe {they}'ll ask what it is.",
       "{prop}. people notice a smell. {first} is people.",
-      "{prop}. one spray for the stand-up. not too much. just enough for {first}."
+      "{prop}. one spray for the stand-up. not too much. just enough for {first}.",
+      "{prop}. one spray for the lift with {first}. nine seconds."
     ],
     "pile_gift": [
       "{prop}. I'll mention it at lunch. {first} likes good things.",
       "{prop}. it's the one from the video. {first} would get it.",
-      "{prop}. if {first} ever came over, it would be there. {they} won't. still."
+      "{prop}. if {first} ever came over, it would be there. {they} won't. still.",
+      "{prop}. {first} has to think I just had it lying around."
     ],
     "pile_decor": [
       "{prop}. it'll be in the background on my calls. {first} will see it.",
@@ -17,7 +19,8 @@
     ],
     "pile_book": [
       "{prop}. on my desk, cover up. {first} walks past at ten.",
-      "{prop}. if {first} asks, I'll have read it by then."
+      "{prop}. if {first} asks, I'll have read it by then.",
+      "{prop}. open at page 90, so {first} sees I'm at page 90."
     ],
     "pile_bag": [
       "{prop}. new bag for the next time {first} is in. {they}'ll see me come in.",
@@ -27,13 +30,16 @@
       "the special editions. I'll read one at lunch, where {first} sits."
     ],
     "style": [
-      "Stompwell boots. next time {first} is in, I'm wearing them."
+      "Stompwell boots. next time {first} is in, I'm wearing them.",
+      "{prop}. {first} has never seen my shoes. {first} will."
     ],
     "fitness": [
-      "lifting shoes. one day, when {first} talks about the weekend, I'll say 'I lift'. casually."
+      "lifting shoes. one day, when {first} talks about the weekend, I'll say 'I lift'. casually.",
+      "{prop}. in the bag, zip half open, in case of {first}."
     ],
     "music": [
-      "a keyboard. when the EP's out, I'll send {first} a link. as a joke. not as a joke."
+      "a keyboard. when the EP's out, I'll send {first} a link. as a joke. not as a joke.",
+      "{prop}. in case {first} ever says 'so what do you do?'"
     ],
     "organizing": [
       "a label maker and boxes. if {first} ever sees my desk, it'll be perfect."
@@ -46,7 +52,10 @@
       "more boxes. a perfect desk says something. {first} will hear it."
     ],
     "any": [
-      "{prop}. for the next time {first} is in. in case."
+      "{prop}. for the next time {first} is in. in case.",
+      "{prop}. it isn't for {first}. it's for if {first} asks.",
+      "{prop}. {first}'s side of the camera.",
+      "{prop}. when {first} asks, I'll have had it for ages."
     ]
   },
   "waiting": [
@@ -55,14 +64,18 @@
     "{prop}, still waiting for the day.",
     "I looked at {prop} before breakfast. soon.",
     "{prop}: ready. me: nearly. {first}: no idea.",
-    "I practised the face I'll make if {first} notices {prop}."
+    "I practised the face I'll make if {first} notices {prop}.",
+    "{prop} and I are both dressed. nobody's told us it's cancelled.",
+    "I turned {prop} to face the door."
   ],
   "gone": [
     "{prop}, for {for}. still here. so am I.",
     "{prop}. bought for an audience of one. the audience never came.",
     "I can't look at {prop}. some part of me is still waiting for {for}.",
     "{prop}, on the heap, dressed for a show that closed.",
-    "I stepped over {prop} this morning. for {for}. for nobody now."
+    "I stepped over {prop} this morning. for {for}. for nobody now.",
+    "{prop}. {for} never knew it had a name on it.",
+    "I dusted {prop}. it's what you do with graves."
   ],
   "card": {
     "waiting": "{promise}",
@@ -140,7 +153,11 @@
         "{first} said 'morning'. to the room. I was in the room. that counts as nothing.",
         "nothing. I checked twice. still nothing.",
         "I walked past {first}'s desk three times. the third time felt like a lot.",
-        "{first} noticed the new chairs. the chairs are not new."
+        "{first} noticed the new chairs. the chairs are not new.",
+        "I stood where {first} could see it. {first} could see a lot of things.",
+        "{first} said 'excuse me'. I was in front of the printer.",
+        "I'd planned what to say if {first} asked. I said it to the plant.",
+        "{first} looked right at it. then at the clock behind it."
       ],
       "pile_perfume": [
         "wore {prop} to the stand-up. one spray. {first} sneezed and blamed the aircon.",
@@ -198,7 +215,9 @@
         "{first} laughed at my thing in the stand-up. not a polite laugh. a laugh laugh.",
         "{first} asked if I'd had a nice weekend. I said yes. I'd like to retract that and tell {them} everything.",
         "{first} reacted to my message with a thumbs up at 19:12. after hours. for me.",
-        "{first} remembered I don't take milk."
+        "{first} remembered I don't take milk.",
+        "{first} said 'oh, is that new?' and I said 'this?'. I've said 'this?' forty times since.",
+        "{first} touched it. with one finger. I haven't moved it."
       ],
       "pile_perfume": [
         "'you smell nice.' {first} said it walking past. walking past. I'm buying the big bottle.",
@@ -254,7 +273,9 @@
         "{first} told the whole kitchen about {their} partner's birthday plans. the partner sounds lovely. I said 'aw'.",
         "{first} called me Sabine. twice. I answered to it twice.",
         "{first} said I'm 'so reliable'. like a printer.",
-        "through the door: 'is she always this keen?' maybe it wasn't about me. it was a small meeting."
+        "through the door: 'is she always this keen?' maybe it wasn't about me. it was a small meeting.",
+        "{first} said 'my girlfriend has that one'. it looks different now. it looks like hers.",
+        "{first} asked who it was for. I said 'nobody'. it was the first true thing I've said to {first}."
       ],
       "pile_perfume": [
         "{first} said the kitchen smells like {their} aunt. I was standing in the kitchen."

@@ -116,7 +116,7 @@ func take(id: String) -> bool:
 		var r := _call()
 		GameState.add_mood(float(r["lift"]))
 		GameState.last_call_day = GameState.day
-		line = r["line"]
+		line = GameState.pick("call." + String(r["kind"]), r.get("lines", [""]))
 		if r["kind"] == "guilt":
 			Juice.quiet(self, spot)
 		else:
@@ -145,4 +145,4 @@ func _call() -> Dictionary:
 		roll -= int(w.get(o["kind"], 1))
 		if roll < 0:
 			return o
-	return outs[0] if not outs.is_empty() else {"kind": "fine", "lift": 1.0, "line": ""}
+	return outs[0] if not outs.is_empty() else {"kind": "fine", "lift": 1.0, "lines": [""]}

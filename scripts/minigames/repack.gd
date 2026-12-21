@@ -93,7 +93,7 @@ func _story(id: String) -> String:
 		if o.get("id", "") == id:
 			return "bought on a deal. used %d of 2 times. now it just sits there." % (2 - o["uses"]) if o["uses"] > 0 \
 				else "bought on a deal. used twice. it has been clutter since."
-	return "it has been on the heap for a while."
+	return GameState.line_of("heap")
 
 
 ## The heap tonight (M1-27): each thing on its own card standing on a dotted shelf, centred,

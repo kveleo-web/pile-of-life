@@ -1,0 +1,46 @@
+{
+  "_doc": "Lines for the ends of things (M2-04): the evening card, the collapse, the new job, and what a thing on the heap says when she picks it up. First person, short, no verdict.",
+  "day_end": {
+    "worse": [
+      "I worked all day and I can't point at any of it.",
+      "I answered everyone. I'd like someone to check on the person who did that.",
+      "the screen's off. my face takes a minute to follow.",
+      "I said 'no problem' eleven times. I had eleven.",
+      "my shoulders are where my ears should be."
+    ],
+    "same": [
+      "a day. it had a middle and everything.",
+      "I closed the laptop. it was warm, like something asleep.",
+      "nothing happened, at length.",
+      "I was fine at 9 and I'm fine now. there's a gap I can't account for.",
+      "across the street, someone else is turning off the same lamp."
+    ],
+    "lighter": [
+      "I laughed at something today and it wasn't in brackets.",
+      "I left one thing undone and the building's still standing.",
+      "I walked past the mirror and didn't fix anything.",
+      "one good hour. I'm going to keep it in my coat.",
+      "it's quiet. for once it isn't waiting for me."
+    ]
+  },
+  "collapse": [
+    "the screen stayed on for a while after.",
+    "the dot stayed green. nobody noticed for a day.",
+    "fourteen people were typing. then nobody was.",
+    "it was a Tuesday. it could have been any of them.",
+    "'are you there?' said the chat. later: 'no worries!'"
+  ],
+  "new_job": [
+    "I start on Monday. the heap comes with me. it's a start.",
+    "I start on Monday. I've bought nothing for it. I've looked at nothing for it. nearly nothing.",
+    "I start on Monday. they asked what I need. I said 'a chair'. they wrote it down."
+  ],
+  "heap": [
+    "it has been on the heap for a while.",
+    "I don't remember buying it. it seems to remember me.",
+    "there's dust on it in the shape of the thing that was on top.",
+    "I moved it from the chair to the floor in March. that was the tidying.",
+    "it's fine. there's nothing wrong with it. that's the problem.",
+    "someone's going to love this. I've been saying that for two years."
+  ]
+}

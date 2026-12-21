@@ -14,6 +14,14 @@ const CLIPS := [
 	[4, "closet reorganisation, colour-coded"], [4, "what I'd wear to a gallery opening"],
 	[5, "my reading year: 112 books"], [5, "a slow evening in, no phone"],
 	[6, "my 9-step evening wind-down"], [6, "sunday bath, sea view, no notifications"],
+	[0, "nobody lives here and it shows"], [0, "I own nine things (tour)"],
+	[1, "my desk has a view of my other desk"], [1, "what I say instead of 'sorry'"],
+	[2, "training for nothing, looking great"], [2, "we moved the sofa out for the rack"],
+	[3, "decanting everything. even the salt"], [3, "a fridge you could show your ex"],
+	[4, "one coat, eleven winters, no notes"], [4, "getting dressed as if someone's there"],
+	[5, "I read this in one bath"], [5, "books by colour, regrets by date"],
+	[6, "the candle costs more than the bath"], [6, "washing the day off (it was a tuesday)"],
+	[7, "I left. they still email me."], [7, "nothing on my calendar but weather"],
 	[7, "quit corporate. this is a tuesday."], [7, "remote work from the terrace again"],
 ]
 # ReelTube's own videos (M1-26): [title, the clip room it is filmed in]
@@ -22,6 +30,10 @@ const REEL_UP_NEXT := [
 	["8 hours of brown noise", 0], ["cozy cleaning motivation", 0], ["I quit my job. 1 year later", 7],
 	["desk setup tour 2026", 1], ["a calm morning routine (no 5am)", 3], ["what I eat in a week", 3],
 	["closet clear-out, 40 pieces gone", 4], ["evening reset, candles on", 6],
+	["I said no for 30 days", 1], ["rain on an office window, 10 hours", 1], ["a house with no notifications", 0],
+	["I followed my own advice (it was bad)", 5], ["what's in my bag: another bag", 4],
+	["folding for people who can't sleep", 4], ["the last video before I delete this", 6],
+	["cleaning a stranger's kitchen", 3], ["how to leave a party in 4 seconds", 7], ["he restored a chair. I cried", 2],
 ]
 const HOBBY_ROOM := {"reading": 5, "style": 4, "fitness": 3, "music": 1, "organizing": 2, "trading": 1}   # a seed video's room (M1-35)
 const SCENTS := [
@@ -108,6 +120,10 @@ const DEALS := [
 	["cart_bedding", "a second set, same sage", 79.00, "pile_gift"],
 	["cart_headphones", "the newer ones", 229.00, "pile_gift"],
 	["cart_footrest", "one for the sofa too", 27.99, "pile_gift"],
+	["cart_boxes", "a box, for the look of it", 19.99, "pile_gift"],
+	["cart_lamp", "light, but expensive", 64.00, "pile_decor"],
+	["cart_planner", "2028. be early for once", 17.50, "pile_book"],
+	["cart_headphones", "silence, refurbished", 119.00, "pile_gift"],
 ]
 const CART := [
 	["storage boxes, set of 6", 1, 34.99], ["linen bedding, sage", 1, 89.00],
@@ -251,7 +267,9 @@ class ClipTokView extends Control:
 	const CARD_H := 108.0
 	const SPEED := [8.0, 11.0, 9.5]
 	const COMMENTS := ["goals honestly", "how do you afford this", "the lighting!!", "me in my next life",
-		"this is so calming", "what's the rug from?", "I need this flat", "be honest: is this real"]
+		"this is so calming", "what's the rug from?", "I need this flat", "be honest: is this real",
+		"who's filming though", "where do you keep the mess", "I paused to count the plants", "she never blinks",
+		"I've watched this 9 times", "is that a real window", "my room could never", "ok but are you happy"]
 	var _player: Control
 
 	## Open a clip big (M1-23): watching costs a few workday minutes and gives a small lift;

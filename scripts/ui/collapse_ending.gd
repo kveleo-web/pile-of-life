@@ -16,7 +16,8 @@ func show_for(day: int, clock: String, run: Dictionary, pile_total: int) -> void
 	UI.rect(self, CARD.position - Vector2.ONE, CARD.size + Vector2(2, 2), "dusk")
 	UI.rect(self, CARD.position, CARD.size, "void")
 	UI.text(self, "DAY %d · %s" % [day, clock], Vector2(118, 52), "white", 0, true)   # solid ink: the blood tone renders as a checker
-	UI.text(self, "the screen stayed on for a while after.", Vector2(118, 66), "paper_lilac")
+	var l := UI.text(self, GameState.line_of("collapse"), Vector2(118, 65), "paper_lilac", 212)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var rows := [
 		["days", str(day)],
 		["tabs closed", str(run.get("tabs_closed", 0))],
@@ -26,12 +27,12 @@ func show_for(day: int, clock: String, run: Dictionary, pile_total: int) -> void
 		["things I couldn't throw away", str(run.get("items_piled", 0))],
 		["things on the pile", str(pile_total)],
 	]
-	var y := 92.0
+	var y := 99.0
 	for r in rows:
 		UI.text(self, r[0], Vector2(118, y), "mauve")
 		var v := UI.text(self, r[1], Vector2(296, y), "lilac_light")
 		v.size.x = 30.0
 		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		y += 14.0
-	UI.button(self, "start over", Vector2(182, 200), 80, func(): restart.emit(), 16)
+	UI.button(self, "start over", Vector2(182, 210), 80, func(): restart.emit(), 16)
 	create_tween().tween_property(self, "modulate:a", 1.0, 1.5)

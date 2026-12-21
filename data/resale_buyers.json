@@ -7,7 +7,12 @@
     "I should have hoovered before the photo.",
     "do I smell like my flat?",
     "normal people don't keep things this long.",
-    "was that a joke? it didn't read like one."
+    "was that a joke? it didn't read like one.",
+    "now I'm sorry to a stranger. about a lamp.",
+    "I gave a man called Mike a discount for asking.",
+    "someone knows what my floor looks like now.",
+    "I typed 'no worries' and had several.",
+    "I'd have bought it from me. I think."
   ],
   "buyers": [
     {
@@ -95,6 +100,72 @@
           "after_fold": "pleasure doing business x",
           "sold_calm": "price",
           "sold_fold": "one"
+        }
+      ]
+    },
+    {
+      "name": "quietshelf",
+      "since": "on Secondly since 2015 · 3 reviews",
+      "rounds": [
+        {
+          "in": "hello. how many people have owned this",
+          "calm": "Just me.",
+          "fold": "only me, I promise! I barely used it",
+          "after_calm": "good. I don't like a crowd",
+          "after_fold": "barely isn't never"
+        },
+        {
+          "in": "did it make you happy",
+          "calm": "For about a week. It's a fair price for a week.",
+          "fold": "oh, um, yes! it still does, a bit",
+          "after_calm": "I'll take the week",
+          "after_fold": "then keep it. I only buy what's finished",
+          "sold_calm": "price",
+          "sold_fold": "gone"
+        }
+      ]
+    },
+    {
+      "name": "dealdad_mike",
+      "since": "on Secondly since 2020 · 61 reviews",
+      "rounds": [
+        {
+          "in": "whats your lowest",
+          "calm": "The price in the listing.",
+          "fold": "I could do a little less?",
+          "after_calm": "had to ask. house rule",
+          "after_fold": "so less than less then?"
+        },
+        {
+          "in": "I'm outside",
+          "calm": "Outside where? I haven't given you an address.",
+          "fold": "oh! sorry, I'm not dressed, one minute",
+          "after_calm": "wrong seller lol. I'll take yours by post",
+          "after_fold": "no rush. nice curtains btw. oh you've got none",
+          "sold_calm": "price",
+          "sold_fold": "low"
+        }
+      ]
+    },
+    {
+      "name": "Ilse_1961",
+      "since": "on Secondly since 2018 · 209 reviews",
+      "rounds": [
+        {
+          "in": "Dear seller, I had one just like it, and my husband sat on it. Is yours whole?",
+          "calm": "It's whole. I checked it twice.",
+          "fold": "I think so! I can send more photos, as many as you like",
+          "after_calm": "Wonderful. He is not allowed near this one.",
+          "after_fold": "One is enough, dear. You sound tired."
+        },
+        {
+          "in": "You packed the last one so nicely, someone wrote. Do you do that for everyone?",
+          "calm": "I do. I like the folding part.",
+          "fold": "sorry if it's too much tape!",
+          "after_calm": "So do I. I'll take it. Keep the ribbon for yourself.",
+          "after_fold": "It's never too much tape. I'll take it, dear.",
+          "sold_calm": "price",
+          "sold_fold": "price"
         }
       ]
     }
