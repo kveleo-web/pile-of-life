@@ -29,8 +29,8 @@ R(0, 0, 640, 360, "transparent");
 // wall: a faint ink dot lattice on the paper the backdrop lays down
 for (let y = 0; y < 316; y += 4) for (let x = (y & 4) ? 2 : 0; x < 640; x += 8) k.px(x, y, K);
 
-// the monitor's hard cast shadow on the wall, down and to the right
-for (let y = 40; y < 316; y++) for (let x = 524; x < 524 + Math.min(46, (y - 40) >> 1); x++) if (chk(x, y)) k.px(x, y, K);
+// the thin panel's soft cast shadow on the wall, a narrow band down and to the right
+for (let y = 20; y < 316; y++) for (let x = 484; x < 484 + Math.min(18, (y - 20) >> 2); x++) if (chk(x, y)) k.px(x, y, K);
 
 // desk: dotted top that darkens toward the wall, an ink front, a red lip
 outlined(0, 338, 700, 12, 0, 22, solid(K), [P, A, dot], solid(K));
@@ -52,9 +52,7 @@ for (let y = 318; y < 330; y++) for (let x = cx - 10; x < cx + 18; x++) if (spar
 R(cx - 13, 330, 32, 1, K);                             // contact line on the foot
 R(cx - 2, 322, 6, 3, K);                               // cable hole
 
-// monitor at (12,10): a deep rear housing, then the body; the bezel sprite covers the body's front
+// monitor at (12,10): a modern flat panel, only 3 steps deep, no rear housing; the bezel sprite covers its front
 const ox = 12, oy = 10, W = 464, H = 306;
-outlined(ox + 30, oy + 24, 440, 258, 4, 16, solid(K), [P, K, chk], solid(K));
-outlined(ox, oy, W, H, 0, 6, solid(P), [P, K, dot], [K, P, sparse]);
+outlined(ox, oy, W, H, 0, 3, solid(P), [P, K, dot], [K, P, chk]);
 R(ox + 2, oy - 1, W, 1, P);                            // lit lip on the top face's front edge
-for (let j = 0; j < 12; j++) R(ox + 30 + 440 + 8 + 20, oy + 50 + j * 12, 2, 6, P);   // vents on the dark side

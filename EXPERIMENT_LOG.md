@@ -398,3 +398,10 @@ The user asked for clips richer in personal backgrounds that signal lives never 
   - a grey dialogue portrait, a green shop interior with a clock HUD.
   
   Techniques to take from them: dark-paper night palettes, dither skies, image-in-window framing with a caption bar. No compositions or characters are copied.
+
+## M1-18c · Monitor is a thin flat panel
+- **Ask.** The deep rear housing, a full-height ink slab with vent dashes, read as a second monitor behind the first. The user pointed out that no modern monitor has one: the look stays retro, the tech doesn't.
+- **Change.** `desk_monitor.js` drops the rear housing and vents. The body is 3 steps deep with a checker side edge, and the cast shadow is narrowed to match.
+  - An interim stepped "rear bulge" was tried locally and rejected on the same grounds before it reached the studio.
+  - Studio `spr_f462a50a` v120 was exported as png and used directly as the raw (same studio colours).
+- **Verify.** Pipeline 93/83 strict. The Web build screenshot shows one slim panel on the stand.
