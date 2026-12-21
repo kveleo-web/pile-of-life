@@ -570,6 +570,7 @@ func _ready() -> void:
 	check(await wait_state(S.DESKTOP_IDLE) and GameState.applications.is_empty(), "start over from the new job")
 
 	_text_vault()
+	_stage()
 
 	print("\n%d checks, %d failed" % [checks, failures.size()])
 	for f in failures:
@@ -670,6 +671,43 @@ func _nothing_floats(run: int) -> bool:
 
 
 ## The text vault (M1-38): no repeats, a week with a story, a crush that escalates.
+## The stage (M1-41): props on the heap remember who they were for.
+func _stage() -> void:
+	GameState.reset_run()
+	GameState.set_balance(2000.0)
+	GameState.buy("pile_gift", 10.0)
+	check(GameState.props.is_empty() and GameState.prop_tag_at(0) == "", "no crush, no prop: just stuff")
+	GameState.start_crush("Teo Marchetti", "there you go")
+	GameState.buy("pile_gift", 24.99, GameState.BUY_LIFT, "cart_boxes")
+	var uid := int(GameState.pile_prop[1])
+	var p: Dictionary = GameState.props.get(uid, {})
+	check(uid > 0 and p.get("for", "") == "Teo Marchetti" and p.get("name", "") == "the box for my boxes",
+		"bought while a crush runs: a prop, with who it was for")
+	check(String(p.get("promise", "")).contains("Teo") and not String(p.get("promise", "")).contains("{"), "its promise names them, filled in")
+	check(GameState.prop_tag_at(1) == "on", "an accent tag while the show is on")
+	for o in GameState.owned:
+		o["uses"] = 0
+	check(GameState.clutter() == 1, "a prop still waiting for its day isn't clutter")
+	var m0 := GameState.mood
+	GameState.crush_news.clear()
+	GameState._props_morning(0.0)
+	check(GameState.mood > m0 and GameState.crush_news.size() == 1 and not String(GameState.crush_news[0]).contains("{"),
+		"mornings: a waiting prop lifts a little and has a thought")
+	GameState._end_crush()
+	check(GameState.prop_state(uid) == "gone" and GameState.prop_tag_at(1) == "off", "the crush ends: the prop is for someone gone")
+	check(GameState.props_in("gone") == 1 and GameState.clutter() == 2, "and it weighs again")
+	var card := GameState.prop_card(uid)
+	var door := GameState.prop_backstage(uid, "door")
+	check(card.contains("Teo") and door.contains("box for my boxes") and not door.contains("{"), "repack knows its story")
+	GameState.take_from_pile("pile_gift")
+	check(GameState.props.has(uid) and GameState.pile.size() == 1, "taking stuff off the heap leaves the prop")
+	GameState.take_from_pile("pile_gift", uid)
+	check(GameState.pile.is_empty() and GameState.pile_prop.is_empty() and GameState.props.is_empty(), "letting go of the prop takes it off")
+	for t in ["on", "off"]:
+		check(Assets.entries.has("prop_tag_" + t), "tag sprite prop_tag_%s in the manifest" % t)
+	GameState.reset_run()
+
+
 func _text_vault() -> void:
 	GameState.reset_run()
 	var pool := ["a", "b", "c", "d", "e"]

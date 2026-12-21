@@ -916,7 +916,7 @@ static func buy_deal(from: Control = null) -> void:
 		declined(from)
 		return
 	# a dupe smells the same and does almost nothing: it is not the bottle from the feed
-	GameState.buy(d[3], d[2], 1.0 if d.size() > 4 else GameState.BUY_LIFT)
+	GameState.buy(d[3], d[2], 1.0 if d.size() > 4 else GameState.BUY_LIFT, d[0])
 	next_deal()
 
 

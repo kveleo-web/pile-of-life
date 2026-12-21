@@ -72,11 +72,19 @@ func _fill_tray() -> void:
 		if not done.has(s["id"]):
 			tray.append({"id": s["sprite"], "name": s.get("short", s["name"]), "text": s["text"], "sentimental": true, "data": s})
 			break
+	# props first (M1-41): the things bought for someone's eyes, newest first
+	for i in range(GameState.pile.size() - 1, -1, -1):
+		var u := int(GameState.pile_prop[i])
+		if tray.size() >= 6 or u == 0:
+			continue
+		var p: Dictionary = GameState.props[u]
+		tray.append({"id": GameState.pile[i], "name": String(p["name"]).trim_prefix("the ").trim_prefix("new "), "text": GameState.prop_card(u),
+			"sentimental": false, "pile_index": i, "uid": u, "state": String(p["state"])})
 	for i in range(GameState.pile.size() - 1, -1, -1):
 		if tray.size() >= 6:
 			break
 		var id: String = GameState.pile[i]
-		if id in PHYSICAL:
+		if id in PHYSICAL and int(GameState.pile_prop[i]) == 0:
 			tray.append({"id": id, "name": SHORT[id], "text": NAMES[id] + ". " + _story(id), "sentimental": false, "pile_index": i})
 
 
@@ -125,13 +133,26 @@ func _draw_tray() -> void:
 		spr.position = Vector2(floorf((64 - spr.size.x) / 2.0), 34 - spr.size.y)
 		if it["sentimental"]:
 			_heart(slot, Vector2(53, 4))
-		var name_l := UI.text(slot, it["name"], Vector2(4, 39), "alert_red" if it["sentimental"] else "ink", 58)
+		elif it.has("uid"):
+			_prop_tag(slot, Vector2(55, 3), it["state"] != "gone")
+		var name_l := UI.text(slot, it["name"], Vector2(4, 39), "alert_red" if it["sentimental"] or it.get("state", "") == "waiting" else "ink", 58)
 		name_l.max_lines_visible = 1
 		name_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		var kk := k
 		slot.gui_input.connect(func(e: InputEvent):
 			if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 				_pick(kk))
+
+
+## A prop's tag (M1-41): accent while its show is on, paper once that person is gone.
+func _prop_tag(parent: Control, at: Vector2, on: bool) -> void:
+	var sid := "prop_tag_on" if on else "prop_tag_off"
+	if Assets.entries.has(sid):
+		UI.sprite(parent, sid, at)
+		return
+	UI.rect(parent, at, Vector2(6, 8), "ink")
+	UI.rect(parent, at + Vector2.ONE, Vector2(4, 6), "alert_red" if on else "dusk")
+	UI.rect(parent, at + Vector2(2, 2), Vector2(2, 1), "ink")
 
 
 ## A 7x6 pixel heart: someone gave her this.
@@ -214,6 +235,8 @@ func place(where: String) -> bool:
 	if picked < 0 or picked >= tray.size() or done_count >= energy:
 		return false
 	var it: Dictionary = tray[picked]
+	var uid := int(it.get("uid", 0))
+	var backstage := GameState.prop_backstage(uid, where) if uid > 0 else ""
 	match where:
 		"memory":
 			if GameState.run_stats.get("memory_box", 0) >= MEMORY_BOX_SLOTS:
@@ -226,8 +249,11 @@ func place(where: String) -> bool:
 			if it["sentimental"] and tier() <= 1:
 				_line.text = (_room.get("blocked_lines", ["Not today."]) as Array).pick_random()
 				return false
-			GameState.add_mood(1.5)
+			# letting go of a prop for someone gone is the biggest lift the heap has (M1-41)
+			GameState.add_mood(GameState.PROP_GONE_DOOR_LIFT if it.get("state", "") == "gone" else 1.5)
 			GameState.count("items_binned")
+			if uid > 0:
+				GameState.count("props_let_go")
 		"resell":
 			# onto Secondly (M1-29): it waits there for a buyer; worthless things are given away
 			var eur: int = RESALE.get(it["id"], 1)
@@ -256,13 +282,13 @@ func place(where: String) -> bool:
 			done.append(it["data"]["id"])
 			GameState.run_stats["sentimental_done"] = done
 		else:
-			GameState.take_from_pile(it["id"])
+			GameState.take_from_pile(it["id"], uid)
 	tray.remove_at(picked)
 	picked = -1
 	done_count += 1
 	_draw_tray()
 	_update()
-	_line.text = _said(where, it)
+	_line.text = backstage if backstage != "" else _said(where, it)
 	if done_count >= energy:
 		_line.text = "that's enough for tonight. the room is a little lighter."
 	return true

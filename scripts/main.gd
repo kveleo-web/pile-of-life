@@ -36,12 +36,12 @@ func _ready() -> void:
 	size = Vector2(640, 360)
 	theme = Assets.theme
 	_build()
-	GameState.pile_added.connect(func(id): pile.add_item(id))
+	GameState.pile_added.connect(func(id): pile.add_item(id, true, GameState.prop_tag_at(GameState.pile.size() - 1)))
 	GameState.hobby_started.connect(_on_hobby_started)
 	GameState.pile_changed.connect(func():
 		pile.reset()
-		for id in GameState.pile:
-			pile.add_item(id, false))
+		for i in GameState.pile.size():
+			pile.add_item(GameState.pile[i], false, GameState.prop_tag_at(i)))
 	GameState.tier_changed.connect(func(_o, n): plant.texture = Assets.tex("%s_tier_%d" % [plant_kind, n]))
 	monitor.toast_pressed.connect(func():
 		if _pending.is_empty() and _shop_toast != "":

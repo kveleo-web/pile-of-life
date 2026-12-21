@@ -46,8 +46,9 @@ func _ready() -> void:
 	_freeze = UI.button(_panel, "freeze mood: off", Vector2(6, 130), 110, _toggle_freeze)
 	UI.button(_panel, "+pile", Vector2(118, 130), 52, func():   # six random things land on the heap
 		var ids := ["pile_tab", "pile_mail", "pile_notif", "pile_shard", "pile_bag", "pile_plush", "pile_perfume", "pile_gift", "pile_book", "pile_decor"]
-		for i in 6:
-			GameState.add_to_pile(ids[randi() % ids.size()]))
+		for i in 6:   # with a crush running, the physical ones are props (M1-41)
+			var id: String = ids[randi() % ids.size()]
+			GameState.add_to_pile(id, GameState.make_prop(id) if id in RepackGame.PHYSICAL else 0))
 	UI.button(_panel, "intro", Vector2(6, 148), 52, func(): show_tutorial.emit())
 	UI.button(_panel, "buyer", Vector2(60, 148), 52, func():   # list something if needed, then a buyer writes
 		if GameState.listings.is_empty():
@@ -70,6 +71,9 @@ func _ready() -> void:
 			GameState.hobby["gear"] = true
 			GameState.hobby["stage"] = mini(GameState.hobby_stage() + 1, GameState.HOBBY_TOP))
 	UI.button(_panel, "crush", Vector2(114, 166), 56, func():   # a crush running hot, and the forum (M1-36)
+		if GameState.crush_heat() >= 4:   # pressed again: it ends, its props stay (M1-41)
+			GameState._end_crush()
+			return
 		if GameState.crush.is_empty():
 			GameState.crushes_over.clear()
 			GameState.start_crush("Hendrik Vos", "legend")

@@ -36,6 +36,10 @@ const BUY_DEBT := 3.0                              # and what it costs tomorrow
 const BUY_USES := 2                                # a purchase lifts you twice more, the next two mornings
 const USE_LIFT := 0.75
 const DRAIN_PER_CLUTTER := 0.01                   # then it is clutter: 4x a heap item's drain
+const DRAIN_PER_GONE_PROP := 0.008                # (M1-41) a prop for someone who's gone: the heaviest thing on the heap
+const PROP_WAIT_LIFT := 0.5                       # each morning, per prop still waiting for its day
+const PROP_WAIT_LIFT_MAX := 2.0
+const PROP_GONE_DOOR_LIFT := 4.0                  # letting go of a prop for someone gone (Repack)
 const DRAIN_PER_DOUBT := 0.004                     # each time a buyer made her doubt herself (M1-29)
 const HABIT_EASE := 0.03                           # each self-care habit (a 2+ day streak) eases the drain 3% (M1-31, M1-37)
 const HABITS := ["water", "walk", "cook", "call"]
@@ -124,6 +128,10 @@ var seen_story := {}           # (M1-38) ping/postbox ids already played this ru
 var ping_recent: Array = []    # (M1-38) [contact, role] of recent Ping threads, newest first
 const APPLY_ODDS := {"own": 0.15, "hat": 0.04, "easy": 0.012}   # chance of an interview
 const OFFER_ODDS := [0.05, 0.25, 0.5]                          # by own answers in the interview
+var props := {}        # (M1-41) uid -> {"uid", "item", "name", "for", "promise", "day", "state", "source"}
+var pile_prop: Array = []   # parallel to `pile`: the prop uid of each heap item, 0 if it is just stuff
+var _next_prop := 1
+var _props_data := {}
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
 
 var stats := {}       # per-day counters, reset by start_day()
@@ -139,6 +147,9 @@ func reset_run() -> void:
 	tier = tier_for(mood)
 	day = 1
 	pile.clear()
+	pile_prop.clear()
+	props = {}
+	_next_prop = 1
 	next_day_debt = 0.0
 	run_stats = _blank_stats()
 	shop = {}
@@ -241,6 +252,7 @@ func mood01() -> float:
 func tick_desktop(delta: float, open_tabs: int) -> void:
 	var drain := DRAIN_BASE + DRAIN_PER_DAY * (day - 1) + DRAIN_PER_TAB * open_tabs \
 		+ DRAIN_PER_PILE_ITEM * pile.size() + DRAIN_PER_CLUTTER * clutter() + DRAIN_PER_DOUBT * doubt \
+		+ DRAIN_PER_GONE_PROP * props_in("gone") \
 		+ (DRAIN_IN_RED if balance < 0.0 else 0.0) \
 		+ DRAIN_PER_HOBBY_STAGE * maxf(0.0, hobby_stage() - (HOBBY_LINE - 1)) \
 		+ (DRAIN_PER_HEAT * crush_heat() if crush_heat() >= 4 else 0.0)
@@ -297,6 +309,7 @@ func end_day_and_sleep() -> float:
 	if hobby_news.is_empty() and not hobby.is_empty():
 		hobby_news.append(hobby_muse())
 	_crush_night()
+	_props_morning()
 	# the morning: each new thing gets used once more; after its second use it is just stuff
 	for o in owned:
 		if o["uses"] > 0:
@@ -358,7 +371,9 @@ func days_to_pay() -> int:
 
 ## Buying (M1-22): mood up now, a little debt on tomorrow, the thing on the heap.
 ## Callers check can_afford() first; buy() returns false when the card is declined (M1-33).
-func buy(pile_id: String, price: float, lift: float = BUY_LIFT) -> bool:
+## `prop_key` names what it is (a gear hobby id, a CartGrave thumbnail): while a crush runs it
+## becomes a prop with a name and a promise (M1-41).
+func buy(pile_id: String, price: float, lift: float = BUY_LIFT, prop_key: String = "") -> bool:
 	if not pay(price):
 		return false
 	add_mood(lift)
@@ -366,8 +381,9 @@ func buy(pile_id: String, price: float, lift: float = BUY_LIFT) -> bool:
 	count("purchases")
 	stats["spent"] = stats.get("spent", 0.0) + price
 	run_stats["spent"] = run_stats.get("spent", 0.0) + price
-	add_to_pile(pile_id)
-	owned.append({"id": pile_id, "uses": BUY_USES, "lift": USE_LIFT * lift / BUY_LIFT})
+	var uid := make_prop(pile_id, prop_key, "shop")
+	add_to_pile(pile_id, uid)
+	owned.append({"id": pile_id, "uses": BUY_USES, "lift": USE_LIFT * lift / BUY_LIFT, "uid": uid})
 	shop["v"] = shop.get("v", 0) + 1
 	return true
 
@@ -376,20 +392,29 @@ func buy(pile_id: String, price: float, lift: float = BUY_LIFT) -> bool:
 func clutter() -> int:
 	var n := 0
 	for o in owned:
-		if o["uses"] <= 0:
+		if o["uses"] <= 0 and prop_state(int(o.get("uid", 0))) != "waiting":   # a prop waiting for its day isn't clutter yet
 			n += 1
 	return n
 
 
 ## Something leaves the heap (M1-24). If it was a purchase, that purchase stops being clutter.
-func take_from_pile(item_id: String) -> void:
-	var i := pile.rfind(item_id)
+## `uid` names the exact prop; without one, plain stuff goes before props.
+func take_from_pile(item_id: String, uid: int = 0) -> void:
+	var i := pile_prop.find(uid) if uid > 0 else -1
 	if i < 0:
+		for k in range(pile.size() - 1, -1, -1):
+			if pile[k] == item_id and (i < 0 or (int(pile_prop[k]) == 0 and int(pile_prop[i]) != 0)):
+				i = k
+	if i < 0 or pile[i] != item_id:
 		return
+	uid = int(pile_prop[i])
 	pile.remove_at(i)
+	pile_prop.remove_at(i)
+	props.erase(uid)
 	var best := -1
 	for k in owned.size():
-		if owned[k].get("id", "") == item_id and (best < 0 or owned[k]["uses"] < owned[best]["uses"]):
+		if owned[k].get("id", "") == item_id and int(owned[k].get("uid", 0)) == uid \
+				and (best < 0 or owned[k]["uses"] < owned[best]["uses"]):
 			best = k
 	if best >= 0:
 		owned.remove_at(best)
@@ -516,7 +541,7 @@ func hobby_session(deep: bool) -> String:
 	if nxt.has("eur"):          # trading: small wins early, real losses later (M1-38)
 		set_balance(balance + float(nxt["eur"]))
 	if nxt.has("pile"):         # organizing: every system needs more boxes
-		add_to_pile(String(nxt["pile"]))
+		add_to_pile(String(nxt["pile"]), make_prop(String(nxt["pile"]), "boxes", "hobby"))
 	return pick("hobby.%s.%d.deep" % [hobby["id"], st + 1], nxt["deep"])
 
 
@@ -533,7 +558,7 @@ func buy_hobby_gear() -> bool:
 	if not hobby_needs_gear():
 		return false
 	var g: Dictionary = hobby_def()["gear"]
-	if not buy(g["pile"], float(g["price"]), 4.0):
+	if not buy(g["pile"], float(g["price"]), 4.0, String(hobby["id"])):
 		return false
 	hobby["gear"] = true
 	return true
@@ -599,8 +624,9 @@ func add_doubt() -> void:
 	count("doubts")
 
 
-func add_to_pile(item_id: String) -> void:
+func add_to_pile(item_id: String, uid: int = 0) -> void:
 	pile.append(item_id)
+	pile_prop.append(uid)
 	count("pile_added")
 	pile_added.emit(item_id)
 
@@ -898,4 +924,104 @@ func _crush_night(roll: float = -1.0) -> void:
 
 func _end_crush() -> void:
 	crushes_over.append(crush["name"])
+	for u in props:   # (M1-41) the show closed; its props stay on the heap
+		if props[u]["for"] == crush["name"] and props[u]["state"] != "gone":
+			props[u]["state"] = "gone"
 	crush = {}
+	pile_changed.emit()
+
+
+# ---- the stage (M1-41) ---------------------------------------------------------
+## Props: what she buys or makes for someone's imagined eyes. While a crush runs, a thing that
+## lands on the heap remembers who it was for and what it promised. Waiting, it weighs nothing and
+## lifts a little each morning; once that person is gone, it is the heaviest thing on the heap.
+func props_data() -> Dictionary:
+	if _props_data.is_empty():
+		var f := FileAccess.open("res://data/props.json", FileAccess.READ)
+		if f:
+			var d = JSON.parse_string(f.get_as_text())
+			if d is Dictionary:
+				_props_data = d
+	return _props_data
+
+
+## Make a prop for the current crush, or return 0 when there is no one to make it for.
+func make_prop(item_id: String, key: String = "", source: String = "shop") -> int:
+	if crush.is_empty():
+		return 0
+	var d := props_data()
+	var names: Dictionary = d.get("names", {})
+	var nm := String(names.get(key, names.get(item_id, "it")))
+	var pr: Dictionary = d.get("promise", {})
+	var pool: Array = pr.get(key, pr.get(item_id, pr.get("any", ["{prop}."])))
+	var uid := _next_prop
+	_next_prop += 1
+	props[uid] = {"uid": uid, "item": item_id, "name": nm, "for": String(crush["name"]),
+		"promise": fill(pick("prop.promise." + (key if pr.has(key) else item_id), pool).replace("{prop}", nm)),
+		"day": day, "state": "waiting", "source": source}
+	count("props")
+	return uid
+
+
+func prop_state(uid: int) -> String:
+	return String(props[uid]["state"]) if props.has(uid) else ""
+
+
+func props_in(state: String) -> int:
+	var n := 0
+	for u in props:
+		if props[u]["state"] == state:
+			n += 1
+	return n
+
+
+## The heap's tag on item i: "on" for the current crush, "off" for someone gone, "" for stuff.
+func prop_tag_at(i: int) -> String:
+	if i < 0 or i >= pile_prop.size():
+		return ""
+	match prop_state(int(pile_prop[i])):
+		"waiting", "shown":
+			return "on"
+		"gone":
+			return "off"
+	return ""
+
+
+## A prop's line with its name, its person's first name and the current crush filled in.
+func prop_line(uid: int, line: String) -> String:
+	if not props.has(uid):
+		return line
+	var p: Dictionary = props[uid]
+	return fill(line.replace("{prop}", String(p["name"])).replace("{for}", String(p["for"]).get_slice(" ", 0)) \
+		.replace("{promise}", String(p["promise"])))
+
+
+## Mornings: props still waiting lift her a little; one of them gets a thought. A prop for
+## someone gone sometimes gets one instead.
+func _props_morning(roll: float = -1.0) -> void:
+	var waiting: Array = []
+	var gone: Array = []
+	for u in props:
+		if props[u]["state"] == "waiting":
+			waiting.append(u)
+		elif props[u]["state"] == "gone":
+			gone.append(u)
+	var r := randf() if roll < 0.0 else roll
+	var d := props_data()
+	if not waiting.is_empty():
+		add_mood(minf(PROP_WAIT_LIFT * waiting.size(), PROP_WAIT_LIFT_MAX))
+		if r < 0.6:
+			crush_news.append(prop_line(waiting[randi() % waiting.size()], pick("prop.waiting", d.get("waiting", []))))
+	elif not gone.is_empty() and r < 0.4:
+		crush_news.append(prop_line(gone[randi() % gone.size()], pick("prop.gone", d.get("gone", []))))
+
+
+## Repack (M1-41): the card text and the backstage line for a prop going into a box.
+func prop_card(uid: int) -> String:
+	var c: Dictionary = props_data().get("card", {})
+	return prop_line(uid, String(c.get(prop_state(uid), "{promise}")))
+
+
+func prop_backstage(uid: int, where: String) -> String:
+	var b: Dictionary = props_data().get("backstage", {}).get(prop_state(uid), {})
+	return prop_line(uid, String(b.get(where, "")))

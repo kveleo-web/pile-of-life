@@ -276,7 +276,9 @@ func _land(n: Control, target: Vector2, animate: bool) -> void:
 		n.position = target
 
 
-func add_item(id: String, animate: bool = true) -> void:
+## `tag` (M1-41): "on" hangs an accent tag on a prop for the current crush, "off" a paper one on a
+## prop for someone gone.
+func add_item(id: String, animate: bool = true, tag: String = "") -> void:
 	# the heap shows the double-size drawing when there is one (the 1x sprite is for the maze grid)
 	if Assets.entries.has(id + "_lg"):
 		id += "_lg"
@@ -295,11 +297,33 @@ func add_item(id: String, animate: bool = true) -> void:
 	r.size = t.get_size()
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	r.flip_h = flip
+	if tag != "":
+		_tag(r, tag, flip)
 	items.append(r)
 	_land(r, Vector2(at.x, size.y - at.y - h), animate)
 	_update_stage(items.size())
 	if items.size() % ITEMS_PER_STACK == 0:
 		_add_stack_object(animate)
+
+
+## A prop's luggage tag, hanging off the item's top corner by its string.
+func _tag(r: TextureRect, tag: String, flip: bool) -> void:
+	var sid := "prop_tag_" + tag
+	var t: Control
+	if Assets.entries.has(sid):
+		var tr := TextureRect.new()
+		tr.texture = Assets.tex(sid)
+		tr.size = tr.texture.get_size()
+		t = tr
+	else:   # procedural fallback: a 6x8 card with a punched hole
+		t = Control.new()
+		t.size = Vector2(6, 8)
+		UI.rect(t, Vector2.ZERO, t.size, "ink")
+		UI.rect(t, Vector2.ONE, Vector2(4, 6), "alert_red" if tag == "on" else "dusk")
+		UI.rect(t, Vector2(2, 2), Vector2(2, 1), "ink")
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.position = Vector2(1 if flip else r.size.x - t.size.x - 1, -2)
+	r.add_child(t)
 
 
 ## Everything on the pile: the stacked objects plus every item that landed.

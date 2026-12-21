@@ -1,0 +1,108 @@
+{
+  "_doc": "Props (M1-41, docs/DESIGN.md 4.1). While a crush runs, what she buys or makes for someone's imagined eyes lands on the heap as a prop: it remembers who it was for and what it promised. Waiting props weigh nothing and lift a little in the morning; props for someone who's gone weigh the most until she lets them go. {prop} is the thing, {first} the crush now, {for} the person it was for. Keys under `promise` are heap item ids, hobby ids, or `boxes` (organizing's extra boxes); `any` is the fallback. `names` gives each prop its short name, by gear hobby id, CartGrave thumbnail or heap item id. Lines avoid verb agreement with {prop}: it may be one thing or several.",
+  "promise": {
+    "pile_perfume": [
+      "{prop}. if I wear it on a day {first} is in, maybe they'll ask what it is.",
+      "{prop}. people notice a smell. {first} is people.",
+      "{prop}. one spray for the stand-up. not too much. just enough for {first}."
+    ],
+    "pile_gift": [
+      "{prop}. I'll mention it at lunch. {first} likes good things.",
+      "{prop}. it's the one from the video. {first} would get it.",
+      "{prop}. if {first} ever came over, it would be there. they won't. still."
+    ],
+    "pile_decor": [
+      "{prop}. it'll be in the background on my calls. {first} will see it.",
+      "{prop}. my side of the screen should look like someone {first} would talk to."
+    ],
+    "pile_book": [
+      "{prop}. on my desk, cover up. {first} walks past at ten.",
+      "{prop}. if {first} asks, I'll have read it by then."
+    ],
+    "pile_bag": [
+      "{prop}. new bag for the next time {first} is in. they'll see me come in.",
+      "{prop}. walking in with it on a day {first} is there. that's the plan."
+    ],
+    "reading": [
+      "the special editions. I'll read one at lunch, where {first} sits."
+    ],
+    "style": [
+      "Stompwell boots. next time {first} is in, I'm wearing them."
+    ],
+    "fitness": [
+      "lifting shoes. one day, when {first} talks about the weekend, I'll say 'I lift'. casually."
+    ],
+    "music": [
+      "a keyboard. when the EP's out, I'll send {first} a link. as a joke. not as a joke."
+    ],
+    "organizing": [
+      "a label maker and boxes. if {first} ever sees my desk, it'll be perfect."
+    ],
+    "trading": [
+      "a second monitor. next time {first} talks about markets, I'll have an opinion."
+    ],
+    "boxes": [
+      "more boxes. someone said {first} likes things tidy. someone said that.",
+      "more boxes. a perfect desk says something. {first} will hear it."
+    ],
+    "any": [
+      "{prop}. for the next time {first} is in. in case."
+    ]
+  },
+  "waiting": [
+    "{prop}, by the door. for the next time {first} is in.",
+    "I moved {prop} where I see it first thing. for luck.",
+    "{prop}, still waiting for the day.",
+    "I looked at {prop} before breakfast. soon.",
+    "{prop}: ready. me: nearly. {first}: no idea.",
+    "I practised the face I'll make if {first} notices {prop}."
+  ],
+  "gone": [
+    "{prop}, for {for}. still here. so am I.",
+    "{prop}. bought for an audience of one. the audience never came.",
+    "I can't look at {prop}. some part of me is still waiting for {for}.",
+    "{prop}, on the heap, dressed for a show that closed.",
+    "I stepped over {prop} this morning. for {for}. for nobody now."
+  ],
+  "card": {
+    "waiting": "{promise}",
+    "gone": "{prop}, for {for}. that's over. it's still here."
+  },
+  "backstage": {
+    "waiting": {
+      "memory": "{prop} into the box. the show can wait.",
+      "door": "{prop}, gone before it went on. {first} will never know. that was always true.",
+      "resell": "{prop} on Secondly. a stranger can have it, for someone else.",
+      "stay": "{prop}: staying. any day now."
+    },
+    "gone": {
+      "memory": "{prop} into the box, for {for}, who never knew it existed.",
+      "door": "{prop}, out the door. it was for {for}. the room breathes.",
+      "resell": "{prop} on Secondly. 'barely used.' true.",
+      "stay": "{prop}: staying. I'm not ready."
+    }
+  },
+  "names": {
+    "pile_perfume": "the new perfume",
+    "pile_gift": "the parcel",
+    "pile_decor": "the ornament",
+    "pile_book": "the book",
+    "pile_bag": "the new bag",
+    "reading": "the special editions",
+    "style": "the Stompwell boots",
+    "fitness": "the lifting shoes",
+    "music": "the keyboard",
+    "organizing": "the label maker",
+    "trading": "the second monitor",
+    "boxes": "the new boxes",
+    "cart_boxes": "the box for my boxes",
+    "cart_lamp": "the lamp",
+    "cart_planner": "the planner",
+    "cart_bedding": "the sage bedding",
+    "cart_headphones": "the new headphones",
+    "cart_footrest": "the footrest",
+    "scent_bottle_3": "the dupe",
+    "pile_plush": "the soft toy",
+    "pile_mail": "the printouts"
+  }
+}
