@@ -611,3 +611,13 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Address bar and back/forward glyphs moved up 2 px so they sit inside the plate.
 - No new MCP calls: everything reuses existing Pixelwright sprites. First thumbnail crop showed only hair; moved the crop 8 px down to frame the face.
 - Smoke test 75/75.
+
+## M1-27 — Repack polish
+
+- The user picked Repack next. Before: one plush stranded in a big empty plate, small 1× props floating in form-like boxes, "kept, out of sight" wrapping out of its box, card names cut to "a book, spine…".
+- The heap tray: each thing is its own framed card on a dotted shelf, centred as a row; the picked card lifts 3 px with an accent frame; things from people carry a 7×6 accent heart. Cards show a short name (new SHORT map, and a "short" field in data/room_items.json for the people's things); the full name goes into the story line.
+- Energy meter: one pip per thing she can face tonight, hollowed as she spends them (the title keeps n/energy).
+- Story line: a 2-line plate with an accent bar on the left.
+- Boxes: props at 2× (integer scale) standing on a dotted floor; the memory box shows "n of 8 places". With something picked, boxes it can go into get an accent lip; a box it can't go into (the door for his and the mothers' things at low mood, a full memory box) is checkered over.
+- Failure: the first export didn't open Repack because of a GDScript type-inference parse error (`var blocked :=` on an untyped expression); fixed with `: bool`. Screenshots used a temporary build that seeded the heap (backup → sed → export → restore, verified).
+- No MCP calls: existing Pixelwright props and heap items. Smoke test 75/75.

@@ -11,13 +11,17 @@ const NAMES := {
 	"pile_perfume": "a perfume, mostly full", "pile_gift": "a parcel, still taped", "pile_book": "a book, spine uncracked",
 	"pile_decor": "an ornament", "pile_plush": "a plush", "pile_bag": "a bag of bags", "pile_mail": "a stack of paper",
 }
+const SHORT := {
+	"pile_perfume": "perfume", "pile_gift": "a parcel", "pile_book": "a book", "pile_decor": "ornament",
+	"pile_plush": "a plush", "pile_bag": "bags", "pile_mail": "paper",
+}
 const RESALE := {"pile_perfume": 8, "pile_gift": 4, "pile_book": 2, "pile_decor": 5, "pile_plush": 1, "pile_bag": 0, "pile_mail": 0}
 const MEMORY_BOX_SLOTS := 8
 const ENERGY := [2, 3, 4, 5, 6]          # things she can face tonight, by mood tier
 
 ## [id, label, what it does, sprite]
 const BOXES := [
-	["memory", "memory box", "kept, out of sight", "prop_carton_a"],
+	["memory", "memory box", "out of sight", "prop_carton_a"],
 	["door", "out the door", "give or recycle", "prop_bag_a"],
 	["resell", "resale box", "a few euros", "prop_carton_b"],
 	["stay", "not today", "it can stay", "prop_books_b"],
@@ -49,7 +53,12 @@ func _ready() -> void:
 	_tray_box = Control.new()
 	_tray_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(_tray_box)
-	_line = UI.text(body, "", Vector2(10, 116), "ink", 418)
+	# the story line: one plain sentence about the thing in her hand
+	UI.plate(body, Vector2(6, 98), Vector2(426, 26))
+	UI.rect(body, Vector2(7, 99), Vector2(3, 24), "alert_red")
+	_line = UI.text(body, "", Vector2(14, 98), "ink", 414)
+	_line.max_lines_visible = 2
+	_line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	for k in BOXES.size():
 		_boxes.append(_box(k))
 	_draw_tray()
@@ -61,14 +70,14 @@ func _fill_tray() -> void:
 	var done: Array = GameState.run_stats.get("sentimental_done", [])
 	for s in _room.get("sentimental", []):
 		if not done.has(s["id"]):
-			tray.append({"id": s["sprite"], "name": s["name"], "text": s["text"], "sentimental": true, "data": s})
+			tray.append({"id": s["sprite"], "name": s.get("short", s["name"]), "text": s["text"], "sentimental": true, "data": s})
 			break
 	for i in range(GameState.pile.size() - 1, -1, -1):
 		if tray.size() >= 6:
 			break
 		var id: String = GameState.pile[i]
 		if id in PHYSICAL:
-			tray.append({"id": id, "name": NAMES[id], "text": _story(id), "sentimental": false, "pile_index": i})
+			tray.append({"id": id, "name": SHORT[id], "text": NAMES[id] + ". " + _story(id), "sentimental": false, "pile_index": i})
 
 
 func _story(id: String) -> String:
@@ -79,54 +88,91 @@ func _story(id: String) -> String:
 	return "it has been on the heap for a while."
 
 
+## The heap tonight (M1-27): each thing on its own card standing on a dotted shelf, centred,
+## with an energy meter in the corner. The picked card lifts and takes an accent frame.
 func _draw_tray() -> void:
 	for c in _tray_box.get_children():
 		c.queue_free()
-	UI.plate(_tray_box, Vector2(6, 18), Vector2(426, 92))
+	UI.plate(_tray_box, Vector2(6, 18), Vector2(426, 76))
+	UI.text(_tray_box, "THE HEAP", Vector2(12, 20), "mauve", 0, true)
+	UI.text(_tray_box, "ENERGY", Vector2(338, 20), "mauve", 0, true)
+	for i in energy:
+		var px := 380.0 + i * 8
+		UI.rect(_tray_box, Vector2(px, 23), Vector2(6, 6), "ink")
+		if i >= energy - done_count:
+			UI.rect(_tray_box, Vector2(px + 1, 24), Vector2(4, 4), "dusk")   # spent
 	if tray.is_empty():
-		UI.text(_tray_box, "nothing on the heap she can put in a box tonight.", Vector2(14, 56), "ink")
+		UI.text(_tray_box, "nothing on the heap she can put in a box tonight.", Vector2(14, 52), "ink")
 		return
+	var x0 := 6.0 + floorf((426.0 - (tray.size() * 70.0 - 6.0)) / 2.0)
 	for k in tray.size():
 		var it: Dictionary = tray[k]
-		var x := 10.0 + k * 70.0
+		var up := k == picked
 		var slot := Control.new()
-		slot.position = Vector2(x, 22)
-		slot.size = Vector2(66, 84)
+		slot.position = Vector2(x0 + k * 70.0, 34 - (3 if up else 0))
+		slot.size = Vector2(64, 56)
 		slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		_tray_box.add_child(slot)
-		if k == picked:
-			UI.rect(slot, Vector2.ZERO, slot.size, "alert_red")
-			UI.rect(slot, Vector2(2, 2), slot.size - Vector2(4, 4), "dusk")
+		var sh := UI.rect(slot, Vector2(2, 2 + (3 if up else 0)), slot.size, "dusk")
+		sh.color = Assets.raw("dusk")
+		UI.rect(slot, Vector2.ZERO, slot.size, "alert_red" if up else "ink")
+		UI.rect(slot, Vector2(2, 2) if up else Vector2.ONE, slot.size - (Vector2(4, 4) if up else Vector2(2, 2)), "dusk")
+		var shelf := UI.rect(slot, Vector2(3, 32), Vector2(58, 6), "dusk")
+		shelf.color = Assets.raw("mauve")
+		UI.rect(slot, Vector2(3, 32), Vector2(58, 1), "ink")
 		var sid: String = it["id"] + "_lg" if Assets.entries.has(it["id"] + "_lg") else it["id"]
 		var spr := UI.sprite(slot, sid, Vector2.ZERO)
-		spr.position = Vector2(floorf((66 - spr.size.x) / 2.0), 44 - spr.size.y)
-		var name_l := UI.text(slot, it["name"], Vector2(3, 48), "alert_red" if it["sentimental"] else "ink", 60)
-		name_l.max_lines_visible = 2
+		spr.position = Vector2(floorf((64 - spr.size.x) / 2.0), 34 - spr.size.y)
+		if it["sentimental"]:
+			_heart(slot, Vector2(53, 4))
+		var name_l := UI.text(slot, it["name"], Vector2(4, 39), "alert_red" if it["sentimental"] else "ink", 58)
+		name_l.max_lines_visible = 1
+		name_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		var kk := k
 		slot.gui_input.connect(func(e: InputEvent):
 			if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 				_pick(kk))
 
 
+## A 7x6 pixel heart: someone gave her this.
+func _heart(parent: Control, at: Vector2) -> void:
+	for r in [[1, 0, 2], [4, 0, 2], [0, 1, 7], [0, 2, 7], [1, 3, 5], [2, 4, 3], [3, 5, 1]]:
+		UI.rect(parent, at + Vector2(r[0], r[1]), Vector2(r[2], 1), "alert_red")
+
+
+## A box (M1-27): its prop at 2x standing on a dotted floor, name and one short line under it.
+## When something is picked, the boxes it can go in get an accent lip; a box it cannot go in is dotted over.
 func _box(k: int) -> Control:
 	var b: Array = BOXES[k]
 	var c := Control.new()
-	c.position = Vector2(6 + k * 108, 134)
-	c.size = Vector2(102, 82)
+	c.position = Vector2(6 + k * 108, 128)
+	c.size = Vector2(102, 92)
 	c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	body.add_child(c)
-	UI.plate(c, Vector2.ZERO, Vector2(100, 80))
-	if b[3] != "":
-		var s := UI.sprite(c, b[3], Vector2.ZERO)
+	UI.plate(c, Vector2.ZERO, Vector2(100, 90))
+	var lip := UI.rect(c, Vector2(1, 1), Vector2(98, 3), "alert_red")
+	lip.name = "lip"
+	lip.visible = false
+	var floor_r := UI.rect(c, Vector2(1, 50), Vector2(98, 8), "dusk")
+	floor_r.color = Assets.raw("mauve")
+	UI.rect(c, Vector2(1, 50), Vector2(98, 1), "ink")
+	if b[3] != "" and Assets.entries.has(b[3]):
+		var s := UI.sprite(c, b[3], Vector2.ZERO, 2)
 		if k == 0:
 			_memory_sprite = s
-		s.position = Vector2(floorf((100 - s.size.x) / 2.0), 34 - s.size.y)
+		s.position = Vector2(floorf((100 - s.size.x) / 2.0), 54 - s.size.y)
 	if b[0] == "resell":
-		UI.rect(c, Vector2(64, 6), Vector2(12, 11), "alert_red")
-		UI.text(c, "€", Vector2(67, 5), "dusk", 0, false, true)
-	UI.text(c, b[1], Vector2(5, 38), "ink", 0, false, true)
-	var sub := UI.text(c, b[2], Vector2(5, 52), "ink", 90)
+		UI.rect(c, Vector2(78, 8), Vector2(14, 13), "ink")
+		UI.rect(c, Vector2(79, 9), Vector2(12, 11), "alert_red")
+		UI.text(c, "€", Vector2(82, 8), "dusk", 0, false, true)
+	UI.text(c, b[1], Vector2(5, 60), "ink", 0, false, true)
+	var sub := UI.text(c, b[2], Vector2(5, 74), "ink", 92)
 	sub.name = "sub"
+	sub.max_lines_visible = 1
+	var shut := UI.rect(c, Vector2(1, 1), Vector2(98, 88), "dusk")
+	shut.color = Assets.raw("dusk")
+	shut.name = "shut"
+	shut.visible = false
 	c.gui_input.connect(func(e: InputEvent):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			place(b[0]))
@@ -149,7 +195,16 @@ func _update() -> void:
 	else:
 		_line.text = "pick something from the heap, then a box."
 	var box_full: bool = GameState.run_stats.get("memory_box", 0) >= MEMORY_BOX_SLOTS
-	_memory_sprite.visible = not box_full or Time.get_ticks_msec() % 1000 < 500
+	var has := picked >= 0 and picked < tray.size() and done_count < energy
+	for k in _boxes.size():
+		var where: String = BOXES[k][0]
+		var blocked: bool = has and ((where == "door" and tray[picked]["sentimental"] and tier() <= 1) \
+			or (where == "memory" and box_full))
+		_boxes[k].get_node("lip").visible = has and not blocked
+		_boxes[k].get_node("shut").visible = blocked
+	(_boxes[0].get_node("sub") as Label).text = "%d of %d places" % [GameState.run_stats.get("memory_box", 0), MEMORY_BOX_SLOTS]
+	if _memory_sprite:
+		_memory_sprite.visible = not box_full or Time.get_ticks_msec() % 1000 < 500
 	if box_full and picked >= 0:
 		_line.text += "  (the memory box is full.)"
 
