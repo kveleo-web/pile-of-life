@@ -1,0 +1,14 @@
+# pixelwright project prj_568b5225dba5f03a asset spr_9e5505ac (maze_sprites) v70, pixels_read; slot x=198 y=0 w=12 h=12
+....aaaa....
+...auuuua...
+..auvvvuua..
+..auvvuuua..
+..auuuuuua..
+.aaauuuuaaa.
+aoooauuaoooa
+aooooaaooooa
+anoooooooona
+axannnnnnaxa
+.a.aaaaaa.a.
+............
+legend: a=1c1820 n=0f5a4a o=2f8a6e u=6b4034 v=b97e68 x=f6d6c8

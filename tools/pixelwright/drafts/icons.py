@@ -1,0 +1,149 @@
+from pal import *
+def tile(base, hi, sh, line, glyph):
+    """16x16 app tile: 2px chamfered corners, lit top row, shadow bottom row; glyph is 12x12 at (2,2)."""
+    g=[r.ljust(12,'.') for r in glyph]+['.'*12]*(12-len(glyph))
+    rows=[]
+    rows.append('..'+'a'*12+'..')
+    rows.append('.a'+hi*12+'a.')
+    for y in range(12):
+        mid=''.join(base if c=='.' else c for c in g[y])
+        rows.append('a'+base+mid+base+'a')
+    rows.append('.a'+sh*12+'a.')
+    rows.append('..'+'a'*12+'..')
+    return rows
+# envelope: lid V, outline in the tile's dark step
+postbox=tile('e','y','w','w',[
+ '',
+ '',
+ 'wwwwwwwwwwww',
+ 'w7y777777y7w',
+ 'w77y7777y77w',
+ 'w777y77y777w',
+ 'w7777yy7777w',
+ 'w7777777777w',
+ 'w6666666666w',
+ 'wwwwwwwwwwww',
+])
+# two bubbles: white one with typing dots, a pale-blue answer tucked under it
+ping=tile('I','M','i','i',[
+ 'iiiiiiiii',
+ 'i7777777i',
+ 'i7i7i7i7i',
+ 'i6666666i',
+ 'i6iiiiiii',
+ 'ii..iiiiiiii',
+ '....izzzzzzi',
+ '....izzzzzzi',
+ '....iyyyyyyi',
+ '....iiiiiizi',
+ '..........ii',
+])
+files=tile('2','3','1','1',[
+ '',
+ 'aaaa',
+ 'aAAAaaaaaaaa',
+ 'aAAA77777777a'[:12],
+ 'aPPPPPPPPPPa',
+ 'aAAAAAAAAAAa',
+ 'aAAAAAAAAAAa',
+ 'aAAAAAAAAAAa',
+ 'aAAAAAAAAAAa',
+ 'aPPPPPPPPPPa',
+ 'aaaaaaaaaaaa',
+])
+sheets=tile('i','I','1','a',[
+ '',
+ 'aaaaaaaaaaaa',
+ 'a7i7777i777a',
+ 'aiiiiiiiiiia',
+ 'a7i7777i777a',
+ 'aiiiiiiiiiia',
+ 'a7i7777i777a',
+ 'aiiiiiiiiiia',
+ 'a7i7777i777a',
+ 'a6i6666i666a',
+ 'aaaaaaaaaaaa',
+])
+home=tile('A','A','P','a',[
+ '.....aa',
+ '....arra',
+ '...arrrra',
+ '..arrrrrra',
+ '.arrrrrrrra',
+ 'aaaaaaaaaaaa',
+ '.a77777777a',
+ '.a7yy7aa77a',
+ '.a7yy7a27a'[:9]+'7a',
+ '.a6666a26a'[:9]+'6a',
+ '.aaaaaaaaaa',
+])
+bell=[
+ '.......aa.......',
+ '......aAAa......',
+ '.....aa77aa.....',
+ '....aA77AAQa....',
+ '...aA7AAAAAQa...',
+ '...aA7AAAAAQa...',
+ '...aAAAAAAAQa...',
+ '..aAAAAAAAAAQa..',
+ '..aAAAAAAAAAQa..',
+ '.aAAAAAAAAAAAQa.',
+ 'aAAAAAAAAAAAAAQa',
+ 'aQQQQQQQQQQQQQQa',
+ '.aaaaaaaaaaaaaa.',
+ '......aPPa......',
+ '.......aa.......',
+ '................',
+]
+start=[
+ '.....aaaaaa.....',
+ '...aayyyyyyaa...',
+ '..ayyeeeeeeeea..',
+ '.ayee111111eewa.',
+ '.aye11111111ewa.',
+ 'aye1111111111ewa',
+ 'aye1111771111ewa',
+ 'aye1111771111ewa',
+ 'aye1111111111ewa',
+ 'aye1111111111ewa',
+ '.ae1111111111ea.',
+ '.awe11111111ewa.',
+ '..awweeeeeewwa..',
+ '...aawwwwwwaa...',
+ '.....aaaaaa.....',
+ '................',
+]
+spk_on=[
+ '............',
+ '....a.......',
+ '...a7a...y..',
+ 'aaa77a.y..y.',
+ 'a7777a..y.y.',
+ 'a7777a..y.y.',
+ 'a6666a..y.y.',
+ 'aaa66a.y..y.',
+ '...a6a...y..',
+ '....a.......',
+ '............',
+ '............',
+]
+spk_off=[
+ '............',
+ '....a.......',
+ '...a7a......',
+ 'aaa77a.r...r',
+ 'a7777a..r.r.',
+ 'a7777a...r..',
+ 'a6666a..r.r.',
+ 'aaa66a.r...r',
+ '...a6a......',
+ '....a.......',
+ '............',
+ '............',
+]
+ICONS={'icon_postbox':postbox,'icon_ping':ping,'icon_files':files,'icon_sheets':sheets,'icon_home':home,
+       'icon_start':start,'icon_alert':bell,'icon_speaker_on':spk_on,'icon_speaker_off':spk_off}
+if __name__=='__main__':
+    for k,v in ICONS.items():
+        assert all(len(r)==len(v[0]) for r in v), (k,[len(r) for r in v])
+    sheet([sprite(v) for v in ICONS.values()], path='icons.png')

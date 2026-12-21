@@ -1,0 +1,18 @@
+# pixelwright project prj_568b5225dba5f03a asset spr_db9326b3 (dock_icons) v61, pixels_read; slot x=36 y=0 w=16 h=16
+..aaaaaaaaaaaa..
+.aiiiiiiiiiiiia.
+ahhhhhhhhhhhhhha
+ahaaaahhhhhhhhha
+ahabbbaaaaaaaaha
+ahabbbmmmmmmmmha
+ahaBBBBBBBBBBaha
+ahabbbbbbbbbbaha
+ahabbbbbbbbbbaha
+ahabbbbbbbbbbaha
+ahabbbbbbbbbbaha
+ahaBBBBBBBBBBaha
+ahaaaaaaaaaaaaha
+ahhhhhhhhhhhhhha
+.agggggggggggga.
+..aaaaaaaaaaaa..
+legend: B=9a7a52 a=1c1820 b=e8c872 g=2a2430 h=3d3546 i=5a5066 m=f2ecef

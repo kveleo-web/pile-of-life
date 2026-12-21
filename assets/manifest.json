@@ -422,9 +422,16 @@
       "batch": "m1-dock",
       "category": "dock_icon",
       "prompt": "app icon tile, white envelope on steel blue rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "3f5a78",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_db9326b3",
+        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/icon_postbox.txt"
+      }
     },
     {
       "id": "icon_ping",
@@ -437,9 +444,16 @@
       "batch": "m1-dock",
       "category": "dock_icon",
       "prompt": "app icon tile, two overlapping chat bubbles on green rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_db9326b3",
+        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/icon_ping.txt"
+      }
     },
     {
       "id": "icon_files",
@@ -452,9 +466,16 @@
       "batch": "m1-dock",
       "category": "dock_icon",
       "prompt": "app icon tile, amber folder on dark rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "e8c872",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_db9326b3",
+        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/icon_files.txt"
+      }
     },
     {
       "id": "icon_sheets",
@@ -467,9 +488,16 @@
       "batch": "m1-dock",
       "category": "dock_icon",
       "prompt": "app icon tile, light spreadsheet grid on dark green rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "0f5a4a",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_db9326b3",
+        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/icon_sheets.txt"
+      }
     },
     {
       "id": "icon_home",
@@ -482,9 +510,16 @@
       "batch": "m1-dock",
       "category": "dock_icon",
       "prompt": "app icon tile, small house on mauve rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "7f7489",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_db9326b3",
+        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/icon_home.txt"
+      }
     },
     {
       "id": "icon_start",
@@ -497,9 +532,16 @@
       "batch": "m1-dock",
       "category": "dock_icon",
       "prompt": "round system button, ring with center dot. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "7f7489",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_db9326b3",
+        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/icon_start.txt"
+      }
     },
     {
       "id": "icon_alert",
@@ -512,9 +554,16 @@
       "batch": "m1-dock",
       "category": "dock_icon",
       "prompt": "notification bell, amber, small clapper. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "e8c872",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_db9326b3",
+        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/icon_alert.txt"
+      }
     },
     {
       "id": "icon_speaker_on",
@@ -527,9 +576,16 @@
       "batch": "m1-dock",
       "category": "dock_icon",
       "prompt": "speaker icon with two sound waves, light lilac. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "d6cbd8",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_db9326b3",
+        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/icon_speaker_on.txt"
+      }
     },
     {
       "id": "icon_speaker_off",
@@ -542,9 +598,16 @@
       "batch": "m1-dock",
       "category": "dock_icon",
       "prompt": "muted speaker icon with small x, light lilac. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "7f7489",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_db9326b3",
+        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/icon_speaker_off.txt"
+      }
     },
     {
       "id": "fav_cliptok",
@@ -557,9 +620,16 @@
       "batch": "m1-dock",
       "category": "favicon",
       "prompt": "tiny favicon, peach play triangle with teal offset shadow on near-black square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "1c1820",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/fav_cliptok.txt"
+      }
     },
     {
       "id": "fav_reeltube",
@@ -572,9 +642,16 @@
       "batch": "m1-dock",
       "category": "favicon",
       "prompt": "tiny favicon, red film reel with dark holes. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "c9584a",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/fav_reeltube.txt"
+      }
     },
     {
       "id": "fav_scentvault",
@@ -587,9 +664,16 @@
       "batch": "m1-dock",
       "category": "favicon",
       "prompt": "tiny favicon, pink perfume bottle with gold cap. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "d98fb0",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/fav_scentvault.txt"
+      }
     },
     {
       "id": "fav_cartgrave",
@@ -602,9 +686,16 @@
       "batch": "m1-dock",
       "category": "favicon",
       "prompt": "tiny favicon, grey tombstone. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "7f7489",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/fav_cartgrave.txt"
+      }
     },
     {
       "id": "pile_base_0",
@@ -705,9 +796,16 @@
       "batch": "m1-pile",
       "category": "pile_item",
       "prompt": "torn browser tab shape, navy, creased. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "26354a",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/pile_tab.txt"
+      }
     },
     {
       "id": "pile_mail",
@@ -720,9 +818,16 @@
       "batch": "m1-pile",
       "category": "pile_item",
       "prompt": "crumpled paper ball, off-white with creases. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "d6cbd8",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/pile_mail.txt"
+      }
     },
     {
       "id": "pile_notif",
@@ -735,9 +840,16 @@
       "batch": "m1-pile",
       "category": "pile_item",
       "prompt": "small notification chip, dark navy pill with light text lines and red dot. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "26354a",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/pile_notif.txt"
+      }
     },
     {
       "id": "pile_shard",
@@ -750,9 +862,16 @@
       "batch": "m1-pile",
       "category": "pile_item",
       "prompt": "cracked green speech bubble. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/pile_shard.txt"
+      }
     },
     {
       "id": "pile_bag",
@@ -765,9 +884,16 @@
       "batch": "m1-pile",
       "category": "pile_item",
       "prompt": "tied black bin bag. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "2a2430",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/pile_bag.txt"
+      }
     },
     {
       "id": "pile_plush",
@@ -780,9 +906,16 @@
       "batch": "m1-pile",
       "category": "pile_item",
       "prompt": "small worn teddy bear plush, tan, one loose ear. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "b97e68",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/pile_plush.txt"
+      }
     },
     {
       "id": "pile_perfume",
@@ -795,9 +928,16 @@
       "batch": "m1-pile",
       "category": "pile_item",
       "prompt": "pink glass perfume bottle with gold cap. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "d98fb0",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/pile_perfume.txt"
+      }
     },
     {
       "id": "pile_gift",
@@ -810,9 +950,16 @@
       "batch": "m1-pile",
       "category": "pile_item",
       "prompt": "mauve gift box with peach ribbon. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "7f7489",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/pile_gift.txt"
+      }
     },
     {
       "id": "pile_book",
@@ -825,9 +972,16 @@
       "batch": "m1-pile",
       "category": "pile_item",
       "prompt": "closed hardcover book lying flat, teal cover. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "3f7a7c",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/pile_book.txt"
+      }
     },
     {
       "id": "pile_decor",
@@ -840,9 +994,16 @@
       "batch": "m1-pile",
       "category": "pile_item",
       "prompt": "white ceramic swan ornament on grey base. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "d6cbd8",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/pile_decor.txt"
+      }
     },
     {
       "id": "pile_tab_lg",
@@ -1119,9 +1280,16 @@
       "batch": "m1-room",
       "category": "actor",
       "prompt": "top-down woman seen from above, brown hair bun, teal sweater. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "3f7a7c",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/lab_player.txt"
+      }
     },
     {
       "id": "lab_bin",
@@ -1134,9 +1302,16 @@
       "batch": "m1-room",
       "category": "actor",
       "prompt": "top-down round grey trash bin with lid handle. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "7f7489",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/lab_bin.txt"
+      }
     },
     {
       "id": "lab_trash",
@@ -1149,9 +1324,16 @@
       "batch": "m1-room",
       "category": "actor",
       "prompt": "top-down clutter, crumpled receipts and a red takeaway box. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "c9584a",
-      "palette_mode": "strict"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9e5505ac",
+        "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
+        "dump": "raw/pixelwright/lab_trash.txt"
+      }
     }
   ]
 }

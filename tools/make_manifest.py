@@ -99,6 +99,13 @@ assets = [
 # come from tools/pixelwright_import.py, not from the procedural generator.
 PIXELWRIGHT_PROJECT = "prj_568b5225dba5f03a"
 PIXELWRIGHT = {
+    **{n: ("spr_9e5505ac", "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)")
+       for n in ["pile_tab", "pile_mail", "pile_notif", "pile_shard", "pile_bag", "pile_plush", "pile_perfume",
+                 "pile_gift", "pile_book", "pile_decor", "fav_cliptok", "fav_reeltube", "fav_scentvault",
+                 "fav_cartgrave", "lab_player", "lab_bin", "lab_trash"]},
+    **{n: ("spr_db9326b3", "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)")
+       for n in ["icon_postbox", "icon_ping", "icon_files", "icon_sheets", "icon_home", "icon_start",
+                 "icon_alert", "icon_speaker_on", "icon_speaker_off"]},
     **{f"pile_{n}_lg": ("spr_8f13f6bd", "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)")
        for n in ["tab", "mail", "notif", "shard", "bag", "plush", "perfume", "gift", "book", "decor"]},
     "plant_tier_4": ("spr_2cd4cf70", "tools/pixelwright/plant64.js"),
