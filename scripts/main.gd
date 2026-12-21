@@ -1,6 +1,6 @@
 extends Control
 ## Director. Builds the desk, runs the state machine and the day:
-## DESKTOP_IDLE -> INTERRUPT_TRANSITION -> MINIGAME (PING | POSTBOX | LABYRINTH) -> DAY_SUMMARY
+## DESKTOP_IDLE -> INTERRUPT_TRANSITION -> MINIGAME (PING | POSTBOX | REPACK) -> DAY_SUMMARY
 ## and COLLAPSE_ENDING when mood reaches zero.
 
 const S := GameState.State
@@ -38,6 +38,10 @@ func _ready() -> void:
 	theme = Assets.theme
 	_build()
 	GameState.pile_added.connect(func(id): pile.add_item(id))
+	GameState.pile_changed.connect(func():
+		pile.reset()
+		for id in GameState.pile:
+			pile.add_item(id, false))
 	GameState.tier_changed.connect(func(_o, n): plant.texture = Assets.tex("%s_tier_%d" % [plant_kind, n]))
 	monitor.toast_pressed.connect(func():
 		if _pending.is_empty() and _shop_toast != "":
@@ -260,9 +264,7 @@ func _open_game(game: int, payload: Dictionary) -> void:
 			m.setup(payload)
 			w = m
 		_:
-			var l := LabyrinthGame.new()
-			l.setup(GameState.day)
-			w = l
+			w = RepackGame.new()
 	_window = w
 	w.finished.connect(_on_game_finished)
 	monitor.windows.add_child(w)
@@ -294,7 +296,7 @@ func _end_of_workday() -> void:
 	_pending.clear()
 	monitor.dock.clear_badges()
 	monitor.show_toast("icon_home", "18:00", "log off. the room is waiting.", 2.5)
-	_open_game(G.LABYRINTH, {})
+	_open_game(G.REPACK, {})
 
 
 # ---------------------------------------------------------------- day summary

@@ -39,24 +39,6 @@ func wait_until(cond: Callable, timeout: float) -> bool:
 	return cond.call()
 
 
-## Walk to `goal` like a player would; anything else that stops her on the way is put down
-## (items) or dismissed (the bin), then she carries on.
-func walk(lab: LabyrinthGame, goal: Vector2i) -> void:
-	for attempt in 12:
-		if lab._prompt != null:
-			if lab.player == goal:
-				return
-			if lab.items.has(lab.player):
-				lab._resolve(lab.player, lab.items[lab.player], "pile")
-			else:
-				lab._close_prompt()
-		lab._path = lab._path_to(goal)
-		if lab._path.is_empty() and lab.player == goal:
-			lab._arrive()
-			return
-		await wait_until(func(): return lab._prompt != null, 20.0)
-
-
 func _ready() -> void:
 	# watchdog: a script error inside a coroutine must not hang CI
 	get_tree().create_timer(180.0).timeout.connect(func():
@@ -262,39 +244,28 @@ func _ready() -> void:
 	check(GameState.pile[-1] == "pile_mail", "leave in drafts -> crumpled mail on the pile")
 	check(await wait_state(S.DESKTOP_IDLE), "drafts -> DESKTOP_IDLE")
 
-	print("== labyrinth")
-	GameState.set_mood(15.0)
-	main._force(G.LABYRINTH)
-	check(await wait_state(S.MINIGAME), "room opens")
-	var lab: LabyrinthGame = main._window
-	var sentimental := 0
-	var trash := 0
-	for p in lab.items:
-		if lab.items[p]["kind"] == "sentimental":
-			sentimental += 1
-		else:
-			trash += 1
-	check(sentimental == 5, "five sentimental items placed (got %d)" % sentimental)
-	check(trash == 6, "six bits of trash placed (got %d)" % trash)
-	var all_reachable := true
-	var dist := lab._bfs_dist(lab.player)
-	for p in lab.items:
-		if not dist.has(p):
-			all_reachable = false
-	check(all_reachable and dist.has(lab.bin_tile), "every item and the bin are reachable")
-	var target: Vector2i
-	for p in lab.items:
-		if lab.items[p]["kind"] == "sentimental":
-			target = p
-	await walk(lab, target)
-	check(lab._prompt != null and lab.player == target, "walking onto a sentimental item opens the prompt")
-	var piled_before := GameState.pile.size()
-	lab._resolve(target, lab.items[target], "pile")
-	check(GameState.pile.size() == piled_before + 1, "tier 1: the item goes onto the pile")
-	await walk(lab, lab.bin_tile)
-	check(lab._prompt != null and lab.player == lab.bin_tile, "reaching the bin asks 'did you trash anything?'")
-	lab._finish_room()
-	check(await wait_state(S.DESKTOP_IDLE), "room finished -> DESKTOP_IDLE")
+	print("== repack")
+	GameState.set_mood(60.0)
+	GameState.add_to_pile("pile_gift")
+	GameState.add_to_pile("pile_book")
+	main._force(G.REPACK)
+	check(await wait_state(S.MINIGAME), "the evening room opens as the repack scene")
+	var rp: RepackGame = main._window
+	check(rp.tray.size() >= 2 and rp.tray[0]["sentimental"], "the tray offers a memory from the room and things from the heap")
+	var heap0 := GameState.pile.size()
+	var k := -1
+	for i in rp.tray.size():
+		if not rp.tray[i]["sentimental"]:
+			k = i
+	rp._pick(k)
+	check(rp.place("door") and GameState.pile.size() == heap0 - 1, "out the door takes it off the heap")
+	check(main.pile.items.size() == GameState.pile.size(), "the heap is redrawn without it")
+	rp._pick(0)
+	var m3 := GameState.mood
+	check(rp.place("memory") and GameState.mood > m3, "a memory in the memory box lifts the mood")
+	check(not rp.place("resell"), "nothing picked: a box does nothing")
+	rp.finish()
+	check(await wait_state(S.DESKTOP_IDLE), "repack finished -> DESKTOP_IDLE")
 
 	print("== day end")
 	GameState.set_mood(60.0)

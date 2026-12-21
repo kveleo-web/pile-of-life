@@ -21,13 +21,14 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 		["deals missed", str(stats.get("deals_missed", 0))],
 		["things bought that are just stuff now", str(GameState.clutter())],
 		["onto the pile today", str(stats.get("pile_added", 0))],
+		["repacked tonight", str(stats.get("repacked", 0))],
 		["pile, total", str(pile_total)],
 	]
-	var y := 50.0
+	var y := 46.0
 	for r in rows:
 		UI.text(self, r[0], Vector2(150, y), "paper_lilac")
 		UI.text(self, r[1], Vector2(280, y), "white")
-		y += 12.0
+		y += 11.0
 	var delta := mood_now - float(stats.get("mood_start", mood_now))
 	var feel := "about the same as this morning."
 	if delta <= -12.0:
@@ -37,4 +38,4 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 	UI.text(self, "you feel " + feel, Vector2(150, y + 8), "lilac_light")
 	if debt > 0.0:
 		UI.text(self, "tomorrow already has something in it.", Vector2(150, y + 20), "mood_3_amber")
-	UI.button(self, "log off", Vector2(186, 206), 72, func(): log_off.emit(), 16)
+	UI.button(self, "log off", Vector2(186, 222), 72, func(): log_off.emit(), 16)

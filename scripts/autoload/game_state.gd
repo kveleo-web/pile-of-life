@@ -5,7 +5,7 @@ extends Node
 ## Any state except BOOT may go to COLLAPSE_ENDING. COLLAPSE_ENDING -> BOOT restarts the run.
 
 enum State { BOOT, DESKTOP_IDLE, INTERRUPT_TRANSITION, MINIGAME, DAY_SUMMARY, COLLAPSE_ENDING }
-enum Game { NONE, PING, POSTBOX, LABYRINTH }
+enum Game { NONE, PING, POSTBOX, REPACK }
 
 const TRANSITIONS := {
 	State.BOOT: [State.DESKTOP_IDLE],
@@ -40,6 +40,7 @@ signal state_changed(from: int, to: int)
 signal mood_changed(value: float, tier: int)
 signal tier_changed(old_tier: int, new_tier: int)
 signal pile_added(item_id: String)
+signal pile_changed                 # something came off the heap (M1-24): redraw it
 signal clock_changed(minutes: int)
 
 var state: int = State.BOOT
@@ -196,7 +197,7 @@ func buy(pile_id: String, price: float, lift: float = BUY_LIFT) -> void:
 	stats["spent"] = stats.get("spent", 0.0) + price
 	run_stats["spent"] = run_stats.get("spent", 0.0) + price
 	add_to_pile(pile_id)
-	owned.append({"uses": BUY_USES, "lift": USE_LIFT * lift / BUY_LIFT})
+	owned.append({"id": pile_id, "uses": BUY_USES, "lift": USE_LIFT * lift / BUY_LIFT})
 	shop["v"] = shop.get("v", 0) + 1
 
 
@@ -207,6 +208,22 @@ func clutter() -> int:
 		if o["uses"] <= 0:
 			n += 1
 	return n
+
+
+## Something leaves the heap (M1-24). If it was a purchase, that purchase stops being clutter.
+func take_from_pile(item_id: String) -> void:
+	var i := pile.rfind(item_id)
+	if i < 0:
+		return
+	pile.remove_at(i)
+	var best := -1
+	for k in owned.size():
+		if owned[k].get("id", "") == item_id and (best < 0 or owned[k]["uses"] < owned[best]["uses"]):
+			best = k
+	if best >= 0:
+		owned.remove_at(best)
+	count("repacked")
+	pile_changed.emit()
 
 
 func add_to_pile(item_id: String) -> void:

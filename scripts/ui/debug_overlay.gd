@@ -37,7 +37,7 @@ func _ready() -> void:
 	UI.text(_panel, "force", Vector2(6, 82), "mauve")
 	UI.button(_panel, "ping", Vector2(6, 94), 40, func(): force_game.emit(GameState.Game.PING))
 	UI.button(_panel, "postbox", Vector2(48, 94), 50, func(): force_game.emit(GameState.Game.POSTBOX))
-	UI.button(_panel, "room", Vector2(100, 94), 40, func(): force_game.emit(GameState.Game.LABYRINTH))
+	UI.button(_panel, "room", Vector2(100, 94), 40, func(): force_game.emit(GameState.Game.REPACK))
 	UI.button(_panel, "+tab", Vector2(142, 94), 28, func(): spawn_tab.emit())
 	UI.button(_panel, "end day", Vector2(6, 112), 52, func(): force_end_day.emit())
 	UI.button(_panel, "collapse", Vector2(60, 112), 58, func(): force_collapse.emit())

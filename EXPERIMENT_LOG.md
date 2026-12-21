@@ -572,3 +572,23 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - **Verify.**
   - Smoke test 76/76, with new checks for opening and closing a clip, Up Next, and cart removal.
   - Click-through web screenshots: hover on a tab's close box, a cart line removed, a clip opened, Up Next played.
+
+## M1-24 · The evening repack replaces the maze
+- **Ask.** If the maze concept is weak, rebuild the scene so the player can repack her clutter and memories in a way that does not cost too much but still makes everything lighter.
+- **Why.** Walking a maze to a bin is a poor metaphor for clearing a life. The maze (`labyrinth.gd`) is deleted, and `Game.LABYRINTH` becomes `Game.REPACK`.
+- **Scene** (`scripts/minigames/repack.gd`, window "HOME · REPACK · n/energy").
+  - A tray offers up to six things: one memory from the room (from `room_items.json`: the plush, the swan, mom's scarf…) and the newest physical things on the heap: perfume, parcel, book, ornament, plush, bag, paper.
+  - Tabs, notifications and shards are feelings, not objects, so they cannot be boxed.
+  - Pick a thing to read its story. A purchase shows how many of its two uses are spent.
+  - Four boxes, drawn with the existing three-ink props:
+    - **Memory box:** +1.5 mood, +2.5 for a memory. It holds 8 things for the whole run ("memories need room too").
+    - **Out the door** (give away or recycle): +1.5. A memory cannot go out the door at mood tier ≤ 1.
+    - **Resale box:** +0.5 and €0–8. A bag of bags sells for nothing.
+    - **Not today:** no change and no penalty.
+  - Energy is 2–6 things a night, set by mood tier. "Enough for today" ends the scene at any time.
+  - A plain line after each choice says what happened.
+- **Lighter for real.** `GameState.take_from_pile` removes the thing from the heap. If it was a purchase, its `owned` entry goes too, clutter first, so the clutter drain falls. Main redraws the heap from `GameState.pile`.
+- **Summary.** A new "repacked tonight" row; rows are tighter so the log off button still fits.
+- **Verify.**
+  - Smoke test 75/75; the maze checks are replaced by repack checks: tray contents, door takes it off the heap, heap redrawn, memory lifts mood, nothing picked does nothing, finish.
+  - Web screenshot from a local build with a 6-s workday and a seeded heap (reverted, not committed).
