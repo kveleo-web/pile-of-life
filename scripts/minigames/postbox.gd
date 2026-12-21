@@ -22,6 +22,7 @@ var _ai: Button
 var _drafts: Button
 var _reply_area: Control
 var _caret_t := 0.0
+var _pic: TextureRect
 
 
 static func mails() -> Array:
@@ -43,9 +44,11 @@ func _ready() -> void:
 	var rows := [["To", mail["from"]], ["Cc", mail["cc"]], ["Subject", "RE: " + mail["subject"]]]
 	for i in rows.size():
 		var y := 2 + i * 14
-		UI.plate(body, Vector2(2, y), Vector2(380 - i * 12, 12), false)
+		UI.plate(body, Vector2(2, y), Vector2(376 - i * 12, 12), false)
 		UI.text(body, rows[i][0], Vector2(6, y - 1), "mauve")
 		UI.text(body, rows[i][1], Vector2(54, y - 1), "lilac_light")
+	if People.who(mail["from"]) != "":
+		_pic = People.portrait(body, mail["from"], Vector2(386, 0), Vector2(52, 43))
 	var compose := Control.new()
 	compose.position = Vector2(2, 46)
 	compose.size = Vector2(436, 98)
@@ -66,9 +69,9 @@ func _ready() -> void:
 	body.add_child(_reply_area)
 	var quote := "> %s wrote:\n> %s" % [mail["from"], mail["body"]]
 	UI.text(_reply_area, quote, Vector2(4, 0), "mauve", 428)
-	_send = UI.button(body, "send", Vector2(2, 222), 54, _on_send, 16)
-	_ai = UI.button(body, "AI draft", Vector2(60, 222), 64, _on_ai, 16)
-	_drafts = UI.button(body, "leave in drafts", Vector2(128, 222), 92, _on_drafts, 16)
+	_send = UI.button(body, "send", Vector2(2, 216), 54, _on_send, 16)
+	_ai = UI.button(body, "AI draft", Vector2(60, 216), 64, _on_ai, 16)
+	_drafts = UI.button(body, "leave in drafts", Vector2(128, 216), 92, _on_drafts, 16)
 	_send.disabled = true
 
 
@@ -175,7 +178,7 @@ func _on_send() -> void:
 		crush_moment(mail["from"], reply, Vector2(W - 214, 120))   # M1-36
 	else:
 		UI.text(_reply_area, "(no reply)", Vector2(4, 0), "mauve")
-	UI.button(body, "back to work", Vector2(340, 222), 96, finish, 16)
+	UI.button(body, "back to work", Vector2(340, 216), 96, finish, 16)
 
 
 func _on_drafts() -> void:

@@ -18,6 +18,9 @@ var _ai_hat: TextureRect
 var _typing: Label
 var _divider: ColorRect
 var _busy := false
+var _pic: TextureRect
+var _pic_name := ""
+var _reaction := ""      # how the next message lands on their face
 
 
 static func threads() -> Array:
@@ -37,31 +40,31 @@ func setup(t: Dictionary) -> void:
 
 func _ready() -> void:
 	build_frame("PING")
-	# contact list
-	# contact list on paper; its texture is a dotted gutter down the right edge, away from the names
+	# contact list on paper: heads, first names; its texture is a dotted gutter down the right edge
 	UI.dither(body, Vector2(87, 0), Vector2(5, body.size.y))
 	UI.rect(body, Vector2(92, 0), Vector2(1, body.size.y), "ink")
-	var y := 4.0
 	# recent chats, newest first (M1-38): the current one on top, then who wrote lately
 	var who := [[thread["contact"], thread["role"]]]
 	for c in GameState.ping_recent:
-		if c[0] != thread["contact"] and who.size() < 8:
+		if c[0] != thread["contact"] and who.size() < 6:
 			who.append(c)
 	GameState.ping_recent = who.duplicate()
+	var y := 1.0
 	for i in who.size():
-		var t := {"contact": who[i][0], "role": who[i][1]}
-		var is_cur: bool = i == 0
-		if is_cur:
-			UI.plate(body, Vector2(1, y - 4), Vector2(84, 26))
-		UI.rect(body, Vector2(4, y + 1), Vector2(8, 8), "sketch_ink_light" if is_cur else "mauve_dark")
-		var n := UI.text(body, t["contact"], Vector2(15, y - 2), "white" if is_cur else "paper_lilac", 0.0, false, is_cur)
+		if i == 0:
+			UI.plate(body, Vector2(1, y - 1), Vector2(84, 27))
+		People.avatar(body, who[i][0], Vector2(2, y + 0.0))
+		var nm: String = who[i][0] if String(who[i][0]).begins_with("#") else String(who[i][0]).get_slice(" ", 0)
+		var n := UI.text(body, nm, Vector2(29, y - 1), "ink", 0.0, false, i == 0)
 		n.clip_text = true
-		n.size = Vector2(74, 10)
-		var r := UI.text(body, t["role"], Vector2(15, y + 8), "mauve")
+		n.size = Vector2(55, 10)
+		var r := UI.text(body, who[i][1], Vector2(29, y + 10), "mauve")
 		r.clip_text = true
 		r.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		r.size = Vector2(74, 10)
-		y += 26.0
+		r.size = Vector2(55, 10)
+		y += 28.0
+	# whoever is writing, large, at the foot of the list (M2-02): the face answers what she sends
+	_face_for(thread["contact"])
 	# header
 	UI.text(body, thread["contact"], Vector2(98, 0), "white", 0.0, false, true)
 	UI.text(body, thread["role"], Vector2(98 + UI.text_width(thread["contact"], Assets.BODY_SIZE, true) + 6, 0), "mauve")
@@ -103,6 +106,18 @@ func _ready() -> void:
 	_incoming(thread["rounds"][0]["in"], 0.5)
 
 
+## Show this person at the foot of the contact list (a channel shows whoever just wrote in it).
+func _face_for(name: String, mood: String = "") -> void:
+	var n := People.who(name)
+	if n == "":
+		return
+	if n != _pic_name:
+		_pic_name = n
+		_pic = People.portrait(body, n, Vector2(17, 177), Vector2(54, 56), mood)
+	else:
+		People.set_mood(_pic, n, mood)
+
+
 func _round() -> Dictionary:
 	return thread["rounds"][round_i]
 
@@ -115,7 +130,7 @@ func _bubble(text: String, outgoing: bool, style: String = "") -> void:
 	# incoming: paper box with a thick ink base; outgoing: solid accent (the AI's in a framed accent)
 	var sb: StyleBoxFlat = UI.paper_box(3)
 	if outgoing:
-		sb = UI.flat("mood_0_mint" if style == "ai" else "sketch_ink", 3, "ink" if style == "ai" else "")
+		sb = UI.flat("mauve" if style == "ai" else "sketch_ink_light", 3, "mauve_dark" if style == "ai" else "")
 	p.add_theme_stylebox_override("panel", sb)
 	var l := Assets.label(text, "white" if outgoing else "lilac_light")
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -151,6 +166,8 @@ func _incoming(text: String, delay: float, then_options: bool = true) -> void:
 	_typing.text = ""
 	if text != "":
 		_bubble(text, false)
+		_face_for(text if who.begins_with("#") else who, _reaction)
+		_reaction = ""
 		Sfx.play("notify", 1.2)
 	_busy = false
 	if then_options:
@@ -251,6 +268,7 @@ func _choose(kind: String) -> void:
 	var more: bool = round_i < thread["rounds"].size()
 	var reply: String = r.get(reply_key, "") if reply_key != "" else ""
 	if reply != "":
+		_reaction = "tense" if reply_key == "after_sharp" else ("warm" if GameState.kind_word(reply) != "" or kind == "fold" else "")
 		await _incoming(reply, 0.9, false)
 	if not is_inside_tree():
 		return

@@ -118,9 +118,12 @@ func show_toast(icon_id: String, who: String, line: String, seconds: float) -> v
 	_toast.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var bg := Assets.nine_rect("ui_window")
 	_toast.add_child(bg)
-	var ic := AppIcon.make(icon_id.trim_prefix("icon_"), 16.0)
-	ic.position = Vector2(8, 8)
-	_toast.add_child(ic)
+	if People.who(who) != "" and icon_id in ["icon_ping", "icon_postbox"]:
+		People.avatar(_toast, who, Vector2(4, 4))   # a person's message comes with their face (M2-02)
+	else:
+		var ic := AppIcon.make(icon_id.trim_prefix("icon_"), 16.0)
+		ic.position = Vector2(8, 8)
+		_toast.add_child(ic)
 	var w := UI.text(_toast, who, Vector2(31, 5), "white", 0.0, false, true)
 	w.clip_text = true
 	w.size = Vector2(tw - 38.0, 10)

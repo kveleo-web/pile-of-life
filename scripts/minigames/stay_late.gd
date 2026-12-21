@@ -5,12 +5,14 @@ extends Minigame
 
 var _line: Label
 var _done_choice := false
+var _pic: TextureRect
 
 
 func _ready() -> void:
 	build_frame("PING · 18:00")
 	var name := String(GameState.crush.get("name", ""))
 	UI.plate(body, Vector2(80, 40), Vector2(278, 120))
+	_pic = People.portrait(body, name, Vector2(22, 40), Vector2(54, 60))
 	UI.rect(body, Vector2(92, 56), Vector2(8, 8), "alert_red")   # the online dot
 	UI.text(body, name, Vector2(106, 52), "ink", 0, false, true)
 	UI.text(body, String(GameState.crush.get("role", "")), Vector2(106, 64), "mauve")

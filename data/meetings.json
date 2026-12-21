@@ -732,9 +732,9 @@
     "{first} nodded when I unmuted. I hadn't said anything yet. a pre-nod.",
     "{first} laughed at the same moment I did. we're on the same wavelength. the wavelength is the CEO's jokes.",
     "{first} said 'good point' after I spoke. I had said 'you're on mute'.",
-    "{first} changed their background. it's a beach. I'm going to that beach.",
+    "{first} changed {their} background. it's a beach. I'm going to that beach.",
     "{first} looked into the camera. at everyone. at me.",
-    "{first}'s cat walked across the keyboard. I know their cat now. that's basically family.",
+    "{first}'s cat walked across the keyboard. I know {their} cat now. that's basically family.",
     "{first} wrote 'agree' in the chat, right after my message. agree.",
     "{first} stayed on after the call ended. so did I. for one second. it was a lot.",
     "{first} said my name in the chat. it was to give me an action. still.",
@@ -750,7 +750,7 @@
     "2": [
       "I'm in the lift. {first} is in the lift. the lift gets stuck. we're both very calm about it.",
       "{first} asks what I'm reading. I've read all of it. I have opinions. good ones.",
-      "coffee. just coffee. {first} insists on paying. I let them."
+      "coffee. just coffee. {first} insists on paying. I let {them}."
     ],
     "4": [
       "drinks after work. {first} saved me a seat. the bar's loud, so we lean in.",

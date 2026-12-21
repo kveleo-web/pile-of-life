@@ -711,7 +711,7 @@ func next_story(kind: String, items: Array) -> Dictionary:
 	return t
 
 
-## Fill {name} {first} {word} {role} and the crush's details ({coffee}, {weekend}...).
+## Fill {name} {first} {word} {role}, the pronouns ({they} {them} {their} {theirs}, M2-02) and the crush's details ({coffee}, {weekend}...).
 func fill(line: String) -> String:
 	if crush.is_empty() or line.find("{") < 0:
 		return line
@@ -721,7 +721,7 @@ func fill(line: String) -> String:
 		.replace("{word}", String(crush.get("word", "great"))).replace("{role}", String(crush.get("role", "")))
 	for k in p.get("details", {}):
 		line = line.replace("{" + k + "}", String(p["details"][k]))
-	return line
+	return People.pronouns(line, n)
 
 
 # ---- crushes (M1-36) ----------------------------------------------------------

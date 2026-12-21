@@ -6,7 +6,6 @@ extends Minigame
 ## things). Miss the key slide and an "as discussed" lands later. Effects apply per slide.
 
 const SLIDE_SECONDS := 4.5
-const FACES := ["clip_person_a", "clip_person_b", "clip_person_c", "clip_person_d", "clip_person_e", "clip_person_f"]
 const SLIDE := Rect2(6, 4, 284, 150)
 const TILE := Vector2(64, 52)
 
@@ -25,6 +24,7 @@ var _caption: Label
 var _drift_box: Control
 var _drift_line: Label
 var _tiles: Array[Control] = []
+var _pics := {}          # name -> their picture
 var _cast: Array = []
 var _mode_btns := {}
 var _mode_marks := {}
@@ -87,13 +87,7 @@ func _build_tiles() -> void:
 			UI.rect(t, Vector2.ONE, TILE - Vector2(2, 2), "ink")
 			UI.text(t, "cam off", Vector2(14, 16), "dusk")
 		else:
-			UI.rect(t, Vector2.ONE, TILE - Vector2(2, 2), "dusk")
-			var face: String = FACES[absi(who.hash()) % FACES.size()]
-			if Assets.entries.has(face):
-				var spr := UI.sprite(t, face, Vector2(10, 0))
-				spr.size = Vector2(44, 51)
-				spr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-				spr.stretch_mode = TextureRect.STRETCH_KEEP
+			_pics[who] = People.portrait(t, who, Vector2.ZERO, TILE)   # the same face as in Ping (M2-02)
 		UI.rect(t, Vector2(1, TILE.y - 12), Vector2(TILE.x - 2, 11), "ink")
 		UI.text(t, "me" if who == "me" else who.get_slice(" ", 0), Vector2(4, TILE.y - 14), "dusk")
 		if Assets.entries.has("meet_mute"):
@@ -142,6 +136,7 @@ func _end_slide() -> void:
 	if g != "":
 		glimmers.append(g)
 		_caption.text = g
+		_react(String(GameState.crush.get("name", "")), "warm")
 		Sfx.play("notify", 1.4)
 	if mode == "drift" and slide_i % 2 == 1:
 		_drift_line.text = GameState.meeting_drift_line()
@@ -158,6 +153,9 @@ func _next_slide() -> void:
 	_cue_shown = false
 	_caption.add_theme_color_override("font_color", Assets.col("ink"))
 	var who := _speaker()
+	for p in _pics:
+		if glimmers.is_empty() or p != String(GameState.crush.get("name", "")):
+			_react(p, "warm" if p == who and "!" in String(ss[slide_i].get("says", "")) else "")
 	if glimmers.size() == 0 or not _caption.text in glimmers:
 		_caption.text = "%s: %s" % [who.get_slice(" ", 0), GameState.fill(String(ss[slide_i].get("says", "")))] \
 			if mode == "listen" else ("%s is talking. I'm not." % who.get_slice(" ", 0) if mode == "drift" else "%s is talking. I'm watching %s." % [who.get_slice(" ", 0), String(GameState.crush.get("name", "")).get_slice(" ", 0)])
@@ -165,6 +163,11 @@ func _next_slide() -> void:
 		glimmers.clear()
 	_update_mode()
 	set_title("MEETING · %s · %d/%d" % [String(meeting.get("title", "")), slide_i + 1, ss.size()])
+
+
+func _react(who: String, mood: String) -> void:
+	if _pics.get(who) != null:
+		People.set_mood(_pics[who], who, mood)
 
 
 func _draw_slide(sl: Dictionary, n: int) -> void:
@@ -212,6 +215,8 @@ func _end() -> void:
 	_over = true
 	_drift_box.visible = false
 	var line := GameState.meeting_done(meeting, missed)
+	for p in _pics:
+		_react(p, "warm" if not missed else "")   # everyone waves at the camera
 	for c in _slide_box.get_children():
 		c.queue_free()
 	UI.rect(_slide_box, Vector2.ZERO, SLIDE.size, "ink")

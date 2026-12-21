@@ -108,8 +108,9 @@ func _draw() -> void:
 	if not GameState.crush.is_empty():
 		# no reason to look. she looks.
 		var who := String(GameState.crush["name"])
-		_one_line(_right, who, Vector2(0, 0), "ink", 194, true)
-		UI.button(_right, "view their profile · private mode", Vector2(0, 14), 194, func(): view_profile(), 15)
+		People.avatar(_right, who, Vector2(0, 4))
+		_one_line(_right, who, Vector2(28, 0), "ink", 166, true)
+		UI.button(_right, "view %s profile · private mode" % People.pronouns("{their}", who), Vector2(28, 14), 166, func(): view_profile(), 15)
 		UI.rect(_right, Vector2(0, 34), Vector2(194, 1), "ink")
 		y0 = 40.0
 	UI.text(_right, "YOUR APPLICATIONS", Vector2(0, y0), "mauve", 0, true)
@@ -143,9 +144,10 @@ func _draw_profile() -> void:
 	var w := UI.text_width("PRIVATE MODE") + 6
 	UI.rect(_right, Vector2(0, 1), Vector2(w, 11), "ink")
 	UI.text(_right, "PRIVATE MODE", Vector2(3, -1), "dusk", 0, true)
-	UI.text(_right, "they won't see you", Vector2(w + 6, 0), "mauve")
-	UI.text(_right, name, Vector2(0, 16), "ink", 0, false, true)
-	_one_line(_right, p.get("headline", ""), Vector2(0, 28), "mauve", 194)
+	UI.text(_right, People.pronouns("{they} won't see you", name), Vector2(w + 6, 0), "mauve")
+	People.avatar(_right, name, Vector2(0, 16))
+	UI.text(_right, name, Vector2(28, 14), "ink", 0, false, true)
+	_one_line(_right, p.get("headline", ""), Vector2(28, 27), "mauve", 166)
 	var y := 44.0
 	for post in GameState.crush_posts(2):   # newest first; most days there's something new (M1-38)
 		UI.plate(_right, Vector2(0, y), Vector2(194, 44))

@@ -1,0 +1,15 @@
+{
+  "_doc": "The cast (M2-02): one face, one set of pronouns and one role per name, used everywhere that person appears (Ping, Postbox, meetings, Connectinn, toasts, staying late). face -> sprites face_<face>, face_<face>_warm, face_<face>_tense, head_<face>. bg -> the two palette tones of their camera background. she / he pick the words for {they} {them} {their} {theirs}. tools/lint_text.py checks that every pronoun written out about a named person matches this file.",
+  "people": {
+    "Hendrik Vos": {"face": "hendrik", "pronoun": "he", "role": "team lead", "bg": ["screen_glare", "screen_light"]},
+    "Mara Lind": {"face": "mara", "pronoun": "she", "role": "people & culture", "bg": ["amber_light", "peach"]},
+    "Jonas Beck": {"face": "jonas", "pronoun": "he", "role": "engineer", "bg": ["mauve_dark", "shadow"]},
+    "Dana Okafor": {"face": "dana", "pronoun": "she", "role": "client lead", "bg": ["paper_lilac", "mood_0_mint"]},
+    "Teo Marchetti": {"face": "teo", "pronoun": "he", "role": "IT support", "bg": ["screen_dark", "screen_deep"]},
+    "Ruth Adeyemi": {"face": "ruth", "pronoun": "she", "role": "finance", "bg": ["mauve", "dusk"]},
+    "Felix Brandt": {"face": "felix", "pronoun": "he", "role": "account manager · Corvane", "bg": ["screen_light", "screen_mid"]},
+    "Lotte Smit": {"face": "lotte", "pronoun": "she", "role": "PM · platform", "bg": ["lilac_light", "paper_lilac"]},
+    "Sabine Wolter": {"face": "sabine", "pronoun": "she", "role": "reporting", "bg": ["peach", "mood_1_green"]},
+    "Annelies Rook": {"face": "annelies", "pronoun": "she", "role": "CEO", "bg": ["shadow", "ink"]}
+  }
+}

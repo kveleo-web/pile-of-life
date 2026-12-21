@@ -534,16 +534,16 @@
     }
   },
   "readings": [
-    "they liked a post at 23:14. so they were awake.",
+    "{they} liked a post at 23:14. so {they} was awake.",
     "the endorsement is for everyone. I endorsed them back anyway.",
-    "I count the people in their photos. I'm in none of them.",
-    "their headline changed since last week. why?",
+    "I count the people in {their} photos. I'm in none of them.",
+    "{their} headline changed since last week. why?",
     "'viewed by 3 people at your company.' I'm one of the 3.",
-    "they endorsed six people this week. it's a list. I know.",
+    "{they} endorsed six people this week. it's a list. I know.",
     "I scrolled back to 2019. a different haircut. someone in every photo.",
-    "they liked a post about burnout. I make it about me for a while.",
+    "{they} liked a post about burnout. I make it about me for a while.",
     "nothing new since yesterday. I check anyway, like the fridge.",
-    "a new connection: someone from their gym. I look at that one too."
+    "a new connection: someone from {their} gym. I look at that one too."
   ],
   "moments": {
     "2": [
@@ -564,7 +564,7 @@
       "I rehearsed a joke about {thing} in the shower. I didn't use it.",
       "I looked up {weekend} near my flat. there's a beginners' course. €140.",
       "I asked a question in the meeting so {first} would answer it.",
-      "I know {first}'s calendar better than my own. Tuesdays are bad for them.",
+      "I know {first}'s calendar better than my own. Tuesdays are bad for {them}.",
       "I dreamt about the office. {first} was there. nothing happened. I woke up happy.",
       "I typed a message to {first}, deleted it, and sent 'quick question' to someone else.",
       "I typed '{first}' into the search bar of three apps before nine.",
