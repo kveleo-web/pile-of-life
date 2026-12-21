@@ -38,14 +38,14 @@
     "mood_7_rot"
   ],
   "mood_ramp_indices": [
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    9,
+    0
   ],
   "pipeline": {
     "raw_scale": 8,
@@ -655,14 +655,14 @@
       "prompt": "(not image-generated) 8x1 lookup strip copied from palette entries mood_0..mood_7",
       "generator": "palette",
       "palette_indices": [
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        9,
+        0
       ],
       "fallback_color": "3f7a7c",
       "palette_mode": "strict"
@@ -1843,17 +1843,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the heiress: glossy centre-part hair, gold hoop, red lips, black turtleneck, gold chain; hunter eyes, half-smile, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "bust that mogs the viewer, the heiress: glossy centre-part hair, gold hoop, red lips, black turtleneck, gold chain; hunter eyes, half-smile. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_e3717f0e",
-        "script": "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_person_b",
@@ -1865,17 +1860,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the founder: swept-back hair, cut jaw with stubble, blazer over an open collar, chain, phone held up; hunter eyes, half-smile, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "bust that mogs the viewer, the founder: swept-back hair, cut jaw with stubble, blazer over an open collar, chain, phone held up; hunter eyes, half-smile. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_e3717f0e",
-        "script": "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_person_c",
@@ -1887,17 +1877,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the it-girl: slick high bun, sunglasses pushed up, drop earring, red lips, sharp-shouldered blazer; hunter eyes, half-smile, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "bust that mogs the viewer, the it-girl: slick high bun, sunglasses pushed up, drop earring, red lips, sharp-shouldered blazer; hunter eyes, half-smile. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_e3717f0e",
-        "script": "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_person_d",
@@ -1909,17 +1894,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the wellness girl: blowout with side sweep, red lips, cashmere, matcha cup in both hands; hunter eyes, half-smile, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "bust that mogs the viewer, the wellness girl: blowout with side sweep, red lips, cashmere, matcha cup in both hands; hunter eyes, half-smile. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_e3717f0e",
-        "script": "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_person_e",
@@ -1931,17 +1911,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the model: curtain hair, sharp jaw, coat over a turtleneck; hunter eyes, half-smile, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "bust that mogs the viewer, the model: curtain hair, sharp jaw, coat over a turtleneck; hunter eyes, half-smile. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_e3717f0e",
-        "script": "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_person_f",
@@ -1953,17 +1928,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, old money: side part, polo collar, sweater knotted over the shoulders; hunter eyes, half-smile, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "bust that mogs the viewer, old money: side part, polo collar, sweater knotted over the shoulders; hunter eyes, half-smile. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_e3717f0e",
-        "script": "tools/pixelwright/ink/clip_people.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
     },
     {
       "id": "desk_monitor_back",
@@ -1975,17 +1945,12 @@
       ],
       "batch": "m1-room",
       "category": "scene",
-      "prompt": "three-ink semi-isometric desk top with grain and a coffee ring, wide monitor stand foot and neck, monitor body and rear housing with vents; drawn behind the bezel. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "semi-isometric desk top with grain and a coffee ring, wide monitor stand foot and neck, monitor body and rear housing with vents; drawn behind the bezel. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "3d3546",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_f462a50a",
-        "script": "tools/pixelwright/ink/desk_monitor.js (run_script; raw from export_build png)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/room.py",
+      "palette_mode": "strict"
     },
     {
       "id": "monitor_front",
@@ -2019,17 +1984,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "designer living room: floor-to-ceiling window on the skyline, long low sofa, framed art, floor lamp, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "designer living room: floor-to-ceiling window on the skyline, long low sofa, framed art, floor lamp. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_609ad933",
-        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/scenes.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_scene_1",
@@ -2041,17 +2001,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "corner office over the skyline at sunrise: glass walls, slim desk, monitor, orchid, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "corner office over the skyline at sunrise: glass walls, slim desk, monitor, orchid. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_609ad933",
-        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/scenes.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_scene_2",
@@ -2063,17 +2018,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "home gym: slatted wall, tall mirror, dumbbells sorted by size, plant, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "home gym: slatted wall, tall mirror, dumbbells sorted by size, plant. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_609ad933",
-        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/scenes.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_scene_3",
@@ -2085,17 +2035,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "marble kitchen: island with veins, three pendants, matching labelled jars, fruit bowl, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "marble kitchen: island with veins, three pendants, matching labelled jars, fruit bowl. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_609ad933",
-        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/scenes.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_scene_4",
@@ -2107,17 +2052,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "walk-in wardrobe: rails of evenly spaced clothes, lit shoe shelves, handbags on display, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "walk-in wardrobe: rails of evenly spaced clothes, lit shoe shelves, handbags on display. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_609ad933",
-        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/scenes.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_scene_5",
@@ -2129,17 +2069,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "library with spines sorted by colour, rolling ladder, armchair, reading lamp, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "library with spines sorted by colour, rolling ladder, armchair, reading lamp. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_609ad933",
-        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/scenes.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_scene_6",
@@ -2151,17 +2086,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "spa bathroom: freestanding tub, wide window on the sea, folded towels, candles, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "spa bathroom: freestanding tub, wide window on the sea, folded towels, candles. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_609ad933",
-        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/scenes.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_scene_7",
@@ -2173,17 +2103,12 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "infinity pool terrace over the sea at sunset: loungers with folded towels, palm, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "infinity pool terrace over the sea at sunset: loungers with folded towels, palm. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_609ad933",
-        "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/scenes.py",
+      "palette_mode": "strict"
     },
     {
       "id": "care_water",
@@ -2954,6 +2879,788 @@
         "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
         "export": "export_build preset png, 1x"
       }
+    },
+    {
+      "id": "face_hendrik",
+      "file": "sprites/face_hendrik.png",
+      "raw": "raw/face_hendrik.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Hendrik Vos, team lead, he: silver hair, quarter-zip; neutral. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_hendrik_warm",
+      "file": "sprites/face_hendrik_warm.png",
+      "raw": "raw/face_hendrik_warm.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Hendrik Vos, team lead, he: silver hair, quarter-zip; smiling. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_hendrik_tense",
+      "file": "sprites/face_hendrik_tense.png",
+      "raw": "raw/face_hendrik_tense.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Hendrik Vos, team lead, he: silver hair, quarter-zip; brows down, mouth tight. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "head_hendrik",
+      "file": "sprites/head_hendrik.png",
+      "raw": "raw/head_hendrik.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "head crop, Hendrik Vos, team lead, he: silver hair, quarter-zip. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_mara",
+      "file": "sprites/face_mara.png",
+      "raw": "raw/face_mara.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Mara Lind, people & culture, she: auburn curls; neutral. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_mara_warm",
+      "file": "sprites/face_mara_warm.png",
+      "raw": "raw/face_mara_warm.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Mara Lind, people & culture, she: auburn curls; smiling. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_mara_tense",
+      "file": "sprites/face_mara_tense.png",
+      "raw": "raw/face_mara_tense.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Mara Lind, people & culture, she: auburn curls; brows down, mouth tight. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "head_mara",
+      "file": "sprites/head_mara.png",
+      "raw": "raw/head_mara.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "head crop, Mara Lind, people & culture, she: auburn curls. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_jonas",
+      "file": "sprites/face_jonas.png",
+      "raw": "raw/face_jonas.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Jonas Beck, engineer, he: beard, taped headphones; neutral. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_jonas_warm",
+      "file": "sprites/face_jonas_warm.png",
+      "raw": "raw/face_jonas_warm.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Jonas Beck, engineer, he: beard, taped headphones; smiling. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_jonas_tense",
+      "file": "sprites/face_jonas_tense.png",
+      "raw": "raw/face_jonas_tense.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Jonas Beck, engineer, he: beard, taped headphones; brows down, mouth tight. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "head_jonas",
+      "file": "sprites/head_jonas.png",
+      "raw": "raw/head_jonas.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "head crop, Jonas Beck, engineer, he: beard, taped headphones. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_dana",
+      "file": "sprites/face_dana.png",
+      "raw": "raw/face_dana.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Dana Okafor, client lead, she: cropped hair, white blazer; neutral. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_dana_warm",
+      "file": "sprites/face_dana_warm.png",
+      "raw": "raw/face_dana_warm.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Dana Okafor, client lead, she: cropped hair, white blazer; smiling. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_dana_tense",
+      "file": "sprites/face_dana_tense.png",
+      "raw": "raw/face_dana_tense.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Dana Okafor, client lead, she: cropped hair, white blazer; brows down, mouth tight. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "head_dana",
+      "file": "sprites/head_dana.png",
+      "raw": "raw/head_dana.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "head crop, Dana Okafor, client lead, she: cropped hair, white blazer. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_teo",
+      "file": "sprites/face_teo.png",
+      "raw": "raw/face_teo.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Teo Marchetti, IT, he: black curls, glasses; neutral. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_teo_warm",
+      "file": "sprites/face_teo_warm.png",
+      "raw": "raw/face_teo_warm.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Teo Marchetti, IT, he: black curls, glasses; smiling. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_teo_tense",
+      "file": "sprites/face_teo_tense.png",
+      "raw": "raw/face_teo_tense.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Teo Marchetti, IT, he: black curls, glasses; brows down, mouth tight. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "head_teo",
+      "file": "sprites/head_teo.png",
+      "raw": "raw/head_teo.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "head crop, Teo Marchetti, IT, he: black curls, glasses. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_ruth",
+      "file": "sprites/face_ruth.png",
+      "raw": "raw/face_ruth.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Ruth Adeyemi, finance, she: grey locs up, glasses on a chain; neutral. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_ruth_warm",
+      "file": "sprites/face_ruth_warm.png",
+      "raw": "raw/face_ruth_warm.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Ruth Adeyemi, finance, she: grey locs up, glasses on a chain; smiling. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_ruth_tense",
+      "file": "sprites/face_ruth_tense.png",
+      "raw": "raw/face_ruth_tense.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Ruth Adeyemi, finance, she: grey locs up, glasses on a chain; brows down, mouth tight. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "head_ruth",
+      "file": "sprites/head_ruth.png",
+      "raw": "raw/head_ruth.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "head crop, Ruth Adeyemi, finance, she: grey locs up, glasses on a chain. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_felix",
+      "file": "sprites/face_felix.png",
+      "raw": "raw/face_felix.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Felix Brandt, Corvane account manager, he: ginger side part, lanyard; neutral. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_felix_warm",
+      "file": "sprites/face_felix_warm.png",
+      "raw": "raw/face_felix_warm.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Felix Brandt, Corvane account manager, he: ginger side part, lanyard; smiling. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_felix_tense",
+      "file": "sprites/face_felix_tense.png",
+      "raw": "raw/face_felix_tense.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Felix Brandt, Corvane account manager, he: ginger side part, lanyard; brows down, mouth tight. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "head_felix",
+      "file": "sprites/head_felix.png",
+      "raw": "raw/head_felix.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "head crop, Felix Brandt, Corvane account manager, he: ginger side part, lanyard. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_lotte",
+      "file": "sprites/face_lotte.png",
+      "raw": "raw/face_lotte.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Lotte Smit, platform PM, she: blonde ponytail, running jacket; neutral. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_lotte_warm",
+      "file": "sprites/face_lotte_warm.png",
+      "raw": "raw/face_lotte_warm.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Lotte Smit, platform PM, she: blonde ponytail, running jacket; smiling. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_lotte_tense",
+      "file": "sprites/face_lotte_tense.png",
+      "raw": "raw/face_lotte_tense.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Lotte Smit, platform PM, she: blonde ponytail, running jacket; brows down, mouth tight. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "head_lotte",
+      "file": "sprites/head_lotte.png",
+      "raw": "raw/head_lotte.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "head crop, Lotte Smit, platform PM, she: blonde ponytail, running jacket. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_sabine",
+      "file": "sprites/face_sabine.png",
+      "raw": "raw/face_sabine.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Sabine Wolter, reporting, she: black bob, red glasses; neutral. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_sabine_warm",
+      "file": "sprites/face_sabine_warm.png",
+      "raw": "raw/face_sabine_warm.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Sabine Wolter, reporting, she: black bob, red glasses; smiling. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_sabine_tense",
+      "file": "sprites/face_sabine_tense.png",
+      "raw": "raw/face_sabine_tense.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Sabine Wolter, reporting, she: black bob, red glasses; brows down, mouth tight. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "head_sabine",
+      "file": "sprites/head_sabine.png",
+      "raw": "raw/head_sabine.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "head crop, Sabine Wolter, reporting, she: black bob, red glasses. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_annelies",
+      "file": "sprites/face_annelies.png",
+      "raw": "raw/face_annelies.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Annelies Rook, CEO, she: white hair, dark suit; neutral. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_annelies_warm",
+      "file": "sprites/face_annelies_warm.png",
+      "raw": "raw/face_annelies_warm.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Annelies Rook, CEO, she: white hair, dark suit; smiling. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "face_annelies_tense",
+      "file": "sprites/face_annelies_tense.png",
+      "raw": "raw/face_annelies_tense.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "bust portrait, Annelies Rook, CEO, she: white hair, dark suit; brows down, mouth tight. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "head_annelies",
+      "file": "sprites/head_annelies.png",
+      "raw": "raw/head_annelies.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m2-cast",
+      "category": "portrait",
+      "prompt": "head crop, Annelies Rook, CEO, she: white hair, dark suit. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "e0a27e",
+      "style": "painted",
+      "source": "tools/paint/people.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "sky_morning",
+      "file": "sprites/sky_morning.png",
+      "raw": "raw/sky_morning.png",
+      "size": [
+        120,
+        126
+      ],
+      "batch": "m2-room",
+      "category": "scene",
+      "prompt": "the city through the window, pale early light. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "9cc3e6",
+      "style": "painted",
+      "source": "tools/paint/room.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "sky_day",
+      "file": "sprites/sky_day.png",
+      "raw": "raw/sky_day.png",
+      "size": [
+        120,
+        126
+      ],
+      "batch": "m2-room",
+      "category": "scene",
+      "prompt": "the city through the window, blue with clouds. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "9cc3e6",
+      "style": "painted",
+      "source": "tools/paint/room.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "sky_gold",
+      "file": "sprites/sky_gold.png",
+      "raw": "raw/sky_gold.png",
+      "size": [
+        120,
+        126
+      ],
+      "batch": "m2-room",
+      "category": "scene",
+      "prompt": "the city through the window, low sun. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "9cc3e6",
+      "style": "painted",
+      "source": "tools/paint/room.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "sky_dusk",
+      "file": "sprites/sky_dusk.png",
+      "raw": "raw/sky_dusk.png",
+      "size": [
+        120,
+        126
+      ],
+      "batch": "m2-room",
+      "category": "scene",
+      "prompt": "the city through the window, purple, first windows lit. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "9cc3e6",
+      "style": "painted",
+      "source": "tools/paint/room.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "sky_night",
+      "file": "sprites/sky_night.png",
+      "raw": "raw/sky_night.png",
+      "size": [
+        120,
+        126
+      ],
+      "batch": "m2-room",
+      "category": "scene",
+      "prompt": "the city through the window, dark, lit windows. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "9cc3e6",
+      "style": "painted",
+      "source": "tools/paint/room.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "sky_rain",
+      "file": "sprites/sky_rain.png",
+      "raw": "raw/sky_rain.png",
+      "size": [
+        120,
+        126
+      ],
+      "batch": "m2-room",
+      "category": "scene",
+      "prompt": "the city through the window, grey, heavy cloud. full palette, light from the upper left, coloured dither",
+      "generator": "procedural",
+      "fallback_color": "9cc3e6",
+      "style": "painted",
+      "source": "tools/paint/room.py",
+      "palette_mode": "strict"
     }
   ]
 }

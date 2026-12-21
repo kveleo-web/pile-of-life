@@ -54,7 +54,7 @@ assets = [
       subpalette=list(range(0, 9))),
     {"id": "mood_ramp", "file": "sprites/mood_ramp.png", "raw": "raw/mood_ramp.png", "size": [8, 1], "batch": "m1-mood",
      "category": "shader_data", "prompt": "(not image-generated) 8x1 lookup strip copied from palette entries mood_0..mood_7",
-     "generator": "palette", "palette_indices": list(range(24, 32)), "fallback_color": "3f7a7c"},
+     "generator": "palette", "palette_indices": [17, 17, 17, 17, 17, 17, 9, 0], "fallback_color": "3f7a7c"},
     # ---- batch m1-dock -----------------------------------------------------
     a("icon_postbox", (16, 16), "m1-dock", "dock_icon", "app icon tile, white envelope on steel blue rounded square", "3f5a78"),
     a("icon_ai_off", (14, 10), "m1-ui", "ui", "Ping AI toggle, off: ink magician's top hat with an edge shine, paper band, ink sparkles", "1c1820"),
@@ -169,6 +169,36 @@ assets = [
     a("scent_bottle_4", (16, 28), "m1-shop", "ui", "perfume bottle thumbnail, shape 5 of 5, three inks", "f6d6c8"),
 ]
 
+# M2-01: the room, the window, the feed and the cast are painted by deterministic scripts
+# (tools/paint/*.py) in the full palette: no three-ink regrade on import (style "painted").
+CAST = {"hendrik": "Hendrik Vos, team lead, he: silver hair, quarter-zip",
+        "mara": "Mara Lind, people & culture, she: auburn curls",
+        "jonas": "Jonas Beck, engineer, he: beard, taped headphones",
+        "dana": "Dana Okafor, client lead, she: cropped hair, white blazer",
+        "teo": "Teo Marchetti, IT, he: black curls, glasses",
+        "ruth": "Ruth Adeyemi, finance, she: grey locs up, glasses on a chain",
+        "felix": "Felix Brandt, Corvane account manager, he: ginger side part, lanyard",
+        "lotte": "Lotte Smit, platform PM, she: blonde ponytail, running jacket",
+        "sabine": "Sabine Wolter, reporting, she: black bob, red glasses",
+        "annelies": "Annelies Rook, CEO, she: white hair, dark suit"}
+SKIES = {"morning": "pale early light", "day": "blue with clouds", "gold": "low sun", "dusk": "purple, first windows lit",
+         "night": "dark, lit windows", "rain": "grey, heavy cloud"}
+for _k, _d in CAST.items():
+    for _x, _m in (("", "neutral"), ("_warm", "smiling"), ("_tense", "brows down, mouth tight")):
+        assets.append(a(f"face_{_k}{_x}", (44, 52), "m2-cast", "portrait", f"bust portrait, {_d}; {_m}", "e0a27e"))
+    assets.append(a(f"head_{_k}", (24, 24), "m2-cast", "portrait", f"head crop, {_d}", "e0a27e"))
+for _k, _d in SKIES.items():
+    assets.append(a(f"sky_{_k}", (120, 126), "m2-room", "scene", f"the city through the window, {_d}", "9cc3e6"))
+PAINTED = {**{f"clip_scene_{n}": "scenes" for n in range(8)}, **{f"clip_person_{c}": "people" for c in "abcdef"},
+           "desk_monitor_back": "room", **{f"sky_{k}": "room" for k in SKIES}}
+for e in assets:
+    if e["batch"] == "m2-cast":
+        PAINTED[e["id"]] = "people"
+    if e["id"] in PAINTED:
+        e["style"] = "painted"
+        e["source"] = f"tools/paint/{PAINTED[e['id']]}.py"
+        e["prompt"] = e["prompt"].replace(STYLE, "full palette, light from the upper left, coloured dither").replace(", three inks", "").replace("three-ink ", "")
+
 # Assets drawn with the Pixelwright pixel-art MCP (project prj_568b5225dba5f03a). Their raw PNGs
 # come from tools/pixelwright_import.py, not from the procedural generator.
 PIXELWRIGHT_PROJECT = "prj_568b5225dba5f03a"
@@ -242,7 +272,7 @@ for e in assets:
     else:
         e["palette_mode"] = "strict"
 for e in assets:
-    if e["id"] in PIXELWRIGHT:
+    if e["id"] in PIXELWRIGHT and e["id"] not in PAINTED:
         asset_id, script = PIXELWRIGHT[e["id"]]
         e["generator"] = "mcp:pixelwright"
         e["mcp"] = {"server": "Pixelwright", "project": PIXELWRIGHT_PROJECT, "asset": asset_id,
@@ -255,12 +285,13 @@ manifest = {
     "schema": 1,
     "project": "PILE OF LIFE",
     "palette_file": "palette.hex",
+    # Palette v3 (M2-01): names and indices stay, meanings are listed in tools/regrade.py MEAN.
     # Palette v2 (M1-09) keeps every index and name but changes the displayed colour.
     # Raws (procedural and Pixelwright) were designed against v1: the pipeline quantizes to v1,
     # then writes the v2 colour at the same index. Nothing is redrawn; structure is identical.
     "palette_design_file": "palette_v1.hex",
     "palette_names": PALETTE_NAMES,
-    "mood_ramp_indices": list(range(24, 32)),
+    "mood_ramp_indices": [17, 17, 17, 17, 17, 17, 9, 0],
     "pipeline": {
         "raw_scale": 8,
         "background_key": "ff00ff",

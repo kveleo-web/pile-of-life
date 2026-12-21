@@ -25,6 +25,7 @@ usage:
 import argparse, json, pathlib, sys
 from collections import deque
 from PIL import Image
+from regrade import regrade
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -175,11 +176,21 @@ def process(entry):
         img = quantize(img, entry)      # at raw resolution, so the downscale votes on palette colours
     if entry.get("palette_mode", "strict") == "strict":
         img = downscale_nearest(img, entry["size"])
+        if entry.get("style") != "painted" and entry["generator"] != "palette":
+            img = repaint(img, entry["id"])   # (M2-01) three-ink art -> flat painted tones
     else:
         img = downscale_box(img, entry["size"])
     out = ASSETS / entry["file"]
     out.parent.mkdir(exist_ok=True)
     img.save(out, optimize=True)
+    return img
+
+
+def repaint(img, id):
+    at = {c: i for i, c in reversed(list(enumerate(PALETTE)))}
+    px = [at[p[:3]] if p[3] else None for p in pixels(img)]
+    out = regrade(id, px, img.width, img.height)
+    img.putdata([PALETTE[c] + (255,) if c is not None else (0, 0, 0, 0) for c in out])
     return img
 
 
