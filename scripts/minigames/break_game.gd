@@ -102,6 +102,10 @@ func take(id: String) -> bool:
 	if a.is_empty() or _done_today(a) >= int(a.get("per_day", 1)):
 		Sfx.play("click", 0.8)
 		return false
+	if a.has("price") and not GameState.pay(float(a["price"])):   # money (M1-33)
+		Sfx.play("erase")
+		_line.text = "card declined. toast it is."
+		return false
 	var n := _done_today(a)
 	GameState.count("care_" + id)
 	GameState.count("breaks")

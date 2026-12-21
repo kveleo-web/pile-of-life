@@ -33,6 +33,7 @@ func show_for(day: int, a: Dictionary, run: Dictionary, pile_total: int) -> void
 		["replies in your words", str(run.get("replies_self", 0))],
 		["breaks taken", str(run.get("breaks", 0))],
 		["things on the pile", str(pile_total)],
+		["in the account", ("-€%d" % int(ceilf(-GameState.balance))) if GameState.balance < 0.0 else "€%d" % int(GameState.balance)],
 	]
 	var y := CARD.position.y + 90
 	for r in rows:

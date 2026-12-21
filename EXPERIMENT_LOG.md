@@ -671,3 +671,11 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Font: Pixelify's 5 rasterizes as an S at 11 px ("35 hours" read as "38"); hand-set 5 added to the OVERRIDES table. Failure: Godot didn't reimport the .fnt because only the atlas changed; fixed by deleting the cached .fontdata and running --import.
 - Failures: first layout let the buttons spill past the cards and the company line wrap into the pay; rebuilt as single clipped lines with pay top-right. The ending's rule cut the wrapped line; moved.
 - Smoke test 103/103 (openings stable per day, own words cost 25 min, one application per opening, easy apply, no own words at the bottom, resolve with a fixed roll, interview scoring, offer, dock opens Rungs, accept -> NEW_JOB, no collapse there, start over).
+
+## M1-33 — money: rent before payday, an overdraft that weighs
+
+- Request: money as the third long-run system after self-care and jobs.
+- GameState: balance starts at €260. Rent and bills (€420, -2 mood) leave on the morning of day 3 and every 7 days after; pay (€700, +4) arrives on day 5 and every 7 days after, so the first week has a stretch in the red if she shops. Each morning below zero costs an €8 fee (-1). While the balance is negative the desktop drain is +0.012/s. Past -€250 the card is declined: nothing bought, -2 mood, "card declined" over the shop (ScentVault, CartGrave) and in the break window ("toast it is" when she can't pay €3 to cook).
+- Purchases subtract (GameState.buy now pays first and returns false when declined); Secondly sales add; cooking costs €3.
+- The dock shows the balance left of the bell: ink on paper, paper on an accent chip when negative. A morning "Bank" toast lists rent, pay and fees ("payday in n days" when in the red), then Rungs news after it. Day summary and the new-job card show "in the account".
+- No MCP calls. Smoke test 107/107 (purchase subtracts, declined past the limit, rent day plus fee, payday).

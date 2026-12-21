@@ -696,6 +696,9 @@ class ScentVaultView extends Control:
 				UI.text(h, s, Vector2(80 - pw, 45), "dusk", 0, false, true)
 
 	func _buy(i: int, price: int) -> void:
+		if not GameState.can_afford(price):
+			FeedViews.declined(self)
+			return
 		var sh := GameState.shop
 		sh["drops"].erase(i)
 		if i < 5:
@@ -815,15 +818,30 @@ class CartGraveView extends Control:
 		UI.sprite(_deal, d[0], Vector2(334, 169))
 		UI.text(_deal, d[1], Vector2(361, 168), "ink", 70)
 		UI.text(_deal, "€%.2f" % d[2], Vector2(335, 198), "alert_red", 0, false, true)
-		FeedViews.tag_button(_deal, "buy now", Vector2(390, 199), func(): FeedViews.buy_deal(), 40)
+		FeedViews.tag_button(_deal, "buy now", Vector2(390, 199), func(): FeedViews.buy_deal(self), 40)
 
 
 ## Buy the current CartGrave deal; the next one starts at once (M1-22).
-static func buy_deal() -> void:
+static func buy_deal(from: Control = null) -> void:
 	var d: Array = DEALS[GameState.shop.get("deal", 0) % DEALS.size()]
+	if not GameState.can_afford(d[2]):
+		declined(from)
+		return
 	# a dupe smells the same and does almost nothing: it is not the bottle from the feed
 	GameState.buy(d[3], d[2], 1.0 if d.size() > 4 else GameState.BUY_LIFT)
 	next_deal()
+
+
+## The card is declined (M1-33): it stings, and the shop keeps smiling.
+static func declined(at: Control) -> void:
+	GameState.pay(INF)
+	Sfx.play("erase")
+	if at:
+		var l := UI.text(at, "card declined", Vector2(at.size.x / 2.0 - 30.0, at.size.y / 2.0), "alert_red", 0, false, true)
+		l.z_index = 5
+		var tw := l.create_tween()
+		tw.tween_interval(1.6)
+		tw.tween_callback(l.queue_free)
 
 
 static func next_deal() -> void:

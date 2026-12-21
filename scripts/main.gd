@@ -368,8 +368,26 @@ func _show_summary() -> void:
 		if GameState.state == S.DAY_SUMMARY:
 			_begin_day()
 			GameState.transition(S.DESKTOP_IDLE)
-			_job_news())
+			_morning())
 	monitor.windows.add_child(s)
+
+
+## Morning: the bank first (M1-33), then Rungs.
+func _morning() -> void:
+	if not GameState.money_news.is_empty():
+		var parts: Array = []
+		for n in GameState.money_news:
+			parts.append({"rent": "rent and bills -€%d", "pay": "payday +€%d", "fee": "overdraft fee -€%d"}[n[0]] % int(n[1]))
+		GameState.money_news.clear()
+		var line := " · ".join(parts)
+		if GameState.balance < 0.0:
+			line += ". payday in %d days." % GameState.days_to_pay()
+		monitor.show_toast("icon_alert", "Bank", line, 3.5)
+		if not GameState.job_news.is_empty():
+			await get_tree().create_timer(3.8).timeout
+			if GameState.state != S.DESKTOP_IDLE or not _pending.is_empty():
+				return
+	_job_news()
 
 
 ## Morning: answers from Rungs arrive as a toast and a badge on the ladder (M1-32).

@@ -336,6 +336,29 @@ func _ready() -> void:
 	GameState.day = dsave
 	GameState.start_day()
 
+	print("== money")
+	GameState.set_balance(300.0)
+	var bal0 := GameState.balance
+	check(GameState.buy("pile_gift", 20.0) and is_equal_approx(GameState.balance, bal0 - 20.0), "buying takes it off the balance")
+	GameState.set_balance(GameState.OVERDRAFT_LIMIT + 5.0)
+	var pm0 := GameState.pile.size()
+	var md0 := GameState.mood
+	check(not GameState.buy("pile_gift", 20.0) and GameState.pile.size() == pm0 and GameState.mood < md0, "past the overdraft the card is declined, and it stings")
+	var dsv := GameState.day
+	GameState.set_balance(-40.0)
+	GameState.day = GameState.RENT_DAY - 1
+	GameState.end_day_and_sleep()
+	check(is_equal_approx(GameState.balance, -40.0 - GameState.RENT - GameState.OVERDRAFT_FEE), "rent day: rent, then the overdraft fee")
+	GameState.money_news.clear()
+	GameState.day = GameState.PAY_DAY - 1
+	GameState.set_balance(100.0)
+	GameState.end_day_and_sleep()
+	check(is_equal_approx(GameState.balance, 100.0 + GameState.PAY) and GameState.money_news[0][0] == "pay", "payday")
+	GameState.money_news.clear()
+	GameState.day = dsv
+	GameState.start_day()
+	GameState.set_balance(500.0)
+
 	print("== rungs")
 	var ops := RungsGame.openings(GameState.day)
 	check(ops.size() == 3 and RungsGame.openings(GameState.day) == ops, "three openings a day, the same all day")

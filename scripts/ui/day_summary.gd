@@ -31,6 +31,7 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 		["pile, total", str(pile_total)],
 		["sold on Secondly", "%d · €%d" % [stats.get("resold", 0), stats.get("earned", 0)]],
 		["a buyer made her doubt", str(stats.get("doubts", 0))],
+		["in the account", ("-€%d" % int(ceilf(-GameState.balance))) if GameState.balance < 0.0 else "€%d" % int(GameState.balance)],
 	]
 	var y := 46.0
 	for col in [[work, 22.0], [home, 232.0]]:

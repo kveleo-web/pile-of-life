@@ -39,6 +39,15 @@ const DRAIN_PER_CLUTTER := 0.006                   # then it is clutter: 4x a he
 const DRAIN_PER_DOUBT := 0.004                     # each time a buyer made her doubt herself (M1-29)
 const HABIT_EASE := 0.06                           # each self-care habit (a 2+ day streak) eases the drain 6% (M1-31)
 const HABITS := ["water", "walk", "cook", "call"]
+# money (M1-33): a small balance, rent before payday, an overdraft that weighs on her
+const BALANCE_START := 260.0
+const RENT := 420.0                                # rent and bills, day 3 and every 7 days after
+const PAY := 700.0                                 # pay, day 5 and every 7 days after
+const RENT_DAY := 3
+const PAY_DAY := 5
+const OVERDRAFT_LIMIT := -250.0                    # past this the card is declined
+const OVERDRAFT_FEE := 8.0                         # each morning in the red
+const DRAIN_IN_RED := 0.012                        # the drain while the balance is below zero
 
 signal state_changed(from: int, to: int)
 signal mood_changed(value: float, tier: int)
@@ -46,6 +55,7 @@ signal tier_changed(old_tier: int, new_tier: int)
 signal pile_added(item_id: String)
 signal pile_changed                 # something came off the heap (M1-24): redraw it
 signal clock_changed(minutes: int)
+signal balance_changed(eur: float)
 
 var state: int = State.BOOT
 var game: int = Game.NONE
@@ -63,6 +73,8 @@ var habits := {}           # self-care streaks in days (M1-31): {"walk": 3, ...}
 var last_call_day := 0
 var applications: Array = []   # Rungs (M1-32): {"job", "style", "due", "status", "score"}
 var job_news: Array = []       # what Rungs has to tell her this morning
+var balance := BALANCE_START   # euros (M1-33)
+var money_news: Array = []     # this morning's rent, pay and fees: [kind, eur]
 const APPLY_ODDS := {"own": 0.4, "hat": 0.12, "easy": 0.05}   # chance of an interview
 const OFFER_ODDS := [0.1, 0.4, 0.75]                          # by own answers in the interview
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
@@ -92,6 +104,8 @@ func reset_run() -> void:
 	last_call_day = 0
 	applications.clear()
 	job_news.clear()
+	money_news.clear()
+	set_balance(BALANCE_START)
 	start_day()
 
 
@@ -168,7 +182,8 @@ func mood01() -> float:
 
 func tick_desktop(delta: float, open_tabs: int) -> void:
 	var drain := DRAIN_BASE + DRAIN_PER_DAY * (day - 1) + DRAIN_PER_TAB * open_tabs \
-		+ DRAIN_PER_PILE_ITEM * pile.size() + DRAIN_PER_CLUTTER * clutter() + DRAIN_PER_DOUBT * doubt
+		+ DRAIN_PER_PILE_ITEM * pile.size() + DRAIN_PER_CLUTTER * clutter() + DRAIN_PER_DOUBT * doubt \
+		+ (DRAIN_IN_RED if balance < 0.0 else 0.0)
 	drain *= 1.0 - HABIT_EASE * habits_kept()
 	add_mood(-drain * delta)
 	var before := int(clock_min)
@@ -198,6 +213,7 @@ func end_day_and_sleep() -> float:
 	day += 1
 	start_day()
 	resolve_jobs()
+	settle_money()
 	# the morning: each new thing gets used once more; after its second use it is just stuff
 	for o in owned:
 		if o["uses"] > 0:
@@ -215,8 +231,53 @@ func count(key: String, n: int = 1) -> void:
 	run_stats[key] = run_stats.get(key, 0) + n
 
 
+## Money (M1-33) -------------------------------------------------------------
+func set_balance(v: float) -> void:
+	balance = v
+	balance_changed.emit(balance)
+
+
+func can_afford(price: float) -> bool:
+	return balance - price >= OVERDRAFT_LIMIT
+
+
+## Pay for something. Past the overdraft limit the card is declined, and that stings.
+func pay(price: float) -> bool:
+	if not can_afford(price):
+		count("declined")
+		add_mood(-2.0)
+		return false
+	set_balance(balance - price)
+	return true
+
+
+## Mornings: rent and bills, payday, and the fee for a night in the red.
+func settle_money() -> void:
+	if day % 7 == RENT_DAY % 7:
+		set_balance(balance - RENT)
+		add_mood(-2.0)
+		money_news.append(["rent", RENT])
+	if day % 7 == PAY_DAY % 7:
+		set_balance(balance + PAY)
+		add_mood(4.0)
+		money_news.append(["pay", PAY])
+	if balance < 0.0:
+		set_balance(balance - OVERDRAFT_FEE)
+		add_mood(-1.0)
+		count("fees", int(OVERDRAFT_FEE))
+		money_news.append(["fee", OVERDRAFT_FEE])
+
+
+## Days until the next payday, for the dock and the shops.
+func days_to_pay() -> int:
+	return posmod(PAY_DAY - day, 7)
+
+
 ## Buying (M1-22): mood up now, a little debt on tomorrow, the thing on the heap.
-func buy(pile_id: String, price: float, lift: float = BUY_LIFT) -> void:
+## Callers check can_afford() first; buy() returns false when the card is declined (M1-33).
+func buy(pile_id: String, price: float, lift: float = BUY_LIFT) -> bool:
+	if not pay(price):
+		return false
 	add_mood(lift)
 	next_day_debt += BUY_DEBT
 	count("purchases")
@@ -225,6 +286,7 @@ func buy(pile_id: String, price: float, lift: float = BUY_LIFT) -> void:
 	add_to_pile(pile_id)
 	owned.append({"id": pile_id, "uses": BUY_USES, "lift": USE_LIFT * lift / BUY_LIFT})
 	shop["v"] = shop.get("v", 0) + 1
+	return true
 
 
 ## Purchases whose lift is used up: they only weigh on the room now.
@@ -308,6 +370,7 @@ func sell(listing: Dictionary, eur: int) -> void:
 	listings.erase(listing)
 	count("resold")
 	count("earned", eur)
+	set_balance(balance + eur)
 
 
 ## A buyer's remark landed: she doubts herself a little more, for the rest of the run.

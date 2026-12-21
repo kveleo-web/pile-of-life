@@ -18,6 +18,8 @@ var _bell: AppIcon
 var _bell_badge: Panel
 var _speaker: AppIcon
 var _clock: Label
+var _money: Label
+var _money_bg: ColorRect
 var _pulse := 0.0
 
 
@@ -57,6 +59,13 @@ func _ready() -> void:
 	_bell_badge.visible = false
 	_speaker = _make_icon("speaker", Vector2(356, 4), false)
 	_clock = UI.text(self, "", Vector2(374, 5), "lilac_light")
+	# the balance (M1-33): ink on paper, paper on the accent when she is in the red
+	_money_bg = UI.rect(self, Vector2(300, 6), Vector2(34, 12), "alert_red")
+	_money = UI.text(self, "", Vector2(300, 5), "lilac_light")
+	_money.size.x = 32.0
+	_money.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	GameState.balance_changed.connect(set_balance)
+	set_balance(GameState.balance)
 	Sfx.mute_changed.connect(func(m):
 		_speaker.muted = m
 		_speaker.queue_redraw())
@@ -132,6 +141,16 @@ func _any_badge() -> bool:
 		if b.visible:
 			return true
 	return false
+
+
+func set_balance(eur: float) -> void:
+	var red := eur < 0.0
+	_money.text = ("-€%d" % int(ceilf(-eur))) if red else "€%d" % int(eur)
+	_money_bg.visible = red
+	var w := UI.text_width(_money.text) + 4
+	_money_bg.position.x = 334 - w
+	_money_bg.size.x = w
+	_money.add_theme_color_override("font_color", Assets.col("dusk" if red else "lilac_light"))
 
 
 func set_clock(day: int, text: String) -> void:
