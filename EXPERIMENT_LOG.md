@@ -405,3 +405,26 @@ The user asked for clips richer in personal backgrounds that signal lives never 
   - An interim stepped "rear bulge" was tried locally and rejected on the same grounds before it reached the studio.
   - Studio `spr_f462a50a` v120 was exported as png and used directly as the raw (same studio colours).
 - **Verify.** Pipeline 93/83 strict. The Web build screenshot shows one slim panel on the stand.
+
+## M1-19 · Window chrome as retro-OS nine-slices
+- **Ask.** Standing request to restyle the screens in the three-ink retro style. Reference boards included a chat-client window and a stat card.
+- **Tool.** Pixelwright `run_script` (agent ag_14b6a1af) drew six pieces on studio sheet `spr_318e5bea` "ui_chrome_sheet" (96×16, slot n·16). `export_build` png went to `tools/pixelwright/ink/src/ui_chrome_sheet.png` and was sliced into `assets/raw/ui_*.png`. Script: `tools/pixelwright/ink/ui_chrome.js`.
+  - window: ink frame, paper face, hard 2-px drop shadow
+  - title bar: five pinstripes
+  - button: 2-px base
+  - pressed button: sunk face
+  - tab: paper, closed bottom
+  - active tab: accent line, opens into the toolbar
+- **Code.**
+  - The six ids leave QUARANTINE and `VECTOR_UI` is now empty. `nine_rect` and the theme use the sprites and fall back to the flat `ui_box` / `button_box` only when a sprite is missing.
+  - Hover keeps the face and turns the label to the accent.
+  - Minigame title bars get a close box and a centred icon and title on a paper cut-out. The body is inset for the shadow.
+  - The browser strip gets an ink floor that the active tab opens through.
+  - The shop "leave?" dialog becomes an alert box with a pinstripe title.
+- **Audit.** PX007 "outline gap" warnings on the title bar's paper ends and the tab corners are intentional, because those pieces tile.
+- **Verify.**
+  - Pipeline: 93 sprites, 89 strict.
+  - Web build screenshots: paper tabs, and Ping/Postbox with pinstripe title bars.
+  - Smoke test 59/59.
+- **Still open.** The CartGrave view keeps an ink page background, which belongs to the feed-views pass.
+- **References queued.** A dithered interior with a lone figure, checker-stitch creatures, and a block-letter headline over a thin-line map: headline type and stitch-dither for the day summary and the heap. No compositions copied.

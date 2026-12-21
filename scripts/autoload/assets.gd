@@ -130,15 +130,17 @@ func nine(id: String) -> Array:
 	return entries.get(id, {}).get("nine_patch", [2, 2, 2, 2])
 
 
-## A box for a manifest UI id: vector chrome for VECTOR_UI ids, else a NinePatchRect of the sprite.
+## A box for a manifest UI id: a NinePatchRect of the sprite; flat vector chrome when the sprite
+## is missing (procedural fallback) or the id is listed in VECTOR_UI.
 func nine_rect(id: String) -> Control:
-	if id in VECTOR_UI:
+	var t := tex(id)
+	if id in VECTOR_UI or id in missing:
 		var p := Panel.new()
 		p.add_theme_stylebox_override("panel", ui_box(id))
 		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		return p
 	var n := NinePatchRect.new()
-	n.texture = tex(id)
+	n.texture = t
 	var m := nine(id)
 	n.patch_margin_left = m[0]
 	n.patch_margin_top = m[1]
@@ -193,18 +195,36 @@ func _build_theme() -> Theme:
 	th.set_color("default_color", "RichTextLabel", text)
 	th.set_constant("line_spacing", "Label", 1)
 	th.set_constant("line_separation", "RichTextLabel", 1)
-	# tactile buttons: a 2-px darker base under the face; pressing drops the face onto it
-	th.set_stylebox("normal", "Button", button_box("dusk", "ink"))
-	th.set_stylebox("hover", "Button", button_box("mauve_dark", "ink"))
-	th.set_stylebox("pressed", "Button", button_box("screen_mid", "screen_dark", true))
-	th.set_stylebox("disabled", "Button", button_box("ink", "void", true))
+	# retro-OS buttons (M1-19): paper face on a 2-px ink base; pressing sinks the face under a thick top.
+	# Hover keeps the face and turns the label to the accent; flat boxes only if the sprites are missing.
+	th.set_stylebox("normal", "Button", _button_style("ui_button", false))
+	th.set_stylebox("hover", "Button", _button_style("ui_button", false))
+	th.set_stylebox("pressed", "Button", _button_style("ui_button_pressed", true))
+	th.set_stylebox("disabled", "Button", _button_style("ui_button_pressed", true))
 	th.set_stylebox("focus", "Button", StyleBoxEmpty.new())
-	th.set_color("font_hover_color", "Button", col("white"))
+	th.set_color("font_hover_color", "Button", col("alert_red"))
 	th.set_color("font_pressed_color", "Button", col("white"))
-	th.set_color("font_disabled_color", "Button", col("mauve_dark"))
-	th.set_stylebox("panel", "Panel", ui_box("ui_window"))
-	th.set_stylebox("panel", "PanelContainer", ui_box("ui_window"))
+	th.set_color("font_disabled_color", "Button", col("shadow"))
+	var panel: StyleBox = ui_box("ui_window") if _is_missing("ui_window") else stylebox("ui_window")
+	th.set_stylebox("panel", "Panel", panel)
+	th.set_stylebox("panel", "PanelContainer", panel)
 	return th
+
+
+func _is_missing(id: String) -> bool:
+	tex(id)
+	return id in missing
+
+
+func _button_style(id: String, pressed: bool) -> StyleBox:
+	if _is_missing(id):
+		return button_box("screen_mid", "screen_dark", true) if pressed else button_box("dusk", "ink")
+	var sb := stylebox(id)
+	sb.content_margin_left = 6
+	sb.content_margin_right = 6
+	sb.content_margin_top = 3 if pressed else 2
+	sb.content_margin_bottom = 2 if pressed else 3
+	return sb
 
 
 func button_box(face: String, base: String, pressed: bool = false) -> StyleBoxFlat:
@@ -223,9 +243,9 @@ func button_box(face: String, base: String, pressed: bool = false) -> StyleBoxFl
 	return sb
 
 
-## UI chrome as flat palette boxes on the pixel grid: anti-aliasing off, 2-px stepped corners,
-## no blurred shadows. The box-filtered ui_* sprites are quarantined (M1-10).
-const VECTOR_UI := ["ui_window", "ui_titlebar", "ui_tab", "ui_tab_active", "ui_button", "ui_button_pressed"]
+## Ids still drawn as flat palette boxes. Empty since M1-19: the ui_* pieces are three-ink
+## Pixelwright nine-slices; ui_box stays as the fallback when one is missing.
+const VECTOR_UI: Array[String] = []
 
 
 func ui_box(id: String) -> StyleBoxFlat:

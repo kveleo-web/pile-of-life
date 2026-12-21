@@ -28,12 +28,12 @@ assets = [
     # ---- batch m1-ui -------------------------------------------------------
     a("monitor_bezel", (48, 48), "m1-ui", "ui", "nine-slice monitor bezel, dark plum plastic, thicker bottom chin, small green power LED bottom right", "2a2430", nine_patch=[8, 8, 8, 14]),
     a("monitor_stand", (96, 36), "m1-ui", "ui", "front view monitor stand, narrow neck and trapezoid foot, dark plum plastic", "2a2430"),
-    a("ui_window", (16, 16), "m1-ui", "ui", "nine-slice window panel, 1px dark outline, bevelled dark mauve fill", "2a2430", nine_patch=[4, 4, 4, 4]),
-    a("ui_titlebar", (16, 12), "m1-ui", "ui", "nine-slice window title bar, steel blue with top highlight", "3f5a78", nine_patch=[3, 3, 3, 3]),
-    a("ui_button", (12, 12), "m1-ui", "ui", "nine-slice raised button, mauve with bevel", "5a5066", nine_patch=[3, 3, 3, 3]),
-    a("ui_button_pressed", (12, 12), "m1-ui", "ui", "nine-slice pressed button, darker mauve inset bevel", "3d3546", nine_patch=[3, 3, 3, 3]),
-    a("ui_tab", (16, 14), "m1-ui", "ui", "nine-slice inactive browser tab, cut top corners, dark navy", "26354a", nine_patch=[4, 4, 4, 2]),
-    a("ui_tab_active", (16, 14), "m1-ui", "ui", "nine-slice active browser tab, cut top corners, steel blue with highlight", "3f5a78", nine_patch=[4, 4, 4, 2]),
+    a("ui_window", (16, 16), "m1-ui", "ui", "nine-slice retro-OS window: ink frame, paper face, hard 2-px ink drop shadow down and right", "f6d6c8", nine_patch=[4, 4, 4, 4]),
+    a("ui_titlebar", (16, 14), "m1-ui", "ui", "nine-slice title bar: five ink pinstripes on paper, ink rule beneath; the title sits on a paper cut-out", "f6d6c8", nine_patch=[3, 3, 3, 3]),
+    a("ui_button", (12, 12), "m1-ui", "ui", "nine-slice button: paper face, ink frame, 2-px ink base", "f6d6c8", nine_patch=[3, 3, 3, 4]),
+    a("ui_button_pressed", (12, 12), "m1-ui", "ui", "nine-slice pressed button: face sunk one pixel under a thick ink top, base gone", "f6d6c8", nine_patch=[3, 4, 3, 3]),
+    a("ui_tab", (16, 14), "m1-ui", "ui", "nine-slice inactive tab: cut top corners, paper, ink frame closed at the bottom", "f6d6c8", nine_patch=[4, 4, 4, 2]),
+    a("ui_tab_active", (16, 14), "m1-ui", "ui", "nine-slice active tab: accent line under the top edge, open at the bottom into the toolbar", "f6d6c8", nine_patch=[4, 4, 4, 2]),
     a("app_icon", (64, 64), "m1-ui", "ui", "app icon, small computer monitor beside a tall heap of household clutter, teal rounded square", "3f7a7c"),
     # ---- batch m1-mood -----------------------------------------------------
     # three plant kinds share the pot and the five health tiers; Room picks one per run (M1-17)
@@ -155,6 +155,8 @@ PIXELWRIGHT = {
     **{f"clip_scene_{n}": ("spr_609ad933", "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)")
        for n in range(8)},
     "monitor_front": ("spr_7deedacd", "tools/pixelwright/ink/bezel.js (run_script; raw from export_build png)"),
+    **{u: ("spr_318e5bea", "tools/pixelwright/ink/ui_chrome.js (run_script; one sheet from export_build png, sliced by 16-px slot)")
+       for u in ["ui_window", "ui_titlebar", "ui_button", "ui_button_pressed", "ui_tab", "ui_tab_active"]},
     "desk_monitor_back": ("spr_f462a50a", "tools/pixelwright/ink/desk_monitor.js (run_script; raw from export_build png)"),
     **{n: ("spr_253c9713", "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)")
        for n in ["prop_carton_a", "prop_carton_b", "prop_carton_c", "prop_books_a", "prop_books_b",
@@ -180,8 +182,7 @@ PIXELWRIGHT = {
 # shades; they broke visual unity, so they are quarantined: still generated and logged, written
 # to assets/quarantine/ (ignored by Godot, never loaded). The engine draws that chrome as flat
 # palette boxes instead.
-QUARANTINE = {"monitor_bezel", "monitor_stand", "ui_window", "ui_titlebar", "ui_button",
-              "ui_button_pressed", "ui_tab", "ui_tab_active", "app_icon", "mood_noise"}
+QUARANTINE = {"monitor_bezel", "monitor_stand", "app_icon", "mood_noise"}
 for e in assets:
     if e["id"] in QUARANTINE:
         e["status"] = "quarantined"

@@ -36,6 +36,7 @@ func _ready() -> void:
 	size = Vector2(444, 278 - Dock.H)
 	# chrome: tab strip (16) on the darkest layer, toolbar (16) on the active-tab colour
 	UI.rect(self, Vector2.ZERO, Vector2(444, 16), "void")
+	UI.rect(self, Vector2(0, 15), Vector2(444, 1), "ink")   # the strip's floor; the active tab opens through it
 	_strip = Control.new()
 	_strip.position = Vector2(4, 2)
 	_strip.size = Vector2(436, 14)
@@ -163,6 +164,16 @@ func _show_guilt(t: BrowserTab) -> void:
 	panel.position = Vector2(112, 62)
 	panel.size = Vector2(220, 100)
 	_guilt.add_child(panel)
+	# an alert box: pinstripe title bar with the shop's name on a paper cut-out
+	var bar := Assets.nine_rect("ui_titlebar")
+	bar.position = Vector2(113, 63)
+	bar.size = Vector2(216, 14)
+	_guilt.add_child(bar)
+	var shop := "CartGrave" if t.kind == "cartgrave" else "ScentVault"
+	var sw := ceilf(Assets.font_label.get_string_size(shop.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, Assets.LABEL_SIZE).x)
+	var sx := floorf(112.0 + (218.0 - sw) / 2.0)
+	UI.rect(_guilt, Vector2(sx - 5, 64), Vector2(sw + 10, 12), "void")
+	UI.text(_guilt, shop, Vector2(sx, 65), "lilac_light", 0, true)
 	var line1: String
 	var line2: String
 	if t.kind == "cartgrave":
@@ -171,8 +182,8 @@ func _show_guilt(t: BrowserTab) -> void:
 	else:
 		line1 = "Leave your wishlist?"
 		line2 = "14 scents saved.\nFig Leaf No. 3 is back in stock, for now."
-	UI.text(_guilt, line1, Vector2(122, 70), "white")
-	UI.text(_guilt, line2, Vector2(122, 84), "paper_lilac", 200)
+	UI.text(_guilt, line1, Vector2(122, 82), "white")
+	UI.text(_guilt, line2, Vector2(122, 96), "paper_lilac", 200)
 	UI.button(_guilt, "keep browsing", Vector2(122, 140), 96, func(): _dismiss_guilt(t, false))
 	UI.button(_guilt, "leave anyway", Vector2(224, 140), 96, func(): _dismiss_guilt(t, true))
 	_content.add_child(_guilt)

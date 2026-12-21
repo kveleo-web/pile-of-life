@@ -103,7 +103,7 @@
     },
     {
       "id": "ui_window",
-      "file": "quarantine/ui_window.png",
+      "file": "sprites/ui_window.png",
       "raw": "raw/ui_window.png",
       "size": [
         16,
@@ -111,43 +111,55 @@
       ],
       "batch": "m1-ui",
       "category": "ui",
-      "prompt": "nine-slice window panel, 1px dark outline, bevelled dark mauve fill. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "2a2430",
+      "prompt": "nine-slice retro-OS window: ink frame, paper face, hard 2-px ink drop shadow down and right. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
       "nine_patch": [
         4,
         4,
         4,
         4
       ],
-      "status": "quarantined",
-      "palette_mode": "free"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_318e5bea",
+        "script": "tools/pixelwright/ink/ui_chrome.js (run_script; one sheet from export_build png, sliced by 16-px slot)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "ui_titlebar",
-      "file": "quarantine/ui_titlebar.png",
+      "file": "sprites/ui_titlebar.png",
       "raw": "raw/ui_titlebar.png",
       "size": [
         16,
-        12
+        14
       ],
       "batch": "m1-ui",
       "category": "ui",
-      "prompt": "nine-slice window title bar, steel blue with top highlight. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "3f5a78",
+      "prompt": "nine-slice title bar: five ink pinstripes on paper, ink rule beneath; the title sits on a paper cut-out. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
       "nine_patch": [
         3,
         3,
         3,
         3
       ],
-      "status": "quarantined",
-      "palette_mode": "free"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_318e5bea",
+        "script": "tools/pixelwright/ink/ui_chrome.js (run_script; one sheet from export_build png, sliced by 16-px slot)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "ui_button",
-      "file": "quarantine/ui_button.png",
+      "file": "sprites/ui_button.png",
       "raw": "raw/ui_button.png",
       "size": [
         12,
@@ -155,21 +167,27 @@
       ],
       "batch": "m1-ui",
       "category": "ui",
-      "prompt": "nine-slice raised button, mauve with bevel. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "5a5066",
+      "prompt": "nine-slice button: paper face, ink frame, 2-px ink base. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
       "nine_patch": [
         3,
         3,
         3,
-        3
+        4
       ],
-      "status": "quarantined",
-      "palette_mode": "free"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_318e5bea",
+        "script": "tools/pixelwright/ink/ui_chrome.js (run_script; one sheet from export_build png, sliced by 16-px slot)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "ui_button_pressed",
-      "file": "quarantine/ui_button_pressed.png",
+      "file": "sprites/ui_button_pressed.png",
       "raw": "raw/ui_button_pressed.png",
       "size": [
         12,
@@ -177,21 +195,27 @@
       ],
       "batch": "m1-ui",
       "category": "ui",
-      "prompt": "nine-slice pressed button, darker mauve inset bevel. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "3d3546",
+      "prompt": "nine-slice pressed button: face sunk one pixel under a thick ink top, base gone. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
       "nine_patch": [
         3,
-        3,
+        4,
         3,
         3
       ],
-      "status": "quarantined",
-      "palette_mode": "free"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_318e5bea",
+        "script": "tools/pixelwright/ink/ui_chrome.js (run_script; one sheet from export_build png, sliced by 16-px slot)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "ui_tab",
-      "file": "quarantine/ui_tab.png",
+      "file": "sprites/ui_tab.png",
       "raw": "raw/ui_tab.png",
       "size": [
         16,
@@ -199,21 +223,27 @@
       ],
       "batch": "m1-ui",
       "category": "ui",
-      "prompt": "nine-slice inactive browser tab, cut top corners, dark navy. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "26354a",
+      "prompt": "nine-slice inactive tab: cut top corners, paper, ink frame closed at the bottom. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
       "nine_patch": [
         4,
         4,
         4,
         2
       ],
-      "status": "quarantined",
-      "palette_mode": "free"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_318e5bea",
+        "script": "tools/pixelwright/ink/ui_chrome.js (run_script; one sheet from export_build png, sliced by 16-px slot)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "ui_tab_active",
-      "file": "quarantine/ui_tab_active.png",
+      "file": "sprites/ui_tab_active.png",
       "raw": "raw/ui_tab_active.png",
       "size": [
         16,
@@ -221,17 +251,23 @@
       ],
       "batch": "m1-ui",
       "category": "ui",
-      "prompt": "nine-slice active browser tab, cut top corners, steel blue with highlight. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "procedural",
-      "fallback_color": "3f5a78",
+      "prompt": "nine-slice active tab: accent line under the top edge, open at the bottom into the toolbar. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
       "nine_patch": [
         4,
         4,
         4,
         2
       ],
-      "status": "quarantined",
-      "palette_mode": "free"
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_318e5bea",
+        "script": "tools/pixelwright/ink/ui_chrome.js (run_script; one sheet from export_build png, sliced by 16-px slot)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "app_icon",

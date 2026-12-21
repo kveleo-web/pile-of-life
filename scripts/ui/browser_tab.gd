@@ -12,7 +12,7 @@ var title := ""
 var active := false
 var sticky_left := -1          # -1 = not decided yet; >0 = clicks still needed on the close button
 var guilt_passed := false
-var _bg: Panel
+var _bg: Control
 var _icon: AppIcon
 var _label: Label
 var _close: Label
@@ -36,7 +36,11 @@ func setup(k: String, t: String) -> void:
 
 func set_active(a: bool) -> void:
 	active = a
-	_bg.add_theme_stylebox_override("panel", Assets.ui_box("ui_tab_active" if a else "ui_tab"))
+	var id := "ui_tab_active" if a else "ui_tab"
+	if _bg is NinePatchRect:
+		(_bg as NinePatchRect).texture = Assets.tex(id)
+	else:
+		_bg.add_theme_stylebox_override("panel", Assets.ui_box(id))
 	_label.add_theme_color_override("font_color", Assets.col("white" if a else "paper_lilac"))
 	_layout()
 
