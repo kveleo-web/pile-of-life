@@ -10,7 +10,7 @@ signal mute_pressed
 const H := 24.0
 const ICON := 16.0
 const GAP := 8.0
-const APPS := ["files", "sheets", "postbox", "ping", "home"]
+const APPS := ["files", "rungs", "postbox", "ping", "home"]
 
 var _icons: Dictionary = {}
 var _badges: Dictionary = {}
@@ -109,7 +109,7 @@ func _on_icon(id: String) -> void:
 			alert_pressed.emit()
 		"speaker":
 			mute_pressed.emit()
-		"start", "files", "sheets":
+		"start", "files":
 			Sfx.play("click", 0.8)
 		_:
 			app_pressed.emit(id)

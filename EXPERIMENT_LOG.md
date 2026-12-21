@@ -660,3 +660,14 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - The long reward: an action done on consecutive days is a streak; 2+ days is a habit, and each habit eases the desktop drain by 6% (HABIT_EASE), up to four. Streak pips on each card, "habits kept · the drain is n% slower" in the window. A day without it breaks the streak.
 - Day summary reorganised into two columns (workday | home and heap) to make room: breaks taken, habits kept.
 - Smoke test 89/89 (walk costs time and lifts, once a day, water three times, the call, two days make a habit, a gap breaks it).
+
+## M1-32 — Rungs, the job app, and a second ending
+
+- Request: a job-hunting app on the dock beside self-care (fictional, an invented name and invented companies, no real platform copied).
+- MCP: new Pixelwright sprite spr_6a106bc8 "icon_rungs" (16×16), a ladder on an ink tile with an accent top rung, drawn by run_script (tools/pixelwright/ink/icon_rungs.js); export_build png checked by ink/secondly_slice.py: 0 mismatched pixels. Replaces the dead "sheets" dock icon. Manifest 113 sprites, 109 strict.
+- RUNGS · JOBS (scripts/minigames/rungs.gd, data/jobs.json): one line of other people's humblebrags on top; three openings a day, fixed for the day; apply in her own words (25 min, -1 mood, 40% interview), with the hat (5 min, 12%) or easy apply (1 min, 5%). At mood tier 0-1 her own words won't come. Answers come a day or two later, in the morning: a Rungs toast and a badge on the ladder; interview +5, rejection -2.
+- Interview (30 min): two of three questions, her own answer or the polished one; own answers move the offer odds from 10% to 40% to 75%. Offer +8, no offer -3. Accepting goes to a new state NEW_JOB: a card ("she starts on Monday. the heap comes with her. it's a start.") with run numbers and "start over". The mood check never collapses a NEW_JOB run.
+- Day summary: "applied elsewhere · n interviews". Debug panel: "jobs" adds an interview and an offer and opens Rungs.
+- Font: Pixelify's 5 rasterizes as an S at 11 px ("35 hours" read as "38"); hand-set 5 added to the OVERRIDES table. Failure: Godot didn't reimport the .fnt because only the atlas changed; fixed by deleting the cached .fontdata and running --import.
+- Failures: first layout let the buttons spill past the cards and the company line wrap into the pay; rebuilt as single clipped lines with pay top-right. The ending's rule cut the wrapped line; moved.
+- Smoke test 103/103 (openings stable per day, own words cost 25 min, one application per opening, easy apply, no own words at the bottom, resolve with a fixed roll, interview scoring, offer, dock opens Rungs, accept -> NEW_JOB, no collapse there, start over).

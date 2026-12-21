@@ -104,6 +104,7 @@ func _start_run() -> void:
 	GameState.reset_run()
 	pile.reset()
 	monitor.browser.clear()
+	monitor.browser.set_interactive(true)
 	monitor.set_power(true)
 	monitor.dock.clear_badges()
 	_set_collapse(0.0)
@@ -154,7 +155,7 @@ func _process(delta: float) -> void:
 	match GameState.state:
 		S.DESKTOP_IDLE:
 			_tick_desktop(delta)
-	if GameState.mood <= 0.0 and GameState.state != S.COLLAPSE_ENDING and GameState.state != S.BOOT:
+	if GameState.mood <= 0.0 and not GameState.state in [S.COLLAPSE_ENDING, S.BOOT, S.NEW_JOB]:
 		_collapse()
 
 
@@ -271,6 +272,12 @@ func _on_app(app: String) -> void:
 			monitor.hide_toast()
 			monitor.dock.clear_badges()
 			_open_game(G.BREAK, {})
+		"rungs":   # the job app (M1-32)
+			Sfx.play("click")
+			_pending.clear()
+			monitor.hide_toast()
+			monitor.dock.set_badge("rungs", false)
+			_open_game(G.JOBS, {})
 
 
 func _force(game: int) -> void:
@@ -307,6 +314,10 @@ func _open_game(game: int, payload: Dictionary) -> void:
 			w = sg
 		G.BREAK:
 			w = BreakGame.new()
+		G.JOBS:
+			var rg := RungsGame.new()
+			rg.accepted.connect(_new_job)
+			w = rg
 		_:
 			w = RepackGame.new()
 	_window = w
@@ -356,8 +367,45 @@ func _show_summary() -> void:
 		GameState.end_day_and_sleep()
 		if GameState.state == S.DAY_SUMMARY:
 			_begin_day()
-			GameState.transition(S.DESKTOP_IDLE))
+			GameState.transition(S.DESKTOP_IDLE)
+			_job_news())
 	monitor.windows.add_child(s)
+
+
+## Morning: answers from Rungs arrive as a toast and a badge on the ladder (M1-32).
+func _job_news() -> void:
+	if GameState.job_news.is_empty():
+		return
+	var best: Array = GameState.job_news[0]
+	for n in GameState.job_news:
+		if n[0] in ["offer", "interview"]:
+			best = n
+			break
+	var lines := {"offer": "an offer from %s.", "interview": "%s wants to talk.", "rejected": "an answer from %s.", "no_offer": "an answer from %s."}
+	var more := GameState.job_news.size() - 1
+	var line: String = lines.get(best[0], "%s.") % best[1]["job"]["company"]
+	if more > 0:
+		line += " +%d more" % more
+	monitor.show_toast("icon_rungs", "Rungs", line, 3.5)
+	monitor.dock.set_badge("rungs", true)
+
+
+# ---------------------------------------------------------------- new job ending (M1-32)
+func _new_job(a: Dictionary) -> void:
+	if GameState.state != S.MINIGAME or not GameState.transition(S.NEW_JOB):
+		return
+	_pending.clear()
+	monitor.hide_toast()
+	monitor.browser.set_interactive(false)
+	await get_tree().create_timer(0.6).timeout
+	_close_window()
+	Sfx.play("win")
+	var e := NewJobEnding.new()
+	e.show_for(GameState.day, a, GameState.run_stats, pile.total())
+	e.restart.connect(func():
+		e.queue_free()
+		_start_run())
+	monitor.windows.add_child(e)
 
 
 # ---------------------------------------------------------------- collapse ending

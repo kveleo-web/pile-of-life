@@ -30,6 +30,15 @@ OVERRIDES = {
           "####..",
           ".#...#",
           "..###."],
+    # Pixelify's 5 rasterizes as an S at 11 px and reads as 8 ("35 hours" looked like "38"):
+    # a flat top bar and a left stem make it a 5 (M1-32).
+    "5": ["#####",
+          "#....",
+          "####.",
+          "....#",
+          "....#",
+          "#...#",
+          ".###."],
 }
 OVERRIDE_TOP = 4
 # bold: the variable wght axis barely changes 11-px rasters, so bold is a 1-px smear (classic pixel bold)

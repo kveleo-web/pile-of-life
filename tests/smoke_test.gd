@@ -336,6 +336,37 @@ func _ready() -> void:
 	GameState.day = dsave
 	GameState.start_day()
 
+	print("== rungs")
+	var ops := RungsGame.openings(GameState.day)
+	check(ops.size() == 3 and RungsGame.openings(GameState.day) == ops, "three openings a day, the same all day")
+	var rg := RungsGame.new()
+	add_child(rg)
+	GameState.set_mood(60.0)
+	var napps := GameState.applications.size()
+	var clk2 := GameState.clock_min
+	check(rg.apply(ops[0], "own") and GameState.clock_min >= clk2 + 25.0, "her own words take 25 minutes")
+	check(not rg.apply(ops[0], "easy"), "one application per opening")
+	check(rg.apply(ops[1], "easy") and GameState.applications.size() == napps + 2, "easy apply is sent too")
+	GameState.set_mood(8.0)
+	check(not rg.apply(ops[2], "own"), "at the bottom her own words won't come")
+	GameState.set_mood(60.0)
+	var own_app: Dictionary = GameState.applications[napps]
+	for a in GameState.applications:
+		a["due"] = GameState.day
+	GameState.resolve_jobs(0.2)
+	check(own_app["status"] == "interview" and GameState.applications[napps + 1]["status"] == "rejected", "own words get the interview, easy apply the no")
+	check(GameState.job_news.size() >= 2, "answers wait as morning news")
+	rg.start_interview(own_app)
+	rg.answer(true)
+	rg.answer(false)
+	check(own_app["status"] == "waiting" and int(own_app["score"]) == 1, "interview: two questions, one in her own words")
+	own_app["due"] = GameState.day
+	GameState.resolve_jobs(0.3)
+	check(own_app["status"] == "offer", "one honest answer: an offer is likely")
+	rg.free()
+	GameState.applications.clear()
+	GameState.job_news.clear()
+
 	print("== day end")
 	GameState.set_mood(60.0)
 	GameState.clock_min = GameState.DAY_END_MIN
@@ -374,6 +405,25 @@ func _ready() -> void:
 	ending.restart.emit()
 	check(await wait_state(S.DESKTOP_IDLE), "start over -> DESKTOP_IDLE")
 	check(GameState.day == 1 and GameState.pile.is_empty() and main.pile.items.is_empty(), "run reset")
+
+	print("== new job")
+	main._on_app("rungs")
+	check(await wait_state(S.MINIGAME) and main._window is RungsGame, "the ladder in the dock opens Rungs")
+	var offer := GameState.apply_job(RungsGame.openings(1)[0], "own")
+	offer["status"] = "offer"
+	main._window.accept(offer)
+	check(await wait_state(S.NEW_JOB), "accepting an offer -> NEW_JOB")
+	await wait(0.8)
+	var nj: NewJobEnding = null
+	for c in main.monitor.windows.get_children():
+		if c is NewJobEnding:
+			nj = c
+	check(nj != null, "new job card shown")
+	GameState.set_mood(0.0)
+	await wait(0.3)
+	check(GameState.state == S.NEW_JOB, "the new job ending doesn't collapse")
+	nj.restart.emit()
+	check(await wait_state(S.DESKTOP_IDLE) and GameState.applications.is_empty(), "start over from the new job")
 
 	print("\n%d checks, %d failed" % [checks, failures.size()])
 	for f in failures:

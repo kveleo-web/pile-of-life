@@ -4,16 +4,17 @@ extends Node
 ## DESKTOP_IDLE -> INTERRUPT_TRANSITION -> MINIGAME -> DESKTOP_IDLE ... -> DAY_SUMMARY -> DESKTOP_IDLE
 ## Any state except BOOT may go to COLLAPSE_ENDING. COLLAPSE_ENDING -> BOOT restarts the run.
 
-enum State { BOOT, DESKTOP_IDLE, INTERRUPT_TRANSITION, MINIGAME, DAY_SUMMARY, COLLAPSE_ENDING }
-enum Game { NONE, PING, POSTBOX, REPACK, RESALE, BREAK }
+enum State { BOOT, DESKTOP_IDLE, INTERRUPT_TRANSITION, MINIGAME, DAY_SUMMARY, COLLAPSE_ENDING, NEW_JOB }
+enum Game { NONE, PING, POSTBOX, REPACK, RESALE, BREAK, JOBS }
 
 const TRANSITIONS := {
 	State.BOOT: [State.DESKTOP_IDLE],
 	State.DESKTOP_IDLE: [State.INTERRUPT_TRANSITION, State.DAY_SUMMARY, State.COLLAPSE_ENDING, State.BOOT],
 	State.INTERRUPT_TRANSITION: [State.MINIGAME, State.COLLAPSE_ENDING],
-	State.MINIGAME: [State.DESKTOP_IDLE, State.DAY_SUMMARY, State.COLLAPSE_ENDING],
+	State.MINIGAME: [State.DESKTOP_IDLE, State.DAY_SUMMARY, State.COLLAPSE_ENDING, State.NEW_JOB],
 	State.DAY_SUMMARY: [State.DESKTOP_IDLE, State.COLLAPSE_ENDING],
 	State.COLLAPSE_ENDING: [State.BOOT],
+	State.NEW_JOB: [State.BOOT],
 }
 
 # ---- tuning -------------------------------------------------------------
@@ -60,6 +61,10 @@ var listings: Array = []   # Secondly (M1-29): {"id", "name", "price"}, waiting 
 var doubt := 0             # times a buyer made her doubt herself; it never resets in a run
 var habits := {}           # self-care streaks in days (M1-31): {"walk": 3, ...}
 var last_call_day := 0
+var applications: Array = []   # Rungs (M1-32): {"job", "style", "due", "status", "score"}
+var job_news: Array = []       # what Rungs has to tell her this morning
+const APPLY_ODDS := {"own": 0.4, "hat": 0.12, "easy": 0.05}   # chance of an interview
+const OFFER_ODDS := [0.1, 0.4, 0.75]                          # by own answers in the interview
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
 
 var stats := {}       # per-day counters, reset by start_day()
@@ -85,6 +90,8 @@ func reset_run() -> void:
 	for h in HABITS:
 		habits[h] = 0
 	last_call_day = 0
+	applications.clear()
+	job_news.clear()
 	start_day()
 
 
@@ -93,7 +100,7 @@ func _blank_stats() -> Dictionary:
 		"conflicts": 0, "folded": 0, "drafts_abandoned": 0, "notifications_missed": 0,
 		"items_binned": 0, "items_kept": 0, "items_piled": 0, "pile_added": 0, "mood_start": 0.0,
 		"purchases": 0, "deals_missed": 0, "spent": 0.0, "things_used": 0, "things_to_clutter": 0,
-		"resold": 0, "earned": 0, "doubts": 0, "blocked": 0, "breaks": 0}
+		"resold": 0, "earned": 0, "doubts": 0, "blocked": 0, "breaks": 0, "applied": 0, "rejections": 0, "interviews": 0}
 
 
 func start_day() -> void:
@@ -190,6 +197,7 @@ func end_day_and_sleep() -> float:
 		habits[h] = habits.get(h, 0) + 1 if stats.get("care_" + h, 0) > 0 else 0
 	day += 1
 	start_day()
+	resolve_jobs()
 	# the morning: each new thing gets used once more; after its second use it is just stuff
 	for o in owned:
 		if o["uses"] > 0:
@@ -242,6 +250,43 @@ func take_from_pile(item_id: String) -> void:
 		owned.remove_at(best)
 	count("repacked")
 	pile_changed.emit()
+
+
+## Rungs (M1-32): send an application. It is answered a day or two later, in the morning.
+func apply_job(job: Dictionary, style: String) -> Dictionary:
+	var a := {"job": job, "style": style, "due": day + 1 + (randi() % 2), "status": "sent", "score": 0, "day": day}
+	applications.append(a)
+	count("applied")
+	return a
+
+
+## Mornings: applications that are due get their answer. `roll` < 0 rolls the dice; tests pass one.
+func resolve_jobs(roll: float = -1.0) -> void:
+	for a in applications:
+		if int(a["due"]) > day:
+			continue
+		var r := randf() if roll < 0.0 else roll
+		match a["status"]:
+			"sent":
+				if r < float(APPLY_ODDS.get(a["style"], 0.05)):
+					a["status"] = "interview"
+					count("interviews")
+					add_mood(5.0)
+					job_news.append(["interview", a])
+				else:
+					a["status"] = "rejected"
+					count("rejections")
+					add_mood(-2.0)
+					job_news.append(["rejected", a])
+			"waiting":
+				if r < float(OFFER_ODDS[clampi(int(a["score"]), 0, 2)]):
+					a["status"] = "offer"
+					add_mood(8.0)
+					job_news.append(["offer", a])
+				else:
+					a["status"] = "no_offer"
+					add_mood(-3.0)
+					job_news.append(["no_offer", a])
 
 
 ## Habits: self-care done two or more days running (M1-31). Each eases the drain.

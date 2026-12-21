@@ -2274,6 +2274,28 @@
       }
     },
     {
+      "id": "icon_rungs",
+      "file": "sprites/icon_rungs.png",
+      "raw": "raw/icon_rungs.png",
+      "size": [
+        16,
+        16
+      ],
+      "batch": "m1-jobs",
+      "category": "dock_icon",
+      "prompt": "Rungs job app: a paper ladder on a rounded ink tile, its top rung in the accent. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_6a106bc8",
+        "script": "tools/pixelwright/ink/icon_rungs.js (run_script); export_build png checked by ink/secondly_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
       "id": "icon_secondly",
       "file": "sprites/icon_secondly.png",
       "raw": "raw/icon_secondly.png",

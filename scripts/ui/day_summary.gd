@@ -20,6 +20,7 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 		["things you said yes to", str(stats.get("folded", 0))],
 		["things bought", "%d · €%.2f" % [stats.get("purchases", 0), stats.get("spent", 0.0)]],
 		["deals missed", str(stats.get("deals_missed", 0))],
+		["applied elsewhere", "%d · %d interviews" % [stats.get("applied", 0), stats.get("interviews", 0)]],
 	]
 	var home := [
 		["breaks taken", str(stats.get("breaks", 0))],

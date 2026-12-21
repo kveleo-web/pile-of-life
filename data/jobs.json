@@ -1,0 +1,43 @@
+{
+  "_doc": "Rungs (M1-32), the job app. Three openings a day from this pool. An application in her own words costs 25 minutes and some effort and gets interviews far more often than the hat (5 min) or easy apply (1 min); at low mood her own words won't come. Answers arrive a day or two later as news on the next morning. An interview is two questions: her own answer or the polished one. Own answers make an offer likely; accepting an offer ends the run in a new job. Companies and people are invented.",
+  "openings": [
+    {"title": "Operations Coordinator", "company": "Halvard & Bell", "line": "hybrid: four days in the office", "pay": "€46-52k"},
+    {"title": "Project Lead, Internal Tools", "company": "Northlight Freight", "line": "a small team. they mean it.", "pay": "€58-64k"},
+    {"title": "Content Strategist", "company": "Plume Studio", "line": "we're like a family here", "pay": "€41-45k"},
+    {"title": "Programme Manager", "company": "Civic Data Office", "line": "35 hours. no messages after six.", "pay": "€55k"},
+    {"title": "Senior Analyst", "company": "Brightwell Partners", "line": "fast-paced. wears many hats.", "pay": "€62-70k"},
+    {"title": "Team Lead, Support", "company": "Okto Housing Co-op", "line": "four-day week, trial until May", "pay": "€50k"},
+    {"title": "Product Owner", "company": "Vantage Loop", "line": "unlimited holiday (nobody takes it)", "pay": "€60-68k"},
+    {"title": "Office Manager", "company": "the city library", "line": "quiet. very quiet.", "pay": "€39k"},
+    {"title": "Planning Lead", "company": "Fenwick Rail", "line": "on-call one week a month", "pay": "€57-61k"}
+  ],
+  "feed": [
+    "Jules Marten: thrilled to announce I'm starting as Head of Momentum at Vantage Loop!",
+    "Priya Holt: 5 things my burnout taught me about leadership (a thread)",
+    "Ben Ostrow: humbled to be named one of 30 under 30 in logistics.",
+    "Hendrik Vos: so proud of my team for shipping on a Saturday!",
+    "Mira Laine: day one at the new place. they have a nap room.",
+    "Dana Okafor: open to new opportunities. she hasn't told anyone at work.",
+    "Sam Ruiz: I wake at 4:45. here's why you should too."
+  ],
+  "questions": [
+    {"q": "tell us about a time you had too much on at once.",
+     "own": "Two handovers and a report in one week. I asked my lead which could wait, and it worked.",
+     "polished": "I thrive under pressure and always find a way to deliver."},
+    {"q": "why are you leaving your current role?",
+     "own": "I want work I can finish. Right now nothing gets finished.",
+     "polished": "I'm looking for new challenges and growth opportunities."},
+    {"q": "where do you see yourself in five years?",
+     "own": "Rested, honestly. And very good at one thing.",
+     "polished": "Leading a high-performing team in a fast-paced environment."}
+  ],
+  "news": {
+    "rejected": ["'after careful consideration, we have decided to move forward with other candidates.'",
+                 "'we were impressed by your profile, but...'",
+                 "no reply. the posting has quietly disappeared."],
+    "interview": ["'we'd love to have a chat. are you free this week?'"],
+    "offer": ["'we'd like to offer you the role.'"],
+    "no_offer": ["'it was close. we went with someone with more experience.'",
+                 "'you were great. the role went internal in the end.'"]
+  }
+}
