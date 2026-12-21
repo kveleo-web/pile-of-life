@@ -272,11 +272,11 @@ func _on_app(app: String) -> void:
 			monitor.hide_toast()
 			monitor.dock.clear_badges()
 			_open_game(G.BREAK, {})
-		"rungs":   # the job app (M1-32)
+		"connectinn":   # the job app (M1-32)
 			Sfx.play("click")
 			_pending.clear()
 			monitor.hide_toast()
-			monitor.dock.set_badge("rungs", false)
+			monitor.dock.set_badge("connectinn", false)
 			_open_game(G.JOBS, {})
 
 
@@ -315,7 +315,7 @@ func _open_game(game: int, payload: Dictionary) -> void:
 		G.BREAK:
 			w = BreakGame.new()
 		G.JOBS:
-			var rg := RungsGame.new()
+			var rg := ConnectinnGame.new()
 			rg.accepted.connect(_new_job)
 			w = rg
 		_:
@@ -372,7 +372,7 @@ func _show_summary() -> void:
 	monitor.windows.add_child(s)
 
 
-## Morning: the bank first (M1-33), then Rungs.
+## Morning: the bank first (M1-33), then Connectinn.
 func _morning() -> void:
 	if not GameState.money_news.is_empty():
 		var parts: Array = []
@@ -390,7 +390,7 @@ func _morning() -> void:
 	_job_news()
 
 
-## Morning: answers from Rungs arrive as a toast and a badge on the ladder (M1-32).
+## Morning: answers from Connectinn arrive as a toast and a badge on the ladder (M1-32).
 func _job_news() -> void:
 	if GameState.job_news.is_empty():
 		return
@@ -404,8 +404,8 @@ func _job_news() -> void:
 	var line: String = lines.get(best[0], "%s.") % best[1]["job"]["company"]
 	if more > 0:
 		line += " +%d more" % more
-	monitor.show_toast("icon_rungs", "Rungs", line, 3.5)
-	monitor.dock.set_badge("rungs", true)
+	monitor.show_toast("icon_rungs", "Connectinn", line, 3.5)
+	monitor.dock.set_badge("connectinn", true)
 
 
 # ---------------------------------------------------------------- new job ending (M1-32)

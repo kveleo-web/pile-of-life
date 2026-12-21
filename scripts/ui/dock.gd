@@ -10,7 +10,7 @@ signal mute_pressed
 const H := 24.0
 const ICON := 16.0
 const GAP := 8.0
-const APPS := ["files", "rungs", "postbox", "ping", "home"]
+const APPS := ["files", "connectinn", "postbox", "ping", "home"]
 
 var _icons: Dictionary = {}
 var _badges: Dictionary = {}

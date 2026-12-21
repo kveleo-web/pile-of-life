@@ -359,10 +359,10 @@ func _ready() -> void:
 	GameState.start_day()
 	GameState.set_balance(500.0)
 
-	print("== rungs")
-	var ops := RungsGame.openings(GameState.day)
-	check(ops.size() == 3 and RungsGame.openings(GameState.day) == ops, "three openings a day, the same all day")
-	var rg := RungsGame.new()
+	print("== connectinn")
+	var ops := ConnectinnGame.openings(GameState.day)
+	check(ops.size() == 3 and ConnectinnGame.openings(GameState.day) == ops, "three openings a day, the same all day")
+	var rg := ConnectinnGame.new()
 	add_child(rg)
 	GameState.set_mood(60.0)
 	var napps := GameState.applications.size()
@@ -430,9 +430,9 @@ func _ready() -> void:
 	check(GameState.day == 1 and GameState.pile.is_empty() and main.pile.items.is_empty(), "run reset")
 
 	print("== new job")
-	main._on_app("rungs")
-	check(await wait_state(S.MINIGAME) and main._window is RungsGame, "the ladder in the dock opens Rungs")
-	var offer := GameState.apply_job(RungsGame.openings(1)[0], "own")
+	main._on_app("connectinn")
+	check(await wait_state(S.MINIGAME) and main._window is ConnectinnGame, "the ladder in the dock opens Connectinn")
+	var offer := GameState.apply_job(ConnectinnGame.openings(1)[0], "own")
 	offer["status"] = "offer"
 	main._window.accept(offer)
 	check(await wait_state(S.NEW_JOB), "accepting an offer -> NEW_JOB")

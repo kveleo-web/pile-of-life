@@ -1,6 +1,6 @@
-class_name RungsGame
+class_name ConnectinnGame
 extends Minigame
-## Rungs (M1-32), the job app, from the ladder in the dock. Three openings a day. Applying in her
+## Connectinn (M1-32), the job app, from the ladder in the dock. Three openings a day. Applying in her
 ## own words takes 25 minutes and some effort and gets interviews; the hat and easy apply are quick
 ## and mostly vanish. Answers come in the morning. An interview is two questions; her own answers
 ## make an offer likely, and accepting one ends the run in a new job. The feed above is everyone
@@ -47,7 +47,7 @@ static func openings(day: int) -> Array:
 
 func _ready() -> void:
 	rng.randomize()
-	build_frame("RUNGS · JOBS")
+	build_frame("CONNECTINN · JOBS")
 	# the feed: one line of other people's news, on an ink band
 	UI.rect(body, Vector2(0, 0), Vector2(body.size.x, 14), "ink")
 	var feed: Array = data().get("feed", [""])
@@ -96,7 +96,7 @@ func _draw() -> void:
 	UI.text(_left, "TODAY'S OPENINGS", Vector2(6, 0), "mauve", 0, true)
 	var ops := openings(GameState.day)
 	for i in ops.size():
-		_opening(ops[i], Vector2(6, 13 + i * 58))
+		_opening(ops[i], Vector2(6, 12 + i * 57))
 	if not _interview.is_empty():
 		_draw_interview()
 		return
@@ -117,7 +117,7 @@ func _opening(job: Dictionary, at: Vector2) -> void:
 	var c := Control.new()
 	c.position = at
 	_left.add_child(c)
-	UI.plate(c, Vector2.ZERO, Vector2(226, 57))
+	UI.plate(c, Vector2.ZERO, Vector2(226, 56))
 	_one_line(c, job["title"], Vector2(5, 0), "ink", 160, true)
 	var pay := UI.text(c, job["pay"], Vector2(150, 0), "ink")
 	pay.size.x = 70.0

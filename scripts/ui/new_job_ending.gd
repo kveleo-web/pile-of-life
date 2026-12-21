@@ -1,6 +1,6 @@
 class_name NewJobEnding
 extends Control
-## The other way out (M1-32): she accepted an offer from Rungs. Not a happy ending, a start.
+## The other way out (M1-32): she accepted an offer from Connectinn. Not a happy ending, a start.
 ## The heap comes with her.
 
 signal restart

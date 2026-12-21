@@ -53,8 +53,8 @@ func _ready() -> void:
 		if GameState.listings.is_empty():
 			GameState.list_item("pile_perfume", "perfume", 8)
 		force_game.emit(GameState.Game.RESALE))
-	UI.button(_panel, "jobs", Vector2(114, 148), 56, func():   # an interview and an offer waiting in Rungs
-		var ops := RungsGame.openings(GameState.day + 1)
+	UI.button(_panel, "jobs", Vector2(114, 148), 56, func():   # an interview and an offer waiting in Connectinn
+		var ops := ConnectinnGame.openings(GameState.day + 1)
 		GameState.apply_job(ops[0], "own")["status"] = "interview"
 		GameState.apply_job(ops[1], "hat")["status"] = "offer"
 		force_game.emit(GameState.Game.JOBS))

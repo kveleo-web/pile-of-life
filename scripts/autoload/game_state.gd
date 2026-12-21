@@ -71,8 +71,8 @@ var listings: Array = []   # Secondly (M1-29): {"id", "name", "price"}, waiting 
 var doubt := 0             # times a buyer made her doubt herself; it never resets in a run
 var habits := {}           # self-care streaks in days (M1-31): {"walk": 3, ...}
 var last_call_day := 0
-var applications: Array = []   # Rungs (M1-32): {"job", "style", "due", "status", "score"}
-var job_news: Array = []       # what Rungs has to tell her this morning
+var applications: Array = []   # Connectinn (M1-32): {"job", "style", "due", "status", "score"}
+var job_news: Array = []       # what Connectinn has to tell her this morning
 var balance := BALANCE_START   # euros (M1-33)
 var money_news: Array = []     # this morning's rent, pay and fees: [kind, eur]
 const APPLY_ODDS := {"own": 0.4, "hat": 0.12, "easy": 0.05}   # chance of an interview
@@ -314,7 +314,7 @@ func take_from_pile(item_id: String) -> void:
 	pile_changed.emit()
 
 
-## Rungs (M1-32): send an application. It is answered a day or two later, in the morning.
+## Connectinn (M1-32): send an application. It is answered a day or two later, in the morning.
 func apply_job(job: Dictionary, style: String) -> Dictionary:
 	var a := {"job": job, "style": style, "due": day + 1 + (randi() % 2), "status": "sent", "score": 0, "day": day}
 	applications.append(a)

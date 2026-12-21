@@ -679,3 +679,9 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Purchases subtract (GameState.buy now pays first and returns false when declined); Secondly sales add; cooking costs €3.
 - The dock shows the balance left of the bell: ink on paper, paper on an accent chip when negative. A morning "Bank" toast lists rent, pay and fees ("payday in n days" when in the red), then Rungs news after it. Day summary and the new-job card show "in the account".
 - No MCP calls. Smoke test 107/107 (purchase subtracts, declined past the limit, rent day plus fee, payday).
+
+## M1-34 — the job app is called Connectinn
+
+- Request: rename the job app to "Connectinn" (an invented parody name; no real platform's name, logo or layout used).
+- RungsGame -> ConnectinnGame (scripts/minigames/connectinn.gd), dock app id "connectinn", window "CONNECTINN · JOBS", morning toast "Connectinn". The ladder sprite keeps its asset id icon_rungs. Earlier log entries keep the old name as history.
+- Cards 1 px shorter and spaced 57 px so the third no longer touches the message plate. No MCP calls. Smoke test 107/107.
