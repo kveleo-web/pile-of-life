@@ -758,3 +758,9 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Room and self-care narration, which said "you", now says "I" too ("The scarf from my mom.", "third glass. I am almost a person."); the resale thoughts were already first person. In code: the morning toast title "my head", the day summary ("replies in my words", "things I said yes to", "a buyer made me doubt", "my thing", "I feel ..."), the collapse and new-job cards ("I start on Monday. the heap comes with me."), the Projects and Repack lines. The tutorial stays third person: it explains the game to the player.
 - Found on screen: wrapped lines are 15 px apart, not 11, so two-line Connectinn posts ran into their likes and the profile sank behind the message bar. The profile now shows the two newest posts with room for two lines and a one-line headline; forum replies, crush cards and toasts use the real line height. Personal readings wait until day 4, so they never refer to a post that doesn't exist yet.
 - Smoke test 147/147. Text lint ok.
+
+## M1-40 — the plan: the crush is how she survives, and the heap is the stage
+
+- Request: focus the game on limerence as survival in a meaningless corporate job. She does everything to be liked; her hobbies serve the illusion that one day her crush will see her. The heap becomes the central element: props for a show nobody watches. Keep it enjoyable, never educational or wiki-like.
+- Written as docs/DESIGN.md: pillars, tone rules, the core loop (the office drains, the crush warms, she performs, the reveal), the systems (props on the heap with promises and a Monday reveal as a variable reward, glimmers and the hunt, a meeting minigame with escalating daydreams, the fire and the grey gap, hobbies that mirror each crush, the office read through them), five endings, art and text budgets, milestones M1-41 to M1-48 with done criteria, and risks.
+- No code or MCP calls.
