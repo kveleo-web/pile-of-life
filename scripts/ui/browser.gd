@@ -5,6 +5,9 @@ extends Control
 
 signal tab_closed(kind: String)
 signal fomo(kind: String, line: String)   # a shop wants you back (M1-22); main shows it as a toast
+signal hint(line: String)                 # a plain explanation for the player (M1-23)
+
+var _sticky_hints := 0
 
 const KINDS := ["cliptok", "reeltube", "scentvault", "cartgrave"]
 const TITLES := {
@@ -86,7 +89,7 @@ func tick_shops(delta: float) -> void:
 	if not sh.get("has_it", false) and (looking == "cliptok" or looking == "reeltube"):
 		sh["it_in"] -= delta
 		if sh["it_in"] <= 0.0:
-			sh["it_in"] = rng.randf_range(35.0, 50.0)
+			sh["it_in"] = rng.randf_range(60.0, 90.0)
 			fomo.emit("scentvault", "everyone on your feed wears %s." % FeedViews.IT_NAME)
 	if has_kind("scentvault"):
 		var drops: Dictionary = sh["drops"]
@@ -99,7 +102,7 @@ func tick_shops(delta: float) -> void:
 				sh["v"] += 1
 		sh["drop_in"] -= delta
 		if sh["drop_in"] <= 0.0:
-			sh["drop_in"] = rng.randf_range(14.0, 22.0)
+			sh["drop_in"] = rng.randf_range(25.0, 35.0)
 			var free: Array = []
 			for i in range(5, FeedViews.IT_CARD):   # the it bottle is never on sale
 				if not drops.has(i) and not sh["bought"].has(i):
@@ -194,6 +197,9 @@ func _on_close_requested(t: BrowserTab) -> void:
 	if t.sticky_left > 0:
 		t.sticky_left -= 1
 		Sfx.play("sticky", rng.randf_range(0.9, 1.1))
+		if _sticky_hints < 2:
+			_sticky_hints += 1
+			hint.emit("low mood: tabs resist. keep clicking the x, it will close.")
 		t.nudge_close()
 		return
 	if tier <= 2 and not t.guilt_passed and (t.kind == "cartgrave" or t.kind == "scentvault"):
@@ -245,7 +251,7 @@ func _show_guilt(t: BrowserTab) -> void:
 	if t.kind == "cartgrave":
 		line1 = "Leave your cart?"
 		var left: int = GameState.shop.get("stock", 0)
-		line2 = "4 items · €%.2f\n%s Your deal ends in %d s." % [FeedViews.cart_total(4),
+		line2 = "%d items · €%.2f\n%s Your deal ends in %d s." % [FeedViews.cart().size(), FeedViews.cart_total(),
 			"Only %d left of the storage boxes." % left if left > 0 else "The storage boxes just sold out.",
 			ceili(GameState.shop.get("deal_left", 0.0))]
 	else:

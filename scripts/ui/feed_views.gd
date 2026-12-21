@@ -98,7 +98,7 @@ const IT_REVIEWS := 38211
 const IT_LINES := ["everyone has %s and I get why", "%s dupes ranked: none come close",
 	"POV: someone asks what you're wearing (it's %s)", "the %s bottle on my shelf, finally"]
 const DEALS := [
-	["scent_bottle_3", "smells like %s. 1/4 the price" % "Second Skin", 21.00, "pile_perfume", "dupe"],
+	["scent_bottle_3", "a %s dupe" % "Second Skin", 21.00, "pile_perfume", "dupe"],
 	["cart_boxes", "a box for your boxes", 24.99, "pile_gift"],
 	["cart_lamp", "a lamp for the other desk", 39.00, "pile_decor"],
 	["cart_planner", "a planner for the planner", 14.50, "pile_book"],
@@ -126,10 +126,26 @@ static func build(kind: String, rng: RandomNumberGenerator) -> Control:
 	return EmptyView.new()
 
 
-static func cart_total(n: int) -> float:
+## The browser a view lives in (view -> content -> browser), or null in tests.
+static func browser_of(view: Node) -> Browser:
+	var n := view.get_parent()
+	while n and not (n is Browser):
+		n = n.get_parent()
+	return n as Browser
+
+
+## The cart persists across views and days (M1-23); removing a line is always one click.
+static func cart() -> Array:
+	if not GameState.shop.has("cart"):
+		GameState.shop["cart"] = range(CART.size())
+	return GameState.shop["cart"]
+
+
+static func cart_total(n: int = -1) -> float:
 	var t := 0.0
-	for i in mini(n, CART.size()):
-		t += CART[i][1] * CART[i][2]
+	var c := cart()
+	for k in (c.size() if n < 0 else mini(n, c.size())):
+		t += CART[c[k]][1] * CART[c[k]][2]
 	return t
 
 
@@ -154,6 +170,65 @@ class ClipTokView extends Control:
 	const COL_W := 140.0           # 3 * 140 + 4 * 6 = 444
 	const CARD_H := 108.0
 	const SPEED := [8.0, 11.0, 9.5]
+	const COMMENTS := ["goals honestly", "how do you afford this", "the lighting!!", "me in my next life",
+		"this is so calming", "what's the rug from?", "I need this flat", "be honest: is this real"]
+	var _player: Control
+
+	## Open a clip big (M1-23): watching costs a few workday minutes and gives a small lift;
+	## a clip with a product in it links straight to the shop.
+	func _open(c: Control) -> void:
+		var b := FeedViews.browser_of(self)
+		if _player or (b and not b.interactive):
+			return
+		Sfx.play("click")
+		var d: Dictionary = c.get_meta("clip")
+		GameState.add_mood(0.4)
+		GameState.clock_min = minf(GameState.clock_min + 2.0, GameState.DAY_END_MIN)
+		GameState.count("clips_watched")
+		_player = Control.new()
+		_player.position = Vector2(0, TOP)
+		_player.size = Vector2(W, H - TOP)
+		_player.mouse_filter = Control.MOUSE_FILTER_STOP
+		add_child(_player)
+		UI.rect(_player, Vector2.ZERO, _player.size, "ink")
+		# the clip itself at 2x: room, person, the product held up to camera
+		var room_h := 152.0
+		if Assets.entries.has(d["scene"]):
+			UI.sprite(_player, d["scene"], Vector2(8, 22), 2)
+		if Assets.entries.has(d["who"]):
+			var f := UI.sprite(_player, d["who"], Vector2(8 + (d["fx"] - 14) * 2, 22 + room_h), 2)
+			f.position.y -= f.size.y
+			f.flip_h = c.get_meta("flip", false)
+		if d["bottle"] != "":
+			UI.sprite(_player, d["bottle"], Vector2(8 + 280 - 70, 22 + room_h - 90), 3)
+		UI.rect(_player, Vector2(8, 22 + room_h), Vector2(280, 2), "alert_red")
+		# the side column: caption, likes, comments, and the way out (or into the shop)
+		UI.button(_player, "‹ back", Vector2(8, 4), 48, func(): _close())
+		var t := UI.text(_player, d["caption"], Vector2(298, 4), "dusk", 140)
+		t.max_lines_visible = 3
+		var liked := [false]
+		var like_l := UI.text(_player, d["likes"] + " likes", Vector2(298, 50), "dusk")
+		FeedViews.tag_button(_player, "like", Vector2(392, 50), func():
+			if not liked[0]:
+				liked[0] = true
+				like_l.text = "%s likes +1" % d["likes"]
+				GameState.add_mood(0.2), 40)
+		UI.text(_player, "comments", Vector2(298, 70), "dusk")
+		var c0 := _rng.randi() % COMMENTS.size()
+		for k in 3:   # three different comments
+			UI.plate(_player, Vector2(298, 84 + k * 22), Vector2(136, 18))
+			UI.text(_player, COMMENTS[(c0 + k * 3) % COMMENTS.size()], Vector2(302, 86 + k * 22), "ink", 130)
+		if d["bottle"] != "":
+			FeedViews.tag_button(_player, "shop the bottle ›", Vector2(298, 156), func():
+				var br := FeedViews.browser_of(self)
+				if br:
+					br.focus_kind("scentvault"), 136)
+		UI.text(_player, "watching costs 2 min", Vector2(298, 180), "dusk")
+
+	func _close() -> void:
+		if _player:
+			_player.queue_free()
+			_player = null
 
 	func _init(rng: RandomNumberGenerator) -> void:
 		_rng = rng
@@ -175,8 +250,8 @@ class ClipTokView extends Control:
 		UI.rect(self, Vector2.ZERO, Vector2(W, TOP), "ink")
 		UI.rect(self, Vector2(0, TOP - 1), Vector2(W, 1), "dusk")
 		UI.text(self, "following", Vector2(166, 2), "mauve")
-		UI.text(self, "for you", Vector2(234, 2), "white", 0.0, false, true)
-		UI.rect(self, Vector2(234, TOP - 2), Vector2(UI.text_width("for you", Assets.BODY_SIZE, true), 2), "white")
+		UI.text(self, "for you", Vector2(234, 2), "dusk", 0.0, false, true)
+		UI.rect(self, Vector2(234, TOP - 2), Vector2(UI.text_width("for you", Assets.BODY_SIZE, true), 2), "dusk")
 
 	func _add_card(col: int, y: float) -> void:
 		var c := Control.new()
@@ -215,6 +290,7 @@ class ClipTokView extends Control:
 			face.size = face.texture.get_size()
 			face.position = Vector2(fx - 14, thumb_h - face.size.y)
 			face.flip_h = _rng.randf() < 0.5 and who != "clip_person_b"
+			c.set_meta("flip", face.flip_h)
 			face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			c.add_child(face)
 		else:
@@ -232,16 +308,26 @@ class ClipTokView extends Control:
 			# the product held up to camera: the edition's own bottle, the one the shop sells
 			UI.sprite(c, trend[1], Vector2(COL_W - 40, thumb_h - 58), 2)
 		UI.rect(c, Vector2(3, thumb_h - 13), Vector2(6, 6), "alert_red")     # like count
-		UI.text(c, "%d.%dk" % [_rng.randi_range(1, 980), _rng.randi_range(0, 9)], Vector2(11, thumb_h - 16), "white")
+		var likes := "%d.%dk" % [_rng.randi_range(1, 980), _rng.randi_range(0, 9)]
+		UI.text(c, likes, Vector2(11, thumb_h - 16), "white")
 		UI.rect(c, Vector2(0, thumb_h), Vector2(COL_W, 32), "void")
 		var cap := UI.text(c, clip[1], Vector2(3, thumb_h + 1), "lilac_light", COL_W - 6)
 		cap.size = Vector2(COL_W - 6, 30)
 		cap.max_lines_visible = 2
 		cap.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		# a click opens the clip (M1-23)
+		c.set_meta("clip", {"scene": scene, "who": who, "fx": fx, "caption": clip[1], "likes": likes,
+			"bottle": trend[1] if not trend.is_empty() else ""})
+		c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		c.gui_input.connect(func(e: InputEvent):
+			if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+				_open(c))
 		_feed.add_child(c)
 		_cols[col].append(c)
 
 	func _process(delta: float) -> void:
+		if _player:
+			return               # the feed holds still while a clip is open
 		for col in 3:
 			var cards: Array = _cols[col]
 			# whole-pixel positions: the feed moves on the grid like everything else
@@ -260,6 +346,13 @@ class ReelTubeView extends Control:
 	var _rain: Array[Vector2] = []
 	var _progress := 0.0
 	var _bar: ColorRect
+	var _title: Label
+	var _views: Label
+	var _bottle: TextureRect
+	var _paused: Label
+	var _next: Array = []          # [title, bottle] per Up Next slot
+	var _next_labels: Array[Label] = []
+	var _next_thumbs: Array[TextureRect] = []
 	const PLAYER := Rect2(8, 6, 290, 163)
 
 	func _init(rng: RandomNumberGenerator) -> void:
@@ -267,31 +360,90 @@ class ReelTubeView extends Control:
 		size = Vector2(W, H)
 		clip_contents = true
 		UI.rect(self, Vector2.ZERO, size, "screen_deep")
-		_progress = rng.randf_range(0.05, 0.6)
 		for i in 70:
 			_rain.append(Vector2(rng.randf_range(0, PLAYER.size.x), rng.randf_range(0, PLAYER.size.y)))
 		UI.rect(self, Vector2(8, 171), Vector2(290, 2), "dusk")
-		_bar = UI.rect(self, Vector2(8, 171), Vector2(290 * _progress, 2), "alert_red")
-		var title: String = REEL_UP_NEXT[rng.randi() % REEL_UP_NEXT.size()]
-		if rng.randf() < 0.45:
-			# a review of the edition, the bottle filling the frame
-			var tr := FeedViews.trend_clip(rng, true)
-			title = tr[0]
-			UI.sprite(self, tr[1], PLAYER.position + Vector2(121, 16), 3)
-		UI.text(self, title, Vector2(8, 177), "white", 290)
-		UI.text(self, "%d views · %d days ago" % [rng.randi_range(12, 900) * 1000, rng.randi_range(2, 60)], Vector2(8, 189), "mauve")
+		_bar = UI.rect(self, Vector2(8, 171), Vector2(0, 2), "alert_red")
+		_bottle = UI.sprite(self, "scent_it_bottle", PLAYER.position + Vector2(121, 16), 3)
+		_paused = UI.text(self, "paused", PLAYER.position + Vector2(8, 6), "dusk", 0, true)
+		_paused.visible = false
+		_title = UI.text(self, "", Vector2(8, 177), "white", 290)
+		_views = UI.text(self, "", Vector2(8, 189), "mauve")
+		# clicking the player pauses it (M1-23)
+		var hit := Control.new()
+		hit.position = PLAYER.position
+		hit.size = PLAYER.size
+		hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		hit.gui_input.connect(func(e: InputEvent):
+			if _clicked(e):
+				Sfx.play("click")
+				_paused.visible = not _paused.visible)
+		add_child(hit)
 		UI.text(self, "UP NEXT", Vector2(308, 6), "paper_lilac", 0, true)
 		for i in 4:
+			_next.append(_pick(i == 1))
 			var y := 20 + i * 44
-			UI.rect(self, Vector2(308, y), Vector2(44, 25), ["screen_mid", "mood_2_yellow", "sketch_ink", "wood"][i])
-			var nx: String = REEL_UP_NEXT[(i * 3 + rng.randi()) % REEL_UP_NEXT.size()]
-			if i == 1:
-				nx = FeedViews.trend_clip(rng, true)[0]
-			UI.text(self, nx, Vector2(356, y - 1), "lilac_light", 84)
+			var row := Control.new()
+			row.position = Vector2(306, y - 2)
+			row.size = Vector2(134, 40)
+			row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			add_child(row)
+			UI.rect(row, Vector2(2, 2), Vector2(44, 25), ["screen_mid", "mood_2_yellow", "sketch_ink", "wood"][i])
+			var th := UI.sprite(row, "scent_it_bottle", Vector2(16, 0))   # 1x: the pixel lock allows no other scale
+			_next_thumbs.append(th)
+			_next_labels.append(UI.text(row, "", Vector2(50, 1), "lilac_light", 84))
+			var k := i
+			row.gui_input.connect(func(e: InputEvent):
+				if _clicked(e):
+					_play_next(k))
 		UI.text(self, "autoplay on", Vector2(308, 200), "mauve")
+		_play(_pick(rng.randf() < 0.45))
+		_progress = rng.randf_range(0.05, 0.6)
+		_show_next()
+
+	func _clicked(e: InputEvent) -> bool:
+		var b := FeedViews.browser_of(self)
+		return e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT \
+			and (b == null or b.interactive)
+
+	func _pick(trend: bool) -> Array:
+		if trend:
+			return FeedViews.trend_clip(_rng, true)
+		return [REEL_UP_NEXT[_rng.randi() % REEL_UP_NEXT.size()], ""]
+
+	func _play(v: Array) -> void:
+		_title.text = v[0]
+		_views.text = "%d views · %d days ago" % [_rng.randi_range(12, 900) * 1000, _rng.randi_range(2, 60)]
+		_bottle.visible = v[1] != ""
+		if v[1] != "":
+			_bottle.texture = Assets.tex(v[1])
+		_progress = 0.0
+		_paused.visible = false
+
+	## Play an Up Next video (M1-23): it costs workday minutes, and the queue refills itself.
+	func _play_next(k: int) -> void:
+		Sfx.play("click")
+		GameState.count("clips_watched")
+		GameState.clock_min = minf(GameState.clock_min + 4.0, GameState.DAY_END_MIN)
+		GameState.add_mood(0.3)
+		_play(_next[k])
+		_next.remove_at(k)
+		_next.append(_pick(_rng.randf() < 0.4))
+		_show_next()
+
+	func _show_next() -> void:
+		for i in 4:
+			_next_labels[i].text = _next[i][0]
+			_next_thumbs[i].visible = _next[i][1] != ""
+			if _next[i][1] != "":
+				_next_thumbs[i].texture = Assets.tex(_next[i][1])
 
 	func _process(delta: float) -> void:
-		_progress = fmod(_progress + delta / 600.0, 1.0)
+		if _paused.visible:
+			return
+		_progress += delta / 90.0
+		if _progress >= 1.0:
+			_play_next(0)            # autoplay: the next one starts by itself
 		_bar.size.x = 290 * _progress
 		for i in _rain.size():
 			_rain[i].y += delta * 60.0
@@ -470,39 +622,64 @@ class CartGraveView extends Control:
 	var _seen_v := -1
 	var _viewers := 14
 	var _viewers_in := 0.0
+	var _list: Control
+	var _sign_right: Label
+
+	## The cart as a checklist, rebuilt whenever it changes. Each line has a plain "remove".
+	func _build_cart() -> void:
+		for c in _list.get_children():
+			c.queue_free()
+		var cart := FeedViews.cart()
+		var n := cart.size()
+		# shipping: a progress bar that never quite fills, whatever is in the cart
+		var total := FeedViews.cart_total()
+		var goal := ceili(total / 100.0) * 100 + 50
+		UI.plate(_list, Vector2(330, 24), Vector2(104, 62))
+		UI.text(_list, "free shipping", Vector2(335, 27), "ink", 0, false, true)
+		UI.text(_list, "from €%d" % goal, Vector2(335, 40), "ink")
+		UI.rect(_list, Vector2(335, 55), Vector2(94, 9), "ink")
+		UI.dither(_list, Vector2(336, 56), Vector2(92, 7), true)
+		UI.rect(_list, Vector2(336, 56), Vector2(floorf(92.0 * total / goal), 7), "alert_red")
+		UI.text(_list, "€%.2f to go" % (goal - total), Vector2(335, 66), "alert_red")
+		var r := "your cart (%d)" % n
+		_sign_right.text = r
+		_sign_right.position.x = W - 8 - UI.text_width(r)
+		UI.plate(_list, Vector2(8, 24), Vector2(312, maxi(n, 1) * 27 + 22))
+		if n == 0:
+			UI.text(_list, "your cart is empty.", Vector2(16, 32), "ink", 0, false, true)
+			UI.text(_list, "9 items saved for later.", Vector2(16, 46), "ink")
+			return
+		for k in n:
+			var i: int = cart[k]
+			var y := 28 + k * 27
+			UI.rect(_list, Vector2(14, y + 8), Vector2(9, 9), "ink")
+			UI.rect(_list, Vector2(15, y + 9), Vector2(7, 7), "dusk")
+			UI.rect(_list, Vector2(16, y + 10), Vector2(5, 5), "alert_red")
+			UI.sprite(_list, THUMBS[i], Vector2(28, y + 1))
+			UI.text(_list, CART[i][0], Vector2(58, y + 7), "ink")
+			UI.text(_list, "x%d" % CART[i][1], Vector2(208, y + 7), "ink")
+			var price := "€%.2f" % (CART[i][1] * CART[i][2])
+			UI.text(_list, price, Vector2(266 - UI.text_width(price), y + 7), "ink")
+			UI.button(_list, "remove", Vector2(270, y + 6), 44, func(): _remove(i))
+			UI.dither(_list, Vector2(12, y + 26), Vector2(304, 1), true)
+		var tline := "total  €%.2f" % FeedViews.cart_total()
+		UI.text(_list, tline, Vector2(312 - UI.text_width(tline, Assets.BODY_SIZE, true), 28 + n * 27 + 3), "ink", 0, false, true)
+
+	## Taking something out is a small relief, and the shop answers with "saved for later".
+	func _remove(i: int) -> void:
+		FeedViews.cart().erase(i)
+		GameState.add_mood(1.0)
+		GameState.count("cart_removed")
+		GameState.shop["v"] = GameState.shop.get("v", 0) + 1
 
 	func _init(rng: RandomNumberGenerator) -> void:
 		_rng = rng
 		size = Vector2(W, H)
 		UI.rect(self, Vector2.ZERO, size, "dusk")
-		var n := 4 + rng.randi() % 3
-		FeedViews.shop_sign(self, "CARTGRAVE", "your cart (%d)" % n)
-		# the cart as a checklist: every box ticked, nothing ever ordered
-		UI.plate(self, Vector2(8, 24), Vector2(312, n * 27 + 22))
-		for i in n:
-			var y := 28 + i * 27
-			UI.rect(self, Vector2(14, y + 8), Vector2(9, 9), "ink")
-			UI.rect(self, Vector2(15, y + 9), Vector2(7, 7), "dusk")
-			UI.rect(self, Vector2(16, y + 10), Vector2(5, 5), "alert_red")
-			UI.sprite(self, THUMBS[i], Vector2(28, y + 1))
-			UI.text(self, CART[i][0], Vector2(58, y + 7), "ink")
-			UI.text(self, "x%d" % CART[i][1], Vector2(226, y + 7), "ink")
-			var price := "€%.2f" % (CART[i][1] * CART[i][2])
-			UI.text(self, price, Vector2(312 - UI.text_width(price), y + 7), "ink")
-			UI.dither(self, Vector2(12, y + 26), Vector2(304, 1), true)
-		var total := FeedViews.cart_total(n)
-		var tline := "total  €%.2f" % total
-		var ty := 28 + n * 27
-		UI.text(self, tline, Vector2(312 - UI.text_width(tline, Assets.BODY_SIZE, true), ty + 3), "ink", 0, false, true)
-		# shipping: a progress bar that never quite fills
-		var goal := ceili(total / 100.0) * 100 + 50
-		UI.plate(self, Vector2(330, 24), Vector2(104, 62))
-		UI.text(self, "free shipping", Vector2(335, 27), "ink", 0, false, true)
-		UI.text(self, "from €%d" % goal, Vector2(335, 40), "ink")
-		UI.rect(self, Vector2(335, 55), Vector2(94, 9), "ink")
-		UI.dither(self, Vector2(336, 56), Vector2(92, 7), true)
-		UI.rect(self, Vector2(336, 56), Vector2(floorf(92.0 * total / goal), 7), "alert_red")
-		UI.text(self, "€%.2f to go" % (goal - total), Vector2(335, 66), "alert_red")
+		_sign_right = FeedViews.shop_sign(self, "CARTGRAVE", "")
+		_list = Control.new()
+		_list.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_list)
 		# urgency: live stock, and strangers looking at the same thing
 		UI.plate(self, Vector2(330, 94), Vector2(104, 50))
 		UI.rect(self, Vector2(331, 95), Vector2(102, 13), "alert_red")
@@ -532,6 +709,7 @@ class CartGraveView extends Control:
 		if sh.get("v", 0) != _seen_v:
 			_seen_v = sh.get("v", 0)
 			_build_deal(sh.get("deal", 0))
+			_build_cart()
 
 	func _build_deal(k: int) -> void:
 		for c in _deal.get_children():

@@ -28,7 +28,7 @@ const DRAIN_BASE := 0.10                           # mood / s on the desktop
 const DRAIN_PER_DAY := 0.035
 const DRAIN_PER_TAB := 0.035
 const DRAIN_PER_PILE_ITEM := 0.0015
-const DEAL_SECONDS := 40.0                         # a CartGrave flash deal
+const DEAL_SECONDS := 60.0                         # a CartGrave flash deal
 const DROP_SECONDS := 25.0                         # a ScentVault price drop
 const BUY_LIFT := 3.0                              # the hit of buying, now
 const BUY_DEBT := 1.5                              # and what it costs tomorrow
@@ -86,8 +86,8 @@ func start_day() -> void:
 	stats["mood_start"] = mood
 	clock_min = DAY_START_MIN
 	# the deal carousel keeps its place across days; stock and price drops are new every morning
-	shop = {"deal": shop.get("deal", 0), "edition_bought": shop.get("edition_bought", {}), "has_it": shop.get("has_it", false), "it_in": 30.0, "deal_left": DEAL_SECONDS, "warned": false,
-		"stock": 3, "stock_in": 9.0, "drops": {}, "bought": {}, "drop_in": 10.0, "v": 0}
+	shop = {"deal": shop.get("deal", 0), "edition_bought": shop.get("edition_bought", {}), "has_it": shop.get("has_it", false), "it_in": 60.0, "deal_left": DEAL_SECONDS, "warned": false,
+		"stock": 3, "stock_in": 9.0, "drops": {}, "bought": {}, "drop_in": 20.0, "v": 0}
 
 
 # ---- state machine --------------------------------------------------------

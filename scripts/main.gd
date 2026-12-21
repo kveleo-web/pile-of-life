@@ -28,6 +28,7 @@ var _ping_i := 0
 var _mail_i := 0
 var _overlay: Control
 var _collapse_t := 0.0
+var _last_shop_toast := -100000
 var _shop_toast := ""       # the shop whose toast is up, so pressing it opens that tab (M1-22)
 
 
@@ -46,6 +47,10 @@ func _ready() -> void:
 		else:
 			_answer_pending(true))
 	monitor.browser.fomo.connect(_on_fomo)
+	monitor.browser.hint.connect(func(line):
+		if _pending.is_empty() and GameState.state == S.DESKTOP_IDLE:
+			_shop_toast = ""
+			monitor.show_toast("icon_alert", "Hint", line, 3.5))
 	monitor.dock.app_pressed.connect(_on_app)
 	monitor.dock.alert_pressed.connect(func():
 		if not _pending.is_empty():
@@ -133,7 +138,7 @@ func _tick_desktop(delta: float) -> void:
 	if _tab_in <= 0.0:
 		monitor.browser.open_tab("", true)
 		var pace := lerpf(0.55, 1.0, GameState.mood01()) / (1.0 + 0.12 * (GameState.day - 1))
-		_tab_in = rng.randf_range(9.0, 15.0) * pace
+		_tab_in = rng.randf_range(13.0, 19.0) * pace
 	if GameState.day_over():
 		_end_of_workday()
 		return
@@ -169,6 +174,11 @@ func _payload(game: int) -> Dictionary:
 func _on_fomo(kind: String, line: String) -> void:
 	if not _pending.is_empty() or GameState.state != S.DESKTOP_IDLE:
 		return
+	# at most one shop toast every 20 s: pressure, not noise
+	var now := Time.get_ticks_msec()
+	if now - _last_shop_toast < 20000:
+		return
+	_last_shop_toast = now
 	_shop_toast = kind
 	Sfx.play("notify", 1.25)
 	monitor.show_toast(kind, "CartGrave" if kind == "cartgrave" else "ScentVault", line, 3.0)

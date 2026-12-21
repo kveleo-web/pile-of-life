@@ -164,6 +164,25 @@ func _ready() -> void:
 	GameState.day = FeedViews.EDITION_RETURN_DAY
 	check(FeedViews.scent(0)[0] != FeedViews.EDITION[0][0] and FeedViews.scent(0)[2] < 50, "the edition comes back renamed, with a handful of reviews")
 	GameState.day = day0
+	var ct := FeedViews.ClipTokView.new(RandomNumberGenerator.new())
+	var clip_card: Control = ct._cols[0][0]
+	var clock0 := GameState.clock_min
+	ct._open(clip_card)
+	check(ct._player != null and GameState.clock_min > clock0, "clicking a ClipTok clip opens it and costs a few minutes")
+	ct._close()
+	check(ct._player == null, "back closes the clip")
+	ct.free()
+	var rt := FeedViews.ReelTubeView.new(RandomNumberGenerator.new())
+	var nx: String = rt._next[2][0]
+	rt._play_next(2)
+	check(rt._title.text == nx and rt._next.size() == 4, "clicking Up Next plays it and refills the queue")
+	rt.free()
+	var cg := FeedViews.CartGraveView.new(RandomNumberGenerator.new())
+	var n0 := FeedViews.cart().size()
+	var t0 := FeedViews.cart_total()
+	cg._remove(FeedViews.cart()[0])
+	check(FeedViews.cart().size() == n0 - 1 and FeedViews.cart_total() < t0, "remove takes a line out of the cart and lowers the total")
+	cg.free()
 	var owned0 := GameState.owned.size()
 	GameState.buy("pile_gift", 10.0)
 	var o: Dictionary = GameState.owned[-1]

@@ -540,3 +540,35 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - **Verify.**
   - The staged folder ran locally in headless Chromium: the desktop rendered with no console errors.
   - Not yet checked inside the claude.ai viewer frame.
+
+## M1-23 · Clickable feeds, a cart you can empty, plain tab close boxes, a calmer pace
+- **Ask.** "I have to be able to click on cliptoks and reel stuff." Also: "it is not straightforward enough how to take something out of a cart or if I can even close the tabs… it is a bit hurried in a bad way."
+- **ClipTok.** Clicking a card opens the clip at 2×.
+  - The clip shows its room, person and product.
+  - Beside it: the caption, likes with a like button, three comments, and "back".
+  - A clip with a product adds "shop the bottle ›", which brings ScentVault forward or opens it.
+  - The feed holds still while a clip is open.
+  - Opening a clip gives +0.4 mood and costs 2 workday minutes; a like adds +0.2.
+- **ReelTube.**
+  - Clicking an Up Next row plays it; the queue refills, sometimes with a trend video.
+  - Clicking the player pauses it.
+  - A video lasts 90 s, then autoplay starts the next one. Each video costs 4 workday minutes, so autoplay eats her time.
+- **CartGrave.**
+  - The cart persists in `GameState.shop["cart"]` instead of a random length per view.
+  - Every line has a plain "remove" button, giving +1 mood.
+  - The total, the shipping bar and the guilt dialog follow the real cart. An empty cart reads "9 items saved for later."
+- **Tabs.** The faint "×" glyph is replaced by a 9×9 close box: a paper box with an ink X, which turns accent with a paper X on hover. Its hit area grew to 14 px.
+  - The first two times a low-mood tab resists, a hint toast says: "keep clicking the x, it will close."
+- **Pace.**
+  - Deals last 60 s (was 40).
+  - Price drops come every 25–35 s (was 14–22).
+  - The it-bottle toast comes every 60–90 s (was 35–50).
+  - At most one shop toast every 20 s.
+  - New tabs open every 13–19 s (was 9–15) before the mood scaling.
+- **Fixes.**
+  - Text on the ink ClipTok header and in the clip player used "white", which the ink layer maps to ink, so it was invisible. It now uses paper.
+  - The dupe deal's pitch is shortened to fit its box.
+  - A duplicate variable name made the test script fail to parse, so the runner idled until its timeout. Renamed.
+- **Verify.**
+  - Smoke test 76/76, with new checks for opening and closing a clip, Up Next, and cart removal.
+  - Click-through web screenshots: hover on a tab's close box, a cart line removed, a clip opened, Up Next played.
