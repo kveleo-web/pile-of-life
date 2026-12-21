@@ -44,16 +44,7 @@ func _ready() -> void:
 	UI.rect(self, Vector2(0, 16), Vector2(444, 16), "dusk")
 	UI.rect(self, Vector2(0, 31), Vector2(444, 1), "ink")
 	UI.text(self, "‹  ›", Vector2(7, 18), "mauve")
-	var pill := Panel.new()
-	var pb := StyleBoxFlat.new()
-	pb.bg_color = Assets.col("shadow")
-	pb.set_corner_radius_all(2)
-	pb.anti_aliasing = false
-	pill.add_theme_stylebox_override("panel", pb)
-	pill.position = Vector2(30, 18)
-	pill.size = Vector2(408, 12)
-	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(pill)
+	UI.plate(self, Vector2(30, 18), Vector2(406, 11))
 	_address = UI.text(self, "", Vector2(38, 18), "paper_lilac")
 	_content = Control.new()
 	_content.position = Vector2(0, 32)

@@ -14,6 +14,7 @@ var _log: VBoxContainer
 var _scroll: ScrollContainer
 var _composer: VBoxContainer
 var _ai_btn: Button
+var _ai_hat: TextureRect
 var _typing: Label
 var _divider: ColorRect
 var _busy := false
@@ -37,13 +38,14 @@ func setup(t: Dictionary) -> void:
 func _ready() -> void:
 	build_frame("PING")
 	# contact list
-	UI.rect(body, Vector2(0, 0), Vector2(92, body.size.y), "shadow")
-	UI.rect(body, Vector2(92, 0), Vector2(1, body.size.y), "sketch_ink_light")
+	# contact list on paper; its texture is a dotted gutter down the right edge, away from the names
+	UI.dither(body, Vector2(87, 0), Vector2(5, body.size.y))
+	UI.rect(body, Vector2(92, 0), Vector2(1, body.size.y), "ink")
 	var y := 4.0
 	for t in threads():
 		var is_cur: bool = t["id"] == thread.get("id", "")
 		if is_cur:
-			UI.rect(body, Vector2(2, y - 2), Vector2(88, 22), "screen_dark")
+			UI.plate(body, Vector2(1, y - 4), Vector2(84, 26))
 		UI.rect(body, Vector2(4, y + 1), Vector2(8, 8), "sketch_ink_light" if is_cur else "mauve_dark")
 		var n := UI.text(body, t["contact"], Vector2(15, y - 2), "white" if is_cur else "paper_lilac", 0.0, false, is_cur)
 		n.clip_text = true
@@ -56,22 +58,23 @@ func _ready() -> void:
 	# header
 	UI.text(body, thread["contact"], Vector2(98, 0), "white", 0.0, false, true)
 	UI.text(body, thread["role"], Vector2(98 + UI.text_width(thread["contact"], Assets.BODY_SIZE, true) + 6, 0), "mauve")
-	UI.rect(body, Vector2(96, 13), Vector2(342, 1), "dusk")
+	UI.dither(body, Vector2(96, 13), Vector2(342, 2), true)
+	# the AI toggle is a magician's hat: ink sparkles when off, accent band and sparkles when on
 	_ai_btn = Button.new()
 	_ai_btn.theme = Assets.theme
-	_ai_btn.text = "AI"
 	_ai_btn.toggle_mode = true
 	_ai_btn.button_pressed = ai_on
 	_ai_btn.focus_mode = Control.FOCUS_NONE
+	_ai_btn.tooltip_text = "AI"
 	_ai_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	for st in ["normal", "hover"]:
-		_ai_btn.add_theme_stylebox_override(st, UI.flat("shadow", 1, "sketch_ink_light"))
-	for st in ["pressed", "hover_pressed"]:
-		_ai_btn.add_theme_stylebox_override(st, UI.flat("sketch_ink_light", 1, "white"))
 	_ai_btn.toggled.connect(_on_ai_toggled)
 	body.add_child(_ai_btn)
 	_ai_btn.position = Vector2(body.size.x - 26, 0)
-	_ai_btn.size = Vector2(24, 12)
+	_ai_btn.size = Vector2(24, 15)
+	_ai_hat = UI.sprite(_ai_btn, "icon_ai_on" if ai_on else "icon_ai_off", Vector2(5, 2))
+	_ai_btn.toggled.connect(func(on: bool):
+		_ai_hat.texture = Assets.tex("icon_ai_on" if on else "icon_ai_off")
+		_ai_hat.position.y = 3 if on else 2)   # follows the face as it sinks
 	# log + composer
 	_scroll = ScrollContainer.new()
 	_scroll.position = Vector2(98, 16)
@@ -84,7 +87,7 @@ func _ready() -> void:
 	_log.add_theme_constant_override("separation", 3)
 	_scroll.add_child(_log)
 	_typing = UI.text(body, "", Vector2(100, 164), "mauve")
-	_divider = UI.rect(body, Vector2(96, 175), Vector2(342, 1), "dusk")
+	_divider = UI.dither(body, Vector2(96, 175), Vector2(342, 2), true)
 	_composer = VBoxContainer.new()
 	_composer.position = Vector2(98, 178)
 	_composer.size = Vector2(338, 62)
@@ -102,10 +105,11 @@ func _bubble(text: String, outgoing: bool, style: String = "") -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_END if outgoing else BoxContainer.ALIGNMENT_BEGIN
 	var p := PanelContainer.new()
-	var bg := "screen_dark"
+	# incoming: paper box with a thick ink base; outgoing: solid accent (the AI's in a framed accent)
+	var sb: StyleBoxFlat = UI.paper_box(3)
 	if outgoing:
-		bg = "mood_0_mint" if style == "ai" else "sketch_ink"
-	p.add_theme_stylebox_override("panel", UI.flat(bg, 3))
+		sb = UI.flat("mood_0_mint" if style == "ai" else "sketch_ink", 3, "ink" if style == "ai" else "")
+	p.add_theme_stylebox_override("panel", sb)
 	var l := Assets.label(text, "white" if outgoing else "lilac_light")
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size.x = minf(UI.text_width(text) + 2.0, 230.0)

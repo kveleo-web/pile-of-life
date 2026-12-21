@@ -15,7 +15,7 @@ func show_for(day: int, clock: String, run: Dictionary, pile_total: int) -> void
 	# a dark card so the toppled pile stays visible around the text without covering it
 	UI.rect(self, CARD.position - Vector2.ONE, CARD.size + Vector2(2, 2), "dusk")
 	UI.rect(self, CARD.position, CARD.size, "void")
-	UI.text(self, "DAY %d · %s" % [day, clock], Vector2(118, 52), "mood_6_blood", 0, true)
+	UI.text(self, "DAY %d · %s" % [day, clock], Vector2(118, 52), "white", 0, true)   # solid ink: the blood tone renders as a checker
 	UI.text(self, "the screen stayed on for a while after.", Vector2(118, 66), "paper_lilac")
 	var rows := [
 		["days", str(day)],

@@ -22,7 +22,6 @@ var _path: Array[Vector2i] = []
 var _move_t := 0.0
 var _player_node: TextureRect
 var _prompt: Control
-var _status: Label
 var _room: Dictionary = {}
 var _tiles: Control
 
@@ -55,8 +54,7 @@ func _ready() -> void:
 		it["node"] = n
 	UI.sprite(_tiles, "lab_bin", Vector2(bin_tile * T))
 	_player_node = UI.sprite(_tiles, "lab_player", Vector2(player * T))
-	_status = UI.text(body, "", Vector2(10, 229), "paper_lilac")
-	UI.text(body, "chores begin here", Vector2(COLS * T - 76, 229), "mauve")
+	# the maze fills the body, so the running count lives in the title bar's paper cut-out
 	_update_status()
 
 
@@ -250,7 +248,7 @@ func _arrive() -> void:
 
 
 func _update_status() -> void:
-	_status.text = "trash picked up %d/%d · the bin is top left" % [carried, trash_total]
+	set_title("HOME · YOUR ROOM · TRASH %d/%d · BIN TOP LEFT" % [carried, trash_total])
 
 
 # ---------------------------------------------------------------- prompts

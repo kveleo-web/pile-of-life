@@ -35,15 +35,16 @@ func _ready() -> void:
 	_make_icon("start", Vector2(6, 4))
 	var search := Panel.new()
 	var ss := StyleBoxFlat.new()
-	ss.bg_color = Assets.col("shadow")
-	ss.border_color = Assets.col("dusk")
+	ss.bg_color = Assets.col("dusk")       # paper field; its dither is the checker shadow below
+	ss.border_color = Assets.col("ink")
 	ss.set_border_width_all(1)
-	ss.set_corner_radius_all(2)
+	ss.set_corner_radius_all(0)
 	ss.anti_aliasing = false
 	search.add_theme_stylebox_override("panel", ss)
 	search.position = Vector2(30, 5)
 	search.size = Vector2(78, 14)
 	search.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI.dither(self, Vector2(32, 7), Vector2(78, 14), true)
 	add_child(search)
 	UI.text(self, "Search", Vector2(38, 6), "mauve")
 	var group_w := APPS.size() * ICON + (APPS.size() - 1) * GAP

@@ -204,7 +204,7 @@ func _build_theme() -> Theme:
 	th.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	th.set_color("font_hover_color", "Button", col("alert_red"))
 	th.set_color("font_pressed_color", "Button", col("white"))
-	th.set_color("font_disabled_color", "Button", col("shadow"))
+	th.set_color("font_disabled_color", "Button", col("mauve"))   # solid ink on the sunk face: dots made it unreadable
 	var panel: StyleBox = ui_box("ui_window") if _is_missing("ui_window") else stylebox("ui_window")
 	th.set_stylebox("panel", "Panel", panel)
 	th.set_stylebox("panel", "PanelContainer", panel)

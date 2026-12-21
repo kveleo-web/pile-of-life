@@ -57,8 +57,8 @@ class EmptyView extends Control:
 	func _init() -> void:
 		size = Vector2(W, H)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		UI.rect(self, Vector2(132, 92), Vector2(180, 14), "screen_dark")
-		UI.text(self, "search or type an address", Vector2(137, 94), "screen_light")
+		UI.plate(self, Vector2(132, 92), Vector2(180, 14))
+		UI.text(self, "search or type an address", Vector2(137, 94), "mauve")
 		UI.text(self, "no tabs open.", Vector2(186, 116), "mauve")
 
 

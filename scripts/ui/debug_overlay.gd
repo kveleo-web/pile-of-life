@@ -25,7 +25,7 @@ func _ready() -> void:
 	var bg := Assets.nine_rect("ui_window")
 	bg.size = _panel.size
 	_panel.add_child(bg)
-	UI.text(_panel, "DEBUG", Vector2(6, 4), "amber_light", 0, true)
+	UI.text(_panel, "DEBUG", Vector2(6, 4), "alert_red", 0, true)
 	_info = UI.text(_panel, "", Vector2(6, 14), "paper_lilac", 166)
 	UI.text(_panel, "mood tier", Vector2(6, 52), "mauve")
 	var levels := [[4, 85.0], [3, 60.0], [2, 40.0], [1, 15.0], [0, 0.0]]

@@ -57,6 +57,8 @@ assets = [
      "generator": "palette", "palette_indices": list(range(24, 32)), "fallback_color": "3f7a7c"},
     # ---- batch m1-dock -----------------------------------------------------
     a("icon_postbox", (16, 16), "m1-dock", "dock_icon", "app icon tile, white envelope on steel blue rounded square", "3f5a78"),
+    a("icon_ai_off", (14, 10), "m1-ui", "ui", "Ping AI toggle, off: ink magician's top hat with an edge shine, paper band, ink sparkles", "1c1820"),
+    a("icon_ai_on", (14, 10), "m1-ui", "ui", "Ping AI toggle, on: the same top hat with the band and sparkles in the accent", "c9584a"),
     a("icon_ping", (16, 16), "m1-dock", "dock_icon", "app icon tile, two overlapping chat bubbles on green rounded square", "2f8a6e"),
     a("icon_files", (16, 16), "m1-dock", "dock_icon", "app icon tile, amber folder on dark rounded square", "e8c872"),
     a("icon_sheets", (16, 16), "m1-dock", "dock_icon", "app icon tile, light spreadsheet grid on dark green rounded square", "0f5a4a"),
@@ -157,6 +159,8 @@ PIXELWRIGHT = {
     "monitor_front": ("spr_7deedacd", "tools/pixelwright/ink/bezel.js (run_script; raw from export_build png)"),
     **{u: ("spr_318e5bea", "tools/pixelwright/ink/ui_chrome.js (run_script; one sheet from export_build png, sliced by 16-px slot)")
        for u in ["ui_window", "ui_titlebar", "ui_button", "ui_button_pressed", "ui_tab", "ui_tab_active"]},
+    **{u: ("spr_c6086099", "tools/pixelwright/ink/icon_ai.js (run_script; one sheet from export_build png, sliced by 16-px slot)")
+       for u in ["icon_ai_off", "icon_ai_on"]},
     "desk_monitor_back": ("spr_f462a50a", "tools/pixelwright/ink/desk_monitor.js (run_script; raw from export_build png)"),
     **{n: ("spr_253c9713", "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)")
        for n in ["prop_carton_a", "prop_carton_b", "prop_carton_c", "prop_books_a", "prop_books_b",

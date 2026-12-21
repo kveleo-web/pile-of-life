@@ -428,3 +428,25 @@ The user asked for clips richer in personal backgrounds that signal lives never 
   - Smoke test 59/59.
 - **Still open.** The CartGrave view keeps an ink page background, which belongs to the feed-views pass.
 - **References queued.** A dithered interior with a lone figure, checker-stitch creatures, and a block-letter headline over a thin-line map: headline type and stitch-dither for the day summary and the heap. No compositions copied.
+
+## M1-19b · Text never sits on dither; the AI toggle becomes a magician's hat
+- **Ask.** "The dithering makes the texts a bit unreadable. Work around it but do not lose all dithering from the texty screens." Then: "make the AI button somehow with a magician's hat or something with magic".
+- **Rule.** Text sits on solid paper or solid accent. Dither moves to edges that never carry text. Helpers in `scripts/ui/ui.gd`:
+  - `UI.plate`: paper in an ink frame, with a 2-px checker drop shadow;
+  - `UI.dither`: gutters and rules;
+  - `UI.paper_box`: a paper box with a thick ink base.
+- **Applied.**
+  - Ping: the contact list is paper with a dotted gutter, the selected contact is a plate, header and composer rules are checker, incoming bubbles are paper boxes.
+  - Postbox: header fields are plates. The writing area was ink on ink (`lilac_light` maps to ink) and is now a paper page.
+  - Address bar and dock search are paper with checker shadows.
+  - Labels whose colour renders as a checker are now solid: disabled buttons, the collapse heading, the new-tab hint, the debug heading.
+  - The maze's status line used to overflow the window bottom. It now lives in the title bar's paper cut-out.
+- **Hat.** Pixelwright `run_script` (agent ag_91c88a30) drew sheet `spr_c6086099` (32×10). Two 14×10 slots, `icon_ai_off` and `icon_ai_on`, sliced from `tools/pixelwright/ink/src/icon_ai_sheet.png`. Script: `tools/pixelwright/ink/icon_ai.js`.
+  - The hat is ink with an edge shine. Off: paper band and ink sparkles. On: band and sparkles in the accent.
+  - Two drafts were rejected: the shine and band joined into a letter "L", then read as a face. The shine moved to the crown's edge and the band onto the brim.
+  - The toggle shows the hat instead of the text "AI"; the hat sinks with the pressed face.
+- **Verify.**
+  - Pipeline: 95 sprites, 91 strict.
+  - Web build crops of Ping, Postbox, the maze title and the collapse card.
+  - Smoke test 59/59.
+- **References queued.** A street-front scene, a media-player window with transport buttons, a system-config screen, a four-tile menu, a stone-button HUD and a checkbox task list. They are for the day summary and the shop screens; no compositions copied.

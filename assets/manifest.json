@@ -690,6 +690,50 @@
       }
     },
     {
+      "id": "icon_ai_off",
+      "file": "sprites/icon_ai_off.png",
+      "raw": "raw/icon_ai_off.png",
+      "size": [
+        14,
+        10
+      ],
+      "batch": "m1-ui",
+      "category": "ui",
+      "prompt": "Ping AI toggle, off: ink magician's top hat with an edge shine, paper band, ink sparkles. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_c6086099",
+        "script": "tools/pixelwright/ink/icon_ai.js (run_script; one sheet from export_build png, sliced by 16-px slot)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "icon_ai_on",
+      "file": "sprites/icon_ai_on.png",
+      "raw": "raw/icon_ai_on.png",
+      "size": [
+        14,
+        10
+      ],
+      "batch": "m1-ui",
+      "category": "ui",
+      "prompt": "Ping AI toggle, on: the same top hat with the band and sparkles in the accent. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "c9584a",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_c6086099",
+        "script": "tools/pixelwright/ink/icon_ai.js (run_script; one sheet from export_build png, sliced by 16-px slot)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
       "id": "icon_ping",
       "file": "sprites/icon_ping.png",
       "raw": "raw/icon_ping.png",

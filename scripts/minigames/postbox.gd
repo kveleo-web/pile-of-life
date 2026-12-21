@@ -43,7 +43,7 @@ func _ready() -> void:
 	var rows := [["To", mail["from"]], ["Cc", mail["cc"]], ["Subject", "RE: " + mail["subject"]]]
 	for i in rows.size():
 		var y := 2 + i * 14
-		UI.rect(body, Vector2(2, y), Vector2(380 - i * 12, 12), "screen_dark")
+		UI.plate(body, Vector2(2, y), Vector2(380 - i * 12, 12), false)
 		UI.text(body, rows[i][0], Vector2(6, y - 1), "mauve")
 		UI.text(body, rows[i][1], Vector2(54, y - 1), "lilac_light")
 	var compose := Control.new()
@@ -55,7 +55,8 @@ func _ready() -> void:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			_type_word())
 	body.add_child(compose)
-	UI.rect(compose, Vector2.ZERO, compose.size, "lilac_light")
+	UI.rect(compose, Vector2.ZERO, compose.size, "ink")
+	UI.rect(compose, Vector2.ONE, compose.size - Vector2(2, 2), "dusk")   # paper page: ink text must read on it
 	_text = UI.text(compose, "", Vector2(5, 3), "ink", 426)
 	_hint = UI.text(compose, "type to write. any key, or click here.", Vector2(5, 3), "mauve")
 	_status = UI.text(body, "", Vector2(4, 146), "mauve", 430)
