@@ -2582,6 +2582,72 @@
       }
     },
     {
+      "id": "meet_mute",
+      "file": "sprites/meet_mute.png",
+      "raw": "raw/meet_mute.png",
+      "size": [
+        9,
+        10
+      ],
+      "batch": "m1-meeting",
+      "category": "ui",
+      "prompt": "meeting: a microphone struck through in accent, on every muted camera tile. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_e3d0da09",
+        "script": "tools/pixelwright/ink/meeting_kit.py -> meeting_kit.js (run_script); export_build png sliced by ink/meeting_kit_slice.py (M1-43)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "meet_chart_up",
+      "file": "sprites/meet_chart_up.png",
+      "raw": "raw/meet_chart_up.png",
+      "size": [
+        64,
+        40
+      ],
+      "batch": "m1-meeting",
+      "category": "ui",
+      "prompt": "meeting slide: axes, five rising paper bars, the last in accent, an accent trend arrow up and to the right. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_e3d0da09",
+        "script": "tools/pixelwright/ink/meeting_kit.py -> meeting_kit.js (run_script); export_build png sliced by ink/meeting_kit_slice.py (M1-43)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "meet_arrows",
+      "file": "sprites/meet_arrows.png",
+      "raw": "raw/meet_arrows.png",
+      "size": [
+        64,
+        40
+      ],
+      "batch": "m1-meeting",
+      "category": "ui",
+      "prompt": "meeting slide: the restructure, three org-chart boxes with arrows going round in a circle and an unexplained dotted line. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_e3d0da09",
+        "script": "tools/pixelwright/ink/meeting_kit.py -> meeting_kit.js (run_script); export_build png sliced by ink/meeting_kit_slice.py (M1-43)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
       "id": "icon_rungs",
       "file": "sprites/icon_rungs.png",
       "raw": "raw/icon_rungs.png",

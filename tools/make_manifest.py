@@ -150,6 +150,9 @@ assets = [
     a("pile_lid_lg", (24, 11), "m1-reveal", "pile_item", "keepsake: the lid off their coffee, sip hole, a ridge, the barista's accent marker on the rim", "f6d6c8"),
     a("pile_postit", (10, 10), "m1-reveal", "pile_item", "keepsake: a post-it with accent tape and a scribble, corner curling", "f6d6c8"),
     a("pile_postit_lg", (20, 20), "m1-reveal", "pile_item", "keepsake: a post-it with accent tape, 'thx' in ink, underlined, the corner curling up", "f6d6c8"),
+    a("meet_mute", (9, 10), "m1-meeting", "ui", "meeting: a microphone struck through in accent, on every muted camera tile", "f6d6c8"),
+    a("meet_chart_up", (64, 40), "m1-meeting", "ui", "meeting slide: axes, five rising paper bars, the last in accent, an accent trend arrow up and to the right", "f6d6c8"),
+    a("meet_arrows", (64, 40), "m1-meeting", "ui", "meeting slide: the restructure, three org-chart boxes with arrows going round in a circle and an unexplained dotted line", "f6d6c8"),
     a("icon_rungs", (16, 16), "m1-jobs", "dock_icon", "Rungs job app: a paper ladder on a rounded ink tile, its top rung in the accent", "1c1820"),
     a("icon_secondly", (16, 16), "m1-resale", "dock_icon", "Secondly resale app: paper price tag pointing left with a punched hole and two ink price lines, on a rounded accent tile", "c9584a"),
     a("scent_it_bottle", (16, 28), "m1-shop", "ui", "ScentVault's it bottle: soft pebble flask, big round accent cap, oval label with one accent dash, three inks", "f6d6c8"),
@@ -215,6 +218,8 @@ PIXELWRIGHT = {
        for n in ["prop_tag_on", "prop_tag_off"]},
     **{n: ("spr_718c36bf", "tools/pixelwright/ink/keepsakes.py -> keepsakes.js (run_script); export_build png sliced by ink/keepsakes_slice.py (M1-42)")
        for n in ["prop_tag_shown", "pile_lid", "pile_lid_lg", "pile_postit", "pile_postit_lg"]},
+    **{n: ("spr_e3d0da09", "tools/pixelwright/ink/meeting_kit.py -> meeting_kit.js (run_script); export_build png sliced by ink/meeting_kit_slice.py (M1-43)")
+       for n in ["meet_mute", "meet_chart_up", "meet_arrows"]},
     "icon_rungs": ("spr_6a106bc8", "tools/pixelwright/ink/icon_rungs.js (run_script); export_build png checked by ink/secondly_slice.py"),
     "icon_secondly": ("spr_f9232d5f", "tools/pixelwright/ink/icon_secondly.js (run_script); export_build png checked by ink/secondly_slice.py"),
     "scent_it_bottle": ("spr_ab3da07a", "tools/pixelwright/ink/shop_items.py -> shop_it.js (run_script); export_build png checked by ink/shop_slice.py"),
