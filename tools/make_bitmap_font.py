@@ -19,6 +19,19 @@ TRACKING = 1
 SPACE = 3
 LINE_HEIGHT = 14
 CHARS = [chr(c) for c in range(32, 127)] + list("’‘“”…–—é·×€£›‹")
+# Hand-set glyphs (M1-30): Pixelify's 11-px euro rasterizes as a 6 with one extra bar and reads as
+# a 6 ("€4" looked like "64"). This one is an open C, its mouth on the right, with two bars that
+# cross out to the left: drawn on the digits' 7-row cap height, starting at the digits' top row.
+OVERRIDES = {
+    "€": ["..###.",
+          ".#...#",
+          "####..",
+          ".#....",
+          "####..",
+          ".#...#",
+          "..###."],
+}
+OVERRIDE_TOP = 4
 # bold: the variable wght axis barely changes 11-px rasters, so bold is a 1-px smear (classic pixel bold)
 STYLES = {"regular": False, "bold": True}
 
@@ -35,9 +48,16 @@ def build(style: str, smear: bool, out_dir: Path) -> None:
         img = Image.new("L", (SIZE * 3, LINE_HEIGHT + 6), 0)
         d = ImageDraw.Draw(img)
         d.fontmode = "1"
-        d.text((SIZE, 0), ch, font=font, fill=255)
-        if smear:
-            d.text((SIZE + 1, 0), ch, font=font, fill=255)
+        if ch in OVERRIDES:
+            for y, row in enumerate(OVERRIDES[ch]):
+                for x, c in enumerate(row):
+                    if c == "#":
+                        for sx in ((0, 1) if smear else (0,)):
+                            img.putpixel((SIZE + x + sx, OVERRIDE_TOP + y), 255)
+        else:
+            d.text((SIZE, 0), ch, font=font, fill=255)
+            if smear:
+                d.text((SIZE + 1, 0), ch, font=font, fill=255)
         bb = img.getbbox()
         if bb is None:
             continue

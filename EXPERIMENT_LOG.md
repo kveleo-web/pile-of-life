@@ -645,3 +645,9 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Debug panel: "buyer" lists a perfume if nothing is listed and opens a buyer.
 - Smoke test 83/83 (new: message arrives, fold adds doubt, round two, calm sells at full price, block keeps the listing).
 - Known: the body font's € glyph reads close to a 6 at 1×; affects shops too. Follow-up.
+
+## M1-30 — a readable euro sign
+
+- Problem: Pixelify Sans at 11 px rasterizes € as a 6 with one extra bar; "€4" read as "64" in Secondly and the shops.
+- Fix in tools/make_bitmap_font.py: an OVERRIDES table of hand-set glyphs, drawn on the digits' 7-row cap height. € is now an open C (mouth right) with two bars crossing out to the left, 6 px wide (7 in bold via the same 1-px smear). Both .fnt files changed only on the € line; the atlases changed only in the € cell. Still deterministic, still from the OFL source plus a documented override.
+- Price tags are sized from UI.text_width, so the wider glyph needs no layout changes. Checked in Secondly's chat and listing tag. No MCP calls. Smoke test 83/83 (glyph coverage check included).
