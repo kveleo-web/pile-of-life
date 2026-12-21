@@ -776,3 +776,13 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - MCP: Pixelwright sprite spr_baa1223e "prop_tags" (16×10) drawn by tools/pixelwright/ink/prop_tags.py -> prop_tags.js (run_script). The first paper tag had a 3×2 ink blot that read as a face; redrawn as two written lines. Audit clean. export_build png sliced by ink/prop_tags_slice.py: 0 mismatched pixels. Manifest 122 sprites, 118 strict.
 - On screen: tags are visible on the heap in both states. In the Repack tray, "new perfume" was cut to "new..."; card names now drop "the"/"new", and the full name is in the story line.
 - Smoke test 160/160 (13 new checks). Text lint ok. Balance sim within noise (worker 9, carer 15, balanced 12).
+
+## M1-41b — the stage, made visible
+
+- Request (during M1-41): make it visually more complex and compelling, so the player is pulled into the loop.
+- A stage light on the heap (scripts/ui/stage_light.gd): a beam from the upper left falls on the newest prop still waiting for its day. Behind the heap it clears the wall's dots to bare paper. It stops at the monitor's cast shadow, which an early version erased. In front, its edges are dotted accent lines, a rim of light sits on the lit thing, and dust drifts down the beam a pixel at a time. The light goes out when nothing is waiting.
+- Tags on waiting props sway one pixel, out of step with each other. A new prop lands with a small card over it ("for Hendrik."). Each morning with something waiting, the light sweeps the heap from the left and settles on it: "today?".
+- Props for someone gone wash out: shaders/prop_gone.gdshader turns every other fill pixel to paper on the art's own pixel grid and keeps the outline. They also sag 2 px. When the heap topples at the end, the light goes out.
+- Pixel lock holds: whole-pixel positions and steps, palette colours only, no rotation or alpha fades.
+- Found on screen: the day summary's values ran into the next column ("0 · 0 interviews", "bought, now just stuff"), and "nothing right now" was cut off. Shortened the labels and values; the right column's values start 12 px further left. A hobby that is hers now reads "mine".
+- No MCP calls. Smoke test 160/160.

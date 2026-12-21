@@ -400,6 +400,8 @@ func _show_summary() -> void:
 ## Morning: the bank first (M1-33), then last night's project (M1-35), then Connectinn.
 func _morning() -> void:
 	var queue: Array = []
+	if GameState.props_in("waiting") > 0:   # (M1-41b) the light finds the thing waiting for its day
+		pile.sweep()
 	if not GameState.money_news.is_empty():
 		var parts: Array = []
 		for n in GameState.money_news:

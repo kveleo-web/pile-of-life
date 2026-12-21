@@ -23,6 +23,18 @@ var rng := RandomNumberGenerator.new()
 var _base: TextureRect
 var _stage := -1
 var _layer: Control
+# the stage (M1-41b): a light on the prop still waiting, swaying tags, washed-out props for someone gone
+const SWAY_SECONDS := 0.6
+const MOTE_SECONDS := 0.28
+const GONE_SHADER := preload("res://shaders/prop_gone.gdshader")
+var _beam_back: StageLight
+var _beam_front: StageLight
+var _tags: Array[Control] = []    # tags on props whose show is on: they sway
+var _lead: Rect2 = Rect2()        # the newest waiting prop, where the light falls
+var _sway_t := 0.0
+var _mote_t := 0.0
+var _sway := false
+var _gone_mat: ShaderMaterial
 
 
 func _ready() -> void:
@@ -31,9 +43,16 @@ func _ready() -> void:
 	_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_base.visible = false
 	add_child(_base)
+	_beam_back = StageLight.new(false)
+	add_child(_beam_back)
 	_layer = Control.new()
 	_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_layer)
+	_beam_front = StageLight.new(true)
+	add_child(_beam_front)
+	_gone_mat = ShaderMaterial.new()
+	_gone_mat.shader = GONE_SHADER
+	_gone_mat.set_shader_parameter("paper", Assets.raw("skin_light"))
 	reset()
 
 
@@ -45,6 +64,9 @@ func reset() -> void:
 		s.queue_free()
 	items.clear()
 	stack.clear()
+	_tags.clear()
+	_lead = Rect2()
+	_light()
 	heights.resize(WIDTH)
 	heights.fill(0.0)
 	_solid.resize(WIDTH * int(size.y))
@@ -292,6 +314,7 @@ func add_item(id: String, animate: bool = true, tag: String = "") -> void:
 	else:
 		_rest(int(at.x), at.y, shape[1])
 	_paint(int(at.x), at.y, shape[2], t.get_width())
+	var rest := Vector2(at.x, size.y - at.y - h)
 	var r := TextureRect.new()
 	r.texture = t
 	r.size = t.get_size()
@@ -299,8 +322,17 @@ func add_item(id: String, animate: bool = true, tag: String = "") -> void:
 	r.flip_h = flip
 	if tag != "":
 		_tag(r, tag, flip)
+	if tag == "off":   # the show closed: washed out, and it sags a little
+		r.material = _gone_mat
+		rest += Vector2(0, 2)
 	items.append(r)
-	_land(r, Vector2(at.x, size.y - at.y - h), animate)
+	_land(r, rest, animate)
+	if tag == "on":
+		_lead = Rect2(rest, r.size)
+		_light()
+		if animate:
+			var who := String(GameState.crush.get("name", "")).get_slice(" ", 0)
+			get_tree().create_timer(0.5).timeout.connect(func(): beat("for %s." % who if who != "" else "for later."))
 	_update_stage(items.size())
 	if items.size() % ITEMS_PER_STACK == 0:
 		_add_stack_object(animate)
@@ -324,6 +356,66 @@ func _tag(r: TextureRect, tag: String, flip: bool) -> void:
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.position = Vector2(1 if flip else r.size.x - t.size.x - 1, -2)
 	r.add_child(t)
+	if tag == "on":
+		t.set_meta("x0", t.position.x)
+		_tags.append(t)
+
+
+## The light goes to the lead prop, or out when no prop is waiting.
+func _light() -> void:
+	for b in [_beam_back, _beam_front]:
+		if b == null:
+			continue
+		b.size = size
+		b.target = _lead
+		b.cx = _lead.get_center().x
+		b.visible = _lead.size != Vector2.ZERO
+		b.queue_redraw()
+
+
+## Tags sway a pixel at a time; dust drifts down the beam.
+func _process(delta: float) -> void:
+	_sway_t += delta
+	_mote_t += delta
+	if _sway_t >= SWAY_SECONDS:
+		_sway_t = 0.0
+		_sway = not _sway
+		for i in _tags.size():
+			if is_instance_valid(_tags[i]):
+				_tags[i].position.x = float(_tags[i].get_meta("x0")) + (1.0 if _sway == (i % 2 == 0) else 0.0)
+	if _mote_t >= MOTE_SECONDS and _beam_front.visible:
+		_mote_t = 0.0
+		_beam_front.step_motes()
+
+
+## A short card over the lit prop: "for Teo." when it lands, "today?" in the morning.
+func beat(text: String) -> void:
+	if _lead.size == Vector2.ZERO:
+		return
+	var w := UI.text_width(text) + 8.0
+	var card := Control.new()
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.position = Vector2(clampf(floorf(_lead.get_center().x - w / 2.0), 0.0, size.x - w), maxf(0.0, _lead.position.y - 18.0))
+	add_child(card)
+	UI.rect(card, Vector2.ZERO, Vector2(w, 13), "ink")
+	UI.rect(card, Vector2.ONE, Vector2(w - 2, 11), "dusk")
+	UI.rect(card, Vector2(floorf(w / 2.0) - 1, 13), Vector2(3, 1), "ink")
+	UI.rect(card, Vector2(floorf(w / 2.0), 14), Vector2(1, 1), "ink")
+	UI.text(card, text, Vector2(4, -1), "ink")
+	get_tree().create_timer(2.6).timeout.connect(card.queue_free)
+
+
+## Morning (M1-41b): the light sweeps the heap from the left and settles on the waiting prop.
+func sweep(then_text: String = "today?") -> void:
+	if _lead.size == Vector2.ZERO:
+		return
+	var goal := _lead.get_center().x
+	var tw := create_tween()
+	tw.tween_method(func(x: float):
+		for b in [_beam_back, _beam_front]:
+			b.cx = floorf(x)
+			b.queue_redraw(), 8.0, goal, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(func(): beat(then_text))
 
 
 ## Everything on the pile: the stacked objects plus every item that landed.
@@ -340,6 +432,8 @@ func top_height() -> float:
 
 ## Ending: the pile slides over the monitor. `onto` is in this node's local space.
 func topple(onto: Rect2, seconds: float, avoid: Rect2 = Rect2()) -> void:
+	_beam_back.visible = false   # the show is over
+	_beam_front.visible = false
 	if _base.visible:
 		var bt := create_tween()
 		bt.tween_property(_base, "position", (_base.position + Vector2(-64, 6)).floor(), seconds * 0.8) \
