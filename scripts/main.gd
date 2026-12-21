@@ -265,9 +265,12 @@ func _on_app(app: String) -> void:
 			else:
 				Sfx.play("click")
 				monitor.show_toast("icon_" + app, app.capitalize(), "nothing new. for now.", 2.0)
-		"home":
+		"home":   # a break (M1-31): water, a walk, a meal, a call
 			Sfx.play("click")
-			monitor.show_toast("icon_home", "Home", "after work.", 2.0)
+			_pending.clear()
+			monitor.hide_toast()
+			monitor.dock.clear_badges()
+			_open_game(G.BREAK, {})
 
 
 func _force(game: int) -> void:
@@ -302,6 +305,8 @@ func _open_game(game: int, payload: Dictionary) -> void:
 			var sg := SecondlyGame.new()
 			sg.setup(payload)
 			w = sg
+		G.BREAK:
+			w = BreakGame.new()
 		_:
 			w = RepackGame.new()
 	_window = w

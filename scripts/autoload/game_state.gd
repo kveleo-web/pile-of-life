@@ -5,7 +5,7 @@ extends Node
 ## Any state except BOOT may go to COLLAPSE_ENDING. COLLAPSE_ENDING -> BOOT restarts the run.
 
 enum State { BOOT, DESKTOP_IDLE, INTERRUPT_TRANSITION, MINIGAME, DAY_SUMMARY, COLLAPSE_ENDING }
-enum Game { NONE, PING, POSTBOX, REPACK, RESALE }
+enum Game { NONE, PING, POSTBOX, REPACK, RESALE, BREAK }
 
 const TRANSITIONS := {
 	State.BOOT: [State.DESKTOP_IDLE],
@@ -36,6 +36,8 @@ const BUY_USES := 2                                # a purchase lifts you twice 
 const USE_LIFT := 1.5
 const DRAIN_PER_CLUTTER := 0.006                   # then it is clutter: 4x a heap item's drain
 const DRAIN_PER_DOUBT := 0.004                     # each time a buyer made her doubt herself (M1-29)
+const HABIT_EASE := 0.06                           # each self-care habit (a 2+ day streak) eases the drain 6% (M1-31)
+const HABITS := ["water", "walk", "cook", "call"]
 
 signal state_changed(from: int, to: int)
 signal mood_changed(value: float, tier: int)
@@ -56,6 +58,8 @@ var debug_freeze_mood := false
 var shop := {}        # FOMO state of the two shops (M1-22), see start_day() and buy()
 var listings: Array = []   # Secondly (M1-29): {"id", "name", "price"}, waiting for a buyer
 var doubt := 0             # times a buyer made her doubt herself; it never resets in a run
+var habits := {}           # self-care streaks in days (M1-31): {"walk": 3, ...}
+var last_call_day := 0
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
 
 var stats := {}       # per-day counters, reset by start_day()
@@ -77,6 +81,10 @@ func reset_run() -> void:
 	owned.clear()
 	listings.clear()
 	doubt = 0
+	habits = {}
+	for h in HABITS:
+		habits[h] = 0
+	last_call_day = 0
 	start_day()
 
 
@@ -85,7 +93,7 @@ func _blank_stats() -> Dictionary:
 		"conflicts": 0, "folded": 0, "drafts_abandoned": 0, "notifications_missed": 0,
 		"items_binned": 0, "items_kept": 0, "items_piled": 0, "pile_added": 0, "mood_start": 0.0,
 		"purchases": 0, "deals_missed": 0, "spent": 0.0, "things_used": 0, "things_to_clutter": 0,
-		"resold": 0, "earned": 0, "doubts": 0, "blocked": 0}
+		"resold": 0, "earned": 0, "doubts": 0, "blocked": 0, "breaks": 0}
 
 
 func start_day() -> void:
@@ -154,6 +162,7 @@ func mood01() -> float:
 func tick_desktop(delta: float, open_tabs: int) -> void:
 	var drain := DRAIN_BASE + DRAIN_PER_DAY * (day - 1) + DRAIN_PER_TAB * open_tabs \
 		+ DRAIN_PER_PILE_ITEM * pile.size() + DRAIN_PER_CLUTTER * clutter() + DRAIN_PER_DOUBT * doubt
+	drain *= 1.0 - HABIT_EASE * habits_kept()
 	add_mood(-drain * delta)
 	var before := int(clock_min)
 	clock_min = minf(clock_min + delta * (DAY_END_MIN - DAY_START_MIN) / DAY_REAL_SECONDS, DAY_END_MIN)
@@ -176,6 +185,9 @@ func end_day_and_sleep() -> float:
 	var restore := maxf(4.0, 26.0 - pile.size() * 0.25)
 	set_mood(minf(mood + restore - next_day_debt, MOOD_MAX * 0.92))
 	next_day_debt = 0.0
+	# self-care streaks (M1-31): a day with it adds a day, a day without breaks the streak
+	for h in HABITS:
+		habits[h] = habits.get(h, 0) + 1 if stats.get("care_" + h, 0) > 0 else 0
 	day += 1
 	start_day()
 	# the morning: each new thing gets used once more; after its second use it is just stuff
@@ -230,6 +242,15 @@ func take_from_pile(item_id: String) -> void:
 		owned.remove_at(best)
 	count("repacked")
 	pile_changed.emit()
+
+
+## Habits: self-care done two or more days running (M1-31). Each eases the drain.
+func habits_kept() -> int:
+	var n := 0
+	for h in HABITS:
+		if habits.get(h, 0) >= 2:
+			n += 1
+	return n
 
 
 ## Secondly (M1-29): a thing from the resale box waits for a buyer. It is already off the heap.

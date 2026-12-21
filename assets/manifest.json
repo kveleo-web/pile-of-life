@@ -2186,6 +2186,94 @@
       }
     },
     {
+      "id": "care_water",
+      "file": "sprites/care_water.png",
+      "raw": "raw/care_water.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-care",
+      "category": "ui",
+      "prompt": "self-care: a glass of water, accent water with a wave line and a shine, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "c9584a",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_aa9c751c",
+        "script": "tools/pixelwright/ink/care_items.py -> care_items.js (run_script); export_build png sliced by ink/care_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "care_walk",
+      "file": "sprites/care_walk.png",
+      "raw": "raw/care_walk.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-care",
+      "category": "ui",
+      "prompt": "self-care: a sneaker in side view, laces and heel patch in accent, toe cap seam, accent sole stripe. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_aa9c751c",
+        "script": "tools/pixelwright/ink/care_items.py -> care_items.js (run_script); export_build png sliced by ink/care_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "care_meal",
+      "file": "sprites/care_meal.png",
+      "raw": "raw/care_meal.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-care",
+      "category": "ui",
+      "prompt": "self-care: a cheap meal, a bowl with an accent band, a heap of rice and three steam wisps. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_aa9c751c",
+        "script": "tools/pixelwright/ink/care_items.py -> care_items.js (run_script); export_build png sliced by ink/care_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "care_call",
+      "file": "sprites/care_call.png",
+      "raw": "raw/care_call.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-care",
+      "category": "ui",
+      "prompt": "self-care: a phone ringing, a contact's head and shoulders on the screen, accent call button, two sound arcs. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_aa9c751c",
+        "script": "tools/pixelwright/ink/care_items.py -> care_items.js (run_script); export_build png sliced by ink/care_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
       "id": "icon_secondly",
       "file": "sprites/icon_secondly.png",
       "raw": "raw/icon_secondly.png",

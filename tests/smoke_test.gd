@@ -315,6 +315,27 @@ func _ready() -> void:
 	sg2.queue_free()
 	GameState.listings.clear()
 
+	print("== self-care")
+	var br := BreakGame.new()
+	add_child(br)
+	var clk := GameState.clock_min
+	var m5 := GameState.mood
+	check(br.take("walk") and GameState.clock_min >= clk + 20.0 and GameState.mood > m5, "a walk costs 20 minutes and lifts her mood")
+	check(not br.take("walk"), "one walk a day")
+	check(br.take("water") and br.take("water") and br.take("water") and not br.take("water"), "water three times a day")
+	check(br.take("call"), "she can call her mother")
+	br.free()
+	var hk := GameState.habits_kept()
+	GameState.habits["walk"] = 1
+	GameState.stats["care_walk"] = 1
+	var dsave := GameState.day
+	GameState.end_day_and_sleep()
+	check(GameState.habits["walk"] == 2 and GameState.habits_kept() >= 1, "two days of walks make a habit")
+	GameState.end_day_and_sleep()
+	check(GameState.habits["walk"] == 0, "a day without breaks the streak")
+	GameState.day = dsave
+	GameState.start_day()
+
 	print("== day end")
 	GameState.set_mood(60.0)
 	GameState.clock_min = GameState.DAY_END_MIN

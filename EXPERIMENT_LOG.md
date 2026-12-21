@@ -651,3 +651,12 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Problem: Pixelify Sans at 11 px rasterizes € as a 6 with one extra bar; "€4" read as "64" in Secondly and the shops.
 - Fix in tools/make_bitmap_font.py: an OVERRIDES table of hand-set glyphs, drawn on the digits' 7-row cap height. € is now an open C (mouth right) with two bars crossing out to the left, 6 px wide (7 in bold via the same 1-px smear). Both .fnt files changed only on the € line; the atlases changed only in the € cell. Still deterministic, still from the OFL source plus a documented override.
 - Price tags are sized from UI.text_width, so the wider glyph needs no layout changes. Checked in Secondly's chat and listing tag. No MCP calls. Smoke test 83/83 (glyph coverage check included).
+
+## M1-31 — self-care: a break, and habits
+
+- Request: walk, water, a cheap meal, calling her mother, for mood and a feeling of accomplishment; it has to reward over the longer run.
+- MCP: new Pixelwright sprite spr_aa9c751c "care_sheet" (104×24), four 24×24 pictures in the three inks from tools/pixelwright/ink/care_items.py -> care_items.js (run_script): a glass of water, a sneaker, a bowl with steam, a ringing phone. Failure: the first shoe read as a doorstop (a wedge with a stripe); redrawn as a sneaker with collar, tongue, laces, toe cap and sole, cleared and redrawn in its slot. The audit's PX007 notes are the accent heel/laces sitting on the outline, kept on purpose. export_build png checked by ink/care_slice.py: 0 mismatched pixels. Manifest 112 sprites, 108 strict.
+- Home in the dock now opens HOME · A BREAK during the workday (scripts/minigames/break_game.gd, data/self_care.json). Water 1 min, +1, three a day; walk 20 min, +4; cook 30 min, +3 (€3, charged once money lands); call mum 15 min, one of four outcomes weighted by mood, call streak and days since the last call (warm +6, fine +2, guilt -1 with a quiet send-off, voicemail +1). Each costs workday minutes.
+- The long reward: an action done on consecutive days is a streak; 2+ days is a habit, and each habit eases the desktop drain by 6% (HABIT_EASE), up to four. Streak pips on each card, "habits kept · the drain is n% slower" in the window. A day without it breaks the streak.
+- Day summary reorganised into two columns (workday | home and heap) to make room: breaks taken, habits kept.
+- Smoke test 89/89 (walk costs time and lifts, once a day, water three times, the call, two days make a habit, a gap breaks it).
