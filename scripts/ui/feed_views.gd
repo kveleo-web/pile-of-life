@@ -16,10 +16,12 @@ const CLIPS := [
 	[6, "my 9-step evening wind-down"], [6, "sunday bath, sea view, no notifications"],
 	[7, "quit corporate. this is a tuesday."], [7, "remote work from the terrace again"],
 ]
+# ReelTube's own videos (M1-26): [title, the clip room it is filmed in]
 const REEL_UP_NEXT := [
-	"how I plan my week (realistic)", "why does everything feel harder lately",
-	"8 hours of brown noise", "cozy cleaning motivation", "I quit my job. 1 year later",
-	"desk setup tour 2026", "a calm morning routine (no 5am)",
+	["how I plan my week (realistic)", 1], ["why does everything feel harder lately", 5],
+	["8 hours of brown noise", 0], ["cozy cleaning motivation", 0], ["I quit my job. 1 year later", 7],
+	["desk setup tour 2026", 1], ["a calm morning routine (no 5am)", 3], ["what I eat in a week", 3],
+	["closet clear-out, 40 pieces gone", 4], ["evening reset, candles on", 6],
 ]
 const SCENTS := [
 	["Fig Leaf No. 3", 89], ["Paper & Smoke", 124], ["Clean Linen", 62], ["Iris, Late", 140],
@@ -307,10 +309,14 @@ class ClipTokView extends Control:
 		if not trend.is_empty():
 			# the product held up to camera: the edition's own bottle, the one the shop sells
 			UI.sprite(c, trend[1], Vector2(COL_W - 40, thumb_h - 58), 2)
-		UI.rect(c, Vector2(3, thumb_h - 13), Vector2(6, 6), "alert_red")     # like count
+		# like count on an ink chip, so it reads over any room
 		var likes := "%d.%dk" % [_rng.randi_range(1, 980), _rng.randi_range(0, 9)]
-		UI.text(c, likes, Vector2(11, thumb_h - 16), "white")
+		var lw := UI.text_width(likes, Assets.BODY_SIZE) + 15
+		UI.rect(c, Vector2(3, thumb_h - 15), Vector2(lw, 12), "ink")
+		UI.rect(c, Vector2(6, thumb_h - 12), Vector2(5, 5), "alert_red")
+		UI.text(c, likes, Vector2(13, thumb_h - 16), "dusk")
 		UI.rect(c, Vector2(0, thumb_h), Vector2(COL_W, 32), "void")
+		UI.rect(c, Vector2(0, thumb_h), Vector2(COL_W, 1), "ink")
 		var cap := UI.text(c, clip[1], Vector2(3, thumb_h + 1), "lilac_light", COL_W - 6)
 		cap.size = Vector2(COL_W - 6, 30)
 		cap.max_lines_visible = 2
@@ -342,62 +348,123 @@ class ClipTokView extends Control:
 
 
 class ReelTubeView extends Control:
+	## A long-form video site (M1-26): the player shows one of the clip rooms at 2x with someone
+	## talking to camera; Up Next thumbnails are 1x crops of the same rooms, so every frame is drawn
+	## art, never a placeholder block.
 	var _rng: RandomNumberGenerator
-	var _rain: Array[Vector2] = []
 	var _progress := 0.0
+	var _length := 1200.0          # seconds of video, for the time readout
+	var _screen: Control
+	var _room: TextureRect
+	var _who: TextureRect
+	var _bottle: TextureRect
+	var _rain: Rain
+	var _paused: Control
 	var _bar: ColorRect
+	var _knob: Control
+	var _time: Label
 	var _title: Label
 	var _views: Label
-	var _bottle: TextureRect
-	var _paused: Label
-	var _next: Array = []          # [title, bottle] per Up Next slot
+	var _now: Array = []
+	var _next: Array = []          # [title, bottle, room, person, x] per Up Next slot
 	var _next_labels: Array[Label] = []
-	var _next_thumbs: Array[TextureRect] = []
-	const PLAYER := Rect2(8, 6, 290, 163)
+	var _next_thumbs: Array[Control] = []
+	const PLAYER := Rect2(8, 7, 280, 152)
+	const QX := 298.0
+	const TW := 48.0
+	const TH := 27.0
+	const PEOPLE := ["a", "b", "c", "d", "e", "f"]
+
+	class Rain extends Control:
+		var drops: Array[Vector2] = []
+		func _draw() -> void:
+			var c := Assets.col("dusk")
+			for p in drops:
+				draw_rect(Rect2(p.floor(), Vector2(1, 4)), c)
 
 	func _init(rng: RandomNumberGenerator) -> void:
 		_rng = rng
 		size = Vector2(W, H)
 		clip_contents = true
 		UI.rect(self, Vector2.ZERO, size, "screen_deep")
-		for i in 70:
-			_rain.append(Vector2(rng.randf_range(0, PLAYER.size.x), rng.randf_range(0, PLAYER.size.y)))
-		UI.rect(self, Vector2(8, 171), Vector2(290, 2), "dusk")
-		_bar = UI.rect(self, Vector2(8, 171), Vector2(0, 2), "alert_red")
-		_bottle = UI.sprite(self, "scent_it_bottle", PLAYER.position + Vector2(121, 16), 3)
-		_paused = UI.text(self, "paused", PLAYER.position + Vector2(8, 6), "dusk", 0, true)
+		# the player: an ink-framed window onto someone else's room
+		UI.rect(self, PLAYER.position - Vector2.ONE, PLAYER.size + Vector2(2, 2), "ink")
+		_screen = Control.new()
+		_screen.position = PLAYER.position
+		_screen.size = PLAYER.size
+		_screen.clip_contents = true
+		_screen.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		add_child(_screen)
+		UI.rect(_screen, Vector2.ZERO, PLAYER.size, "screen_dark")   # fallback if a room is missing
+		_room = UI.sprite(_screen, "clip_scene_0", Vector2.ZERO, 2)
+		_who = UI.sprite(_screen, "clip_person_a", Vector2.ZERO, 2)
+		_bottle = UI.sprite(_screen, "scent_it_bottle", Vector2(PLAYER.size.x - 66, PLAYER.size.y - 90), 3)
+		_rain = Rain.new()
+		_rain.size = PLAYER.size
+		_rain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_screen.add_child(_rain)
+		for i in 60:
+			_rain.drops.append(Vector2(rng.randf_range(0, PLAYER.size.x), rng.randf_range(0, PLAYER.size.y)))
+		_paused = Control.new()
+		_paused.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_screen.add_child(_paused)
+		UI.rect(_paused, Vector2(6, 6), Vector2(54, 15), "ink")
+		UI.rect(_paused, Vector2(10, 9), Vector2(3, 9), "dusk")
+		UI.rect(_paused, Vector2(15, 9), Vector2(3, 9), "dusk")
+		UI.text(_paused, "paused", Vector2(21, 6), "dusk")
 		_paused.visible = false
-		_title = UI.text(self, "", Vector2(8, 177), "white", 290)
-		_views = UI.text(self, "", Vector2(8, 189), "mauve")
 		# clicking the player pauses it (M1-23)
-		var hit := Control.new()
-		hit.position = PLAYER.position
-		hit.size = PLAYER.size
-		hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		hit.gui_input.connect(func(e: InputEvent):
+		_screen.gui_input.connect(func(e: InputEvent):
 			if _clicked(e):
 				Sfx.play("click")
 				_paused.visible = not _paused.visible)
-		add_child(hit)
-		UI.text(self, "UP NEXT", Vector2(308, 6), "paper_lilac", 0, true)
+		# scrubber: an ink track, the watched part in accent, a square knob
+		var sy := PLAYER.end.y + 4
+		UI.rect(self, Vector2(PLAYER.position.x, sy + 1), Vector2(PLAYER.size.x, 1), "ink")
+		_bar = UI.rect(self, Vector2(PLAYER.position.x, sy), Vector2(0, 3), "alert_red")
+		_knob = Control.new()
+		add_child(_knob)
+		UI.rect(_knob, Vector2.ZERO, Vector2(5, 5), "ink")
+		UI.rect(_knob, Vector2(1, 1), Vector2(3, 3), "alert_red")
+		_knob.position.y = sy - 1
+		_title = UI.text(self, "", Vector2(8, sy + 6), "white", PLAYER.size.x, false, true)
+		_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_title.max_lines_visible = 1
+		_views = UI.text(self, "", Vector2(8, sy + 20), "mauve")
+		_time = UI.text(self, "", Vector2(8, sy + 20), "mauve", PLAYER.size.x)
+		_time.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		# Up Next: four rows, each a cropped frame of its room and a two-line title
+		UI.text(self, "UP NEXT", Vector2(QX, 4), "paper_lilac", 0, true)
+		UI.rect(self, Vector2(QX, 17), Vector2(W - QX - 6, 1), "ink")
 		for i in 4:
-			_next.append(_pick(i == 1))
-			var y := 20 + i * 44
 			var row := Control.new()
-			row.position = Vector2(306, y - 2)
-			row.size = Vector2(134, 40)
+			row.position = Vector2(QX, 23 + i * 42)
+			row.size = Vector2(W - QX - 6, 36)
 			row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			add_child(row)
-			UI.rect(row, Vector2(2, 2), Vector2(44, 25), ["screen_mid", "mood_2_yellow", "sketch_ink", "wood"][i])
-			var th := UI.sprite(row, "scent_it_bottle", Vector2(16, 0))   # 1x: the pixel lock allows no other scale
+			UI.rect(row, Vector2.ZERO, Vector2(TW + 2, TH + 2), "ink")
+			var th := Control.new()
+			th.position = Vector2.ONE
+			th.size = Vector2(TW, TH)
+			th.clip_contents = true
+			th.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			row.add_child(th)
 			_next_thumbs.append(th)
-			_next_labels.append(UI.text(row, "", Vector2(50, 1), "lilac_light", 84))
+			var l := UI.text(row, "", Vector2(TW + 6, -2), "lilac_light", row.size.x - TW - 6)
+			l.size.y = 30
+			l.max_lines_visible = 2
+			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			_next_labels.append(l)
 			var k := i
 			row.gui_input.connect(func(e: InputEvent):
 				if _clicked(e):
 					_play_next(k))
-		UI.text(self, "autoplay on", Vector2(308, 200), "mauve")
+		UI.text(self, "autoplay on", Vector2(QX, 196), "mauve")
+		UI.rect(self, Vector2(W - 26, 199), Vector2(18, 9), "ink")
+		UI.rect(self, Vector2(W - 17, 200), Vector2(8, 7), "alert_red")
 		_play(_pick(rng.randf() < 0.45))
+		for i in 4:
+			_next.append(_pick(i == 1))
 		_progress = rng.randf_range(0.05, 0.6)
 		_show_next()
 
@@ -406,17 +473,37 @@ class ReelTubeView extends Control:
 		return e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT \
 			and (b == null or b.interactive)
 
+	## A video: its own title and room, or a trend video with the bottle held up to camera.
 	func _pick(trend: bool) -> Array:
+		var who: String = "clip_person_" + PEOPLE[_rng.randi() % PEOPLE.size()]
 		if trend:
-			return FeedViews.trend_clip(_rng, true)
-		return [REEL_UP_NEXT[_rng.randi() % REEL_UP_NEXT.size()], ""]
+			var t := FeedViews.trend_clip(_rng, true)
+			return [t[0], t[1], _rng.randi() % 8, who, _rng.randi_range(14, 34)]
+		var taken: Array = [_now[0] if not _now.is_empty() else ""]
+		for v in _next:
+			taken.append(v[0])
+		var k := _rng.randi() % REEL_UP_NEXT.size()
+		while taken.has(REEL_UP_NEXT[k][0]):        # the queue never shows the same video twice
+			k = (k + 1) % REEL_UP_NEXT.size()
+		return [REEL_UP_NEXT[k][0], "", REEL_UP_NEXT[k][1], who, _rng.randi_range(30, 74)]
 
 	func _play(v: Array) -> void:
+		_now = v
 		_title.text = v[0]
-		_views.text = "%d views · %d days ago" % [_rng.randi_range(12, 900) * 1000, _rng.randi_range(2, 60)]
+		_views.text = "%dk views · %d days ago" % [_rng.randi_range(12, 900), _rng.randi_range(2, 60)]
+		var room := "clip_scene_%d" % v[2]
+		_room.visible = Assets.entries.has(room)
+		if _room.visible:
+			_room.texture = Assets.tex(room)
+		_who.visible = Assets.entries.has(v[3])
+		if _who.visible:
+			_who.texture = Assets.tex(v[3])
+			_who.position = Vector2(v[4], 76 - 52) * 2
 		_bottle.visible = v[1] != ""
 		if v[1] != "":
 			_bottle.texture = Assets.tex(v[1])
+		_rain.visible = String(v[0]).contains("noise")
+		_length = _rng.randi_range(8, 40) * 60.0
 		_progress = 0.0
 		_paused.visible = false
 
@@ -426,17 +513,29 @@ class ReelTubeView extends Control:
 		GameState.count("clips_watched")
 		GameState.clock_min = minf(GameState.clock_min + 4.0, GameState.DAY_END_MIN)
 		GameState.add_mood(0.3)
-		_play(_next[k])
+		var v: Array = _next[k]
 		_next.remove_at(k)
+		_play(v)
 		_next.append(_pick(_rng.randf() < 0.4))
 		_show_next()
 
+	## Each thumbnail is a 1x crop of the video's room around the person's face.
 	func _show_next() -> void:
 		for i in 4:
-			_next_labels[i].text = _next[i][0]
-			_next_thumbs[i].visible = _next[i][1] != ""
-			if _next[i][1] != "":
-				_next_thumbs[i].texture = Assets.tex(_next[i][1])
+			var v: Array = _next[i]
+			_next_labels[i].text = v[0]
+			var th := _next_thumbs[i]
+			for c in th.get_children():
+				c.free()
+			UI.rect(th, Vector2.ZERO, th.size, "screen_dark")
+			var cx := clampf(v[4] - 2, 0, 140 - TW)
+			var room := "clip_scene_%d" % v[2]
+			if Assets.entries.has(room):
+				UI.sprite(th, room, Vector2(-cx, -29))
+			if Assets.entries.has(v[3]):
+				UI.sprite(th, v[3], Vector2(v[4] - cx, 76 - 52 - 29))
+			if v[1] != "":
+				UI.sprite(th, v[1], Vector2(TW - 18, 1))
 
 	func _process(delta: float) -> void:
 		if _paused.visible:
@@ -444,20 +543,17 @@ class ReelTubeView extends Control:
 		_progress += delta / 90.0
 		if _progress >= 1.0:
 			_play_next(0)            # autoplay: the next one starts by itself
-		_bar.size.x = 290 * _progress
-		for i in _rain.size():
-			_rain[i].y += delta * 60.0
-			if _rain[i].y > PLAYER.size.y:
-				_rain[i] = Vector2(_rng.randf_range(0, PLAYER.size.x), -4)
-		queue_redraw()
-
-	func _draw() -> void:
-		draw_rect(PLAYER, Assets.col("screen_dark"))
-		draw_rect(Rect2(PLAYER.position + Vector2(0, 120), Vector2(PLAYER.size.x, 43)), Assets.col("screen_deep"))
-		var c := Assets.col("screen_mid")
-		for p in _rain:
-			var a := PLAYER.position + p.floor()
-			draw_rect(Rect2(a, Vector2(1, 3)), c)
+		var w := floorf(PLAYER.size.x * _progress)
+		_bar.size.x = w
+		_knob.position.x = PLAYER.position.x + clampf(w - 2, 0, PLAYER.size.x - 5)
+		var s := int(_length * _progress)
+		_time.text = "%d:%02d / %d:%02d" % [s / 60, s % 60, int(_length) / 60, int(_length) % 60]
+		if _rain.visible:
+			for i in _rain.drops.size():
+				_rain.drops[i].y += delta * 70.0
+				if _rain.drops[i].y > PLAYER.size.y:
+					_rain.drops[i] = Vector2(_rng.randf_range(0, PLAYER.size.x), -4)
+			_rain.queue_redraw()
 
 
 ## Shop sign (M1-21): an ink band with the name in paper and a checker awning edge under it.

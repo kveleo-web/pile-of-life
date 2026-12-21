@@ -601,3 +601,13 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Sentimental repack items (plush, swan, scarf from people) always get `Juice.quiet` — letting go of someone's gift is not a win.
 - Failure: sparks were invisible in swiftshader screenshots (they finish before capture). Verified with a temporary slow-motion build (backup → sed durations → export → restore). First version too small and the word clipped above the tab strip: stars enlarged 5→9 px, word moved below the spot.
 - Smoke test 75/75. No MCP calls in this step (stars are drawn procedurally in code, palette tokens only).
+
+## M1-26 — feed polish (ReelTube, ClipTok, address bar)
+
+- Feedback: "it is still very amateurish looking"; user chose to start with the feeds.
+- Diagnosis from screenshots: ReelTube's player was an empty paper rectangle with faint rain, Up Next thumbnails were flat accent blocks, three-line titles ran into the next row, the queue repeated videos; ClipTok like counts were ink-on-art and illegible; the address bar text was clipped by its plate on every tab.
+- ReelTube rebuilt: the player shows a clip room (clip_scene_N) at 2× with a portrait talking to camera (trend videos hold the bottle up at 3×), inside a 1 px ink frame. Each REEL_UP_NEXT title is now tied to a room. Up Next thumbnails are 1× crops (48×27) of the same room around the person's face: real Pixelwright art, no placeholder blocks, no non-integer scaling. Titles are capped at 2 lines with an ellipsis; the queue never repeats; scrubber with knob and m:ss time readout; pause badge; autoplay toggle. Rain only on the "brown noise" video.
+- ClipTok: like counts on an ink chip with an accent mark; 1 px ink rule between art and caption.
+- Address bar and back/forward glyphs moved up 2 px so they sit inside the plate.
+- No new MCP calls: everything reuses existing Pixelwright sprites. First thumbnail crop showed only hair; moved the crop 8 px down to frame the face.
+- Smoke test 75/75.
