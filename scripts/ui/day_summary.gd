@@ -21,12 +21,12 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 		["things bought", "%d · €%.2f" % [stats.get("purchases", 0), stats.get("spent", 0.0)]],
 		["deals missed", str(stats.get("deals_missed", 0))],
 		["stayed late for someone", str(stats.get("late", 0))],
-		["applied elsewhere", "%d · %d interviews" % [stats.get("applied", 0), stats.get("interviews", 0)]],
+		["applied · interviews", "%d · %d" % [stats.get("applied", 0), stats.get("interviews", 0)]],
 	]
 	var home := [
 		["breaks taken", str(stats.get("breaks", 0))],
 		["habits kept", str(GameState.habits_kept())],
-		["bought, now just stuff", str(GameState.clutter())],
+		["bought, now stuff", str(GameState.clutter())],
 		["onto the pile today", str(stats.get("pile_added", 0))],
 		["repacked tonight", str(stats.get("repacked", 0))],
 		["pile, total", str(pile_total)],
@@ -40,7 +40,7 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 		y = 46.0
 		for r in col[0]:
 			UI.text(self, r[0], Vector2(col[1], y), "paper_lilac")
-			UI.text(self, r[1], Vector2(col[1] + 136, y), "white")
+			UI.text(self, r[1], Vector2(col[1] + (136 if col[1] < 100 else 124), y), "white")
 			y += 12.0
 	var delta := mood_now - float(stats.get("mood_start", mood_now))
 	var feel := "about the same as this morning."
@@ -56,5 +56,7 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 
 func _hobby() -> String:
 	if GameState.hobby.is_empty():
-		return "nothing right now"
-	return "%s · %d/5%s" % [GameState.hobby_def()["name"], GameState.hobby_stage() + 1, " · hers" if GameState.hobby.get("hers", false) else ""]
+		return "nothing yet"
+	if GameState.hobby.get("hers", false):
+		return "%s · mine" % GameState.hobby_def()["name"]
+	return "%s %d/5" % [GameState.hobby_def()["name"], GameState.hobby_stage() + 1]
