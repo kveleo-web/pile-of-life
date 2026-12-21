@@ -213,41 +213,75 @@ class ReelTubeView extends Control:
 			draw_rect(Rect2(a, Vector2(1, 3)), c)
 
 
+## Shop sign (M1-21): an ink band with the name in paper and a checker awning edge under it.
+static func shop_sign(parent: Control, name: String, right: String) -> void:
+	UI.rect(parent, Vector2.ZERO, Vector2(W, 16), "ink")
+	UI.text(parent, name, Vector2(8, 2), "dusk", 0, true, true)
+	UI.text(parent, right, Vector2(W - 8 - UI.text_width(right), 2), "dusk")
+	UI.dither(parent, Vector2(0, 16), Vector2(W, 3), true)
+
+
 class ScentVaultView extends Control:
 	func _init(rng: RandomNumberGenerator) -> void:
 		size = Vector2(W, H)
-		UI.rect(self, Vector2.ZERO, size, "lilac_light")
-		UI.text(self, "SCENTVAULT", Vector2(8, 5), "dusk", 0, true)
-		UI.text(self, "wishlist (14)", Vector2(370, 4), "mauve_dark")
+		UI.rect(self, Vector2.ZERO, size, "dusk")
+		FeedViews.shop_sign(self, "SCENTVAULT", "wishlist (14)")
+		var shape := rng.randi() % 5
 		for i in 10:
-			var col := i % 5
-			var row := i / 5
-			var p := Vector2(8 + col * 87, 20 + row * 104)
-			UI.rect(self, p, Vector2(82, 98), "white")
-			UI.sprite(self, "pile_perfume", p + Vector2(31, 14), 2)
-			UI.text(self, SCENTS[i][0], p + Vector2(4, 64), "dusk", 76)
-			UI.text(self, "€%d" % SCENTS[i][1], p + Vector2(4, 84), "mauve_dark")
+			var p := Vector2(8 + (i % 5) * 87, 24 + (i / 5) * 99)
+			UI.plate(self, p, Vector2(82, 95))
+			# the bottle stands in a dotted display niche on an ink shelf; text stays on paper
+			UI.dither(self, p + Vector2(4, 4), Vector2(74, 54)).color = Assets.raw("mauve")  # ink dots on paper
+			UI.sprite(self, "scent_bottle_%d" % ((shape + i) % 5), p + Vector2(10, 2), 2)
+			UI.rect(self, p + Vector2(4, 57), Vector2(74, 2), "ink")
+			UI.text(self, SCENTS[i][0], p + Vector2(4, 61), "ink", 74)
+			# the price hangs on the shelf as an accent tag, so two-line names keep their room
+			var price := "€%d" % SCENTS[i][1]
+			var pw := UI.text_width(price, Assets.BODY_SIZE, true) + 6
+			UI.rect(self, p + Vector2(77 - pw, 45), Vector2(pw, 12), "alert_red")
+			UI.text(self, price, p + Vector2(80 - pw, 45), "dusk", 0, false, true)
 			if i == 0:
-				UI.text(self, "back in stock", p + Vector2(4, 2), "alert_red")
+				var tag := "back in stock"
+				UI.rect(self, p + Vector2(3, 78), Vector2(UI.text_width(tag) + 6, 13), "alert_red")
+				UI.text(self, tag, p + Vector2(6, 78), "dusk")
 
 
 class CartGraveView extends Control:
+	const THUMBS := ["cart_boxes", "cart_bedding", "cart_lamp", "cart_footrest", "cart_headphones", "cart_planner"]
+
 	func _init(rng: RandomNumberGenerator) -> void:
 		size = Vector2(W, H)
-		UI.rect(self, Vector2.ZERO, size, "white")
-		UI.text(self, "CARTGRAVE", Vector2(8, 5), "ink", 0, true)
-		UI.text(self, "your cart", Vector2(8, 20), "dusk")
+		UI.rect(self, Vector2.ZERO, size, "dusk")
 		var n := 4 + rng.randi() % 3
+		FeedViews.shop_sign(self, "CARTGRAVE", "your cart (%d)" % n)
+		# the cart as a checklist: every box ticked, nothing ever ordered
+		UI.plate(self, Vector2(8, 24), Vector2(312, n * 27 + 22))
 		for i in n:
-			var y := 34 + i * 20
-			UI.rect(self, Vector2(8, y), Vector2(16, 16), ["mauve", "leaf", "amber_light", "screen_mid", "ink", "peach"][i % 6])
-			UI.text(self, CART[i][0], Vector2(30, y + 3), "ink")
-			UI.text(self, "x%d" % CART[i][1], Vector2(230, y + 3), "mauve_dark")
-			UI.text(self, "€%.2f" % (CART[i][1] * CART[i][2]), Vector2(270, y + 3), "ink")
+			var y := 28 + i * 27
+			UI.rect(self, Vector2(14, y + 8), Vector2(9, 9), "ink")
+			UI.rect(self, Vector2(15, y + 9), Vector2(7, 7), "dusk")
+			UI.rect(self, Vector2(16, y + 10), Vector2(5, 5), "alert_red")
+			UI.sprite(self, THUMBS[i], Vector2(28, y + 1))
+			UI.text(self, CART[i][0], Vector2(58, y + 7), "ink")
+			UI.text(self, "x%d" % CART[i][1], Vector2(226, y + 7), "ink")
+			var price := "€%.2f" % (CART[i][1] * CART[i][2])
+			UI.text(self, price, Vector2(312 - UI.text_width(price), y + 7), "ink")
+			UI.dither(self, Vector2(12, y + 26), Vector2(304, 1), true)
 		var total := FeedViews.cart_total(n)
-		UI.rect(self, Vector2(8, 34 + n * 20), Vector2(310, 1), "paper_lilac")
-		UI.text(self, "total  €%.2f" % total, Vector2(214, 38 + n * 20), "ink")
-		UI.rect(self, Vector2(330, 34), Vector2(106, 70), "lilac_light")
-		UI.text(self, "free shipping from €%d" % (ceili(total / 100.0) * 100 + 50), Vector2(334, 38), "dusk", 98)
-		UI.rect(self, Vector2(334, 68), Vector2(98, 1), "paper_lilac")
-		UI.text(self, "2 items almost sold out", Vector2(334, 72), "alert_red", 98)
+		var tline := "total  €%.2f" % total
+		var ty := 28 + n * 27
+		UI.text(self, tline, Vector2(312 - UI.text_width(tline, Assets.BODY_SIZE, true), ty + 3), "ink", 0, false, true)
+		# shipping: a progress bar that never quite fills
+		var goal := ceili(total / 100.0) * 100 + 50
+		UI.plate(self, Vector2(330, 24), Vector2(104, 62))
+		UI.text(self, "free shipping", Vector2(335, 27), "ink", 0, false, true)
+		UI.text(self, "from €%d" % goal, Vector2(335, 40), "ink")
+		UI.rect(self, Vector2(335, 55), Vector2(94, 9), "ink")
+		UI.dither(self, Vector2(336, 56), Vector2(92, 7), true)
+		UI.rect(self, Vector2(336, 56), Vector2(floorf(92.0 * total / goal), 7), "alert_red")
+		UI.text(self, "€%.2f to go" % (goal - total), Vector2(335, 66), "alert_red")
+		# urgency: an accent alert box
+		UI.plate(self, Vector2(330, 94), Vector2(104, 50))
+		UI.rect(self, Vector2(331, 95), Vector2(102, 13), "alert_red")
+		UI.text(self, "! LOW STOCK", Vector2(335, 96), "dusk", 0, false, true)
+		UI.text(self, "2 items almost sold out", Vector2(335, 109), "ink", 94)

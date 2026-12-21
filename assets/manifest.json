@@ -2184,6 +2184,248 @@
         "script": "tools/pixelwright/ink/clip_scenes.js (run_script; one sheet from export_build png, sliced by slot)",
         "export": "export_build preset png, 1x"
       }
+    },
+    {
+      "id": "cart_boxes",
+      "file": "sprites/cart_boxes.png",
+      "raw": "raw/cart_boxes.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-shop",
+      "category": "ui",
+      "prompt": "cart thumbnail: three stacked storage boxes with lids and hand holes, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_13e5e8ca",
+        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "cart_bedding",
+      "file": "sprites/cart_bedding.png",
+      "raw": "raw/cart_bedding.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-shop",
+      "category": "ui",
+      "prompt": "cart thumbnail: three folded linen sheets tied with a band, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_13e5e8ca",
+        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "cart_lamp",
+      "file": "sprites/cart_lamp.png",
+      "raw": "raw/cart_lamp.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-shop",
+      "category": "ui",
+      "prompt": "cart thumbnail: jointed desk lamp with a cone shade and a dim glow, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_13e5e8ca",
+        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "cart_footrest",
+      "file": "sprites/cart_footrest.png",
+      "raw": "raw/cart_footrest.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-shop",
+      "category": "ui",
+      "prompt": "cart thumbnail: wedge-shaped ergonomic footrest with grip ridges, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_13e5e8ca",
+        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "cart_headphones",
+      "file": "sprites/cart_headphones.png",
+      "raw": "raw/cart_headphones.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-shop",
+      "category": "ui",
+      "prompt": "cart thumbnail: over-ear headphones with cushioned cups, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_13e5e8ca",
+        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "cart_planner",
+      "file": "sprites/cart_planner.png",
+      "raw": "raw/cart_planner.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-shop",
+      "category": "ui",
+      "prompt": "cart thumbnail: stitched planner with an elastic band and ribbon, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_13e5e8ca",
+        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "scent_bottle_0",
+      "file": "sprites/scent_bottle_0.png",
+      "raw": "raw/scent_bottle_0.png",
+      "size": [
+        16,
+        28
+      ],
+      "batch": "m1-shop",
+      "category": "ui",
+      "prompt": "perfume bottle thumbnail, shape 1 of 5, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_13e5e8ca",
+        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "scent_bottle_1",
+      "file": "sprites/scent_bottle_1.png",
+      "raw": "raw/scent_bottle_1.png",
+      "size": [
+        16,
+        28
+      ],
+      "batch": "m1-shop",
+      "category": "ui",
+      "prompt": "perfume bottle thumbnail, shape 2 of 5, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_13e5e8ca",
+        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "scent_bottle_2",
+      "file": "sprites/scent_bottle_2.png",
+      "raw": "raw/scent_bottle_2.png",
+      "size": [
+        16,
+        28
+      ],
+      "batch": "m1-shop",
+      "category": "ui",
+      "prompt": "perfume bottle thumbnail, shape 3 of 5, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_13e5e8ca",
+        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "scent_bottle_3",
+      "file": "sprites/scent_bottle_3.png",
+      "raw": "raw/scent_bottle_3.png",
+      "size": [
+        16,
+        28
+      ],
+      "batch": "m1-shop",
+      "category": "ui",
+      "prompt": "perfume bottle thumbnail, shape 4 of 5, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_13e5e8ca",
+        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "scent_bottle_4",
+      "file": "sprites/scent_bottle_4.png",
+      "raw": "raw/scent_bottle_4.png",
+      "size": [
+        16,
+        28
+      ],
+      "batch": "m1-shop",
+      "category": "ui",
+      "prompt": "perfume bottle thumbnail, shape 5 of 5, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_13e5e8ca",
+        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
+        "export": "export_build preset png, 1x"
+      }
     }
   ]
 }

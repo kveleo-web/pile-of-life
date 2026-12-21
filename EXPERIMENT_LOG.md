@@ -467,3 +467,23 @@ The user asked for clips richer in personal backgrounds that signal lives never 
   - Smoke test 59/59.
 - **Audit.** PX003/PX007/PX022 notes on the sheet come from the dot patterns and from carton edges touching inside the bases. They are left unaccepted, as with the room art.
 - **References queued.** A pizzeria-style shop counter, a street front, a cosy cluttered bedroom, guide pages with stat tables and a dungeon map. Ideas only for the shop and summary passes: checker floors, a counter with a sign board, stat tables in ruled boxes. No characters, titles or layouts copied.
+
+## M1-21 · The shops in three inks
+- **Ask.** "...and after it the shop". CartGrave was a plain slab with coloured squares as products; ScentVault was ink cards with ink text that all showed the same perfume sprite.
+- **Art.**
+  - `tools/pixelwright/ink/shop_items.py` builds the pixel rows of six 24×24 cart thumbnails and five 16×28 bottles. The cart thumbnails are storage boxes, folded bedding, a desk lamp, a footrest, headphones and a planner. Tokens are paper, ink, accent, checker and dots.
+  - The script previews the sheet locally and writes `shop_items.js` and `shop_slots.json`.
+  - Two lamp drafts were rejected: two stacked boxes read as a shade, then the dotted beam read as a shower head. The shade is now a cone with an accent rim and five dots of light.
+  - Agent ag_9f8e52d3 drew `shop_items.js` into studio sprite `spr_13e5e8ca` "shop_ink_sheet" (240×30) in one `run_script`.
+  - `shop_slice.py` checks the export pixel for pixel against the generator: 0 mismatches. It then slices the 11 ids into `assets/raw`.
+- **Screens** (`feed_views.gd`).
+  - A shared shop sign: an ink band with the name in paper and a checker awning edge under it.
+  - CartGrave is a ticked checklist on a paper plate. Each line has an accent-filled checkbox, a thumbnail, name, quantity and right-aligned price, with checker rules between lines.
+  - Beside it sit two boxes. "Free shipping" has a progress bar that never quite fills, accent on checker, plus the amount still to go. "Low stock" has an accent header.
+  - ScentVault cards are plates with a dotted display niche and an ink shelf. Each card shows one of five bottles, varied per card. The price is an accent tag on the shelf, so two-line names keep their room, and "back in stock" sits under the name.
+  - Text stays on solid paper or accent; dither appears only in niches, rules, bars and shadows.
+- **Verify.**
+  - Pipeline: 106 sprites, 102 strict.
+  - Web screenshots of both shops. For the ScentVault screenshot, `browser.gd` was patched in a local build to always open ScentVault, then restored; the patch was never committed.
+  - Smoke test 59/59.
+- **Audit.** PX003 notes on the sheet come from the dot patterns and stay unaccepted.
