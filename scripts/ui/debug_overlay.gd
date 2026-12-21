@@ -7,6 +7,7 @@ signal force_game(game: int)
 signal force_end_day
 signal force_collapse
 signal spawn_tab
+signal show_tutorial
 
 var _panel: Control
 var _info: Label
@@ -17,8 +18,8 @@ func _ready() -> void:
 	layer = 50
 	var toggle := UI.button(_root(), "dbg", Vector2(2, 342), 28, toggle_panel, 15)
 	_panel = Control.new()
-	_panel.position = Vector2(2, 172)
-	_panel.size = Vector2(176, 172)
+	_panel.position = Vector2(2, 156)
+	_panel.size = Vector2(176, 188)
 	_panel.visible = false
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root().add_child(_panel)
@@ -47,7 +48,8 @@ func _ready() -> void:
 		var ids := ["pile_tab", "pile_mail", "pile_notif", "pile_shard", "pile_bag", "pile_plush", "pile_perfume", "pile_gift", "pile_book", "pile_decor"]
 		for i in 6:
 			GameState.add_to_pile(ids[randi() % ids.size()]))
-	UI.text(_panel, "F1 / ` toggles  ·  M mutes", Vector2(6, 154), "mauve")
+	UI.button(_panel, "intro", Vector2(6, 148), 52, func(): show_tutorial.emit())
+	UI.text(_panel, "F1 / ` toggles  ·  M mutes", Vector2(6, 168), "mauve")
 
 
 func _root() -> Control:

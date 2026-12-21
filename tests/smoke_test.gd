@@ -58,6 +58,25 @@ func _ready() -> void:
 	check(_smooth_rendering().is_empty(), "pixel lock: no anti-aliasing, linear filters, gradients or blurred shadows %s" % str(_smooth_rendering()))
 	check(_missing_glyphs().is_empty(), "body/bold fonts cover every character in data/ and scripts/ %s" % str(_missing_glyphs()))
 
+	print("== tutorial")
+	var tut := Tutorial.new()
+	add_child(tut)
+	var tm0 := GameState.mood
+	var heap_t := GameState.pile.size()
+	var tut_done := [false]
+	tut.finished.connect(func(): tut_done[0] = true)
+	tut.next_page()
+	tut.practise("sharp")
+	check(tut.page == 1 and tut.choice == "sharp" and GameState.mood == tm0 and GameState.pile.size() == heap_t,
+		"tutorial: a practice conflict explains itself and changes nothing")
+	tut.next_page()
+	tut.next_page()
+	check(tut.page == 3, "tutorial: four pages")
+	tut.next_page()
+	check(tut_done[0], "tutorial: start day 1 closes it")
+	tut.queue_free()
+	Tutorial.enabled = false   # the run below boots straight to the desk
+
 	print("== boot")
 	await get_tree().process_frame
 	main = load("res://scenes/main.tscn").instantiate()

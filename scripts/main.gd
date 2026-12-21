@@ -64,6 +64,7 @@ func _ready() -> void:
 	debug.force_end_day.connect(func(): GameState.clock_min = GameState.DAY_END_MIN)
 	debug.force_collapse.connect(func(): GameState.set_mood(0.0))
 	debug.spawn_tab.connect(func(): monitor.browser.open_tab())
+	debug.show_tutorial.connect(func(): show_tutorial())
 	_start_run()
 
 
@@ -109,7 +110,27 @@ func _start_run() -> void:
 	plant_kind = PLANT_KINDS[rng.randi() % PLANT_KINDS.size()]
 	plant.texture = Assets.tex("%s_tier_%d" % [plant_kind, GameState.tier])
 	_begin_day()
-	GameState.transition(S.DESKTOP_IDLE)
+	if Tutorial.should_show():
+		show_tutorial()
+	else:
+		GameState.transition(S.DESKTOP_IDLE)
+
+
+## Before day 1 (M1-28): the run waits in BOOT, the browser frozen, until the tutorial closes.
+func show_tutorial() -> void:
+	if _window or (GameState.state != S.BOOT and GameState.state != S.DESKTOP_IDLE):
+		return
+	if GameState.state == S.DESKTOP_IDLE:
+		GameState.transition(S.BOOT)
+	monitor.browser.set_interactive(false)
+	var t := Tutorial.new()
+	_window = t
+	t.finished.connect(func():
+		Tutorial.mark_seen()
+		_close_window()
+		monitor.browser.set_interactive(true)
+		GameState.transition(S.DESKTOP_IDLE))
+	monitor.windows.add_child(t)
 
 
 func _begin_day() -> void:

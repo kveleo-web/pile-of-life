@@ -621,3 +621,16 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Boxes: props at 2× (integer scale) standing on a dotted floor; the memory box shows "n of 8 places". With something picked, boxes it can go into get an accent lip; a box it can't go into (the door for his and the mothers' things at low mood, a full memory box) is checkered over.
 - Failure: the first export didn't open Repack because of a GDScript type-inference parse error (`var blocked :=` on an untyped expression); fixed with `: bool`. Screenshots used a temporary build that seeded the heap (backup → sed → export → restore, verified).
 - No MCP calls: existing Pixelwright props and heap items. Smoke test 75/75.
+
+## M1-28 — tutorial before day 1
+
+- Request: explain what a conflict is in a short tutorial before the game really starts.
+- New `scripts/ui/tutorial.gd` (Tutorial extends Minigame): four pages in a desktop window, skippable on every page, shown once per browser (user://settings.cfg), replayable from the debug panel ("intro").
+  1. her workday: mood frame, the heap, the tabs (what you play: the gaps in her job).
+  2. what is a conflict: a practice Ping chat with Hendrik. Calm / fold / sharp; each shows the reply he'd send and two stat tiles (mood, heap). Sharp plays the conflict sound and shows a shard. Definition: "a reply that turns a request into a fight. it can be true and still cost her." Nothing on the page touches GameState (tested).
+  3. the hat: the Saturday-sync mail with her own words vs. the AI draft side by side, and what Hendrik answers to each ("Saturday it is!").
+  4. the shops and the evening.
+- The run waits in BOOT with the browser frozen until the tutorial closes; DESKTOP_IDLE -> BOOT added to the transition table for the debug replay.
+- Style from the user's reference boards, translated to the three inks (no compositions or characters copied): small windows with a caps title bar, close box and hard ink drop shadow, a stacked sheet behind some windows, stat tiles (big value, small caption), a segmented "DAY 1 LOADING" bar as the page indicator.
+- Failures: a new class_name isn't visible to the test runner until `--import` refreshes the class cache; duplicate test variable `m0`; first layout let the chat bubble overlap the options and the hat page's reply and footnote overflow, fixed after screenshots.
+- No MCP calls: existing sprites (pile_gift_lg, pile_shard_lg, icon_ai_on, scent_it_bottle, prop_carton_a). Smoke test 78/78.
