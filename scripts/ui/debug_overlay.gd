@@ -8,6 +8,7 @@ signal force_end_day
 signal force_collapse
 signal spawn_tab(kind: String)
 signal show_tutorial
+signal force_reveal(roll: float)
 
 var _panel: Control
 var _info: Label
@@ -18,8 +19,8 @@ func _ready() -> void:
 	layer = 50
 	var toggle := UI.button(_root(), "dbg", Vector2(2, 342), 28, toggle_panel, 15)
 	_panel = Control.new()
-	_panel.position = Vector2(2, 144)
-	_panel.size = Vector2(176, 200)
+	_panel.position = Vector2(2, 126)
+	_panel.size = Vector2(176, 218)
 	_panel.visible = false
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root().add_child(_panel)
@@ -79,7 +80,11 @@ func _ready() -> void:
 			GameState.start_crush("Hendrik Vos", "legend")
 		GameState.crush["heat"] = 4
 		spawn_tab.emit("threadbare"))
-	UI.text(_panel, "F1 / ` toggles  ·  M mutes", Vector2(6, 184), "mauve")
+	UI.text(_panel, "reveal", Vector2(6, 186), "mauve")   # (M1-42) a prop has its day, now
+	for i in 3:
+		var roll: float = [0.99, 0.0, 0.27][i]
+		UI.button(_panel, ["nothing", "crumb", "blow"][i], Vector2(48 + i * 42, 184), 40, func(): force_reveal.emit(roll))
+	UI.text(_panel, "F1 / ` toggles  ·  M mutes", Vector2(6, 202), "mauve")
 
 
 func _root() -> Control:

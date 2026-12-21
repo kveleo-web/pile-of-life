@@ -571,6 +571,7 @@ func _ready() -> void:
 
 	_text_vault()
 	_stage()
+	_reveal()
 
 	print("\n%d checks, %d failed" % [checks, failures.size()])
 	for f in failures:
@@ -705,6 +706,56 @@ func _stage() -> void:
 	check(GameState.pile.is_empty() and GameState.pile_prop.is_empty() and GameState.props.is_empty(), "letting go of the prop takes it off")
 	for t in ["on", "off"]:
 		check(Assets.entries.has("prop_tag_" + t), "tag sprite prop_tag_%s in the manifest" % t)
+	GameState.reset_run()
+
+
+## The reveal (M1-42): a prop's day comes; nothing, a crumb or a blow.
+func _reveal() -> void:
+	GameState.reset_run()
+	GameState.set_balance(2000.0)
+	GameState.start_crush("Teo Marchetti", "there you go")
+	GameState.crush["heat"] = 3
+	GameState.buy("pile_perfume", 30.0)
+	var u := int(GameState.pile_prop[0])
+	var rd := int(GameState.props[u]["reveal_day"])
+	check(rd >= GameState.day + GameState.REVEAL_DAYS[0] and rd <= GameState.day + GameState.REVEAL_DAYS[1], "a promise comes due a few days on")
+	GameState._props_reveal(0.99)
+	check(GameState.reveal_news.is_empty() and GameState.prop_state(u) == "waiting", "not before its day")
+	GameState.day = rd
+	var m0 := GameState.mood
+	GameState._props_reveal(0.99)
+	check(GameState.prop_state(u) == "shown" and GameState.mood < m0 and GameState.prop_tag_at(0) == "shown", "nothing: it had its day, it stings, its tag turns")
+	var n: Dictionary = GameState.reveal_news[0] if not GameState.reveal_news.is_empty() else {}
+	check(n.get("outcome", "") == "nothing" and not String(n.get("line", "{")).contains("{") and n.get("who", "") == "Teo", "the morning hears about it, from them")
+	check(GameState.props_in("shown") == 1, "and it weighs")
+	GameState.buy("pile_gift", 20.0, GameState.BUY_LIFT, "cart_boxes")
+	var u2 := int(GameState.pile_prop[1])
+	var h0 := GameState.crush_heat()
+	m0 = GameState.mood
+	check(GameState.reveal(u2, 0.0) == "crumb", "a low roll is a crumb")
+	check(GameState.crush_heat() == h0 + 2 and GameState.mood > m0, "a crumb: a rush, and hotter")
+	check(GameState.pile.size() == 3 and GameState.prop_state(int(GameState.pile_prop[2])) == "keepsake"
+		and String(GameState.props[int(GameState.pile_prop[2])]["name"]).contains("Teo"), "it leaves a keepsake of them on the heap")
+	for o in GameState.owned:
+		o["uses"] = 0
+	check(GameState.clutter() == 1, "luck isn't clutter; a show nobody saw is")
+	GameState.buy("pile_bag", 20.0)
+	var u3 := int(GameState.pile_prop[3])
+	GameState.crush["heat"] = 8
+	var odds := GameState.reveal_odds()
+	check(odds["blow"] > GameState.REVEAL_BLOW, "hotter, the more there is to crack")
+	var dbt := GameState.doubt
+	check(GameState.reveal(u3, odds["crumb"] + 0.001) == "blow" and GameState.doubt == dbt + 1 and GameState.crush_heat() == 5, "a blow: doubt, and it cools")
+	var counts := {}
+	for k in ["nothing", "crumb", "blow"]:
+		var pools: Dictionary = GameState.props_data()["reveal"][k]
+		var ok := true
+		for kind in ["pile_perfume", "pile_gift", "pile_decor", "pile_book", "pile_bag", "boxes", "reading", "style", "fitness", "music", "organizing", "trading"]:
+			ok = ok and pools.has(kind)
+		counts[k] = ok
+	check(counts.values().all(func(v): return v), "every prop kind has its own reveals")
+	for k in ["prop_tag_shown", "pile_lid", "pile_postit"]:
+		check(Assets.entries.has(k) and Assets.entries.has(k + "_lg") or k == "prop_tag_shown" and Assets.entries.has(k), "sprite %s" % k)
 	GameState.reset_run()
 
 

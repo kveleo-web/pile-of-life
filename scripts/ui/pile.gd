@@ -330,7 +330,7 @@ func add_item(id: String, animate: bool = true, tag: String = "") -> void:
 	if tag == "on":
 		_lead = Rect2(rest, r.size)
 		_light()
-		if animate:
+		if animate and not GameState.pile_prop.is_empty() and GameState.prop_state(int(GameState.pile_prop.back())) == "waiting":   # a keepsake lands quietly
 			var who := String(GameState.crush.get("name", "")).get_slice(" ", 0)
 			get_tree().create_timer(0.5).timeout.connect(func(): beat("for %s." % who if who != "" else "for later."))
 	_update_stage(items.size())
@@ -389,33 +389,59 @@ func _process(delta: float) -> void:
 
 
 ## A short card over the lit prop: "for Teo." when it lands, "today?" in the morning.
-func beat(text: String) -> void:
-	if _lead.size == Vector2.ZERO:
+func beat(text: String, at: Rect2 = Rect2(), loud: bool = false) -> void:
+	if at.size == Vector2.ZERO:
+		at = _lead
+	if at.size == Vector2.ZERO:
 		return
 	var w := UI.text_width(text) + 8.0
 	var card := Control.new()
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card.position = Vector2(clampf(floorf(_lead.get_center().x - w / 2.0), 0.0, size.x - w), maxf(0.0, _lead.position.y - 18.0))
+	card.position = Vector2(clampf(floorf(at.get_center().x - w / 2.0), 0.0, size.x - w), maxf(0.0, at.position.y - 18.0))
 	add_child(card)
 	UI.rect(card, Vector2.ZERO, Vector2(w, 13), "ink")
-	UI.rect(card, Vector2.ONE, Vector2(w - 2, 11), "dusk")
+	UI.rect(card, Vector2.ONE, Vector2(w - 2, 11), "alert_red" if loud else "dusk")
 	UI.rect(card, Vector2(floorf(w / 2.0) - 1, 13), Vector2(3, 1), "ink")
 	UI.rect(card, Vector2(floorf(w / 2.0), 14), Vector2(1, 1), "ink")
-	UI.text(card, text, Vector2(4, -1), "ink")
-	get_tree().create_timer(2.6).timeout.connect(card.queue_free)
+	UI.text(card, text, Vector2(4, -1), "dusk" if loud else "ink", 0, false, loud)
+	get_tree().create_timer(3.4 if loud else 2.6).timeout.connect(card.queue_free)
 
 
 ## Morning (M1-41b): the light sweeps the heap from the left and settles on the waiting prop.
 func sweep(then_text: String = "today?") -> void:
 	if _lead.size == Vector2.ZERO:
 		return
-	var goal := _lead.get_center().x
+	_sweep_to(_lead, then_text, "")
+
+
+## The reveal (M1-42): the light finds the prop whose day it was (heap item i) and says how it went.
+## A crumb gets an accent card; a blow makes the light stutter first.
+func reveal_at(i: int, text: String, outcome: String) -> void:
+	if i < 0 or i >= items.size():
+		return
+	var r := items[i]
+	var at := Rect2(r.position, r.size)
+	for b in [_beam_back, _beam_front]:
+		b.size = size
+		b.target = at
+		b.visible = true
+	_sweep_to(at, text, outcome)
+	get_tree().create_timer(5.0).timeout.connect(_light)   # then back to whatever still waits
+
+
+func _sweep_to(at: Rect2, text: String, outcome: String) -> void:
 	var tw := create_tween()
 	tw.tween_method(func(x: float):
 		for b in [_beam_back, _beam_front]:
 			b.cx = floorf(x)
-			b.queue_redraw(), 8.0, goal, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tw.tween_callback(func(): beat(then_text))
+			b.queue_redraw(), 8.0, at.get_center().x, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if outcome == "blow":
+		for k in 3:
+			tw.tween_callback(func(): _beam_front.visible = false; _beam_back.visible = false)
+			tw.tween_interval(0.12)
+			tw.tween_callback(func(): _beam_front.visible = true; _beam_back.visible = true)
+			tw.tween_interval(0.18)
+	tw.tween_callback(func(): beat(text, at, outcome == "crumb"))
 
 
 ## Everything on the pile: the stacked objects plus every item that landed.

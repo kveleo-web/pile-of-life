@@ -786,3 +786,20 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Pixel lock holds: whole-pixel positions and steps, palette colours only, no rotation or alpha fades.
 - Found on screen: the day summary's values ran into the next column ("0 · 0 interviews", "bought, now just stuff"), and "nothing right now" was cut off. Shortened the labels and values; the right column's values start 12 px further left. A hobby that is hers now reads "mine".
 - No MCP calls. Smoke test 160/160.
+
+## M1-42 — the reveal: nothing, a crumb, rarely a blow
+
+- Request: build M1-42 from docs/DESIGN.md §4.2. Each promise resolves days later as nothing, a crumb or a blow; crumbs leave keepsakes.
+- GameState: a prop comes due 1–3 days after it is bought (`reveal_day`). Each morning, if the crush that prop was for is still on, the oldest due prop has its day:
+  - **Nothing:** the prop becomes `shown`, mood −1.5. A shown prop is clutter again and weighs extra (DRAIN_PER_SHOWN_PROP 0.004).
+  - **Crumb:** the prop becomes `crumb`, mood +6, heat +2, and a keepsake of them lands on the heap ("the lid off Teo's coffee", "the post-it where Teo wrote 'thx'"). A lucky prop isn't clutter.
+  - **Blow:** mood −5, a doubt, heat −3.
+  - Odds: crumb 25%, blow 5% +1% per heat above 5, nothing the rest.
+- When a crush ends, all its props, keepsakes included, become props for someone gone (M1-41).
+- Morning: the reveal comes first. The stage light sweeps to that prop and shows a beat card: "..." for nothing, a red "!" for a crumb, "oh." for a blow after the light stutters three times. The toast is titled with their first name. On a reveal morning, the waiting-prop thought stays quiet.
+- Text: data/props.json adds `reveal` (80 lines: for each of 12 prop kinds, 2 nothing, 2 crumb and 1 blow, plus 10/6/4 general ones, drawn without repeats), 4 keepsakes, and cards and backstage lines for shown, crumb and keepsake ("the lid off Hendrik's coffee, in the bin. it was rubbish. it was Hendrik's rubbish.").
+- Art: Pixelwright sprite spr_718c36bf "keepsakes" (68×20), drawn by tools/pixelwright/ink/keepsakes.py -> keepsakes.js (run_script). It holds the coffee lid (24×11 and 12×6), the post-it with "thx" (20×20 and 10×10) and the shown tag (paper, its string in accent down into the hole). Audit: 8 findings, all deliberate in the three-ink style (flat paper, tape and string without outline, the lid's dome lines, a scribble pixel), accepted one by one by key. export_build png sliced by ink/keepsakes_slice.py: 0 mismatched pixels. Manifest 127 sprites, 123 strict.
+- Sim: new bot "performer" (feeds a crush and shops). First run: 1.4 reveals per run, 16% blows (heat runs high). Tuned: due after 1–3 days instead of 2–4, and blows rise only above heat 5 at +1% per step. Now 2.2 reveals per run: nothing 65%, crumb 25%, blow 8%, 0.6 keepsakes. The other bots are unchanged within noise.
+- Found on screen: wide toasts (M1-38) never wrapped. The label had no width when it entered the tree, and its line count was read before layout, so every toast was one clipped line. The label now gets its width up front, and the toast is fitted to the real line count after layout.
+- Debug: "reveal: nothing / crumb / blow" plays a reveal on the newest waiting prop now. The panel grew 18 px.
+- Smoke test 175/175 (15 new checks). Text lint ok.

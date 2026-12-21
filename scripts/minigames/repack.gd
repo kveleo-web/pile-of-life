@@ -15,7 +15,7 @@ const SHORT := {
 	"pile_perfume": "perfume", "pile_gift": "a parcel", "pile_book": "a book", "pile_decor": "ornament",
 	"pile_plush": "a plush", "pile_bag": "bags", "pile_mail": "paper",
 }
-const RESALE := {"pile_perfume": 8, "pile_gift": 4, "pile_book": 2, "pile_decor": 5, "pile_plush": 1, "pile_bag": 0, "pile_mail": 0}
+const RESALE := {"pile_lid": 0, "pile_postit": 0, "pile_perfume": 8, "pile_gift": 4, "pile_book": 2, "pile_decor": 5, "pile_plush": 1, "pile_bag": 0, "pile_mail": 0}
 const MEMORY_BOX_SLOTS := 8
 const ENERGY := [2, 3, 4, 5, 6]          # things she can face tonight, by mood tier
 
@@ -134,8 +134,8 @@ func _draw_tray() -> void:
 		if it["sentimental"]:
 			_heart(slot, Vector2(53, 4))
 		elif it.has("uid"):
-			_prop_tag(slot, Vector2(55, 3), it["state"] != "gone")
-		var name_l := UI.text(slot, it["name"], Vector2(4, 39), "alert_red" if it["sentimental"] or it.get("state", "") == "waiting" else "ink", 58)
+			_prop_tag(slot, Vector2(55, 3), GameState.prop_tag_at(int(it["pile_index"])))
+		var name_l := UI.text(slot, it["name"], Vector2(4, 39), "alert_red" if it["sentimental"] or it.get("state", "") in ["waiting", "crumb", "keepsake"] else "ink", 58)
 		name_l.max_lines_visible = 1
 		name_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		var kk := k
@@ -145,8 +145,9 @@ func _draw_tray() -> void:
 
 
 ## A prop's tag (M1-41): accent while its show is on, paper once that person is gone.
-func _prop_tag(parent: Control, at: Vector2, on: bool) -> void:
-	var sid := "prop_tag_on" if on else "prop_tag_off"
+func _prop_tag(parent: Control, at: Vector2, tag: String) -> void:
+	var on := tag != "off"
+	var sid := "prop_tag_" + tag
 	if Assets.entries.has(sid):
 		UI.sprite(parent, sid, at)
 		return

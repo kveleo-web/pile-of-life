@@ -1,5 +1,5 @@
 {
-  "_doc": "Props (M1-41, docs/DESIGN.md 4.1). While a crush runs, what she buys or makes for someone's imagined eyes lands on the heap as a prop: it remembers who it was for and what it promised. Waiting props weigh nothing and lift a little in the morning; props for someone who's gone weigh the most until she lets them go. {prop} is the thing, {first} the crush now, {for} the person it was for. Keys under `promise` are heap item ids, hobby ids, or `boxes` (organizing's extra boxes); `any` is the fallback. `names` gives each prop its short name, by gear hobby id, CartGrave thumbnail or heap item id. Lines avoid verb agreement with {prop}: it may be one thing or several.",
+  "_doc": "Props (M1-41, docs/DESIGN.md 4.1). While a crush runs, what she buys or makes for someone's imagined eyes lands on the heap as a prop: it remembers who it was for and what it promised. Waiting props weigh nothing and lift a little in the morning; props for someone who's gone weigh the most until she lets them go. {prop} is the thing, {first} the crush now, {for} the person it was for. Keys under `promise` are heap item ids, hobby ids, or `boxes` (organizing's extra boxes); `any` is the fallback. `names` gives each prop its short name, by gear hobby id, CartGrave thumbnail or heap item id. Lines avoid verb agreement with {prop}: it may be one thing or several. (M1-42) `reveal`: a few days after it is bought, a waiting prop has its day: nothing (it is `shown`, and heavier), a crumb (it is `crumb`, weightless, and a `keepsake` lands on the heap) or a blow. Pools by outcome and prop kind, plus `any`; the two are drawn as one pool.",
   "promise": {
     "pile_perfume": [
       "{prop}. if I wear it on a day {first} is in, maybe they'll ask what it is.",
@@ -66,7 +66,10 @@
   ],
   "card": {
     "waiting": "{promise}",
-    "gone": "{prop}, for {for}. that's over. it's still here."
+    "gone": "{prop}, for {for}. that's over. it's still here.",
+    "shown": "{prop}. it had its day. {for} didn't notice.",
+    "crumb": "{prop}. it worked, once. I'm keeping that.",
+    "keepsake": "{prop}. from {for}. technically."
   },
   "backstage": {
     "waiting": {
@@ -80,6 +83,24 @@
       "door": "{prop}, out the door. it was for {for}. the room breathes.",
       "resell": "{prop} on Secondly. 'barely used.' true.",
       "stay": "{prop}: staying. I'm not ready."
+    },
+    "shown": {
+      "memory": "{prop} into the box. the show went on without an audience.",
+      "door": "{prop}, out the door. it did its best. so did I.",
+      "resell": "{prop} on Secondly. 'worn once.' to an empty room.",
+      "stay": "{prop}: staying. maybe a second showing."
+    },
+    "crumb": {
+      "memory": "{prop} into the box. it got a line once. that's a career.",
+      "door": "{prop}, out the door. it already did its job. once. that was the job.",
+      "resell": "{prop} on Secondly. it's lucky. I don't put that in the listing.",
+      "stay": "{prop}: staying. it's my lucky one."
+    },
+    "keepsake": {
+      "memory": "{prop} into the memory box, where it was always going.",
+      "door": "{prop}, in the bin. it was rubbish. it was {for}'s rubbish. it's in the bin.",
+      "resell": "{prop}, given away with the rest. a stranger has a piece of {for} now.",
+      "stay": "{prop}: staying. obviously."
     }
   },
   "names": {
@@ -103,6 +124,197 @@
     "cart_footrest": "the footrest",
     "scent_bottle_3": "the dupe",
     "pile_plush": "the soft toy",
-    "pile_mail": "the printouts"
+    "pile_mail": "the printouts",
+    "pile_lid": "the coffee lid",
+    "pile_postit": "the post-it"
+  },
+  "reveal": {
+    "nothing": {
+      "any": [
+        "{prop} had its day. {first} had a busy one.",
+        "nobody said anything about {prop}. I said something about {prop}. to myself. in the lift.",
+        "{first} looked right at me. then past me, at the clock.",
+        "I timed the coffee. {first} took theirs to go.",
+        "{first} wasn't in. the calendar said they'd be in. either I read it wrong or the calendar lied.",
+        "big day for {prop}. {first} spent it in a meeting I wasn't invited to.",
+        "{first} said 'morning'. to the room. I was in the room. that counts as nothing.",
+        "nothing. I checked twice. still nothing.",
+        "I walked past {first}'s desk three times. the third time felt like a lot.",
+        "{first} noticed the new chairs. the chairs are not new."
+      ],
+      "pile_perfume": [
+        "wore {prop} to the stand-up. one spray. {first} sneezed and blamed the aircon.",
+        "{prop} lasted until 11. {first} came in at 2."
+      ],
+      "pile_gift": [
+        "I brought up {prop} at lunch. {first} said 'nice'. to their phone.",
+        "I had a whole sentence about {prop}. the moment never came. the sentence is still in me."
+      ],
+      "pile_decor": [
+        "{prop} was in the background of every call. {first} had their camera off. all day.",
+        "I angled {prop} for the call. {first} spoke for forty minutes about the migration."
+      ],
+      "pile_book": [
+        "{prop}, cover up, on my desk, all day. {first} read the fire safety poster instead.",
+        "I was on page 4 of {prop} for three hours. performatively. {first} didn't walk past."
+      ],
+      "pile_bag": [
+        "I came in with {prop}. {first} came in with a coffee and didn't look up from it.",
+        "{prop} and I did a lap of the floor. {first} was in the other building."
+      ],
+      "boxes": [
+        "the desk was perfect. {first} sat at the other end of the table.",
+        "perfect desk. labelled drawers. {first} borrowed a pen from Ruth."
+      ],
+      "reading": [
+        "I read at lunch, where {first} sits. {first} ate at their desk.",
+        "I had a quote ready. I had three quotes ready. nobody asked for a quote."
+      ],
+      "style": [
+        "wore {prop}. {first} was in. {first} looked at their phone the whole time. I looked at the boots.",
+        "{prop} gave me a blister. I walked past {first} twice with it."
+      ],
+      "fitness": [
+        "I said 'I lift', casually, three times, near {first}. {first} wasn't near any of them.",
+        "wore the gym hoodie to work. {first} told someone else about their half marathon."
+      ],
+      "music": [
+        "I mentioned the EP. I didn't send the link. it isn't an EP. it's eleven seconds.",
+        "I hummed my own song by the printer. {first} was wearing headphones."
+      ],
+      "organizing": [
+        "I labelled the team's shared shelf. {first} doesn't use the shared shelf.",
+        "I offered to sort the stationery cupboard. {first} said 'sure' and went to a meeting."
+      ],
+      "trading": [
+        "{first} talked rates at lunch. I had an opinion ready. they'd moved on to the weather.",
+        "I said 'the market's interesting today'. {first} said 'is it?'. and that was that."
+      ]
+    },
+    "crumb": {
+      "any": [
+        "{first} said my name. right. first try. I had to sit in the toilets for a bit.",
+        "{first} held the door and said 'after you'. I've replayed it eleven times. the twelfth is scheduled.",
+        "{first} laughed at my thing in the stand-up. not a polite laugh. a laugh laugh.",
+        "{first} asked if I'd had a nice weekend. I said yes. I'd like to retract that and tell them everything.",
+        "{first} reacted to my message with a thumbs up at 19:12. after hours. for me.",
+        "{first} remembered I don't take milk."
+      ],
+      "pile_perfume": [
+        "'you smell nice.' {first} said it walking past. walking past. I'm buying the big bottle.",
+        "{first} asked what I was wearing. I said the name wrong. they said it back right."
+      ],
+      "pile_gift": [
+        "{first} said 'oh, I've wanted one of those'. ONE OF THOSE. I own one of those.",
+        "{first} asked where I got it. I said 'oh, just somewhere'. I know the order number by heart."
+      ],
+      "pile_decor": [
+        "'nice lamp.' {first}, on the call, in front of everyone. the lamp and I are very happy.",
+        "{first} asked if my background was real. yes. it's real. it's all real."
+      ],
+      "pile_book": [
+        "{first} tapped the cover. 'is it good?' I said 'so good'. I'm on page 4.",
+        "{first} had read it. we talked about it for ninety seconds. I'll finish it tonight. I'll finish it twice."
+      ],
+      "pile_bag": [
+        "{first} said 'new bag?' two words. a question. about my life.",
+        "{first} held the lift because I was carrying {prop}. I think. it was for me."
+      ],
+      "boxes": [
+        "{first} borrowed my stapler. it was in the drawer marked STAPLER. they said 'of course it is' and smiled.",
+        "{first} said 'your desk is so calm'. calm. I'm going to label something CALM."
+      ],
+      "reading": [
+        "{first} asked what I was reading. I told them. they said 'cool'. I'm taking 'cool'.",
+        "{first} recommended me a book. a book. for me. I bought it before the lift opened."
+      ],
+      "style": [
+        "'cool boots.' {first}. in the lift. I've decided to live in the lift.",
+        "{first} looked down at the boots, then up, and said 'nice'. there was eye contact. I checked a window after. I looked insane. still."
+      ],
+      "fitness": [
+        "{first} asked if I go to the place on Weststraat. I do now.",
+        "{first} said 'you look well'. well. like a person who's well."
+      ],
+      "music": [
+        "{first} plays 'a bit' too. we both play a bit. that's basically a band.",
+        "I sent the link, as a joke. {first} sent back 'nice!!'. two exclamation marks. I've listened forty times to hear what they heard."
+      ],
+      "organizing": [
+        "'who labelled everything? that's so good.' I said 'oh, me'. like it was nothing. it was everything.",
+        "{first} asked me to help with their folders. their folders. I've seen their folders."
+      ],
+      "trading": [
+        "{first} asked what I thought about rates. I had an opinion. they nodded. NODDED.",
+        "{first} said 'you know about this stuff?' I said 'a bit'. I lost €240 learning a bit."
+      ]
+    },
+    "blow": {
+      "any": [
+        "{first} told the whole kitchen about their partner's birthday plans. the partner sounds lovely. I said 'aw'.",
+        "{first} called me Sabine. twice. I answered to it twice.",
+        "{first} said I'm 'so reliable'. like a printer.",
+        "through the door: 'is she always this keen?' maybe it wasn't about me. it was a small meeting."
+      ],
+      "pile_perfume": [
+        "{first} said the kitchen smells like their aunt. I was standing in the kitchen."
+      ],
+      "pile_gift": [
+        "{first} said those are 'so last year'. warmly. like a fact."
+      ],
+      "pile_decor": [
+        "{first} said my background looks 'busy'. they meant the room. they meant me."
+      ],
+      "pile_book": [
+        "{first} couldn't get past the first chapter. 'pretentious.' I closed it very quietly."
+      ],
+      "pile_bag": [
+        "Lotte has the same bag. {first} told her it looks great."
+      ],
+      "boxes": [
+        "{first} joked that my desk looks like a showroom. the room laughed. I laughed with the room."
+      ],
+      "reading": [
+        "{first} said they 'don't really read'. said it proudly. I hid the book under my bag."
+      ],
+      "style": [
+        "{first} said 'oh, you've got the Sabine boots'. Sabine had them first."
+      ],
+      "fitness": [
+        "{first} said gyms are 'kind of a personality'. I agreed so fast."
+      ],
+      "music": [
+        "{first} said 'oh, like a hobby?' and nodded the way you nod at a child's drawing."
+      ],
+      "organizing": [
+        "{first} stuck a note on my label maker: 'calm down :)'. a joke. I've kept it. I'm calm."
+      ],
+      "trading": [
+        "{first} called trading 'gambling for people with spreadsheets'. I closed the app under the table."
+      ]
+    }
+  },
+  "keepsakes": [
+    [
+      "pile_lid",
+      "the lid off {first}'s coffee"
+    ],
+    [
+      "pile_lid",
+      "{first}'s cup sleeve, with the doodle"
+    ],
+    [
+      "pile_postit",
+      "the post-it where {first} wrote 'thx'"
+    ],
+    [
+      "pile_postit",
+      "the agenda {first} doodled on"
+    ]
+  ],
+  "beats": {
+    "nothing": "...",
+    "crumb": "!",
+    "blow": "oh."
   }
 }

@@ -40,6 +40,14 @@ const DRAIN_PER_GONE_PROP := 0.008                # (M1-41) a prop for someone w
 const PROP_WAIT_LIFT := 0.5                       # each morning, per prop still waiting for its day
 const PROP_WAIT_LIFT_MAX := 2.0
 const PROP_GONE_DOOR_LIFT := 4.0                  # letting go of a prop for someone gone (Repack)
+const DRAIN_PER_SHOWN_PROP := 0.004               # (M1-42) it had its day and nothing happened
+const REVEAL_DAYS := [1, 3]                       # a promise comes due this many days after the prop
+const REVEAL_CRUMB := 0.25                        # the odds of a crumb; blow below; nothing the rest
+const REVEAL_BLOW := 0.05
+const REVEAL_BLOW_PER_HEAT := 0.01                # hotter, the more there is to crack (above heat 5)
+const REVEAL_CRUMB_LIFT := 6.0
+const REVEAL_NOTHING_STING := 1.5
+const REVEAL_BLOW_DROP := 5.0
 const DRAIN_PER_DOUBT := 0.004                     # each time a buyer made her doubt herself (M1-29)
 const HABIT_EASE := 0.03                           # each self-care habit (a 2+ day streak) eases the drain 3% (M1-31, M1-37)
 const HABITS := ["water", "walk", "cook", "call"]
@@ -132,6 +140,7 @@ var props := {}        # (M1-41) uid -> {"uid", "item", "name", "for", "promise"
 var pile_prop: Array = []   # parallel to `pile`: the prop uid of each heap item, 0 if it is just stuff
 var _next_prop := 1
 var _props_data := {}
+var reveal_news: Array = []   # (M1-42) this morning's reveal: [{"uid", "outcome", "line", "who"}]
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
 
 var stats := {}       # per-day counters, reset by start_day()
@@ -150,6 +159,7 @@ func reset_run() -> void:
 	pile_prop.clear()
 	props = {}
 	_next_prop = 1
+	reveal_news.clear()
 	next_day_debt = 0.0
 	run_stats = _blank_stats()
 	shop = {}
@@ -252,7 +262,7 @@ func mood01() -> float:
 func tick_desktop(delta: float, open_tabs: int) -> void:
 	var drain := DRAIN_BASE + DRAIN_PER_DAY * (day - 1) + DRAIN_PER_TAB * open_tabs \
 		+ DRAIN_PER_PILE_ITEM * pile.size() + DRAIN_PER_CLUTTER * clutter() + DRAIN_PER_DOUBT * doubt \
-		+ DRAIN_PER_GONE_PROP * props_in("gone") \
+		+ DRAIN_PER_GONE_PROP * props_in("gone") + DRAIN_PER_SHOWN_PROP * props_in("shown") \
 		+ (DRAIN_IN_RED if balance < 0.0 else 0.0) \
 		+ DRAIN_PER_HOBBY_STAGE * maxf(0.0, hobby_stage() - (HOBBY_LINE - 1)) \
 		+ (DRAIN_PER_HEAT * crush_heat() if crush_heat() >= 4 else 0.0)
@@ -309,6 +319,7 @@ func end_day_and_sleep() -> float:
 	if hobby_news.is_empty() and not hobby.is_empty():
 		hobby_news.append(hobby_muse())
 	_crush_night()
+	_props_reveal()
 	_props_morning()
 	# the morning: each new thing gets used once more; after its second use it is just stuff
 	for o in owned:
@@ -392,7 +403,7 @@ func buy(pile_id: String, price: float, lift: float = BUY_LIFT, prop_key: String
 func clutter() -> int:
 	var n := 0
 	for o in owned:
-		if o["uses"] <= 0 and prop_state(int(o.get("uid", 0))) != "waiting":   # a prop waiting for its day isn't clutter yet
+		if o["uses"] <= 0 and not prop_state(int(o.get("uid", 0))) in ["waiting", "crumb"]:   # hope, and luck, aren't clutter
 			n += 1
 	return n
 
@@ -956,9 +967,11 @@ func make_prop(item_id: String, key: String = "", source: String = "shop") -> in
 	var pool: Array = pr.get(key, pr.get(item_id, pr.get("any", ["{prop}."])))
 	var uid := _next_prop
 	_next_prop += 1
+	var rv: Dictionary = d.get("reveal", {}).get("nothing", {})
 	props[uid] = {"uid": uid, "item": item_id, "name": nm, "for": String(crush["name"]),
 		"promise": fill(pick("prop.promise." + (key if pr.has(key) else item_id), pool).replace("{prop}", nm)),
-		"day": day, "state": "waiting", "source": source}
+		"day": day, "state": "waiting", "source": source, "kind": key if rv.has(key) else item_id,
+		"reveal_day": day + randi_range(REVEAL_DAYS[0], REVEAL_DAYS[1])}
 	count("props")
 	return uid
 
@@ -980,8 +993,10 @@ func prop_tag_at(i: int) -> String:
 	if i < 0 or i >= pile_prop.size():
 		return ""
 	match prop_state(int(pile_prop[i])):
-		"waiting", "shown":
+		"waiting", "crumb", "keepsake":
 			return "on"
+		"shown":
+			return "shown"
 		"gone":
 			return "off"
 	return ""
@@ -994,6 +1009,73 @@ func prop_line(uid: int, line: String) -> String:
 	var p: Dictionary = props[uid]
 	return fill(line.replace("{prop}", String(p["name"])).replace("{for}", String(p["for"]).get_slice(" ", 0)) \
 		.replace("{promise}", String(p["promise"])))
+
+
+## The reveal (M1-42): the oldest waiting prop whose day has come has it. Mostly nothing, sometimes
+## a crumb (and a keepsake lands on the heap), rarely a blow, more often when she is burning hot.
+func _props_reveal(roll: float = -1.0) -> void:
+	reveal_news.clear()
+	if crush.is_empty():
+		return
+	var due := 0
+	for u in props:
+		var p: Dictionary = props[u]
+		if p["state"] == "waiting" and p["for"] == crush["name"] and int(p.get("reveal_day", 99)) <= day \
+				and (due == 0 or int(p["reveal_day"]) < int(props[due]["reveal_day"])):
+			due = u
+	if due > 0:
+		reveal(due, roll)
+
+
+func reveal_odds() -> Dictionary:
+	return {"crumb": REVEAL_CRUMB, "blow": REVEAL_BLOW + REVEAL_BLOW_PER_HEAT * maxi(0, crush_heat() - 5)}
+
+
+## Resolve one prop's reveal. `roll` 0..1 picks the outcome (crumb, then blow, then nothing).
+func reveal(uid: int, roll: float = -1.0) -> String:
+	if not props.has(uid) or crush.is_empty():
+		return ""
+	var r := randf() if roll < 0.0 else roll
+	var odds := reveal_odds()
+	var outcome := "crumb" if r < odds["crumb"] else ("blow" if r < odds["crumb"] + odds["blow"] else "nothing")
+	var p: Dictionary = props[uid]
+	var pools: Dictionary = props_data().get("reveal", {}).get(outcome, {})
+	var pool: Array = []
+	pool.append_array(pools.get(String(p.get("kind", "")), []))
+	pool.append_array(pools.get("any", []))
+	var line := prop_line(uid, pick("prop.reveal.%s.%s" % [outcome, p.get("kind", "")], pool))
+	match outcome:
+		"crumb":
+			p["state"] = "crumb"
+			add_mood(REVEAL_CRUMB_LIFT)
+			feed_crush(2)
+			_keepsake()
+		"blow":
+			p["state"] = "shown"
+			add_mood(-REVEAL_BLOW_DROP)
+			add_doubt()
+			crush["heat"] = maxi(1, crush_heat() - 3)
+		_:
+			p["state"] = "shown"
+			add_mood(-REVEAL_NOTHING_STING)
+	count("reveal_" + outcome)
+	reveal_news.append({"uid": uid, "outcome": outcome, "line": line, "who": String(crush["name"]).get_slice(" ", 0)})
+	pile_changed.emit()
+	return outcome
+
+
+## A crumb leaves something behind: their coffee lid, a post-it. It is a prop for them too.
+func _keepsake() -> void:
+	var ks: Array = props_data().get("keepsakes", [])
+	if ks.is_empty():
+		return
+	var k: Array = ks[pick_i("prop.keepsake", ks.size())]
+	var uid := _next_prop
+	_next_prop += 1
+	props[uid] = {"uid": uid, "item": k[0], "name": fill(String(k[1])), "for": String(crush["name"]), "promise": "",
+		"day": day, "state": "keepsake", "source": "crumb", "kind": k[0], "reveal_day": 0}
+	count("keepsakes")
+	add_to_pile(String(k[0]), uid)
 
 
 ## Mornings: props still waiting lift her a little; one of them gets a thought. A prop for
@@ -1010,7 +1092,7 @@ func _props_morning(roll: float = -1.0) -> void:
 	var d := props_data()
 	if not waiting.is_empty():
 		add_mood(minf(PROP_WAIT_LIFT * waiting.size(), PROP_WAIT_LIFT_MAX))
-		if r < 0.6:
+		if r < 0.6 and reveal_news.is_empty():   # a reveal morning has enough to think about
 			crush_news.append(prop_line(waiting[randi() % waiting.size()], pick("prop.waiting", d.get("waiting", []))))
 	elif not gone.is_empty() and r < 0.4:
 		crush_news.append(prop_line(gone[randi() % gone.size()], pick("prop.gone", d.get("gone", []))))

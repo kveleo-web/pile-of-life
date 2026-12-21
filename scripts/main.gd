@@ -65,6 +65,19 @@ func _ready() -> void:
 	debug.force_collapse.connect(func(): GameState.set_mood(0.0))
 	debug.spawn_tab.connect(func(kind): monitor.browser.open_tab(kind))
 	debug.show_tutorial.connect(func(): show_tutorial())
+	debug.force_reveal.connect(func(roll: float):   # (M1-42) the newest waiting prop has its day now
+		if GameState.crush.is_empty():
+			return
+		var uid := 0
+		for u in GameState.props:
+			if GameState.props[u]["state"] == "waiting":
+				uid = u
+		if uid == 0:
+			uid = GameState.make_prop("pile_bag")
+			GameState.add_to_pile("pile_bag", uid)
+		GameState.reveal_news.clear()
+		GameState.reveal(uid, roll)
+		_morning())
 	_start_run()
 
 
@@ -400,7 +413,13 @@ func _show_summary() -> void:
 ## Morning: the bank first (M1-33), then last night's project (M1-35), then Connectinn.
 func _morning() -> void:
 	var queue: Array = []
-	if GameState.props_in("waiting") > 0:   # (M1-41b) the light finds the thing waiting for its day
+	if not GameState.reveal_news.is_empty():   # (M1-42) a prop had its day: the light finds it, then the news
+		var rv: Dictionary = GameState.reveal_news[0]
+		var beats: Dictionary = GameState.props_data().get("beats", {})
+		pile.reveal_at(GameState.pile_prop.find(rv["uid"]), String(beats.get(rv["outcome"], "...")), rv["outcome"])
+		queue.append(["icon_ping", rv["who"], rv["line"]])
+		GameState.reveal_news.clear()
+	elif GameState.props_in("waiting") > 0:   # (M1-41b) the light finds the thing waiting for its day
 		pile.sweep()
 	if not GameState.money_news.is_empty():
 		var parts: Array = []

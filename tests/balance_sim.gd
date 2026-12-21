@@ -19,12 +19,14 @@ const BOTS := {
 	"maniac":    {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "deep", "crush": "refuse", "jobs": ""},
 	"steady":    {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "small", "crush": "refuse", "jobs": ""},
 	"limerent":  {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": ""},
+	"performer": {"close": true,  "answer": 1.0, "reply": "own", "shop": 1, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": ""},
 	"hunter":    {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "own"},
 	"clicker":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "easy"},
 	"balanced":  {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": true,  "repack": 2, "hobby": "small", "crush": "refuse", "jobs": "own"},
 }
 
 var rng := RandomNumberGenerator.new()
+var _reveals := {"nothing": 0, "crumb": 0, "blow": 0, "keepsakes": 0}
 
 
 func _ready() -> void:
@@ -71,6 +73,12 @@ func _report(name: String, bot: Dictionary) -> void:
 	print("%-10s %5.1f  %9d%%  %7d%%  %6d%%  %s  %7d  %6.1f  %6.0f" % [name, float(lasts[lasts.size() / 2]),
 		100 * early / RUNS, 100 * alive / RUNS, 100 * jobs / RUNS, ms.trim_suffix("/"),
 		int(min_eur / RUNS), pile7 / RUNS, away / RUNS])
+	var rv: Dictionary = _reveals
+	var tot := float(rv["nothing"] + rv["crumb"] + rv["blow"])
+	if tot > 0.0:   # (M1-42) the reveals this bot met, per run, and the share of each outcome
+		print("           reveals/run %.1f: nothing %d%% · crumb %d%% · blow %d%% · keepsakes/run %.1f" % [tot / RUNS,
+			int(100 * rv["nothing"] / tot), int(100 * rv["crumb"] / tot), int(100 * rv["blow"] / tot), rv["keepsakes"] / float(RUNS)])
+	_reveals = {"nothing": 0, "crumb": 0, "blow": 0, "keepsakes": 0}
 
 
 ## One run. Returns {"day", "end": collapse|alive|job, "moods": end-of-day moods, ...}.
@@ -154,6 +162,9 @@ var _trace_left := 1
 
 func _end(kind: String, moods: Array, min_eur: float, pile7: int, away: float) -> Dictionary:
 	_trace_left -= 1
+	for k in ["nothing", "crumb", "blow"]:
+		_reveals[k] += int(GameState.run_stats.get("reveal_" + k, 0))
+	_reveals["keepsakes"] += int(GameState.run_stats.get("keepsakes", 0))
 	return {"day": GameState.day, "end": kind, "moods": moods, "min_eur": min_eur, "pile7": pile7, "away": away / maxf(1.0, GameState.day)}
 
 
