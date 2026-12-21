@@ -213,6 +213,7 @@ func close_tab(t: BrowserTab, reward: bool = true) -> void:
 	if i < 0:
 		return
 	tabs.remove_at(i)
+	var spot := _strip.position + t.position + Vector2(t.size.x / 2.0, 7)
 	var was_active := t == active
 	t.queue_free()
 	_layout_tabs()
@@ -221,6 +222,7 @@ func close_tab(t: BrowserTab, reward: bool = true) -> void:
 		_set_active(tabs[mini(i, tabs.size() - 1)] if not tabs.is_empty() else null)
 	if reward:
 		Sfx.play("tab_close")
+		Juice.win(self, spot, "closed")
 		GameState.add_mood([0.0, 1.0, 2.0, 3.0, 3.0][GameState.tier])
 		GameState.count("tabs_closed")
 		GameState.add_to_pile("pile_tab")

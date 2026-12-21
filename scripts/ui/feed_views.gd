@@ -669,6 +669,7 @@ class CartGraveView extends Control:
 	func _remove(i: int) -> void:
 		FeedViews.cart().erase(i)
 		GameState.add_mood(1.0)
+		Juice.win(self, Vector2(292, 34), "removed")
 		GameState.count("cart_removed")
 		GameState.shop["v"] = GameState.shop.get("v", 0) + 1
 

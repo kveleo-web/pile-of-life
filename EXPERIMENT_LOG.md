@@ -592,3 +592,12 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - **Verify.**
   - Smoke test 75/75; the maze checks are replaced by repack checks: tray contents, door takes it off the heap, heap redrawn, memory lifts mood, nothing picked does nothing, finish.
   - Web screenshot from a local build with a 6-s workday and a seeded heap (reverted, not committed).
+
+## M1-25 — success feedback (Juice)
+
+- Request: a bigger success feeling when closing tabs, answering well, binning — but never for the people's things (boyfriend's, MIL's, mother's).
+- New `scripts/ui/juice.gd`: `Juice.win(parent, pos, word, big)` = "win" arpeggio + 6/10 hand-built 9×9 four-point ink/accent stars flying out + an accent word floating up; `Juice.quiet(parent, pos)` = soft falling two-note "let_go" + one fading dot, no sparkle.
+- Hooked into: tab close ("closed"), cart remove ("removed"), Ping calm reply ("well said", big), Postbox own reply ("in your own words", big) and hedged reply (small), Repack door ("lighter", big) / memory box ("packed") / resell ("€n").
+- Sentimental repack items (plush, swan, scarf from people) always get `Juice.quiet` — letting go of someone's gift is not a win.
+- Failure: sparks were invisible in swiftshader screenshots (they finish before capture). Verified with a temporary slow-motion build (backup → sed durations → export → restore). First version too small and the word clipped above the tab strip: stars enlarged 5→9 px, word moved below the spot.
+- Smoke test 75/75. No MCP calls in this step (stars are drawn procedurally in code, palette tokens only).

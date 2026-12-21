@@ -181,7 +181,17 @@ func place(where: String) -> bool:
 			_last_eur = eur
 		"stay":
 			GameState.count("items_piled")
-	Sfx.play("bin" if where == "door" else "pickup")
+	# a win for clearing things; his, his mother's and her mother's things go quietly
+	var spot := body.position + _boxes[["memory", "door", "resell", "stay"].find(where)].position + Vector2(50, 20)
+	if it["sentimental"] and where != "stay":
+		Juice.quiet(self, spot)
+	elif where == "door":
+		Sfx.play("bin")
+		Juice.win(self, spot, "lighter", true)
+	elif where != "stay":
+		Juice.win(self, spot, "packed" if where == "memory" else "€%d" % _last_eur)
+	else:
+		Sfx.play("pickup")
 	if where != "stay":
 		if it["sentimental"]:
 			var done: Array = GameState.run_stats.get("sentimental_done", [])

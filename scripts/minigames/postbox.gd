@@ -148,10 +148,12 @@ func _on_send() -> void:
 	match _mode:
 		"own":
 			GameState.add_mood(6.0)
+			Juice.win(self, Vector2(W / 2.0, H - 40.0), "in your own words", true)
 			GameState.count("replies_self")
 			reply = mail["reply_own"]
 		"hedged":
 			GameState.add_mood(1.0)
+			Juice.win(self, Vector2(W / 2.0, H - 40.0))
 			GameState.count("replies_self")
 			GameState.next_day_debt += float(mail.get("debt_hedged", 0))
 			reply = mail["reply_hedged"]

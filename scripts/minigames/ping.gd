@@ -217,6 +217,7 @@ func _choose(kind: String) -> void:
 			else:
 				_bubble(r["calm"], true)
 				GameState.add_mood(4.0)
+				Juice.win(self, Vector2(W / 2.0, H - 40.0), "well said", true)
 				GameState.count("replies_self")
 		"fold":
 			_bubble(r["fold"], true)
