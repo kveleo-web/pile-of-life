@@ -143,6 +143,8 @@ assets = [
     a("hobby_music", (24, 24), "m1-hobby", "ui", "hobby: a small MIDI keyboard with knobs, one in accent, a tiny screen, keys and a cable", "f6d6c8"),
     a("hobby_organizing", (24, 24), "m1-hobby", "ui", "hobby: a hand-held label maker, key grid, a little screen mid-word, accent label tape out of the top", "f6d6c8"),
     a("hobby_trading", (24, 24), "m1-hobby", "ui", "hobby: a phone with a candle chart, two rising ink days, one long falling accent candle", "f6d6c8"),
+    a("prop_tag_on", (7, 10), "m1-stage", "pile", "prop tag: an accent luggage tag on a string, punched paper hole: a heap item bought for the current crush", "c9584a"),
+    a("prop_tag_off", (7, 10), "m1-stage", "pile", "prop tag: a paper luggage tag on a string, two ink lines written on it: a heap item for someone who's gone", "f6d6c8"),
     a("icon_rungs", (16, 16), "m1-jobs", "dock_icon", "Rungs job app: a paper ladder on a rounded ink tile, its top rung in the accent", "1c1820"),
     a("icon_secondly", (16, 16), "m1-resale", "dock_icon", "Secondly resale app: paper price tag pointing left with a punched hole and two ink price lines, on a rounded accent tile", "c9584a"),
     a("scent_it_bottle", (16, 28), "m1-shop", "ui", "ScentVault's it bottle: soft pebble flask, big round accent cap, oval label with one accent dash, three inks", "f6d6c8"),
@@ -204,6 +206,8 @@ PIXELWRIGHT = {
        for n in ["hobby_reading", "hobby_style", "hobby_fitness", "hobby_music"]},
     **{n: ("spr_e902f495", "tools/pixelwright/ink/hobby_items_2.py -> hobby_items_2.js (run_script); export_build png sliced by ink/hobby_slice_2.py (M1-38)")
        for n in ["hobby_organizing", "hobby_trading"]},
+    **{n: ("spr_baa1223e", "tools/pixelwright/ink/prop_tags.py -> prop_tags.js (run_script); export_build png sliced by ink/prop_tags_slice.py (M1-41)")
+       for n in ["prop_tag_on", "prop_tag_off"]},
     "icon_rungs": ("spr_6a106bc8", "tools/pixelwright/ink/icon_rungs.js (run_script); export_build png checked by ink/secondly_slice.py"),
     "icon_secondly": ("spr_f9232d5f", "tools/pixelwright/ink/icon_secondly.js (run_script); export_build png checked by ink/secondly_slice.py"),
     "scent_it_bottle": ("spr_ab3da07a", "tools/pixelwright/ink/shop_items.py -> shop_it.js (run_script); export_build png checked by ink/shop_slice.py"),
