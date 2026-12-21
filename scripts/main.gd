@@ -13,6 +13,7 @@ var monitor: Monitor
 var pile: Pile
 var plant: TextureRect
 var debug: DebugOverlay
+var tone: Tone
 var rng := RandomNumberGenerator.new()
 
 var _shown_mood := 1.0
@@ -71,6 +72,8 @@ func _build() -> void:
 	move_child(pile, plant.get_index())   # pile behind, plant in front of it
 	debug = DebugOverlay.new()
 	add_child(debug)
+	tone = Tone.new()   # three-ink look over everything, overlays included (M1-17)
+	add_child(tone)
 
 
 # ---------------------------------------------------------------- run / day
@@ -102,6 +105,7 @@ func _begin_day() -> void:
 func _process(delta: float) -> void:
 	_shown_mood = move_toward(_shown_mood, GameState.mood01(), delta * 0.6)
 	(frame.material as ShaderMaterial).set_shader_parameter("mood", _shown_mood)
+	tone.update(_shown_mood, _evening, GameState.state == S.COLLAPSE_ENDING, delta)
 	if GameState.state != S.COLLAPSE_ENDING:
 		Sfx.update_drone(_shown_mood)
 	monitor.dock.set_clock(GameState.day, GameState.clock_text())

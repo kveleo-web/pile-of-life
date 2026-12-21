@@ -47,7 +47,23 @@ func _load_palette() -> void:
 			palette.append(Color.html("#" + line))
 
 
+## Three-ink UI (M1-17): code-drawn screens were dark panels with light text. In the three-ink
+## look they turn over: panels are paper (or dotted paper), text and lines are ink. Accents keep
+## their names; tone_remap.gdshader turns them all into the current accent.
+const INK_UI := {
+	"void": "skin_light", "dusk": "skin_light", "screen_deep": "skin_light",
+	"shadow": "mauve", "screen_dark": "mauve",
+	"mauve_dark": "ink", "mauve": "ink", "paper_lilac": "ink", "lilac_light": "ink",
+	"white": "ink", "screen_glare": "ink",
+}
+
+
 func col(name: String) -> Color:
+	return palette_names.get(INK_UI.get(name, name), Color.MAGENTA)
+
+
+## The colour itself, untranslated (art that must keep its value, e.g. the tone shader's palette).
+func raw(name: String) -> Color:
 	return palette_names.get(name, Color.MAGENTA)
 
 
@@ -195,8 +211,8 @@ func button_box(face: String, base: String, pressed: bool = false) -> StyleBoxFl
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = col(face)
 	sb.border_color = col(base)
-	sb.border_width_bottom = 0 if pressed else 2
-	sb.set_corner_radius_all(2)
+	sb.set_border_width_all(1)
+	sb.border_width_bottom = 1 if pressed else 2
 	sb.anti_aliasing = false
 	sb.content_margin_left = 6
 	sb.content_margin_right = 6
