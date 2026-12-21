@@ -106,7 +106,8 @@ assets = [
     a("clip_person_a", (44, 52), "m1-feed", "ui", "head-and-shoulders bust talking to camera, long brown hair, white top", "eceef7"),
     a("clip_person_b", (44, 52), "m1-feed", "ui", "bust, short black hair, dark top, holding a phone up", "1b2b4a"),
     a("clip_person_c", (44, 52), "m1-feed", "ui", "bust, ginger bob, amber top", "ffc94a"),
-    a("desk_monitor_back", (640, 360), "m1-room", "scene", "semi-isometric desk top with grain and a coffee ring, monitor stand, monitor body and rear housing with side vents; drawn behind the code bezel", "3d3546"),
+    a("desk_monitor_back", (640, 360), "m1-room", "scene", "semi-isometric desk top with grain and a coffee ring, monitor stand, monitor body and rear housing with side vents; drawn behind the bezel", "3d3546"),
+    a("monitor_front", (464, 306), "m1-room", "ui", "front bezel at screen size: graphite face, lit chamfer round a 2-px screen recess, chin under a dark seam, power slot and status LED", "3d3546"),
     a("clip_person_d", (44, 52), "m1-feed", "ui", "bust, dark bun, teal top, holding a mug", "34d399"),
 ]
 
@@ -114,6 +115,7 @@ assets = [
 # come from tools/pixelwright_import.py, not from the procedural generator.
 PIXELWRIGHT_PROJECT = "prj_568b5225dba5f03a"
 PIXELWRIGHT = {
+    "monitor_front": ("spr_7deedacd", "tools/pixelwright/bezel.js (run_script; raw from export_build png)"),
     "desk_monitor_back": ("spr_f462a50a", "tools/pixelwright/desk_monitor.js (run_script; raw from export_build png)"),
     **{n: ("spr_253c9713", "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)")
        for n in ["prop_carton_a", "prop_carton_b", "prop_carton_c", "prop_books_a", "prop_books_b",

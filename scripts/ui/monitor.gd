@@ -57,6 +57,15 @@ func _build_bezel() -> void:
 		var body := IsoBody.new()
 		body.size = SIZE
 		add_child(body)
+	if Assets.entries.has("monitor_front"):
+		# Pixelwright (M1-15): the same layout as the flats below, which stay as the fallback
+		var face := TextureRect.new()
+		face.texture = Assets.tex("monitor_front")
+		face.size = SIZE
+		face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(face)
+		return
 	_flat(Rect2(Vector2.ZERO, SIZE), "dusk")
 	_flat(Rect2(0, 0, SIZE.x, 1), "mauve_dark")
 	_flat(Rect2(0, 1, 1, SIZE.y - 1), "mauve_dark")
