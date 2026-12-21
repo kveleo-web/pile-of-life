@@ -1,12 +1,11 @@
 """Painter for the painted style (M2-01). Everything is an index into palette.hex, by material name
-(tools/regrade.py MEAN). Shapes are filled at 8x and brought down by majority, so curves land on
+(materials.py MEAN). Shapes are filled at 8x and brought down by majority, so curves land on
 clean pixels; details are set pixel by pixel. Files are written in the raws' design colours
 (palette_v1.hex, same index), which tools/pixel_pipeline.py turns into palette.hex."""
 import pathlib, sys
 from PIL import Image, ImageDraw
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-from regrade import M
+from materials import M
 V1 = [tuple(int(l[i:i + 2], 16) for i in (0, 2, 4)) for l in (ROOT / "assets/palette_v1.hex").read_text().split()]
 S = 8
 BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]

@@ -1,152 +1,106 @@
 #!/usr/bin/env python3
-"""Her room behind the monitor (M2-01): wall, window with curtain, desk, monitor body. The window
-panes are holes; the sky behind them is one of six 120x126 views picked by the clock and her mood."""
+"""Her room (M2-03), in ink. A bare wall, a bare window, a desk where everything lies parallel.
+The panes are holes: behind them is the building across the street, at six times of day."""
 import random
-from canvas import Canvas, M, chk, dots, ramp
-
-WX, WY, WW, WH = 504, 24, 120, 126      # the glass
+from ink import Ink, M, curve
+WX, WY, WW, WH = 504, 24, 120, 126
 
 
 def room():
-    c = Canvas(640, 360)
-    # wall: sage, lit from the window side; a faint paper stripe
-    def wall(x, y):
-        base = ramp(["wall", "wall", "wall_d", "wall_d"], 40, 330)(x, y)
-        if x % 16 == 0 and y % 4 < 2:
-            return "wall_d" if base == "wall" else "wall"
-        return base
-    c.rect(0, 0, 640, 318, wall)
-    # light the window throws round itself
-    for y in range(6, 200):
-        for x in range(484, 640):
-            d = max(WX - 6 - x, x - WX - WW - 6, WY - 6 - y, (y - WY - WH - 10) * 0.6, 0)
-            if 0 <= d < 14 and ((x + y) & 1) and d < 9 and c.get(x, y) == M["wall_d"]:
-                c.put(x, y, M["wall"])
-    # the monitor's body: top and right face, and its shadow on the wall
-    for y in range(18, 318):
-        w = min(26, max(0, (y - 14) // 3))
-        for x in range(483, 483 + w):
-            if x - 483 < w - 8 or (x + y) & 1:
-                c.put(x, y, M["leaf_d"] if (x + y) & 1 and x - 483 < w - 4 else M["wall_d"])
-    for z in range(1, 7):
-        c.rect(12 + z, 10 - z, 464, 1, "white" if z == 1 else "tint")
-        c.rect(475 + z, 10 - z, 1, 306, chk("shade", "tint") if z < 3 else "shade")
-    c.rect(18, 3, 464, 1, "ink"); c.rect(482, 4, 1, 306, "ink")
-    # window: frame, bars, sill
-    c.rect(WX - 7, WY - 7, WW + 14, WH + 14, "ink"); c.rect(WX - 6, WY - 6, WW + 12, WH + 12, "white")
-    c.rect(WX - 6, WY + WH + 3, WW + 12, 3, "shade"); c.rect(WX + WW + 3, WY - 6, 3, WH + 12, "tint")
-    c.rect(WX - 1, WY - 1, WW + 2, WH + 2, "soft")
+    c = Ink(640, 360)
+    c.rect(0, 0, 640, 318, "P")
+    # noon through a window we can't see: the light stops along one hard diagonal
+    dark = c.mask(lambda d: d.polygon([(q[0] * 8, q[1] * 8) for q in ((470, 196), (640, 154), (640, 318), (470, 318))], fill=255))
+    c.tone(dark, "K", "grid")
+    # where a picture used to hang
+    c.rect(0, 0, 0, 0, "P")
+    # the monitor's body: black, with one lit edge; its shadow on the wall is solid
+    c.poly([(482, 4), (482, 316), (496, 316), (496, 40)], "K")
+    c.rect(18, 3, 465, 8, "K"); c.rect(19, 4, 463, 1, "T"); c.rect(476, 5, 7, 306, "K"); c.tone({(x, y) for x in range(477, 482) for y in range(6, 310)}, "T", "line")
+    # window: a frame, a cross, a sill. no curtain
+    c.rect(WX - 7, WY - 7, WW + 14, WH + 14, "K"); c.rect(WX - 5, WY - 5, WW + 10, WH + 10, "P"); c.rect(WX - 2, WY - 2, WW + 4, WH + 4, "K")
     for y in range(WY, WY + WH):
-        for x in range(WX, WX + WW):
-            c.put(x, y, None)
-    c.rect(WX + 58, WY, 5, WH, "white"); c.rect(WX + 62, WY, 1, WH, "shade"); c.rect(WX + 57, WY, 1, WH, "soft"); c.rect(WX, WY + 44, WW, 4, "white"); c.rect(WX, WY + 47, WW, 1, "shade"); c.rect(WX, WY + 48, WW, 1, "soft")
-    c.rect(WX + 54, WY + 80, 3, 8, "ochre"); c.rect(WX + 54, WY + 87, 3, 1, "brown")
-    c.rect(WX - 12, WY + WH + 7, WW + 24, 7, "ink"); c.rect(WX - 11, WY + WH + 8, WW + 22, 4, "white"); c.rect(WX - 11, WY + WH + 11, WW + 22, 2, "shade")
-    # curtain rod and curtains: mustard linen, dithered folds
-    c.rect(488, 9, 152, 3, "umber"); c.rect(488, 9, 152, 1, "brown"); c.ell(488, 10.5, 3, 3, "umber")
-    def folds(x0, phase):
-        def f(x, y):
-            v = (x + phase + (y // 40)) % 9
-            if v < 2: return "lamp" if v == 0 or (x + y) & 1 else "ochre"
-            if v < 5: return "ochre"
-            if v < 7: return "brown" if (x + y) & 1 else "ochre"
-            return "brown"
-        return f
-    right = c.poly([(613, 12), (640, 12), (640, 212), (621, 212), (616, 150), (618, 90)], folds(613, 0))
-    left = c.poly([(490, 12), (509, 12), (506, 70), (499, 150), (501, 206), (488, 206)], folds(490, 3))
-    for cells in (right, left):
-        for (x, y) in cells:
-            if any((x + i, y + j) not in cells for i, j in ((1, 0), (-1, 0), (0, 1))) and x < 639:
-                c.put(x, y, M["umber"])
-    for x in (494, 500, 506, 618, 626, 634): c.rect(x, 8, 2, 5, "ochre")
-    # desk
-    def top(x, y):
-        g = (x * 3 + y * 47 + (x // 23) * (y % 5)) % 97
-        if g < 3 and y % 3 == 0: return "wood"
-        lit = 430 + (y - 316) * 3 < x < 625 + (y - 316) * 2
-        if lit: return "tan" if (x + y) & 1 else "skin2"
-        return "tan" if (y % 7) else ("brown" if x % 53 < 41 else "tan")
-    c.rect(0, 316, 640, 22, top); c.rect(0, 315, 640, 1, "umber"); c.rect(0, 337, 640, 1, "skin2")
-    c.rect(0, 338, 640, 12, lambda x, y: "brown" if y < 346 else ("umber" if (x + y) & 1 else "brown")); c.rect(0, 349, 640, 1, "void")
-    c.rect(0, 350, 640, 10, lambda x, y: "dark" if (x + y) & 1 or y > 353 else "umber")
-    for x in (90, 330, 560): c.rect(x, 342, 26, 2, "umber"); c.rect(x, 341, 26, 1, "ochre")
-    # shadow under the monitor
-    c.rect(30, 316, 452, 6, lambda x, y: "umber" if (x + y) & 1 or y < 318 else None)
+        for x in range(WX, WX + WW): c.put(x, y, None)
+    c.rect(WX + 57, WY, 6, WH, "K"); c.rect(WX + 59, WY, 2, WH, "P"); c.rect(WX, WY + 43, WW, 6, "K"); c.rect(WX, WY + 45, WW, 2, "P")
+    c.rect(WX - 12, WY + WH + 7, WW + 24, 7, "K"); c.rect(WX - 11, WY + WH + 8, WW + 22, 3, "P")
+    c.poly([(WX - 4, WY + WH + 14), (WX + WW + 12, WY + WH + 14), (WX + WW + 12, WY + WH + 18), (WX + 10, WY + WH + 18)], "K")
+    # the blind's cord, dead straight, and its little weight
+    c.rect(498, 0, 1, 118, "K"); c.rect(497, 118, 3, 6, "A")
+    # desk: paper-white, a black front, one long shadow
+    c.rect(0, 316, 640, 1, "K"); c.rect(0, 317, 640, 21, "P")
+    c.poly([(0, 317), (486, 317), (512, 338), (0, 338)], "T")
+    c.tone({(x, y) for x in range(512, 640) for y in range(318, 338)}, "T", "grid", on=["P"])
+    c.rect(0, 338, 640, 1, "K"); c.rect(0, 339, 640, 8, "P"); c.rect(0, 347, 640, 13, "K")
+    for x in (90, 330, 560): c.rect(x, 342, 26, 2, "K")
     # stand
-    c.poly([(206, 325), (292, 325), (302, 320), (216, 320)], "tint"); c.poly([(206, 325), (292, 325), (292, 329), (206, 329)], "shade"); c.rect(236, 316, 28, 8, "shade"); c.rect(236, 316, 28, 2, "soft"); c.rect(206, 329, 86, 1, "ink"); c.rect(238, 318, 3, 6, "tint")
-    # keyboard
-    c.poly([(74, 335), (196, 335), (204, 324), (86, 324)], "ink"); c.poly([(76, 333), (195, 333), (202, 325), (87, 325)], "paper")
+    c.poly([(206, 328), (292, 328), (302, 320), (216, 320)], "K"); c.rect(232, 316, 36, 8, "K"); c.rect(208, 328, 84, 2, "K"); c.path([(218, 321), (299, 321)], "P", sharp=True)
+    # keyboard, squared to the desk's edge. every key
+    c.rect(74, 323, 124, 13, "K"); c.rect(75, 324, 122, 10, "P")
     for r in range(3):
-        y = 326 + r * 3; x0 = 88 - r * 3
-        for k in range(17):
-            c.rect(x0 + k * 6 + 1, y, 5, 2, "shade" if (k + r) % 7 else ("acc" if k == 16 and r == 1 else "shade"))
-            c.rect(x0 + k * 6 + 1, y, 5, 1, "white")
-    # mouse
-    c.ell(336, 329, 8, 4, "ink"); c.ell(336, 328, 7, 3.2, "paper"); c.rect(336, 325, 1, 3, "shade"); c.line(343, 326, 356, 321, "ink")
-    # notebook with a pen, a ring where the mug lives, two sticky notes
-    c.poly([(8, 335), (48, 335), (56, 322), (18, 322)], "ink"); c.poly([(10, 333), (47, 333), (54, 323), (19, 323)], "rose"); c.poly([(13, 332), (44, 332), (50, 324), (21, 324)], "white")
-    for k in range(3): c.line(20 - k * 2, 326 + k * 2, 44 - k * 2, 326 + k * 2, "shade")
-    c.line(40, 334, 56, 325, "void"); c.line(41, 334, 57, 325, "acc")
-    c.poly([(382, 334), (396, 334), (400, 326), (387, 326)], "lamp"); c.poly([(400, 332), (414, 332), (418, 324), (405, 324)], "sky"); c.line(387, 329, 396, 329, "brown"); c.line(385, 331, 392, 331, "brown"); c.line(406, 327, 413, 327, "denim")
-    for a in range(0, 24):
-        import math
-        t = a / 24 * 6.283
-        c.put(round(440 + 8 * math.cos(t)), round(328 + 3.4 * math.sin(t)), M["brown"])
+        for k in range(20): c.rect(76 + k * 6, 325 + r * 3, 5, 2, "K" if not (k == 19 and r == 0) else "A")
+    # a mouse, a page, a pencil, a second pencil. parallel
+    c.rect(340, 323, 9, 13, "K"); c.rect(341, 324, 7, 11, "P"); c.rect(344, 324, 1, 5, "K")
+    c.rect(14, 322, 40, 14, "K"); c.rect(15, 323, 38, 12, "P")
+    for y in (325, 327, 329, 331): c.rect(18, y, 32 if y < 331 else 9, 1, "K")
+    for y in (325, 331): c.rect(382, y, 44, 3, "K"); c.rect(383, y + 1, 36, 1, "A" if y == 325 else "P"); c.rect(419, y + 1, 4, 1, "P")
+    c.rect(442, 322, 14, 14, "K"); c.rect(443, 323, 12, 12, "P"); c.rect(445, 325, 8, 1, "K"); c.rect(445, 327, 5, 1, "K")
     return c
 
 
-SKY = {
-    "morning": (["skin1", "lamp", "pale", "sky"][::-1], "wall_d", "soft", "deep", None),
-    "day": (["blue", "sky", "sky", "pale", "white"], "wall", "blue", "denim", None),
-    "gold": (["blue", "sky", "lamp", "ochre", "coral"], "coral", "rose", "deep", "lamp"),
-    "dusk": (["navy", "denim", "deep", "rose", "coral"], "soft", "deep", "navy", "lamp"),
-    "night": (["void", "navy", "navy", "denim"], "denim", "navy", "ink", "lamp"),
-    "rain": (["soft", "soft", "wall_d", "shade"], "soft", "deep", "ink", None),
+# sky, how it's toned, clouds, wall lit side, wall shade side, windows, lit windows
+VIEW = {
+    "morning": dict(sky="P", tone=("B", "grid", 0, 70), cloud=None, wall="P", side="K", red="T", win="K", lit=0),
+    "day": dict(sky="B", tone=None, cloud="P", wall="P", side="K", red="A", win="B", lit=0),
+    "gold": dict(sky="P", tone=("A", "chk", 0, 52), cloud="A", wall="T", side="K", red="A", win="K", lit=.15),
+    "dusk": dict(sky="B", tone=("K", "chk", 0, 60), cloud="K", wall="K", side="K", red="A", win="B", lit=.45),
+    "night": dict(sky="K", tone=("B", "dot", 40, 126), cloud=None, wall="K", side="K", red="K", win="B", lit=.2),
+    "rain": dict(sky="T", tone=("K", "grid", 0, 80), cloud="K", wall="T", side="K", red="T", win="K", lit=.1),
 }
 
 
-def sky(name):
-    cols, far, mid, near, lit = SKY[name]
-    c = Canvas(WW, WH)
-    r = random.Random(7)
-    c.rect(0, 0, WW, WH, ramp(cols, 0, 104))
-    if name == "morning": c.ell(30, 62, 9, 9, "white"); c.ell(30, 62, 7, 7, "lamp")
-    if name == "day": c.ell(94, 18, 8, 8, "white"); c.ell(94, 18, 6, 6, "lamp")
-    if name == "gold": c.ell(92, 72, 12, 12, "lamp"); c.rect(78, 70, 28, 1, "coral"); c.rect(78, 74, 28, 2, "coral")
-    if name == "night":
-        c.ell(26, 20, 7, 7, "lamp"); c.ell(29, 18, 6, 6, "navy")
-        for _ in range(26): c.put(r.randrange(WW), r.randrange(60), M["pale" if r.random() < .4 else "blue"])
-    if name in ("day", "morning", "gold"):          # clouds, flat below and dithered on top
-        for cx, cy, w in ((24, 26, 16), (74, 40, 20), (104, 34, 12)):
-            col = "white" if name != "gold" else "skin1"
-            for k, (dx, rr) in enumerate(((-w * .5, 4), (-w * .1, 7), (w * .4, 5))): c.ell(cx + dx, cy, rr, rr * .8, col)
-            c.rect(int(cx - w * .9), cy, int(w * 1.8), 3, lambda x, y: col if y < cy + 2 or (x + y) & 1 else None)
-            for y in range(cy + 3, cy + 9): c.rect(int(cx - w), y, 2 * w, 1, lambda x, yy: None)
-    def block(x, w, h, col, win, gap, seed):
-        y0 = 126 - h
-        c.rect(x, y0, w, h, col)
-        rr = random.Random(seed)
-        for wy in range(y0 + 3, 126, gap + 1):
-            for wx in range(x + 2, x + w - 2, gap):
-                if win == "lit":
-                    if lit and rr.random() < (.28 if name == "night" else .5): c.rect(wx, wy, 1 if gap < 4 else 2, 2, lit)
-                elif rr.random() < .8: c.rect(wx, wy, 1 if gap < 4 else 2, 2, win)
-    x = -3
-    while x < WW:                                    # far, then middle, then the office across the street
-        w = r.randrange(9, 17); block(x, w, r.randrange(34, 62), far, "lit" if lit else far, 3, x + 50); x += w
-    x = -5
-    while x < WW:
-        w = r.randrange(14, 22); h = r.randrange(22, 44); block(x, w, h, mid, "lit" if lit else far, 4, x + 90)
-        if w % 3 == 0: c.rect(x + w // 2, 126 - h - 7, 1, 7, mid); c.rect(x + w // 2 - 2, 126 - h - 5, 5, 1, mid)
-        x += w + r.randrange(0, 3)
-    block(70, 34, 70, near, "lit" if lit else mid, 5, 5); c.rect(70, 56, 34, 2, mid)
-    c.rect(75, 48, 9, 8, near); c.rect(97, 44, 1, 12, near)
-    c.rect(0, 118, WW, 8, near); c.rect(0, 118, WW, 1, lambda x, y: mid if x & 1 else None)
-    if name == "night": c.rect(80, 80, 4, 4, "lamp"); c.put(82, 82, M["ink"]); c.put(82, 83, M["ink"])   # someone else is still in
+def view(name):
+    v = VIEW[name]; c = Ink(WW, WH); r = random.Random(11)
+    c.rect(0, 0, WW, WH, v["sky"])
+    if v["tone"]:
+        a, k, y0, y1 = v["tone"]
+        c.tone({(x, y) for x in range(WW) for y in range(y0, y1)}, a, k)
+        if k == "chk": c.tone({(x, y) for x in range(WW) for y in range(y1, y1 + 16)}, a, "grid"); c.tone({(x, y) for x in range(WW) for y in range(y1 + 16, y1 + 34)}, a, "dot")
+    if name == "gold": c.ell(47, 62, 9, 9, "A")
+    if name == "morning": c.ell(47, 40, 7, 7, "P"); [c.path([(47 + 7 * __import__('math').cos(a / 10), 40 + 7 * __import__('math').sin(a / 10)) for a in range(64)], "K", sharp=True)]
+    if name == "night": c.ell(44, 20, 6, 6, "P"); [c.put(r.randrange(WW), r.randrange(50), M["P"]) for _ in range(14)]
+    if v["cloud"]:
+        for pts in ([(28, 34), (34, 26), (42, 27), (47, 19), (58, 18), (64, 26), (74, 25), (82, 33), (76, 37), (50, 36), (36, 38)], [(60, 60), (68, 53), (78, 55), (88, 50), (96, 58), (84, 62), (70, 63)]):
+            c.mass(pts, v["cloud"]) if name in ("day", "gold") else c.tone(c.mask(lambda d: d.polygon([(x * 8, y * 8) for x, y in curve(pts, True)], fill=255)), v["cloud"], "chk")
+    ln = "P" if v["wall"] == "K" else "K"
+    def wins(x0, y0, nx, ny, w, h, gx, gy):
+        for j in range(ny):
+            for i in range(nx):
+                lit = r.random() < v["lit"]
+                x, y = x0 + i * gx, y0 + j * gy
+                c.rect(x, y, w, h, "P" if lit and v["wall"] != "P" else v["win"])
+                if v["wall"] != "K": c.rect(x, y, w, 1, "K"); c.rect(x, y, 1, h, "K")
+    # far: a water tower and a flat block, one tone
+    c.rect(44, 66, 34, 60, v["wall"]); c.path([(44, 126), (44, 66), (78, 66), (78, 126)], ln, sharp=True); wins(48, 71, 4, 8, 4, 3, 7, 6)
+    c.rect(56, 54, 10, 8, v["side"] if v["wall"] != "K" else "K"); c.path([(56, 62), (56, 66)], ln, sharp=True); c.path([(65, 62), (65, 66)], ln, sharp=True); c.path([(55, 54), (60, 50), (66, 54), (55, 54)], ln, sharp=True)
+    # left: the red building, stacked balconies, its side in black
+    c.rect(0, 28, 34, 98, v["red"]); c.rect(34, 28, 8, 98, v["side"]); c.rect(0, 26, 43, 3, "K"); c.rect(0, 27, 42, 1, ln if v["wall"] != "K" else "B")
+    for j in range(7):
+        y = 34 + j * 14
+        c.rect(0, y, 30, 6, "K"); wins(2, y + 1, 3, 1, 7, 4, 9, 0); c.rect(0, y + 8, 34, 1, "K")
+        for x in range(1, 32, 3): c.rect(x, y + 9, 1, 3, "K")
+    # right: a white slab with a grid of windows, all of them alike
+    c.rect(84, 38, 36, 88, v["wall"]); c.poly([(84, 38), (90, 38), (90, 126), (84, 126)], v["side"]); c.path([(84, 126), (84, 38), (120, 38)], ln, sharp=True); wins(94, 44, 4, 11, 4, 4, 7, 7)
+    # street level: a pole, a transformer, wires that sag
+    c.rect(72, 10, 2, 116, "K"); c.rect(66, 16, 14, 1, "K"); c.rect(64, 22, 18, 1, "K"); c.rect(75, 26, 5, 9, "K"); c.rect(76, 28, 3, 1, "P")
+    wire = "K" if v["sky"] != "K" else "B"
+    for (x0, y0, x1, y1, s) in ((0, 6, 66, 16, 5), (0, 13, 64, 22, 6), (0, 20, 73, 24, 7), (80, 16, 120, 6, 4), (82, 22, 120, 14, 5)):
+        c.path([(x0, y0), ((x0 + x1) / 2, (y0 + y1) / 2 + s), (x1, y1)], wire)
+    if name == "day": c.lock([(30, 10), (34, 12), (39, 9)], 2, "K")       # one crow, going
+    if name == "night": c.rect(94, 72, 4, 4, "A")                      # someone else is still in
     return c
 
 
 if __name__ == "__main__":
     room().save("desk_monitor_back")
-    for n in SKY: sky(n).save("sky_" + n)
-    print("room and", len(SKY), "skies")
+    for n in VIEW: view(n).save("sky_" + n)
+    print("room and", len(VIEW), "views")

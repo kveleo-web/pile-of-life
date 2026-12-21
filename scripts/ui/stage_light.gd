@@ -1,7 +1,7 @@
 class_name StageLight
 extends Control
 ## The stage light on the heap (M1-41b). A beam from the upper left falls on the prop still
-## waiting for its day: behind the heap it weaves lamplight into the wall; in front, its edges are
+## waiting for its day: behind the heap it clears the wall to bare paper; in front, its edges are
 ## dotted accent lines and dust drifts down through it a pixel at a time. Two nodes share one
 ## beam: `front` false sits behind the heap's things, true in front of them. Whole pixels only.
 
@@ -46,7 +46,7 @@ func step_motes() -> void:
 func _draw() -> void:
 	if target.size == Vector2.ZERO:
 		return
-	var lamp := Assets.raw("amber_light")
+	var lamp := Assets.raw("skin_light")
 	var accent := Assets.raw("alert_red")
 	var by := int(target.end.y) - 2
 	for y in by:
@@ -54,6 +54,9 @@ func _draw() -> void:
 		if not front:
 			var x0: int = maxi(int(r[0]), WALL_X)   # the monitor's shadow stays; only the wall lights up
 			if int(r[1]) >= x0:
+				if y > 164:   # below the window the wall is cleared to bare paper
+					draw_rect(Rect2(x0, y, int(r[1]) - x0 + 1, 1), lamp)
+					continue
 				for x in range(x0 + (x0 + y) % 2, int(r[1]) + 1, 2):
 					draw_rect(Rect2(x, y, 1, 1), lamp)
 		elif y % 2 == 0:

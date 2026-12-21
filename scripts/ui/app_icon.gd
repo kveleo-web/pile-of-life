@@ -6,7 +6,7 @@ extends Control
 
 const SPRITE := {
 	"postbox": "icon_postbox", "ping": "icon_ping", "files": "icon_files", "sheets": "icon_sheets", "connectinn": "icon_rungs", "projects": "icon_files",
-	"home": "icon_home", "secondly": "icon_secondly", "start": "icon_start", "alert": "icon_alert",
+	"home": "icon_home", "meeting": "icon_meeting", "secondly": "icon_secondly", "start": "icon_start", "alert": "icon_alert",
 	"cliptok": "fav_cliptok", "reeltube": "fav_reeltube", "scentvault": "fav_scentvault",
 	"cartgrave": "fav_cartgrave", "threadbare": "fav_threadbare",
 }

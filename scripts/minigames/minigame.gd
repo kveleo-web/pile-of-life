@@ -49,7 +49,7 @@ func build_frame(title: String) -> void:
 
 func _app_kind(title: String) -> String:
 	var t := title.to_lower()
-	for k in ["postbox", "ping", "secondly", "connectinn", "projects"]:
+	for k in ["postbox", "ping", "secondly", "connectinn", "projects", "meeting"]:
 		if t.begins_with(k):
 			return k
 	return "home"

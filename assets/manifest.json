@@ -677,17 +677,12 @@
       ],
       "batch": "m1-dock",
       "category": "dock_icon",
-      "prompt": "app icon tile, white envelope on steel blue rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "app icon tile, white envelope on steel blue rounded square. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "3f5a78",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_db9326b3",
-        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
-        "dump": "raw/pixelwright/icon_postbox.txt"
-      }
+      "style": "painted",
+      "source": "tools/paint/icons.py",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_ai_off",
@@ -743,17 +738,12 @@
       ],
       "batch": "m1-dock",
       "category": "dock_icon",
-      "prompt": "app icon tile, two overlapping chat bubbles on green rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "app icon tile, two overlapping chat bubbles on green rounded square. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "2f8a6e",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_db9326b3",
-        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
-        "dump": "raw/pixelwright/icon_ping.txt"
-      }
+      "style": "painted",
+      "source": "tools/paint/icons.py",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_files",
@@ -765,17 +755,12 @@
       ],
       "batch": "m1-dock",
       "category": "dock_icon",
-      "prompt": "app icon tile, amber folder on dark rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "app icon tile, amber folder on dark rounded square. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "e8c872",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_db9326b3",
-        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
-        "dump": "raw/pixelwright/icon_files.txt"
-      }
+      "style": "painted",
+      "source": "tools/paint/icons.py",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_sheets",
@@ -787,17 +772,12 @@
       ],
       "batch": "m1-dock",
       "category": "dock_icon",
-      "prompt": "app icon tile, light spreadsheet grid on dark green rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "app icon tile, light spreadsheet grid on dark green rounded square. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "0f5a4a",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_db9326b3",
-        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
-        "dump": "raw/pixelwright/icon_sheets.txt"
-      }
+      "style": "painted",
+      "source": "tools/paint/icons.py",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_home",
@@ -809,17 +789,29 @@
       ],
       "batch": "m1-dock",
       "category": "dock_icon",
-      "prompt": "app icon tile, small house on mauve rounded square. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "app icon tile, small house on mauve rounded square. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "7f7489",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_db9326b3",
-        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
-        "dump": "raw/pixelwright/icon_home.txt"
-      }
+      "style": "painted",
+      "source": "tools/paint/icons.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "icon_meeting",
+      "file": "sprites/icon_meeting.png",
+      "raw": "raw/icon_meeting.png",
+      "size": [
+        16,
+        16
+      ],
+      "batch": "m1-dock",
+      "category": "dock_icon",
+      "prompt": "app icon tile, a grid of four camera tiles, one lit. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/paint/icons.py",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_start",
@@ -831,17 +823,12 @@
       ],
       "batch": "m1-dock",
       "category": "dock_icon",
-      "prompt": "round system button, ring with center dot. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "round system button, ring with center dot. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "7f7489",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_db9326b3",
-        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
-        "dump": "raw/pixelwright/icon_start.txt"
-      }
+      "style": "painted",
+      "source": "tools/paint/icons.py",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_alert",
@@ -853,17 +840,12 @@
       ],
       "batch": "m1-dock",
       "category": "dock_icon",
-      "prompt": "notification bell, amber, small clapper. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "notification bell, amber, small clapper. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "e8c872",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_db9326b3",
-        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
-        "dump": "raw/pixelwright/icon_alert.txt"
-      }
+      "style": "painted",
+      "source": "tools/paint/icons.py",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_speaker_on",
@@ -875,17 +857,12 @@
       ],
       "batch": "m1-dock",
       "category": "dock_icon",
-      "prompt": "speaker icon with two sound waves, light lilac. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "speaker icon with two sound waves, light lilac. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "d6cbd8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_db9326b3",
-        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
-        "dump": "raw/pixelwright/icon_speaker_on.txt"
-      }
+      "style": "painted",
+      "source": "tools/paint/icons.py",
+      "palette_mode": "strict"
     },
     {
       "id": "icon_speaker_off",
@@ -897,17 +874,12 @@
       ],
       "batch": "m1-dock",
       "category": "dock_icon",
-      "prompt": "muted speaker icon with small x, light lilac. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "muted speaker icon with small x, light lilac. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "7f7489",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_db9326b3",
-        "script": "pixels_write, tools/pixelwright/sheets.md (dock_icons, one sheet sliced by slot)",
-        "dump": "raw/pixelwright/icon_speaker_off.txt"
-      }
+      "style": "painted",
+      "source": "tools/paint/icons.py",
+      "palette_mode": "strict"
     },
     {
       "id": "fav_cliptok",
@@ -1838,12 +1810,12 @@
       "file": "sprites/clip_person_a.png",
       "raw": "raw/clip_person_a.png",
       "size": [
-        44,
-        52
+        72,
+        72
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the heiress: glossy centre-part hair, gold hoop, red lips, black turtleneck, gold chain; hunter eyes, half-smile. full palette, light from the upper left, coloured dither",
+      "prompt": "bust that mogs the viewer, the heiress: glossy centre-part hair, gold hoop, red lips, black turtleneck, gold chain; hunter eyes, half-smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -1855,12 +1827,12 @@
       "file": "sprites/clip_person_b.png",
       "raw": "raw/clip_person_b.png",
       "size": [
-        44,
-        52
+        72,
+        72
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the founder: swept-back hair, cut jaw with stubble, blazer over an open collar, chain, phone held up; hunter eyes, half-smile. full palette, light from the upper left, coloured dither",
+      "prompt": "bust that mogs the viewer, the founder: swept-back hair, cut jaw with stubble, blazer over an open collar, chain, phone held up; hunter eyes, half-smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -1872,12 +1844,12 @@
       "file": "sprites/clip_person_c.png",
       "raw": "raw/clip_person_c.png",
       "size": [
-        44,
-        52
+        72,
+        72
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the it-girl: slick high bun, sunglasses pushed up, drop earring, red lips, sharp-shouldered blazer; hunter eyes, half-smile. full palette, light from the upper left, coloured dither",
+      "prompt": "bust that mogs the viewer, the it-girl: slick high bun, sunglasses pushed up, drop earring, red lips, sharp-shouldered blazer; hunter eyes, half-smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -1889,12 +1861,12 @@
       "file": "sprites/clip_person_d.png",
       "raw": "raw/clip_person_d.png",
       "size": [
-        44,
-        52
+        72,
+        72
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the wellness girl: blowout with side sweep, red lips, cashmere, matcha cup in both hands; hunter eyes, half-smile. full palette, light from the upper left, coloured dither",
+      "prompt": "bust that mogs the viewer, the wellness girl: blowout with side sweep, red lips, cashmere, matcha cup in both hands; hunter eyes, half-smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -1906,12 +1878,12 @@
       "file": "sprites/clip_person_e.png",
       "raw": "raw/clip_person_e.png",
       "size": [
-        44,
-        52
+        72,
+        72
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the model: curtain hair, sharp jaw, coat over a turtleneck; hunter eyes, half-smile. full palette, light from the upper left, coloured dither",
+      "prompt": "bust that mogs the viewer, the model: curtain hair, sharp jaw, coat over a turtleneck; hunter eyes, half-smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -1923,12 +1895,12 @@
       "file": "sprites/clip_person_f.png",
       "raw": "raw/clip_person_f.png",
       "size": [
-        44,
-        52
+        72,
+        72
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, old money: side part, polo collar, sweater knotted over the shoulders; hunter eyes, half-smile. full palette, light from the upper left, coloured dither",
+      "prompt": "bust that mogs the viewer, old money: side part, polo collar, sweater knotted over the shoulders; hunter eyes, half-smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -1945,7 +1917,7 @@
       ],
       "batch": "m1-room",
       "category": "scene",
-      "prompt": "semi-isometric desk top with grain and a coffee ring, wide monitor stand foot and neck, monitor body and rear housing with vents; drawn behind the bezel. full palette, light from the upper left, coloured dither",
+      "prompt": "semi-isometric desk top with grain and a coffee ring, wide monitor stand foot and neck, monitor body and rear housing with vents; drawn behind the bezel. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "3d3546",
       "style": "painted",
@@ -1984,7 +1956,7 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "designer living room: floor-to-ceiling window on the skyline, long low sofa, framed art, floor lamp. full palette, light from the upper left, coloured dither",
+      "prompt": "designer living room: floor-to-ceiling window on the skyline, long low sofa, framed art, floor lamp. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -2001,7 +1973,7 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "corner office over the skyline at sunrise: glass walls, slim desk, monitor, orchid. full palette, light from the upper left, coloured dither",
+      "prompt": "corner office over the skyline at sunrise: glass walls, slim desk, monitor, orchid. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -2018,7 +1990,7 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "home gym: slatted wall, tall mirror, dumbbells sorted by size, plant. full palette, light from the upper left, coloured dither",
+      "prompt": "home gym: slatted wall, tall mirror, dumbbells sorted by size, plant. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -2035,7 +2007,7 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "marble kitchen: island with veins, three pendants, matching labelled jars, fruit bowl. full palette, light from the upper left, coloured dither",
+      "prompt": "marble kitchen: island with veins, three pendants, matching labelled jars, fruit bowl. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -2052,7 +2024,7 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "walk-in wardrobe: rails of evenly spaced clothes, lit shoe shelves, handbags on display. full palette, light from the upper left, coloured dither",
+      "prompt": "walk-in wardrobe: rails of evenly spaced clothes, lit shoe shelves, handbags on display. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -2069,7 +2041,7 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "library with spines sorted by colour, rolling ladder, armchair, reading lamp. full palette, light from the upper left, coloured dither",
+      "prompt": "library with spines sorted by colour, rolling ladder, armchair, reading lamp. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -2086,7 +2058,7 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "spa bathroom: freestanding tub, wide window on the sea, folded towels, candles. full palette, light from the upper left, coloured dither",
+      "prompt": "spa bathroom: freestanding tub, wide window on the sea, folded towels, candles. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -2103,7 +2075,7 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "infinity pool terrace over the sea at sunset: loungers with folded towels, palm. full palette, light from the upper left, coloured dither",
+      "prompt": "infinity pool terrace over the sea at sunset: loungers with folded towels, palm. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "f6d6c8",
       "style": "painted",
@@ -2885,12 +2857,12 @@
       "file": "sprites/face_hendrik.png",
       "raw": "raw/face_hendrik.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Hendrik Vos, team lead, he: silver hair, quarter-zip; neutral. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Hendrik Vos, team lead, he: silver hair, quarter-zip; neutral. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -2902,12 +2874,12 @@
       "file": "sprites/face_hendrik_warm.png",
       "raw": "raw/face_hendrik_warm.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Hendrik Vos, team lead, he: silver hair, quarter-zip; smiling. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Hendrik Vos, team lead, he: silver hair, quarter-zip; smiling. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -2919,29 +2891,12 @@
       "file": "sprites/face_hendrik_tense.png",
       "raw": "raw/face_hendrik_tense.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Hendrik Vos, team lead, he: silver hair, quarter-zip; brows down, mouth tight. full palette, light from the upper left, coloured dither",
-      "generator": "procedural",
-      "fallback_color": "e0a27e",
-      "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
-    },
-    {
-      "id": "head_hendrik",
-      "file": "sprites/head_hendrik.png",
-      "raw": "raw/head_hendrik.png",
-      "size": [
-        24,
-        24
-      ],
-      "batch": "m2-cast",
-      "category": "portrait",
-      "prompt": "head crop, Hendrik Vos, team lead, he: silver hair, quarter-zip. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Hendrik Vos, team lead, he: silver hair, quarter-zip; brows down, mouth tight. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -2953,12 +2908,12 @@
       "file": "sprites/face_mara.png",
       "raw": "raw/face_mara.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Mara Lind, people & culture, she: auburn curls; neutral. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Mara Lind, people & culture, she: auburn curls; neutral. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -2970,12 +2925,12 @@
       "file": "sprites/face_mara_warm.png",
       "raw": "raw/face_mara_warm.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Mara Lind, people & culture, she: auburn curls; smiling. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Mara Lind, people & culture, she: auburn curls; smiling. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -2987,29 +2942,12 @@
       "file": "sprites/face_mara_tense.png",
       "raw": "raw/face_mara_tense.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Mara Lind, people & culture, she: auburn curls; brows down, mouth tight. full palette, light from the upper left, coloured dither",
-      "generator": "procedural",
-      "fallback_color": "e0a27e",
-      "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
-    },
-    {
-      "id": "head_mara",
-      "file": "sprites/head_mara.png",
-      "raw": "raw/head_mara.png",
-      "size": [
-        24,
-        24
-      ],
-      "batch": "m2-cast",
-      "category": "portrait",
-      "prompt": "head crop, Mara Lind, people & culture, she: auburn curls. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Mara Lind, people & culture, she: auburn curls; brows down, mouth tight. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3021,12 +2959,12 @@
       "file": "sprites/face_jonas.png",
       "raw": "raw/face_jonas.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Jonas Beck, engineer, he: beard, taped headphones; neutral. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Jonas Beck, engineer, he: beard, taped headphones; neutral. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3038,12 +2976,12 @@
       "file": "sprites/face_jonas_warm.png",
       "raw": "raw/face_jonas_warm.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Jonas Beck, engineer, he: beard, taped headphones; smiling. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Jonas Beck, engineer, he: beard, taped headphones; smiling. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3055,29 +2993,12 @@
       "file": "sprites/face_jonas_tense.png",
       "raw": "raw/face_jonas_tense.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Jonas Beck, engineer, he: beard, taped headphones; brows down, mouth tight. full palette, light from the upper left, coloured dither",
-      "generator": "procedural",
-      "fallback_color": "e0a27e",
-      "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
-    },
-    {
-      "id": "head_jonas",
-      "file": "sprites/head_jonas.png",
-      "raw": "raw/head_jonas.png",
-      "size": [
-        24,
-        24
-      ],
-      "batch": "m2-cast",
-      "category": "portrait",
-      "prompt": "head crop, Jonas Beck, engineer, he: beard, taped headphones. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Jonas Beck, engineer, he: beard, taped headphones; brows down, mouth tight. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3089,12 +3010,12 @@
       "file": "sprites/face_dana.png",
       "raw": "raw/face_dana.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Dana Okafor, client lead, she: cropped hair, white blazer; neutral. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Dana Okafor, client lead, she: cropped hair, white blazer; neutral. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3106,12 +3027,12 @@
       "file": "sprites/face_dana_warm.png",
       "raw": "raw/face_dana_warm.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Dana Okafor, client lead, she: cropped hair, white blazer; smiling. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Dana Okafor, client lead, she: cropped hair, white blazer; smiling. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3123,29 +3044,12 @@
       "file": "sprites/face_dana_tense.png",
       "raw": "raw/face_dana_tense.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Dana Okafor, client lead, she: cropped hair, white blazer; brows down, mouth tight. full palette, light from the upper left, coloured dither",
-      "generator": "procedural",
-      "fallback_color": "e0a27e",
-      "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
-    },
-    {
-      "id": "head_dana",
-      "file": "sprites/head_dana.png",
-      "raw": "raw/head_dana.png",
-      "size": [
-        24,
-        24
-      ],
-      "batch": "m2-cast",
-      "category": "portrait",
-      "prompt": "head crop, Dana Okafor, client lead, she: cropped hair, white blazer. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Dana Okafor, client lead, she: cropped hair, white blazer; brows down, mouth tight. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3157,12 +3061,12 @@
       "file": "sprites/face_teo.png",
       "raw": "raw/face_teo.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Teo Marchetti, IT, he: black curls, glasses; neutral. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Teo Marchetti, IT, he: black curls, glasses; neutral. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3174,12 +3078,12 @@
       "file": "sprites/face_teo_warm.png",
       "raw": "raw/face_teo_warm.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Teo Marchetti, IT, he: black curls, glasses; smiling. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Teo Marchetti, IT, he: black curls, glasses; smiling. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3191,29 +3095,12 @@
       "file": "sprites/face_teo_tense.png",
       "raw": "raw/face_teo_tense.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Teo Marchetti, IT, he: black curls, glasses; brows down, mouth tight. full palette, light from the upper left, coloured dither",
-      "generator": "procedural",
-      "fallback_color": "e0a27e",
-      "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
-    },
-    {
-      "id": "head_teo",
-      "file": "sprites/head_teo.png",
-      "raw": "raw/head_teo.png",
-      "size": [
-        24,
-        24
-      ],
-      "batch": "m2-cast",
-      "category": "portrait",
-      "prompt": "head crop, Teo Marchetti, IT, he: black curls, glasses. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Teo Marchetti, IT, he: black curls, glasses; brows down, mouth tight. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3225,12 +3112,12 @@
       "file": "sprites/face_ruth.png",
       "raw": "raw/face_ruth.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Ruth Adeyemi, finance, she: grey locs up, glasses on a chain; neutral. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Ruth Adeyemi, finance, she: grey locs up, glasses on a chain; neutral. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3242,12 +3129,12 @@
       "file": "sprites/face_ruth_warm.png",
       "raw": "raw/face_ruth_warm.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Ruth Adeyemi, finance, she: grey locs up, glasses on a chain; smiling. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Ruth Adeyemi, finance, she: grey locs up, glasses on a chain; smiling. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3259,29 +3146,12 @@
       "file": "sprites/face_ruth_tense.png",
       "raw": "raw/face_ruth_tense.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Ruth Adeyemi, finance, she: grey locs up, glasses on a chain; brows down, mouth tight. full palette, light from the upper left, coloured dither",
-      "generator": "procedural",
-      "fallback_color": "e0a27e",
-      "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
-    },
-    {
-      "id": "head_ruth",
-      "file": "sprites/head_ruth.png",
-      "raw": "raw/head_ruth.png",
-      "size": [
-        24,
-        24
-      ],
-      "batch": "m2-cast",
-      "category": "portrait",
-      "prompt": "head crop, Ruth Adeyemi, finance, she: grey locs up, glasses on a chain. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Ruth Adeyemi, finance, she: grey locs up, glasses on a chain; brows down, mouth tight. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3293,12 +3163,12 @@
       "file": "sprites/face_felix.png",
       "raw": "raw/face_felix.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Felix Brandt, Corvane account manager, he: ginger side part, lanyard; neutral. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Felix Brandt, Corvane account manager, he: ginger side part, lanyard; neutral. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3310,12 +3180,12 @@
       "file": "sprites/face_felix_warm.png",
       "raw": "raw/face_felix_warm.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Felix Brandt, Corvane account manager, he: ginger side part, lanyard; smiling. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Felix Brandt, Corvane account manager, he: ginger side part, lanyard; smiling. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3327,29 +3197,12 @@
       "file": "sprites/face_felix_tense.png",
       "raw": "raw/face_felix_tense.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Felix Brandt, Corvane account manager, he: ginger side part, lanyard; brows down, mouth tight. full palette, light from the upper left, coloured dither",
-      "generator": "procedural",
-      "fallback_color": "e0a27e",
-      "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
-    },
-    {
-      "id": "head_felix",
-      "file": "sprites/head_felix.png",
-      "raw": "raw/head_felix.png",
-      "size": [
-        24,
-        24
-      ],
-      "batch": "m2-cast",
-      "category": "portrait",
-      "prompt": "head crop, Felix Brandt, Corvane account manager, he: ginger side part, lanyard. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Felix Brandt, Corvane account manager, he: ginger side part, lanyard; brows down, mouth tight. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3361,12 +3214,12 @@
       "file": "sprites/face_lotte.png",
       "raw": "raw/face_lotte.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Lotte Smit, platform PM, she: blonde ponytail, running jacket; neutral. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Lotte Smit, platform PM, she: blonde ponytail, running jacket; neutral. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3378,12 +3231,12 @@
       "file": "sprites/face_lotte_warm.png",
       "raw": "raw/face_lotte_warm.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Lotte Smit, platform PM, she: blonde ponytail, running jacket; smiling. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Lotte Smit, platform PM, she: blonde ponytail, running jacket; smiling. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3395,29 +3248,12 @@
       "file": "sprites/face_lotte_tense.png",
       "raw": "raw/face_lotte_tense.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Lotte Smit, platform PM, she: blonde ponytail, running jacket; brows down, mouth tight. full palette, light from the upper left, coloured dither",
-      "generator": "procedural",
-      "fallback_color": "e0a27e",
-      "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
-    },
-    {
-      "id": "head_lotte",
-      "file": "sprites/head_lotte.png",
-      "raw": "raw/head_lotte.png",
-      "size": [
-        24,
-        24
-      ],
-      "batch": "m2-cast",
-      "category": "portrait",
-      "prompt": "head crop, Lotte Smit, platform PM, she: blonde ponytail, running jacket. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Lotte Smit, platform PM, she: blonde ponytail, running jacket; brows down, mouth tight. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3429,12 +3265,12 @@
       "file": "sprites/face_sabine.png",
       "raw": "raw/face_sabine.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Sabine Wolter, reporting, she: black bob, red glasses; neutral. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Sabine Wolter, reporting, she: black bob, red glasses; neutral. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3446,12 +3282,12 @@
       "file": "sprites/face_sabine_warm.png",
       "raw": "raw/face_sabine_warm.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Sabine Wolter, reporting, she: black bob, red glasses; smiling. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Sabine Wolter, reporting, she: black bob, red glasses; smiling. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3463,29 +3299,12 @@
       "file": "sprites/face_sabine_tense.png",
       "raw": "raw/face_sabine_tense.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Sabine Wolter, reporting, she: black bob, red glasses; brows down, mouth tight. full palette, light from the upper left, coloured dither",
-      "generator": "procedural",
-      "fallback_color": "e0a27e",
-      "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
-    },
-    {
-      "id": "head_sabine",
-      "file": "sprites/head_sabine.png",
-      "raw": "raw/head_sabine.png",
-      "size": [
-        24,
-        24
-      ],
-      "batch": "m2-cast",
-      "category": "portrait",
-      "prompt": "head crop, Sabine Wolter, reporting, she: black bob, red glasses. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Sabine Wolter, reporting, she: black bob, red glasses; brows down, mouth tight. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3497,12 +3316,12 @@
       "file": "sprites/face_annelies.png",
       "raw": "raw/face_annelies.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Annelies Rook, CEO, she: white hair, dark suit; neutral. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Annelies Rook, CEO, she: white hair, dark suit; neutral. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3514,12 +3333,12 @@
       "file": "sprites/face_annelies_warm.png",
       "raw": "raw/face_annelies_warm.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Annelies Rook, CEO, she: white hair, dark suit; smiling. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Annelies Rook, CEO, she: white hair, dark suit; smiling. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3531,29 +3350,12 @@
       "file": "sprites/face_annelies_tense.png",
       "raw": "raw/face_annelies_tense.png",
       "size": [
-        44,
-        52
+        88,
+        100
       ],
       "batch": "m2-cast",
       "category": "portrait",
-      "prompt": "bust portrait, Annelies Rook, CEO, she: white hair, dark suit; brows down, mouth tight. full palette, light from the upper left, coloured dither",
-      "generator": "procedural",
-      "fallback_color": "e0a27e",
-      "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
-    },
-    {
-      "id": "head_annelies",
-      "file": "sprites/head_annelies.png",
-      "raw": "raw/head_annelies.png",
-      "size": [
-        24,
-        24
-      ],
-      "batch": "m2-cast",
-      "category": "portrait",
-      "prompt": "head crop, Annelies Rook, CEO, she: white hair, dark suit. full palette, light from the upper left, coloured dither",
+      "prompt": "bust portrait, Annelies Rook, CEO, she: white hair, dark suit; brows down, mouth tight. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "e0a27e",
       "style": "painted",
@@ -3570,7 +3372,7 @@
       ],
       "batch": "m2-room",
       "category": "scene",
-      "prompt": "the city through the window, pale early light. full palette, light from the upper left, coloured dither",
+      "prompt": "the city through the window, pale early light. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "9cc3e6",
       "style": "painted",
@@ -3587,7 +3389,7 @@
       ],
       "batch": "m2-room",
       "category": "scene",
-      "prompt": "the city through the window, blue with clouds. full palette, light from the upper left, coloured dither",
+      "prompt": "the city through the window, blue with clouds. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "9cc3e6",
       "style": "painted",
@@ -3604,7 +3406,7 @@
       ],
       "batch": "m2-room",
       "category": "scene",
-      "prompt": "the city through the window, low sun. full palette, light from the upper left, coloured dither",
+      "prompt": "the city through the window, low sun. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "9cc3e6",
       "style": "painted",
@@ -3621,7 +3423,7 @@
       ],
       "batch": "m2-room",
       "category": "scene",
-      "prompt": "the city through the window, purple, first windows lit. full palette, light from the upper left, coloured dither",
+      "prompt": "the city through the window, purple, first windows lit. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "9cc3e6",
       "style": "painted",
@@ -3638,7 +3440,7 @@
       ],
       "batch": "m2-room",
       "category": "scene",
-      "prompt": "the city through the window, dark, lit windows. full palette, light from the upper left, coloured dither",
+      "prompt": "the city through the window, dark, lit windows. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "9cc3e6",
       "style": "painted",
@@ -3655,7 +3457,7 @@
       ],
       "batch": "m2-room",
       "category": "scene",
-      "prompt": "the city through the window, grey, heavy cloud. full palette, light from the upper left, coloured dither",
+      "prompt": "the city through the window, grey, heavy cloud. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "9cc3e6",
       "style": "painted",

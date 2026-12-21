@@ -49,14 +49,17 @@ static func pronouns(line: String, name: String) -> String:
 	return line
 
 
-## The wall behind them: two neighbouring tones, dithered.
-static func backdrop(parent: Node, name: String, pos: Vector2, size: Vector2) -> ColorRect:
-	var bg: Array = all().get(who(name), {}).get("bg", ["mauve", "dusk"])
-	return UI.dither(parent, pos, size, false, bg[0], bg[1])
+## What's behind them: one flat, untranslated.
+static func backdrop(parent: Node, name: String, size: Vector2) -> void:
+	var r := UI.rect(parent, Vector2.ZERO, size, "dusk")
+	r.color = Assets.raw(String(all().get(who(name), {}).get("bg", "mauve")))
 
 
-## A framed portrait. The face stands on the frame's bottom edge; returns the picture, for set_mood.
-static func portrait(parent: Node, name: String, pos: Vector2, size: Vector2, mood: String = "") -> TextureRect:
+## A framed portrait, looking out. The sprite is 88x100; a smaller frame closes in on the face
+## (FOCUS sits at the same height in every frame). Returns the picture, for set_mood.
+const FOCUS := Vector2(44, 47)
+
+static func portrait(parent: Node, name: String, pos: Vector2, size: Vector2, mood: String = "", focus: Vector2 = FOCUS) -> TextureRect:
 	UI.rect(parent, pos, size, "ink")
 	var inner := Control.new()
 	inner.position = pos + Vector2.ONE
@@ -64,11 +67,15 @@ static func portrait(parent: Node, name: String, pos: Vector2, size: Vector2, mo
 	inner.clip_contents = true
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(inner)
-	backdrop(inner, name, Vector2.ZERO, inner.size)
+	backdrop(inner, name, inner.size)
 	var id := face(name, mood)
 	if id == "":
 		return null
-	return UI.sprite(inner, id, Vector2(floorf((inner.size.x - 44.0) / 2.0), maxf(0.0, inner.size.y - 52.0)))
+	var at := (inner.size * 0.5 - focus).round()
+	at.y = maxf(at.y, inner.size.y - 100.0)          # shoulders never float
+	if inner.size.y >= 100.0:
+		at.y = inner.size.y - 100.0
+	return UI.sprite(inner, id, at)
 
 
 static func set_mood(pic: TextureRect, name: String, mood: String) -> void:
@@ -77,20 +84,13 @@ static func set_mood(pic: TextureRect, name: String, mood: String) -> void:
 		pic.texture = Assets.tex(id)
 
 
-## 24x24: their head, or a tile with an initial (# for a channel).
+## 24x24 for lists: one eye. A stranger or a channel gets a tile with an initial (# for a channel).
 static func avatar(parent: Node, name: String, pos: Vector2) -> void:
 	var n := who(name)
-	UI.rect(parent, pos, Vector2(24, 24), "ink")
-	if n != "" and Assets.entries.has("head_" + String(all()[n]["face"])):
-		var c := Control.new()
-		c.position = pos + Vector2.ONE
-		c.size = Vector2(22, 22)
-		c.clip_contents = true
-		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		parent.add_child(c)
-		backdrop(c, n, Vector2.ZERO, c.size)
-		UI.sprite(c, "head_" + String(all()[n]["face"]), Vector2(-1, -1))
+	if n != "" and face(n) != "":
+		portrait(parent, n, pos, Vector2(24, 24), "", Vector2(33, 43))
 		return
+	UI.rect(parent, pos, Vector2(24, 24), "ink")
 	UI.rect(parent, pos + Vector2.ONE, Vector2(22, 22), "sketch_ink_light")
 	var ch := name.left(1).to_upper()
 	UI.text(parent, ch, pos + Vector2(floorf((24.0 - UI.text_width(ch, Assets.BODY_SIZE, true)) / 2.0), 4), "ink", 0, false, true)

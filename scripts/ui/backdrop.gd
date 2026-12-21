@@ -57,7 +57,7 @@ func _draw_window() -> void:
 		return
 	draw_texture(Assets.tex("sky_" + sky), WINDOW.position)
 	if sky == "rain":
-		var c := Assets.raw("screen_glare")
+		var c := Assets.raw("white")
 		for i in _drops.size():
 			var h := mini(3 + i % 3, 126 - _drops[i].y)
 			draw_rect(Rect2(WINDOW.position + Vector2(_drops[i]), Vector2(1, h)), c)

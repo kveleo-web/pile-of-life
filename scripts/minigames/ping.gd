@@ -46,7 +46,7 @@ func _ready() -> void:
 	# recent chats, newest first (M1-38): the current one on top, then who wrote lately
 	var who := [[thread["contact"], thread["role"]]]
 	for c in GameState.ping_recent:
-		if c[0] != thread["contact"] and who.size() < 6:
+		if c[0] != thread["contact"] and who.size() < 4:
 			who.append(c)
 	GameState.ping_recent = who.duplicate()
 	var y := 1.0
@@ -113,7 +113,7 @@ func _face_for(name: String, mood: String = "") -> void:
 		return
 	if n != _pic_name:
 		_pic_name = n
-		_pic = People.portrait(body, n, Vector2(17, 177), Vector2(54, 56), mood)
+		_pic = People.portrait(body, n, Vector2(0, 131), Vector2(86, 103), mood)
 	else:
 		People.set_mood(_pic, n, mood)
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://galkcr6ia84b"
-path="res://.godot/imported/head_felix.png-efcf8463e227b4c983727f03c7bf7360.ctex"
+uid="uid://shlmppnkf8w2"
+path="res://.godot/imported/icon_meeting.png-ba5e74437084f082b85360bfe9ee7031.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/head_felix.png"
-dest_files=["res://.godot/imported/head_felix.png-efcf8463e227b4c983727f03c7bf7360.ctex"]
+source_file="res://assets/sprites/icon_meeting.png"
+dest_files=["res://.godot/imported/icon_meeting.png-ba5e74437084f082b85360bfe9ee7031.ctex"]
 
 [params]
 

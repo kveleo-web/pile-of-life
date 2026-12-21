@@ -38,17 +38,10 @@ static func plate(parent: Node, pos: Vector2, size: Vector2, framed: bool = true
 	return rect(parent, pos, size, "dusk")
 
 
-## A dither band (gutter, rule, shade) that never carries text: two neighbouring tones woven on
-## the pixel grid. checker = every other pixel; otherwise one in four.
-static func dither(parent: Node, pos: Vector2, size: Vector2, checker: bool = false, a: String = "mauve", b: String = "dusk") -> ColorRect:
-	var r := DitherRect.new()
-	r.position = pos
-	r.size = size
-	r.color = Assets.raw(a)
-	r.dots = Assets.raw(b)
-	r.checker = checker
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(r)
+## A screentone band (gutter, rule, shade) that never carries text; the tone layer draws the dots.
+static func dither(parent: Node, pos: Vector2, size: Vector2, checker: bool = false) -> ColorRect:
+	var r := rect(parent, pos, size, "dusk")
+	r.color = Assets.raw("lilac_light" if checker else "mauve")
 	return r
 
 

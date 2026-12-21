@@ -63,6 +63,7 @@ assets = [
     a("icon_files", (16, 16), "m1-dock", "dock_icon", "app icon tile, amber folder on dark rounded square", "e8c872"),
     a("icon_sheets", (16, 16), "m1-dock", "dock_icon", "app icon tile, light spreadsheet grid on dark green rounded square", "0f5a4a"),
     a("icon_home", (16, 16), "m1-dock", "dock_icon", "app icon tile, small house on mauve rounded square", "7f7489"),
+    a("icon_meeting", (16, 16), "m1-dock", "dock_icon", "app icon tile, a grid of four camera tiles, one lit", "1c1820"),
     a("icon_start", (16, 16), "m1-dock", "dock_icon", "round system button, ring with center dot", "7f7489"),
     a("icon_alert", (16, 16), "m1-dock", "dock_icon", "notification bell, amber, small clapper", "e8c872"),
     a("icon_speaker_on", (12, 12), "m1-dock", "dock_icon", "speaker icon with two sound waves, light lilac", "d6cbd8"),
@@ -114,12 +115,12 @@ assets = [
     a("prop_bottle_b", (14, 22), "m1-heap", "prop", "blue bottle, lilac cap, label", "7fa8ff"),
     a("prop_bag_a", (26, 28), "m1-heap", "prop", "red shopping bag, rope handle, tag, shaded gusset", "ff4d5e"),
     a("prop_bag_b", (24, 26), "m1-heap", "prop", "amber shopping bag, rope handle, tag", "ffc94a"),
-    a("clip_person_a", (44, 52), "m1-feed", "ui", "bust that mogs the viewer, the heiress: glossy centre-part hair, gold hoop, red lips, black turtleneck, gold chain; hunter eyes, half-smile, three inks", "f6d6c8"),
-    a("clip_person_b", (44, 52), "m1-feed", "ui", "bust that mogs the viewer, the founder: swept-back hair, cut jaw with stubble, blazer over an open collar, chain, phone held up; hunter eyes, half-smile, three inks", "f6d6c8"),
-    a("clip_person_c", (44, 52), "m1-feed", "ui", "bust that mogs the viewer, the it-girl: slick high bun, sunglasses pushed up, drop earring, red lips, sharp-shouldered blazer; hunter eyes, half-smile, three inks", "f6d6c8"),
-    a("clip_person_d", (44, 52), "m1-feed", "ui", "bust that mogs the viewer, the wellness girl: blowout with side sweep, red lips, cashmere, matcha cup in both hands; hunter eyes, half-smile, three inks", "f6d6c8"),
-    a("clip_person_e", (44, 52), "m1-feed", "ui", "bust that mogs the viewer, the model: curtain hair, sharp jaw, coat over a turtleneck; hunter eyes, half-smile, three inks", "f6d6c8"),
-    a("clip_person_f", (44, 52), "m1-feed", "ui", "bust that mogs the viewer, old money: side part, polo collar, sweater knotted over the shoulders; hunter eyes, half-smile, three inks", "f6d6c8"),
+    a("clip_person_a", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, the heiress: glossy centre-part hair, gold hoop, red lips, black turtleneck, gold chain; hunter eyes, half-smile, three inks", "f6d6c8"),
+    a("clip_person_b", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, the founder: swept-back hair, cut jaw with stubble, blazer over an open collar, chain, phone held up; hunter eyes, half-smile, three inks", "f6d6c8"),
+    a("clip_person_c", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, the it-girl: slick high bun, sunglasses pushed up, drop earring, red lips, sharp-shouldered blazer; hunter eyes, half-smile, three inks", "f6d6c8"),
+    a("clip_person_d", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, the wellness girl: blowout with side sweep, red lips, cashmere, matcha cup in both hands; hunter eyes, half-smile, three inks", "f6d6c8"),
+    a("clip_person_e", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, the model: curtain hair, sharp jaw, coat over a turtleneck; hunter eyes, half-smile, three inks", "f6d6c8"),
+    a("clip_person_f", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, old money: side part, polo collar, sweater knotted over the shoulders; hunter eyes, half-smile, three inks", "f6d6c8"),
     a("desk_monitor_back", (640, 360), "m1-room", "scene", "three-ink semi-isometric desk top with grain and a coffee ring, wide monitor stand foot and neck, monitor body and rear housing with vents; drawn behind the bezel", "3d3546"),
     a("monitor_front", (464, 306), "m1-room", "ui", "front bezel at screen size: paper face with dotted shade bands, ink recess and chamfers, chin seam, vent slots, power key and accent LED", "3d3546"),
     # rooms of lives the player never lived, behind the clip people (M1-18)
@@ -169,8 +170,8 @@ assets = [
     a("scent_bottle_4", (16, 28), "m1-shop", "ui", "perfume bottle thumbnail, shape 5 of 5, three inks", "f6d6c8"),
 ]
 
-# M2-01: the room, the window, the feed and the cast are painted by deterministic scripts
-# (tools/paint/*.py) in the full palette: no three-ink regrade on import (style "painted").
+# M2-03: the room, the window, the feed and the cast are drawn by deterministic scripts
+# (tools/paint/*.py) in five inks; shaders/tone_remap.gdshader picks the inks by mood.
 CAST = {"hendrik": "Hendrik Vos, team lead, he: silver hair, quarter-zip",
         "mara": "Mara Lind, people & culture, she: auburn curls",
         "jonas": "Jonas Beck, engineer, he: beard, taped headphones",
@@ -185,11 +186,11 @@ SKIES = {"morning": "pale early light", "day": "blue with clouds", "gold": "low 
          "night": "dark, lit windows", "rain": "grey, heavy cloud"}
 for _k, _d in CAST.items():
     for _x, _m in (("", "neutral"), ("_warm", "smiling"), ("_tense", "brows down, mouth tight")):
-        assets.append(a(f"face_{_k}{_x}", (44, 52), "m2-cast", "portrait", f"bust portrait, {_d}; {_m}", "e0a27e"))
-    assets.append(a(f"head_{_k}", (24, 24), "m2-cast", "portrait", f"head crop, {_d}", "e0a27e"))
+        assets.append(a(f"face_{_k}{_x}", (88, 100), "m2-cast", "portrait", f"bust portrait, {_d}; {_m}", "e0a27e"))
 for _k, _d in SKIES.items():
     assets.append(a(f"sky_{_k}", (120, 126), "m2-room", "scene", f"the city through the window, {_d}", "9cc3e6"))
 PAINTED = {**{f"clip_scene_{n}": "scenes" for n in range(8)}, **{f"clip_person_{c}": "people" for c in "abcdef"},
+           **{f"icon_{n}": "icons" for n in ("postbox", "ping", "files", "sheets", "home", "meeting", "start", "alert", "speaker_on", "speaker_off")},
            "desk_monitor_back": "room", **{f"sky_{k}": "room" for k in SKIES}}
 for e in assets:
     if e["batch"] == "m2-cast":
@@ -197,7 +198,7 @@ for e in assets:
     if e["id"] in PAINTED:
         e["style"] = "painted"
         e["source"] = f"tools/paint/{PAINTED[e['id']]}.py"
-        e["prompt"] = e["prompt"].replace(STYLE, "full palette, light from the upper left, coloured dither").replace(", three inks", "").replace("three-ink ", "")
+        e["prompt"] = e["prompt"].replace(STYLE, "five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left").replace(", three inks", "").replace("three-ink ", "")
 
 # Assets drawn with the Pixelwright pixel-art MCP (project prj_568b5225dba5f03a). Their raw PNGs
 # come from tools/pixelwright_import.py, not from the procedural generator.
@@ -285,7 +286,7 @@ manifest = {
     "schema": 1,
     "project": "PILE OF LIFE",
     "palette_file": "palette.hex",
-    # Palette v3 (M2-01): names and indices stay, meanings are listed in tools/regrade.py MEAN.
+    # Palette v3 (M2-01): names and indices stay, each index is an ink or a screentone: scripts/ui/tone.gd ROLES (M2-03).
     # Palette v2 (M1-09) keeps every index and name but changes the displayed colour.
     # Raws (procedural and Pixelwright) were designed against v1: the pipeline quantizes to v1,
     # then writes the v2 colour at the same index. Nothing is redrawn; structure is identical.

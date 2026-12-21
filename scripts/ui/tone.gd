@@ -1,29 +1,38 @@
 class_name Tone
 extends CanvasLayer
-## The mood grade (M2-01): a 32-colour table per mood, applied by shaders/tone_remap.gdshader to
-## everything drawn below this layer. The art keeps its own colours; her mood changes the light:
-## clear when she's fine, warm and close when it's a strain, cold and drained when it's bad.
-## The three accent slots (accent, its dark, its pale) are set outright per mood, so the UI's
-## one signal colour still tells the mood at a glance.
+## Five inks (M2-03), picked by her mood, applied by shaders/tone_remap.gdshader to everything
+## drawn below this layer. The sets tell the run: cold navy on cream while she copes, a street at
+## noon in red, blue and black when it's a strain, and a sick acid green with one drop of red
+## when it's bad. Mid tones are fixed screentone, never a blend.
 
-const ACCENT := "alert_red"
-const ACCENT_DARK := "sketch_ink"
-const ACCENT_PALE := "sketch_ink_light"
-## what the screen's UI is made of: graded at a third of the strength, so text stays readable
-const PAPER_SLOTS := ["skin_light", "white", "mauve", "dusk", "ink", "void", "mauve_dark"]
+enum { K, P, T, A, B, S }     # ink, paper, mid tone, accent, second colour, soft ink (small text)
 
-## mood step (0 calm .. 5 worst, the same steps as the mood frame)
-## acc / dark / pale: the accent slots; tint: multiplied in; sat: 1 = as painted; dim: 1 = as painted
-const MOODS := [
-	{"acc": "2f8f97", "dark": "1d5c66", "pale": "bfe0dc", "tint": "ffffff", "sat": 1.0, "dim": 1.0},
-	{"acc": "3f7fb0", "dark": "234e78", "pale": "c4dcec", "tint": "fdfaf6", "sat": 0.96, "dim": 0.99},
-	{"acc": "d9822b", "dark": "8a4a1c", "pale": "fbdcae", "tint": "fff0d6", "sat": 0.92, "dim": 0.97},
-	{"acc": "d8573f", "dark": "86302c", "pale": "f8cdbd", "tint": "f8dcd6", "sat": 0.82, "dim": 0.92},
-	{"acc": "c23a44", "dark": "6b1f30", "pale": "efc0c0", "tint": "ccd2e6", "sat": 0.6, "dim": 0.84},
-	{"acc": "a32638", "dark": "511524", "pale": "e3aaa6", "tint": "d8a8b0", "sat": 0.52, "dim": 0.68},
+## palette name -> [ink, second ink, pattern] (patterns: 0 solid, 1 checker, 2 dots 1/4, 3 dots 1/8)
+const ROLES := {
+	"void": [K, K, 0], "ink": [K, K, 0], "shadow": [K, S, 2], "dusk": [T, T, 0], "mauve_dark": [S, S, 0],
+	"mauve": [P, T, 2], "paper_lilac": [T, K, 2], "lilac_light": [P, T, 1], "white": [P, P, 0],
+	"sketch_ink": [A, K, 1], "sketch_ink_light": [T, T, 0],
+	"screen_deep": [K, K, 0], "screen_dark": [B, K, 1], "screen_mid": [B, B, 0], "screen_light": [B, P, 1],
+	"screen_glare": [P, B, 2], "amber_light": [P, P, 0], "alert_red": [A, A, 0], "peach": [P, P, 0],
+	"skin_light": [P, P, 0], "skin_mid": [P, T, 1], "wood": [T, K, 1], "perfume_pink": [A, P, 1],
+	"leaf": [B, K, 1], "mood_0_mint": [K, B, 2], "mood_1_green": [T, T, 0], "mood_2_yellow": [T, P, 1],
+	"mood_3_amber": [T, K, 2], "mood_4_orange": [A, P, 2], "mood_5_red": [A, A, 0],
+	"mood_6_blood": [K, T, 2], "mood_7_rot": [K, K, 0],
+}
+
+## mood step (0 calm .. 5 worst, the same steps as the mood frame) -> ink, paper, tone, accent, second, soft
+const SETS := [
+	["20284a", "e9e3d2", "aab2b8", "3f6596", "7f9cc0", "5d6580"],   # calm: one pen, one page
+	["1f2340", "e6dfcc", "b0ad9f", "2d6f8e", "93aab0", "5f6070"],   # fine
+	["1a1512", "ddd2ba", "a8987c", "c2331c", "2a6d8c", "665a4a"],   # strained: noon, no shade
+	["140f10", "d3c4ab", "998468", "b8200f", "1f5266", "5e4c40"],   # stressed
+	["12300e", "9ccb18", "689c18", "a3200c", "3c6a12", "2a4f0e"],   # critical: acid
+	["0c1f0c", "86a816", "557a12", "8f0f08", "28500f", "223f0c"],   # breaking
 ]
-const EVENING := {"tint": "c9bfe6", "sat": 0.9, "dim": 0.84}   # after hours: on top of the mood
-const COLLAPSE := ["1a0b10", "3d1019", "7a1f29", "b8453c"]      # dark to light, by brightness
+## after hours the page goes grey-blue; the bad moods stay the colour they are, only darker
+const EVENING_PAPER := ["a9b0bf", "a6abb5", "a8a08f", "a08e78", "83aa1c", "6f8e15"]
+const EVENING_TONE := ["7a8399", "7c8290", "7d705c", "745f4b", "567f16", "486810"]
+const COLLAPSE := ["120406", "a3180c", "5e0d0b", "120406", "3a0808", "120406"]
 const SWAP_SECONDS := 0.5
 
 var rect: ColorRect
@@ -40,9 +49,14 @@ func _ready() -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/tone_remap.gdshader")
 	var pal := PackedVector3Array()
+	var roles: Array[Vector3i] = []
+	var names: Array = Assets.palette_names.keys()
 	for i in 32:
 		pal.append(_v(Assets.palette[i] if i < Assets.palette.size() else Color.BLACK))
+		var r: Array = ROLES.get(names[i] if i < names.size() else "", [P, P, 0])
+		roles.append(Vector3i(r[0], r[1], r[2]))
 	mat.set_shader_parameter("pal", pal)
+	mat.set_shader_parameter("roles", roles)
 	rect.material = mat
 	add_child(rect)
 	current = key_for(1.0, false, false)
@@ -63,41 +77,19 @@ static func key_for(mood01: float, evening: bool, collapsed: bool) -> String:
 	return "x" if collapsed else str(mood_step(mood01)) + ("e" if evening else "")
 
 
-static func _grade(c: Color, tint: Color, sat: float, dim: float, k: float) -> Color:
-	var l := c.get_luminance()
-	var s := lerpf(1.0, sat, k)
-	var out := Color(lerpf(l, c.r, s), lerpf(l, c.g, s), lerpf(l, c.b, s))
-	out = out * Color.WHITE.lerp(tint, k) * lerpf(1.0, dim, k)
-	out.a = 1.0
-	return out.clamp()
+## The six inks for a key.
+static func inks(key: String) -> Array:
+	if key == "x":
+		return COLLAPSE
+	var i := int(key.left(1))
+	var s: Array = SETS[i].duplicate()
+	if key.ends_with("e"):
+		s[P] = EVENING_PAPER[i]
+		s[T] = EVENING_TONE[i]
+	return s
 
 
-## The 32 colours shown for a key, in palette order.
-static func table(key: String) -> PackedColorArray:
-	var out := PackedColorArray()
-	var names: Array = Assets.palette_names.keys()
-	for i in 32:
-		var c: Color = Assets.palette[i] if i < Assets.palette.size() else Color.BLACK
-		var n: String = names[i] if i < names.size() else ""
-		if key == "x":
-			var l := c.get_luminance()
-			out.append(Color.html(COLLAPSE[0 if l < 0.2 else (1 if l < 0.42 else (2 if l < 0.72 else 3))]))
-			continue
-		var m: Dictionary = MOODS[int(key.left(1))]
-		var k := 0.34 if n in PAPER_SLOTS else 1.0
-		match n:
-			ACCENT: c = Color.html(m["acc"])
-			ACCENT_DARK: c = Color.html(m["dark"])
-			ACCENT_PALE: c = Color.html(m["pale"])
-			_: c = _grade(c, Color.html(m["tint"]), m["sat"], m["dim"], k)
-		if key.ends_with("e"):
-			var ek := 0.0 if n == ACCENT else k
-			c = _grade(c, Color.html(EVENING["tint"]), EVENING["sat"], EVENING["dim"], ek)
-		out.append(c)
-	return out
-
-
-## Called every frame by the director; a new table dissolves in over SWAP_SECONDS.
+## Called every frame by the director; a new set dissolves in over SWAP_SECONDS.
 func update(mood01: float, evening: bool, collapsed: bool, delta: float) -> void:
 	var want := key_for(mood01, evening, collapsed)
 	if want != current:
@@ -112,9 +104,9 @@ func update(mood01: float, evening: bool, collapsed: bool, delta: float) -> void
 
 func _apply() -> void:
 	var m := rect.material as ShaderMaterial
-	for pair in [["lut", current], ["old_lut", _old]]:
+	for pair in [["inks", current], ["old_inks", _old]]:
 		var v := PackedVector3Array()
-		for c in table(pair[1]):
-			v.append(_v(c))
+		for h in inks(pair[1]):
+			v.append(_v(Color.html(h)))
 		m.set_shader_parameter(pair[0], v)
 	m.set_shader_parameter("swap", _t)

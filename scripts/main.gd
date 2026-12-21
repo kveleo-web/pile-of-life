@@ -264,7 +264,7 @@ func _on_fomo(kind: String, line: String) -> void:
 func _raise_meeting(m: Dictionary) -> void:
 	_shop_toast = ""
 	_pending = {"game": G.MEET, "payload": m, "t": NOTIFY_SECONDS}
-	monitor.show_toast("icon_alert", "starting now", String(m.get("title", "meeting")), NOTIFY_SECONDS)
+	monitor.show_toast("icon_meeting", "starting now", String(m.get("title", "meeting")), NOTIFY_SECONDS)
 
 
 ## "As discussed" (M1-43): the ask she missed lands, in the voice of whoever made it.

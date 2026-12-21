@@ -23,6 +23,8 @@ var _slide_box: Control
 var _caption: Label
 var _drift_box: Control
 var _drift_line: Label
+var _watch_box: Control   # watching: the slide is gone, there is only the face
+var _watch_pic: TextureRect
 var _tiles: Array[Control] = []
 var _pics := {}          # name -> their picture
 var _cast: Array = []
@@ -58,6 +60,17 @@ func _ready() -> void:
 	UI.text(_drift_box, "SOMEWHERE ELSE", Vector2(32, 46), "alert_red", 0, true)
 	_drift_line = UI.text(_drift_box, "", Vector2(32, 58), "ink", 220)
 	_drift_line.max_lines_visible = 3
+	_watch_box = Control.new()
+	_watch_box.position = SLIDE.position
+	_watch_box.size = SLIDE.size
+	_watch_box.visible = false
+	body.add_child(_watch_box)
+	UI.rect(_watch_box, Vector2.ZERO, SLIDE.size, "ink")
+	if not GameState.crush.is_empty():
+		_watch_pic = People.portrait(_watch_box, String(GameState.crush["name"]), Vector2.ZERO, SLIDE.size)
+		if _watch_pic:   # twice the size, eyes at the middle of the frame
+			_watch_pic.size = Vector2(176, 200)
+			_watch_pic.position = Vector2((SLIDE.size.x - 2.0 - 176.0) / 2.0, -20)
 	var modes := [["listen", "listen", 6.0, 70.0]]
 	if not GameState.crush.is_empty() and _cast.has(GameState.crush["name"]):
 		modes.append(["watch", "watch " + String(GameState.crush["name"]).get_slice(" ", 0), 82.0, 100.0])
@@ -91,7 +104,8 @@ func _build_tiles() -> void:
 		UI.rect(t, Vector2(1, TILE.y - 12), Vector2(TILE.x - 2, 11), "ink")
 		UI.text(t, "me" if who == "me" else who.get_slice(" ", 0), Vector2(4, TILE.y - 14), "dusk")
 		if Assets.entries.has("meet_mute"):
-			var mute := UI.sprite(t, "meet_mute", Vector2(TILE.x - 11, TILE.y - 11))
+			var mute := UI.rect(t, Vector2(TILE.x - 12, TILE.y - 12), Vector2(11, 11), "dusk")
+			UI.sprite(mute, "meet_mute", Vector2(1, 1))
 			mute.name = "mute"
 		var ring := Control.new()   # speaking, or watched: an accent frame of four bars, the face shows through
 		ring.size = TILE
@@ -168,6 +182,8 @@ func _next_slide() -> void:
 func _react(who: String, mood: String) -> void:
 	if _pics.get(who) != null:
 		People.set_mood(_pics[who], who, mood)
+	if who == String(GameState.crush.get("name", "")):
+		People.set_mood(_watch_pic, who, mood)
 
 
 func _draw_slide(sl: Dictionary, n: int) -> void:
@@ -203,6 +219,7 @@ func _update_mode() -> void:
 	for k in _mode_marks:
 		_mode_marks[k].visible = k == mode
 	_drift_box.visible = mode == "drift"
+	_watch_box.visible = mode == "watch"
 	var crush_name := String(GameState.crush.get("name", ""))
 	for t in _tiles:
 		var w: String = t.get_meta("who")
@@ -214,6 +231,7 @@ func _update_mode() -> void:
 func _end() -> void:
 	_over = true
 	_drift_box.visible = false
+	_watch_box.visible = false
 	var line := GameState.meeting_done(meeting, missed)
 	for p in _pics:
 		_react(p, "warm" if not missed else "")   # everyone waves at the camera

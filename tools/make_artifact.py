@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 WEB, OUT = ROOT / "build/web", ROOT / "build/artifact"
 FILES = ["index.html", "index.js", "index.wasm", "index.audio.worklet.js",
          "index.audio.position.worklet.js", "index.png", "index.icon.png"]
-SEARCH = ("A small pixel-art life sim in three-ink retro style. You watch an overworked office worker's day "
+SEARCH = ("A small pixel-art life sim in five-ink retro style. You watch an overworked office worker's day "
           "on one monitor: close browser tabs, answer chat and mail mini-games, resist flash deals and limited "
           "perfume editions, and watch her heap of stuff grow. A browser game built with Godot.")
 SHIM = '''<script src="pack.js"></script>

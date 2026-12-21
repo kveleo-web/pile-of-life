@@ -11,16 +11,16 @@ var _pic: TextureRect
 func _ready() -> void:
 	build_frame("PING · 18:00")
 	var name := String(GameState.crush.get("name", ""))
-	UI.plate(body, Vector2(80, 40), Vector2(278, 120))
-	_pic = People.portrait(body, name, Vector2(22, 40), Vector2(54, 60))
-	UI.rect(body, Vector2(92, 56), Vector2(8, 8), "alert_red")   # the online dot
-	UI.text(body, name, Vector2(106, 52), "ink", 0, false, true)
-	UI.text(body, String(GameState.crush.get("role", "")), Vector2(106, 64), "mauve")
-	UI.text(body, "online", Vector2(300, 52), "alert_red", 0, true)
-	_line = UI.text(body, GameState.fill(GameState.pick("crush.ask", GameState.crush_data().get("late", {}).get("ask", ""))), Vector2(92, 84), "ink", 254)
+	UI.plate(body, Vector2(116, 40), Vector2(278, 102))
+	_pic = People.portrait(body, name, Vector2(22, 40), Vector2(90, 102))
+	UI.rect(body, Vector2(128, 56), Vector2(8, 8), "alert_red")   # the online dot
+	UI.text(body, name, Vector2(142, 52), "ink", 0, false, true)
+	UI.text(body, String(GameState.crush.get("role", "")), Vector2(142, 64), "mauve")
+	UI.text(body, "online", Vector2(336, 52), "alert_red", 0, true)
+	_line = UI.text(body, GameState.fill(GameState.pick("crush.ask", GameState.crush_data().get("late", {}).get("ask", ""))), Vector2(128, 84), "ink", 254)
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	UI.button(body, "stay a bit longer", Vector2(92, 132), 120, func(): choose(true), 16)
-	UI.button(body, "log off", Vector2(220, 132), 70, func(): choose(false), 16)
+	UI.button(body, "stay a bit longer", Vector2(128, 116), 120, func(): choose(true), 16)
+	UI.button(body, "log off", Vector2(256, 116), 70, func(): choose(false), 16)
 
 
 func choose(stay: bool) -> String:

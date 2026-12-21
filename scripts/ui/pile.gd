@@ -52,7 +52,7 @@ func _ready() -> void:
 	add_child(_beam_front)
 	_gone_mat = ShaderMaterial.new()
 	_gone_mat.shader = GONE_SHADER
-	_gone_mat.set_shader_parameter("paper", Assets.raw("paper_lilac"))   # fades into the wall
+	_gone_mat.set_shader_parameter("paper", Assets.raw("skin_light"))
 	reset()
 
 

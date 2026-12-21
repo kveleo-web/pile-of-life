@@ -329,7 +329,7 @@ class ClipTokView extends Control:
 		# header: two feed tabs, centred, the active one underlined
 		UI.rect(self, Vector2.ZERO, Vector2(W, TOP), "ink")
 		UI.rect(self, Vector2(0, TOP - 1), Vector2(W, 1), "dusk")
-		UI.text(self, "following", Vector2(166, 2), "mauve")
+		UI.text(self, "following", Vector2(166, 2), "sketch_ink_light")
 		UI.text(self, "for you", Vector2(234, 2), "dusk", 0.0, false, true)
 		UI.rect(self, Vector2(234, TOP - 2), Vector2(UI.text_width("for you", Assets.BODY_SIZE, true), 2), "dusk")
 
@@ -361,14 +361,14 @@ class ClipTokView extends Control:
 			c.add_child(room)
 		else:
 			UI.rect(c, Vector2.ZERO, Vector2(COL_W, thumb_h), acc)
-		# a person talking to camera: a Pixelwright portrait (M1-14), flat blocks as the fallback
+		# a person talking to camera: an ink portrait (M2-03), flat blocks as the fallback
 		var fx := float(_rng.randi_range(40, 84) if trend.is_empty() else _rng.randi_range(30, 48))  # leave room for the bottle
 		var who := "clip_person_%s" % ["a", "b", "c", "d", "e", "f"][_rng.randi() % 6]
 		if Assets.entries.has(who):
 			var face := TextureRect.new()
 			face.texture = Assets.tex(who)
 			face.size = face.texture.get_size()
-			face.position = Vector2(fx - 14, thumb_h - face.size.y)
+			face.position = Vector2(fx - 22, thumb_h - face.size.y)
 			face.flip_h = _rng.randf() < 0.5 and who != "clip_person_b"
 			c.set_meta("flip", face.flip_h)
 			face.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -584,7 +584,7 @@ class ReelTubeView extends Control:
 		_who.visible = Assets.entries.has(v[3])
 		if _who.visible:
 			_who.texture = Assets.tex(v[3])
-			_who.position = Vector2(v[4], 76 - 52) * 2
+			_who.position = Vector2(v[4], 76 - 72) * 2
 		_bottle.visible = v[1] != ""
 		if v[1] != "":
 			_bottle.texture = Assets.tex(v[1])
@@ -621,7 +621,7 @@ class ReelTubeView extends Control:
 			if Assets.entries.has(room):
 				UI.sprite(th, room, Vector2(-cx, -29))
 			if Assets.entries.has(v[3]):
-				UI.sprite(th, v[3], Vector2(v[4] - cx, 76 - 52 - 29))
+				UI.sprite(th, v[3], Vector2(v[4] - cx, 76 - 72 - 29))
 			if v[1] != "":
 				UI.sprite(th, v[1], Vector2(TW - 18, 1))
 
