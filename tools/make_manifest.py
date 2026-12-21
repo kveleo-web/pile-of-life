@@ -145,6 +145,11 @@ assets = [
     a("hobby_trading", (24, 24), "m1-hobby", "ui", "hobby: a phone with a candle chart, two rising ink days, one long falling accent candle", "f6d6c8"),
     a("prop_tag_on", (7, 10), "m1-stage", "pile", "prop tag: an accent luggage tag on a string, punched paper hole: a heap item bought for the current crush", "c9584a"),
     a("prop_tag_off", (7, 10), "m1-stage", "pile", "prop tag: a paper luggage tag on a string, two ink lines written on it: a heap item for someone who's gone", "f6d6c8"),
+    a("prop_tag_shown", (7, 10), "m1-reveal", "pile", "prop tag: a paper luggage tag, its string in accent right into the hole: it had its day, nothing happened", "f6d6c8"),
+    a("pile_lid", (12, 6), "m1-reveal", "pile_item", "keepsake: the lid off their coffee, accent marker on the rim", "f6d6c8"),
+    a("pile_lid_lg", (24, 11), "m1-reveal", "pile_item", "keepsake: the lid off their coffee, sip hole, a ridge, the barista's accent marker on the rim", "f6d6c8"),
+    a("pile_postit", (10, 10), "m1-reveal", "pile_item", "keepsake: a post-it with accent tape and a scribble, corner curling", "f6d6c8"),
+    a("pile_postit_lg", (20, 20), "m1-reveal", "pile_item", "keepsake: a post-it with accent tape, 'thx' in ink, underlined, the corner curling up", "f6d6c8"),
     a("icon_rungs", (16, 16), "m1-jobs", "dock_icon", "Rungs job app: a paper ladder on a rounded ink tile, its top rung in the accent", "1c1820"),
     a("icon_secondly", (16, 16), "m1-resale", "dock_icon", "Secondly resale app: paper price tag pointing left with a punched hole and two ink price lines, on a rounded accent tile", "c9584a"),
     a("scent_it_bottle", (16, 28), "m1-shop", "ui", "ScentVault's it bottle: soft pebble flask, big round accent cap, oval label with one accent dash, three inks", "f6d6c8"),
@@ -208,6 +213,8 @@ PIXELWRIGHT = {
        for n in ["hobby_organizing", "hobby_trading"]},
     **{n: ("spr_baa1223e", "tools/pixelwright/ink/prop_tags.py -> prop_tags.js (run_script); export_build png sliced by ink/prop_tags_slice.py (M1-41)")
        for n in ["prop_tag_on", "prop_tag_off"]},
+    **{n: ("spr_718c36bf", "tools/pixelwright/ink/keepsakes.py -> keepsakes.js (run_script); export_build png sliced by ink/keepsakes_slice.py (M1-42)")
+       for n in ["prop_tag_shown", "pile_lid", "pile_lid_lg", "pile_postit", "pile_postit_lg"]},
     "icon_rungs": ("spr_6a106bc8", "tools/pixelwright/ink/icon_rungs.js (run_script); export_build png checked by ink/secondly_slice.py"),
     "icon_secondly": ("spr_f9232d5f", "tools/pixelwright/ink/icon_secondly.js (run_script); export_build png checked by ink/secondly_slice.py"),
     "scent_it_bottle": ("spr_ab3da07a", "tools/pixelwright/ink/shop_items.py -> shop_it.js (run_script); export_build png checked by ink/shop_slice.py"),

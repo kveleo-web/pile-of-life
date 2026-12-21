@@ -2472,6 +2472,116 @@
       }
     },
     {
+      "id": "prop_tag_shown",
+      "file": "sprites/prop_tag_shown.png",
+      "raw": "raw/prop_tag_shown.png",
+      "size": [
+        7,
+        10
+      ],
+      "batch": "m1-reveal",
+      "category": "pile",
+      "prompt": "prop tag: a paper luggage tag, its string in accent right into the hole: it had its day, nothing happened. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_718c36bf",
+        "script": "tools/pixelwright/ink/keepsakes.py -> keepsakes.js (run_script); export_build png sliced by ink/keepsakes_slice.py (M1-42)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "pile_lid",
+      "file": "sprites/pile_lid.png",
+      "raw": "raw/pile_lid.png",
+      "size": [
+        12,
+        6
+      ],
+      "batch": "m1-reveal",
+      "category": "pile_item",
+      "prompt": "keepsake: the lid off their coffee, accent marker on the rim. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_718c36bf",
+        "script": "tools/pixelwright/ink/keepsakes.py -> keepsakes.js (run_script); export_build png sliced by ink/keepsakes_slice.py (M1-42)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "pile_lid_lg",
+      "file": "sprites/pile_lid_lg.png",
+      "raw": "raw/pile_lid_lg.png",
+      "size": [
+        24,
+        11
+      ],
+      "batch": "m1-reveal",
+      "category": "pile_item",
+      "prompt": "keepsake: the lid off their coffee, sip hole, a ridge, the barista's accent marker on the rim. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_718c36bf",
+        "script": "tools/pixelwright/ink/keepsakes.py -> keepsakes.js (run_script); export_build png sliced by ink/keepsakes_slice.py (M1-42)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "pile_postit",
+      "file": "sprites/pile_postit.png",
+      "raw": "raw/pile_postit.png",
+      "size": [
+        10,
+        10
+      ],
+      "batch": "m1-reveal",
+      "category": "pile_item",
+      "prompt": "keepsake: a post-it with accent tape and a scribble, corner curling. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_718c36bf",
+        "script": "tools/pixelwright/ink/keepsakes.py -> keepsakes.js (run_script); export_build png sliced by ink/keepsakes_slice.py (M1-42)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "pile_postit_lg",
+      "file": "sprites/pile_postit_lg.png",
+      "raw": "raw/pile_postit_lg.png",
+      "size": [
+        20,
+        20
+      ],
+      "batch": "m1-reveal",
+      "category": "pile_item",
+      "prompt": "keepsake: a post-it with accent tape, 'thx' in ink, underlined, the corner curling up. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_718c36bf",
+        "script": "tools/pixelwright/ink/keepsakes.py -> keepsakes.js (run_script); export_build png sliced by ink/keepsakes_slice.py (M1-42)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
       "id": "icon_rungs",
       "file": "sprites/icon_rungs.png",
       "raw": "raw/icon_rungs.png",
