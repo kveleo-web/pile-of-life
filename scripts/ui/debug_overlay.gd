@@ -49,6 +49,10 @@ func _ready() -> void:
 		for i in 6:
 			GameState.add_to_pile(ids[randi() % ids.size()]))
 	UI.button(_panel, "intro", Vector2(6, 148), 52, func(): show_tutorial.emit())
+	UI.button(_panel, "buyer", Vector2(60, 148), 52, func():   # list something if needed, then a buyer writes
+		if GameState.listings.is_empty():
+			GameState.list_item("pile_perfume", "perfume", 8)
+		force_game.emit(GameState.Game.RESALE))
 	UI.text(_panel, "F1 / ` toggles  ·  M mutes", Vector2(6, 168), "mauve")
 
 

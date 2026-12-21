@@ -5,7 +5,7 @@ extends Node
 ## Any state except BOOT may go to COLLAPSE_ENDING. COLLAPSE_ENDING -> BOOT restarts the run.
 
 enum State { BOOT, DESKTOP_IDLE, INTERRUPT_TRANSITION, MINIGAME, DAY_SUMMARY, COLLAPSE_ENDING }
-enum Game { NONE, PING, POSTBOX, REPACK }
+enum Game { NONE, PING, POSTBOX, REPACK, RESALE }
 
 const TRANSITIONS := {
 	State.BOOT: [State.DESKTOP_IDLE],
@@ -35,6 +35,7 @@ const BUY_DEBT := 1.5                              # and what it costs tomorrow
 const BUY_USES := 2                                # a purchase lifts you twice more, the next two mornings
 const USE_LIFT := 1.5
 const DRAIN_PER_CLUTTER := 0.006                   # then it is clutter: 4x a heap item's drain
+const DRAIN_PER_DOUBT := 0.004                     # each time a buyer made her doubt herself (M1-29)
 
 signal state_changed(from: int, to: int)
 signal mood_changed(value: float, tier: int)
@@ -53,6 +54,8 @@ var pile: Array[String] = []
 var next_day_debt: float = 0.0   # mood owed tomorrow (e.g. an AI reply that agreed to Saturday)
 var debug_freeze_mood := false
 var shop := {}        # FOMO state of the two shops (M1-22), see start_day() and buy()
+var listings: Array = []   # Secondly (M1-29): {"id", "name", "price"}, waiting for a buyer
+var doubt := 0             # times a buyer made her doubt herself; it never resets in a run
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
 
 var stats := {}       # per-day counters, reset by start_day()
@@ -72,6 +75,8 @@ func reset_run() -> void:
 	run_stats = _blank_stats()
 	shop = {}
 	owned.clear()
+	listings.clear()
+	doubt = 0
 	start_day()
 
 
@@ -79,7 +84,8 @@ func _blank_stats() -> Dictionary:
 	return {"tabs_closed": 0, "tabs_left": 0, "replies_self": 0, "replies_ai": 0,
 		"conflicts": 0, "folded": 0, "drafts_abandoned": 0, "notifications_missed": 0,
 		"items_binned": 0, "items_kept": 0, "items_piled": 0, "pile_added": 0, "mood_start": 0.0,
-		"purchases": 0, "deals_missed": 0, "spent": 0.0, "things_used": 0, "things_to_clutter": 0}
+		"purchases": 0, "deals_missed": 0, "spent": 0.0, "things_used": 0, "things_to_clutter": 0,
+		"resold": 0, "earned": 0, "doubts": 0, "blocked": 0}
 
 
 func start_day() -> void:
@@ -147,7 +153,7 @@ func mood01() -> float:
 
 func tick_desktop(delta: float, open_tabs: int) -> void:
 	var drain := DRAIN_BASE + DRAIN_PER_DAY * (day - 1) + DRAIN_PER_TAB * open_tabs \
-		+ DRAIN_PER_PILE_ITEM * pile.size() + DRAIN_PER_CLUTTER * clutter()
+		+ DRAIN_PER_PILE_ITEM * pile.size() + DRAIN_PER_CLUTTER * clutter() + DRAIN_PER_DOUBT * doubt
 	add_mood(-drain * delta)
 	var before := int(clock_min)
 	clock_min = minf(clock_min + delta * (DAY_END_MIN - DAY_START_MIN) / DAY_REAL_SECONDS, DAY_END_MIN)
@@ -224,6 +230,24 @@ func take_from_pile(item_id: String) -> void:
 		owned.remove_at(best)
 	count("repacked")
 	pile_changed.emit()
+
+
+## Secondly (M1-29): a thing from the resale box waits for a buyer. It is already off the heap.
+func list_item(item_id: String, name: String, price: int) -> void:
+	listings.append({"id": item_id, "name": name, "price": price})
+
+
+## A buyer paid: the listing is gone and the money counts.
+func sell(listing: Dictionary, eur: int) -> void:
+	listings.erase(listing)
+	count("resold")
+	count("earned", eur)
+
+
+## A buyer's remark landed: she doubts herself a little more, for the rest of the run.
+func add_doubt() -> void:
+	doubt += 1
+	count("doubts")
 
 
 func add_to_pile(item_id: String) -> void:

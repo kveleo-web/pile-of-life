@@ -634,3 +634,14 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Style from the user's reference boards, translated to the three inks (no compositions or characters copied): small windows with a caps title bar, close box and hard ink drop shadow, a stacked sheet behind some windows, stat tiles (big value, small caption), a segmented "DAY 1 LOADING" bar as the page indicator.
 - Failures: a new class_name isn't visible to the test runner until `--import` refreshes the class cache; duplicate test variable `m0`; first layout let the chat bubble overlap the options and the hat page's reply and footnote overflow, fixed after screenshots.
 - No MCP calls: existing sprites (pile_gift_lg, pile_shard_lg, icon_ai_on, scent_it_bottle, prop_carton_a). Smoke test 78/78.
+
+## M1-29 — Secondly, the resale app with critical buyers
+
+- Request: a resale app (fictional, no real brand) with buyers who criticise everything, so she keeps doubting her cleanliness and normality.
+- MCP: Pixelwright run_script on new sprite spr_f9232d5f "icon_secondly" (16×16): a paper price tag with a punched hole and two price lines on a rounded accent tile. Source tools/pixelwright/ink/icon_secondly.js; export_build png saved to ink/src/ and checked by ink/secondly_slice.py: 0 mismatched pixels. Manifest now 108 sprites, 104 strict.
+- Flow: the evening's resale box no longer sells on the spot. A thing worth something becomes a listing on Secondly (worthless things are given away); during the workday a buyer can write about it (30% of interrupts while something is listed). Toast "Secondly · boxlady88: about your perfume".
+- data/resale_buyers.json: four buyers, two rounds each — dust in the photo, smoke/pet smell, "the room behind it looks cluttered. everything ok over there? lol", six more photos and a receipt, "you have 0 reviews. how do I know you're normal?", "€1 and I pick it up today". Every message stings (-0.5). Calm keeps the price; fold apologises, does extra work or drops the price: -1.5 mood and +1 doubt, and one of her thoughts appears in the log ("does my room look like that to everyone?"). Outcomes: sold at full price / half / €1, or the buyer leaves. Block is always offered (+1 mood, the listing stays); leave on read costs a little. At tier 0-1 the calm reply is gone, as in Ping.
+- Doubt persists for the run and adds DRAIN_PER_DOUBT 0.004/s per doubt to the desktop drain. Day summary: "sold on Secondly", "times a buyer made her doubt herself".
+- Debug panel: "buyer" lists a perfume if nothing is listed and opens a buyer.
+- Smoke test 83/83 (new: message arrives, fold adds doubt, round two, calm sells at full price, block keeps the listing).
+- Known: the body font's € glyph reads close to a 6 at 1×; affects shops too. Follow-up.

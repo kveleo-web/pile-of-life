@@ -1,0 +1,102 @@
+{
+  "_doc": "Secondly (M1-29): buyers who message about a listing. {item} is the listing's short name, {price} its asking price, {low} half of it (at least 1). Each round: what the buyer writes, then her replies. 'calm' says what is true and keeps the price; 'fold' apologises, does extra work or drops the price and adds doubt; after_* is what the buyer answers. 'sold' on an after_* line ends the thread with a sale at that price key ('price' or 'low'); 'gone' ends it without one.",
+  "thoughts": [
+    "is it dirty? I wiped it twice.",
+    "does my room look like that to everyone?",
+    "maybe I'm the weird one here.",
+    "I should have hoovered before the photo.",
+    "do I smell like my flat?",
+    "normal people don't keep things this long.",
+    "was that a joke? it didn't read like one."
+  ],
+  "buyers": [
+    {
+      "name": "boxlady88",
+      "since": "on Secondly since 2019 · 412 reviews",
+      "rounds": [
+        {
+          "in": "hi is the {item} still available? the photo looks a bit dusty",
+          "calm": "Yes. It's clean, the light just makes it look grey.",
+          "fold": "sorry! I'll wipe it again and send a new photo",
+          "after_calm": "hmm ok",
+          "after_fold": "ok. also is that a hair on the left?"
+        },
+        {
+          "in": "would you do €{low}? it's used after all",
+          "calm": "It's unused. €{price} is already low.",
+          "fold": "ok, €{low} is fine",
+          "after_calm": "fine. buying it now",
+          "after_fold": "great, paid. ship tomorrow pls",
+          "sold_calm": "price",
+          "sold_fold": "low"
+        }
+      ]
+    },
+    {
+      "name": "tomas.k",
+      "since": "new on Secondly · 0 reviews",
+      "rounds": [
+        {
+          "in": "is this from a smoke-free and pet-free home? I'm very sensitive to smells",
+          "calm": "Smoke-free, no pets.",
+          "fold": "I think so? I can air it out on the balcony first",
+          "after_calm": "ok",
+          "after_fold": "you think so?"
+        },
+        {
+          "in": "the room behind it looks a bit cluttered. everything ok over there? lol",
+          "calm": "It's a listing, not a house tour.",
+          "fold": "sorry, I'm in the middle of sorting things out",
+          "after_calm": "fair. I'll take it",
+          "after_fold": "no judgement!! I'll think about it",
+          "sold_calm": "price",
+          "sold_fold": "gone"
+        }
+      ]
+    },
+    {
+      "name": "nadia_rewear",
+      "since": "on Secondly since 2021 · 88 reviews",
+      "rounds": [
+        {
+          "in": "can you send 6 more photos in daylight? and a video? and the receipt?",
+          "calm": "Two more photos is all I have. No receipt.",
+          "fold": "sure, give me a few minutes",
+          "after_calm": "hm",
+          "after_fold": "thx. the 4th one is blurry"
+        },
+        {
+          "in": "you have 0 reviews. how do I know you're normal?",
+          "calm": "You don't. The price is fair.",
+          "fold": "I promise I'm normal, I'm just new here",
+          "after_calm": "lol ok. bought",
+          "after_fold": "that's exactly what someone not normal would say. pass",
+          "sold_calm": "price",
+          "sold_fold": "gone"
+        }
+      ]
+    },
+    {
+      "name": "marguerite_finds",
+      "since": "on Secondly since 2017 · 1,204 reviews",
+      "rounds": [
+        {
+          "in": "€1 and I pick it up today. nobody else will want it tbh",
+          "calm": "It's €{price}.",
+          "fold": "...€2?",
+          "after_calm": "ok but be real",
+          "after_fold": "see, you know"
+        },
+        {
+          "in": "it's clearly been sitting in a pile for months",
+          "calm": "It has. It's still €{price}.",
+          "fold": "ok €1. sorry",
+          "after_calm": "ugh. fine. paid",
+          "after_fold": "pleasure doing business x",
+          "sold_calm": "price",
+          "sold_fold": "one"
+        }
+      ]
+    }
+  ]
+}

@@ -26,6 +26,7 @@ var _window: Minigame
 var _evening := false
 var _ping_i := 0
 var _mail_i := 0
+var _buyer_i := 0
 var _overlay: Control
 var _collapse_t := 0.0
 var _last_shop_toast := -100000
@@ -170,7 +171,11 @@ func _tick_desktop(delta: float) -> void:
 	if _pending.is_empty():
 		_interrupt_in -= delta
 		if _interrupt_in <= 0.0:
-			_raise_notification(G.PING if rng.randf() < 0.55 else G.POSTBOX)
+			var roll := rng.randf()
+			if not GameState.listings.is_empty() and roll < 0.3:
+				_raise_notification(G.RESALE)    # a buyer writes about something she listed (M1-29)
+			else:
+				_raise_notification(G.PING if rng.randf() < 0.55 else G.POSTBOX)
 	else:
 		_pending["t"] -= delta
 		if _pending["t"] <= 0.0:
@@ -192,6 +197,13 @@ func _payload(game: int) -> Dictionary:
 				return {}
 			_mail_i += 1
 			return ms[(_mail_i - 1) % ms.size()]
+		G.RESALE:
+			var bs := SecondlyGame.buyers()
+			if bs.is_empty() or GameState.listings.is_empty():
+				return {}
+			_buyer_i += 1
+			return {"buyer": bs[(_buyer_i - 1) % bs.size()],
+				"listing": GameState.listings[rng.randi() % GameState.listings.size()]}
 	return {}
 
 
@@ -216,7 +228,9 @@ func _raise_notification(game: int) -> void:
 		_interrupt_in = 20.0
 		return
 	_pending = {"game": game, "payload": p, "t": NOTIFY_SECONDS}
-	if game == G.PING:
+	if game == G.RESALE:
+		monitor.show_toast("icon_secondly", "Secondly", "%s: about your %s" % [p["buyer"]["name"], p["listing"]["name"]], NOTIFY_SECONDS)
+	elif game == G.PING:
 		monitor.dock.set_badge("ping", true)
 		monitor.show_toast("icon_ping", p["contact"], p["toast"], NOTIFY_SECONDS)
 	else:
@@ -284,6 +298,10 @@ func _open_game(game: int, payload: Dictionary) -> void:
 			var m := PostboxGame.new()
 			m.setup(payload)
 			w = m
+		G.RESALE:
+			var sg := SecondlyGame.new()
+			sg.setup(payload)
+			w = sg
 		_:
 			w = RepackGame.new()
 	_window = w

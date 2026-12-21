@@ -23,7 +23,7 @@ const ENERGY := [2, 3, 4, 5, 6]          # things she can face tonight, by mood 
 const BOXES := [
 	["memory", "memory box", "out of sight", "prop_carton_a"],
 	["door", "out the door", "give or recycle", "prop_bag_a"],
-	["resell", "resale box", "a few euros", "prop_carton_b"],
+	["resell", "resale box", "on Secondly", "prop_carton_b"],
 	["stay", "not today", "it can stay", "prop_books_b"],
 ]
 
@@ -229,10 +229,13 @@ func place(where: String) -> bool:
 			GameState.add_mood(1.5)
 			GameState.count("items_binned")
 		"resell":
+			# onto Secondly (M1-29): it waits there for a buyer; worthless things are given away
 			var eur: int = RESALE.get(it["id"], 1)
 			GameState.add_mood(0.5)
-			GameState.count("resold")
-			GameState.count("earned", eur)
+			if eur > 0:
+				GameState.list_item(it["id"], it["name"], eur)
+			else:
+				GameState.count("items_binned")
 			_last_eur = eur
 		"stay":
 			GameState.count("items_piled")
@@ -244,7 +247,7 @@ func place(where: String) -> bool:
 		Sfx.play("bin")
 		Juice.win(self, spot, "lighter", true)
 	elif where != "stay":
-		Juice.win(self, spot, "packed" if where == "memory" else "€%d" % _last_eur)
+		Juice.win(self, spot, "packed" if where == "memory" else ("listed" if _last_eur > 0 else "gone"))
 	else:
 		Sfx.play("pickup")
 	if where != "stay":
@@ -273,5 +276,6 @@ func _said(where: String, it: Dictionary) -> String:
 		"door":
 			return (_room.get("bin_lines", ["Gone. The shelf looks bigger."]) as Array).pick_random()
 		"resell":
-			return "listed. sold for €%d. %s" % [_last_eur, "nobody wanted it, but it's gone." if _last_eur == 0 else "it's something."]
+			return "listed on Secondly for €%d. buyers will write." % _last_eur if _last_eur > 0 \
+				else "nobody would pay for it. given away, gone."
 	return (_room.get("keep_lines", ["It stays."]) as Array).pick_random()

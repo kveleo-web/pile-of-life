@@ -2186,6 +2186,28 @@
       }
     },
     {
+      "id": "icon_secondly",
+      "file": "sprites/icon_secondly.png",
+      "raw": "raw/icon_secondly.png",
+      "size": [
+        16,
+        16
+      ],
+      "batch": "m1-resale",
+      "category": "dock_icon",
+      "prompt": "Secondly resale app: paper price tag pointing left with a punched hole and two ink price lines, on a rounded accent tile. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "c9584a",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_f9232d5f",
+        "script": "tools/pixelwright/ink/icon_secondly.js (run_script); export_build png checked by ink/secondly_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
       "id": "scent_it_bottle",
       "file": "sprites/scent_it_bottle.png",
       "raw": "raw/scent_it_bottle.png",

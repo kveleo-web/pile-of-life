@@ -286,6 +286,35 @@ func _ready() -> void:
 	rp.finish()
 	check(await wait_state(S.DESKTOP_IDLE), "repack finished -> DESKTOP_IDLE")
 
+	print("== secondly")
+	GameState.set_mood(60.0)
+	GameState.listings.clear()
+	GameState.list_item("pile_perfume", "perfume", 8)
+	var lst: Dictionary = GameState.listings[0]
+	var sg := SecondlyGame.new()
+	sg.setup({"buyer": SecondlyGame.buyers()[0], "listing": lst})
+	add_child(sg)
+	check(await wait_until(func(): return not sg._busy and sg._composer.get_child_count() > 0, 3.0), "a buyer's message arrives with replies")
+	var d0 := GameState.doubt
+	sg.choose("fold")
+	check(GameState.doubt == d0 + 1, "giving in to a buyer adds doubt")
+	check(await wait_until(func(): return sg.round_i == 1 and not sg._busy and sg._composer.get_child_count() > 1, 4.0), "the buyer comes back with round two")
+	var e0: int = GameState.stats.get("earned", 0)
+	sg.choose("calm")
+	check(await wait_until(func(): return sg.outcome == "sold", 3.0) and GameState.listings.is_empty() \
+		and GameState.stats.get("earned", 0) == e0 + 8, "a calm reply sells at the full price")
+	sg.queue_free()
+	GameState.list_item("pile_book", "a book", 2)
+	var sg2 := SecondlyGame.new()
+	sg2.setup({"buyer": SecondlyGame.buyers()[1], "listing": GameState.listings[0]})
+	add_child(sg2)
+	await wait_until(func(): return not sg2._busy and sg2._composer.get_child_count() > 0, 3.0)
+	var m4 := GameState.mood
+	sg2.choose("block")
+	check(sg2.outcome == "blocked" and GameState.listings.size() == 1 and GameState.mood > m4, "blocking a buyer is allowed: the listing stays")
+	sg2.queue_free()
+	GameState.listings.clear()
+
 	print("== day end")
 	GameState.set_mood(60.0)
 	GameState.clock_min = GameState.DAY_END_MIN
