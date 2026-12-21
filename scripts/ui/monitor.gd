@@ -124,15 +124,14 @@ func show_toast(icon_id: String, who: String, line: String, seconds: float) -> v
 	var w := UI.text(_toast, who, Vector2(31, 5), "white", 0.0, false, true)
 	w.clip_text = true
 	w.size = Vector2(tw - 38.0, 10)
-	var l := UI.text(_toast, line, Vector2(31, 16), "paper_lilac")
-	l.size = Vector2(tw - 38.0, 10)
+	var l := UI.text(_toast, line, Vector2(31, 16), "paper_lilac", tw - 38.0 if wide else 0.0)   # width set up front, or it never wraps
 	if wide:
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.max_lines_visible = 4
 	else:
+		l.size = Vector2(tw - 38.0, 10)
 		l.clip_text = true
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	var lines := mini(4, l.get_line_count()) if wide else 1
+	var lines := mini(4, wrap_count(line, tw - 38.0)) if wide else 1   # the label isn't laid out yet
 	_toast.size = Vector2(tw, 21.0 + l.get_line_height() * lines - (l.get_line_height() - 11.0))
 	bg.size = _toast.size
 	_toast.position = Vector2(444 - tw - 4, SCREEN.size.y - Dock.H - 6 - _toast.size.y)
@@ -141,10 +140,36 @@ func show_toast(icon_id: String, who: String, line: String, seconds: float) -> v
 			toast_pressed.emit())
 	screen.add_child(_toast)
 	screen.move_child(_toast, windows.get_index() + 1)
+	if wide:
+		_fit_toast.call_deferred(l, bg)
 	_toast_timer = maxf(seconds, toast_seconds(line))
 	_toast.position.x += tw + 6
 	create_tween().tween_property(_toast, "position:x", 444.0 - tw - 4, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	Sfx.play("notify")
+
+
+## Once the label is laid out, the toast takes its real line count (the estimate can be one over).
+func _fit_toast(l: Label, bg: Control) -> void:
+	if not is_instance_valid(l) or not is_instance_valid(_toast) or l.get_parent() != _toast:
+		return
+	var h := 19.0 + l.get_line_height() * mini(4, l.get_line_count())
+	_toast.position.y += _toast.size.y - h
+	_toast.size.y = h
+	bg.size = _toast.size
+
+
+## How many lines `line` wraps to at `width`, word by word, in the body font.
+static func wrap_count(line: String, width: float) -> int:
+	var n := 1
+	var cur := ""
+	for word in line.split(" ", false):
+		var tryl := word if cur == "" else cur + " " + word
+		if cur != "" and UI.text_width(tryl) > width:
+			n += 1
+			cur = word
+		else:
+			cur = tryl
+	return n
 
 
 ## Long enough to read: about 16 characters a second, never under 3.5 s.
