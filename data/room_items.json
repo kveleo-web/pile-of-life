@@ -39,7 +39,7 @@
     {
       "id": "ex_key",
       "short": "his key",
-      "sprite": "pile_mail",
+      "sprite": "pile_key",
       "name": "the envelope",
       "text": "A key in an envelope. He moved in 2022. It still fits something."
     },
@@ -53,7 +53,7 @@
     {
       "id": "good_book",
       "short": "the diary",
-      "sprite": "pile_book",
+      "sprite": "pile_diary",
       "name": "the diary",
       "text": "A diary from that year. It stops on a Tuesday, in the middle of a"
     },

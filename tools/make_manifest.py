@@ -77,7 +77,7 @@ assets = [
         f"side view heap beside a desk, stage {k} of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass", "2a2430")
       for k, h in enumerate([28, 48, 72, 104])],
     a("pile_tab", (16, 10), "m1-pile", "pile_item", "torn browser tab shape, navy, creased", "26354a"),
-    a("pile_mail", (12, 12), "m1-pile", "pile_item", "crumpled paper ball, off-white with creases", "d6cbd8"),
+    a("pile_mail", (12, 12), "m1-pile", "pile_item", "unopened post tied in a bundle, the top envelope stamped", "d6cbd8"),
     a("pile_notif", (14, 8), "m1-pile", "pile_item", "small notification chip, dark navy pill with light text lines and red dot", "26354a"),
     a("pile_shard", (12, 10), "m1-pile", "pile_item", "cracked green speech bubble", "2f8a6e"),
     a("pile_bag", (16, 16), "m1-pile", "pile_item", "tied black bin bag", "2a2430"),
@@ -86,11 +86,15 @@ assets = [
     a("pile_gift", (14, 14), "m1-pile", "pile_item", "mauve gift box with peach ribbon", "7f7489"),
     a("pile_book", (16, 10), "m1-pile", "pile_item", "closed hardcover book lying flat, teal cover", "3f7a7c"),
     a("pile_decor", (12, 16), "m1-pile", "pile_item", "white ceramic swan ornament on grey base", "d6cbd8"),
+    a("pile_key", (12, 12), "m2-items", "pile_item", "a key sticking out of an open envelope", "f6d6c8"),
+    a("pile_key_lg", (24, 24), "m2-items", "pile_item", "a key sticking out of an open envelope", "f6d6c8"),
+    a("pile_diary", (12, 13), "m2-items", "pile_item", "a diary with a strap and a lock", "c9584a"),
+    a("pile_diary_lg", (24, 26), "m2-items", "pile_item", "a diary with a strap and a lock", "c9584a"),
     # large pile variants (M1-12): the same items drawn at double size in Pixelwright for the heap,
     # at the same pixel density as everything else. The 1x sprites stay for the 12-px maze grid.
     *[a(f"pile_{n}_lg", sz, "m1-pile", "pile_item", desc, fb) for n, sz, desc, fb in [
         ("tab", (32, 20), "torn browser tab, navy, favicon and title line, ragged bottom", "26354a"),
-        ("mail", (24, 24), "crumpled paper ball, off-white with creases", "d6cbd8"),
+        ("mail", (24, 24), "unopened post tied in a bundle, the top envelope stamped", "d6cbd8"),
         ("notif", (28, 16), "notification chip, dark navy with red dot and text lines", "26354a"),
         ("shard", (24, 20), "cracked green speech bubble", "2f8a6e"),
         ("bag", (32, 32), "tied black bin bag", "2a2430"),
@@ -193,6 +197,8 @@ PAINTED = {**{f"clip_scene_{n}": "scenes" for n in range(8)}, **{f"clip_person_{
            **{f"icon_{n}": "icons" for n in ("postbox", "ping", "files", "sheets", "home", "meeting", "start", "alert", "speaker_on", "speaker_off")},
            "desk_monitor_back": "room", **{f"sky_{k}": "room" for k in SKIES}}
 for e in assets:
+    if e["id"].startswith(("pile_", "prop_", "cart_", "care_", "hobby_", "scent_")) and not e["id"].startswith("prop_tag"):
+        PAINTED[e["id"]] = "items"   # M2-05
     if e["batch"] == "m2-cast":
         PAINTED[e["id"]] = "people"
     if e["id"] in PAINTED:

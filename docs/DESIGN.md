@@ -223,7 +223,17 @@ two days, then Lotte") and the prop she kept longest.
 
 ---
 
-## 6. Art (all from Pixelwright, in the three inks; no manual art)
+## 6. Art (M2-01–M2-05: deterministic scripts, five inks, no manual art)
+
+Pixelwright drew the first pass. From M2-03 on, `tools/paint/*.py` draws the room, the cast
+and everything that lies on the heap or sits in a shop directly: five inks (ink, paper, a mid
+tone, an accent, a second colour), one light from the top left, solid shadow, and screentone
+only where the light turns. No gradients pretending to be smooth, no flat cartoon colour.
+
+`shaders/tone_remap.gdshader` recolours those five inks by mood — calm is one pen on one page,
+stress adds red and a colder blue, critical goes acid green with a last drop of red. The style
+never changes; only the inks do. This is also why there are no more regraded/reshaded copies
+of the same sprite: one drawing, every mood.
 
 - **Meeting window:** camera tiles (small faces in the clip-people style), a slide frame, a raised-hand icon.
 - **Daydream vignettes:** 6–8 small scenes (a bar table, a tram at night, a kitchen for two, a
@@ -244,7 +254,7 @@ two days, then Lotte") and the prop she kept longest.
 | Meeting slides and buzzwords | ~50 |
 | Daydreams (8 escalations × 2–3 choices × outcomes) | ~80 |
 | "As discussed in the meeting" consequences | ~20 |
-| Crush variants on story threads | ~60 |
+| Crush variants on story threads | ~60 (M2-04: +new postings, readings, one-off lines per person) |
 | Gap lines (grey mornings) | ~20 |
 | Repack lines for props | ~40 |
 | Ending lines | ~30 |

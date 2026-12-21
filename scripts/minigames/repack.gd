@@ -15,7 +15,7 @@ const SHORT := {
 	"pile_perfume": "perfume", "pile_gift": "a parcel", "pile_book": "a book", "pile_decor": "ornament",
 	"pile_plush": "a plush", "pile_bag": "bags", "pile_mail": "paper",
 }
-const RESALE := {"pile_lid": 0, "pile_postit": 0, "pile_perfume": 8, "pile_gift": 4, "pile_book": 2, "pile_decor": 5, "pile_plush": 1, "pile_bag": 0, "pile_mail": 0}
+const RESALE := {"pile_key": 0, "pile_diary": 0, "pile_lid": 0, "pile_postit": 0, "pile_perfume": 8, "pile_gift": 4, "pile_book": 2, "pile_decor": 5, "pile_plush": 1, "pile_bag": 0, "pile_mail": 0}
 const MEMORY_BOX_SLOTS := 8
 const ENERGY := [2, 3, 4, 5, 6]          # things she can face tonight, by mood tier
 

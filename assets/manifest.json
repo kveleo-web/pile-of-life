@@ -979,17 +979,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_stage",
-      "prompt": "side view heap beside a desk, stage 0 of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "side view heap beside a desk, stage 0 of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "2a2430",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_base_1",
@@ -1001,17 +996,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_stage",
-      "prompt": "side view heap beside a desk, stage 1 of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "side view heap beside a desk, stage 1 of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "2a2430",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_base_2",
@@ -1023,17 +1013,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_stage",
-      "prompt": "side view heap beside a desk, stage 2 of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "side view heap beside a desk, stage 2 of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "2a2430",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_base_3",
@@ -1045,17 +1030,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_stage",
-      "prompt": "side view heap beside a desk, stage 3 of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "side view heap beside a desk, stage 3 of 4: taped delivery boxes, laundry, CartGrave bags, crumpled paper, unread mail, over a shadowed mass. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "2a2430",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_tab",
@@ -1067,17 +1047,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "torn browser tab shape, navy, creased. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "torn browser tab shape, navy, creased. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "26354a",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_mail",
@@ -1089,17 +1064,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "crumpled paper ball, off-white with creases. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "unopened post tied in a bundle, the top envelope stamped. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "d6cbd8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_notif",
@@ -1111,17 +1081,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "small notification chip, dark navy pill with light text lines and red dot. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "small notification chip, dark navy pill with light text lines and red dot. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "26354a",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_shard",
@@ -1133,17 +1098,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "cracked green speech bubble. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "cracked green speech bubble. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "2f8a6e",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_bag",
@@ -1155,17 +1115,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "tied black bin bag. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "tied black bin bag. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "2a2430",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_plush",
@@ -1177,17 +1132,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "small worn teddy bear plush, tan, one loose ear. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "small worn teddy bear plush, tan, one loose ear. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "b97e68",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_perfume",
@@ -1199,17 +1149,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "pink glass perfume bottle with gold cap. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "pink glass perfume bottle with gold cap. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "d98fb0",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_gift",
@@ -1221,17 +1166,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "mauve gift box with peach ribbon. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "mauve gift box with peach ribbon. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "7f7489",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_book",
@@ -1243,17 +1183,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "closed hardcover book lying flat, teal cover. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "closed hardcover book lying flat, teal cover. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "3f7a7c",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_decor",
@@ -1265,17 +1200,80 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "white ceramic swan ornament on grey base. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "white ceramic swan ornament on grey base. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "d6cbd8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "pile_key",
+      "file": "sprites/pile_key.png",
+      "raw": "raw/pile_key.png",
+      "size": [
+        12,
+        12
+      ],
+      "batch": "m2-items",
+      "category": "pile_item",
+      "prompt": "a key sticking out of an open envelope. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "f6d6c8",
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "pile_key_lg",
+      "file": "sprites/pile_key_lg.png",
+      "raw": "raw/pile_key_lg.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m2-items",
+      "category": "pile_item",
+      "prompt": "a key sticking out of an open envelope. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "f6d6c8",
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "pile_diary",
+      "file": "sprites/pile_diary.png",
+      "raw": "raw/pile_diary.png",
+      "size": [
+        12,
+        13
+      ],
+      "batch": "m2-items",
+      "category": "pile_item",
+      "prompt": "a diary with a strap and a lock. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "pile_diary_lg",
+      "file": "sprites/pile_diary_lg.png",
+      "raw": "raw/pile_diary_lg.png",
+      "size": [
+        24,
+        26
+      ],
+      "batch": "m2-items",
+      "category": "pile_item",
+      "prompt": "a diary with a strap and a lock. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_tab_lg",
@@ -1287,17 +1285,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "torn browser tab, navy, favicon and title line, ragged bottom. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "torn browser tab, navy, favicon and title line, ragged bottom. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "26354a",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_mail_lg",
@@ -1309,17 +1302,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "crumpled paper ball, off-white with creases. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "unopened post tied in a bundle, the top envelope stamped. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "d6cbd8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_notif_lg",
@@ -1331,17 +1319,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "notification chip, dark navy with red dot and text lines. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "notification chip, dark navy with red dot and text lines. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "26354a",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_shard_lg",
@@ -1353,17 +1336,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "cracked green speech bubble. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "cracked green speech bubble. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "2f8a6e",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_bag_lg",
@@ -1375,17 +1353,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "tied black bin bag. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "tied black bin bag. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "2a2430",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_plush_lg",
@@ -1397,17 +1370,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "worn teddy bear plush, tan, seam coming apart. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "worn teddy bear plush, tan, seam coming apart. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "b97e68",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_perfume_lg",
@@ -1419,17 +1387,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "pink glass perfume bottle with gold cap and label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "pink glass perfume bottle with gold cap and label. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "d98fb0",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_gift_lg",
@@ -1441,17 +1404,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "mauve gift box with peach ribbon and bow. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "mauve gift box with peach ribbon and bow. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "7f7489",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_book_lg",
@@ -1463,17 +1421,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "closed hardcover book lying flat, teal cover. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "closed hardcover book lying flat, teal cover. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "3f7a7c",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_decor_lg",
@@ -1485,17 +1438,12 @@
       ],
       "batch": "m1-pile",
       "category": "pile_item",
-      "prompt": "white ceramic swan ornament. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "white ceramic swan ornament. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "d6cbd8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "lab_floor",
@@ -1617,17 +1565,12 @@
       ],
       "batch": "m1-heap",
       "category": "prop",
-      "prompt": "cardboard carton, 2:1 top face, tape, shipping label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "cardboard carton, 2:1 top face, tape, shipping label. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "d08a54",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "prop_carton_b",
@@ -1639,17 +1582,12 @@
       ],
       "batch": "m1-heap",
       "category": "prop",
-      "prompt": "small cardboard carton, 2:1 top face, tape, label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "small cardboard carton, 2:1 top face, tape, label. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "d08a54",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "prop_carton_c",
@@ -1661,17 +1599,12 @@
       ],
       "batch": "m1-heap",
       "category": "prop",
-      "prompt": "big cardboard carton, 2:1 top face, tape, label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "big cardboard carton, 2:1 top face, tape, label. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "d08a54",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "prop_books_a",
@@ -1683,17 +1616,12 @@
       ],
       "batch": "m1-heap",
       "category": "prop",
-      "prompt": "stack of four closed books lying flat, page edges. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "stack of four closed books lying flat, page edges. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "2f5bea",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "prop_books_b",
@@ -1705,17 +1633,12 @@
       ],
       "batch": "m1-heap",
       "category": "prop",
-      "prompt": "stack of five closed books lying flat, page edges. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "stack of five closed books lying flat, page edges. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "ff4d5e",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "prop_bottle_a",
@@ -1727,17 +1650,12 @@
       ],
       "batch": "m1-heap",
       "category": "prop",
-      "prompt": "tall pink bottle, grey cap, label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "tall pink bottle, grey cap, label. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "ff7ab6",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "prop_bottle_b",
@@ -1749,17 +1667,12 @@
       ],
       "batch": "m1-heap",
       "category": "prop",
-      "prompt": "blue bottle, lilac cap, label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "blue bottle, lilac cap, label. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "7fa8ff",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "prop_bag_a",
@@ -1771,17 +1684,12 @@
       ],
       "batch": "m1-heap",
       "category": "prop",
-      "prompt": "red shopping bag, rope handle, tag, shaded gusset. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "red shopping bag, rope handle, tag, shaded gusset. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "ff4d5e",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "prop_bag_b",
@@ -1793,17 +1701,12 @@
       ],
       "batch": "m1-heap",
       "category": "prop",
-      "prompt": "amber shopping bag, rope handle, tag. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "amber shopping bag, rope handle, tag. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "ffc94a",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_0e852a0c",
-        "script": "tools/pixelwright/ink/heap_pack.py -> run_script chunks; export_build png sliced by ink/heap_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "clip_person_a",
@@ -2092,17 +1995,12 @@
       ],
       "batch": "m1-care",
       "category": "ui",
-      "prompt": "self-care: a glass of water, accent water with a wave line and a shine, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "self-care: a glass of water, accent water with a wave line and a shine. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "c9584a",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_aa9c751c",
-        "script": "tools/pixelwright/ink/care_items.py -> care_items.js (run_script); export_build png sliced by ink/care_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "care_walk",
@@ -2114,17 +2012,12 @@
       ],
       "batch": "m1-care",
       "category": "ui",
-      "prompt": "self-care: a sneaker in side view, laces and heel patch in accent, toe cap seam, accent sole stripe. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "self-care: a sneaker in side view, laces and heel patch in accent, toe cap seam, accent sole stripe. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_aa9c751c",
-        "script": "tools/pixelwright/ink/care_items.py -> care_items.js (run_script); export_build png sliced by ink/care_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "care_meal",
@@ -2136,17 +2029,12 @@
       ],
       "batch": "m1-care",
       "category": "ui",
-      "prompt": "self-care: a cheap meal, a bowl with an accent band, a heap of rice and three steam wisps. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "self-care: a cheap meal, a bowl with an accent band, a heap of rice and three steam wisps. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_aa9c751c",
-        "script": "tools/pixelwright/ink/care_items.py -> care_items.js (run_script); export_build png sliced by ink/care_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "care_call",
@@ -2158,17 +2046,12 @@
       ],
       "batch": "m1-care",
       "category": "ui",
-      "prompt": "self-care: a phone ringing, a contact's head and shoulders on the screen, accent call button, two sound arcs. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "self-care: a phone ringing, a contact's head and shoulders on the screen, accent call button, two sound arcs. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_aa9c751c",
-        "script": "tools/pixelwright/ink/care_items.py -> care_items.js (run_script); export_build png sliced by ink/care_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "fav_threadbare",
@@ -2202,17 +2085,12 @@
       ],
       "batch": "m1-hobby",
       "category": "ui",
-      "prompt": "hobby: an open book, pages dipping to the spine, lines of text, a pen in accent across the right page. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "hobby: an open book, pages dipping to the spine, lines of text, a pen in accent across the right page. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_9c9eec6c",
-        "script": "tools/pixelwright/ink/hobby_items.py -> hobby_items.js (run_script); export_build png sliced by ink/hobby_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "hobby_style",
@@ -2224,17 +2102,12 @@
       ],
       "batch": "m1-hobby",
       "category": "ui",
-      "prompt": "hobby: a tall lace-up boot in side view, eyelets, accent pull loop, chunky sole with an accent welt. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "hobby: a tall lace-up boot in side view, eyelets, accent pull loop, chunky sole with an accent welt. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_9c9eec6c",
-        "script": "tools/pixelwright/ink/hobby_items.py -> hobby_items.js (run_script); export_build png sliced by ink/hobby_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "hobby_fitness",
@@ -2246,17 +2119,12 @@
       ],
       "batch": "m1-hobby",
       "category": "ui",
-      "prompt": "hobby: a dumbbell, accent inner plates with a shine, paper outer plates, knurled grip. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "hobby: a dumbbell, accent inner plates with a shine, paper outer plates, knurled grip. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "c9584a",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_9c9eec6c",
-        "script": "tools/pixelwright/ink/hobby_items.py -> hobby_items.js (run_script); export_build png sliced by ink/hobby_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "hobby_music",
@@ -2268,17 +2136,12 @@
       ],
       "batch": "m1-hobby",
       "category": "ui",
-      "prompt": "hobby: a small MIDI keyboard with knobs, one in accent, a tiny screen, keys and a cable. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "hobby: a small MIDI keyboard with knobs, one in accent, a tiny screen, keys and a cable. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_9c9eec6c",
-        "script": "tools/pixelwright/ink/hobby_items.py -> hobby_items.js (run_script); export_build png sliced by ink/hobby_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "hobby_organizing",
@@ -2290,17 +2153,12 @@
       ],
       "batch": "m1-hobby",
       "category": "ui",
-      "prompt": "hobby: a hand-held label maker, key grid, a little screen mid-word, accent label tape out of the top. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "hobby: a hand-held label maker, key grid, a little screen mid-word, accent label tape out of the top. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_e902f495",
-        "script": "tools/pixelwright/ink/hobby_items_2.py -> hobby_items_2.js (run_script); export_build png sliced by ink/hobby_slice_2.py (M1-38)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "hobby_trading",
@@ -2312,17 +2170,12 @@
       ],
       "batch": "m1-hobby",
       "category": "ui",
-      "prompt": "hobby: a phone with a candle chart, two rising ink days, one long falling accent candle. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "hobby: a phone with a candle chart, two rising ink days, one long falling accent candle. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_e902f495",
-        "script": "tools/pixelwright/ink/hobby_items_2.py -> hobby_items_2.js (run_script); export_build png sliced by ink/hobby_slice_2.py (M1-38)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "prop_tag_on",
@@ -2400,17 +2253,12 @@
       ],
       "batch": "m1-reveal",
       "category": "pile_item",
-      "prompt": "keepsake: the lid off their coffee, accent marker on the rim. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "keepsake: the lid off their coffee, accent marker on the rim. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_718c36bf",
-        "script": "tools/pixelwright/ink/keepsakes.py -> keepsakes.js (run_script); export_build png sliced by ink/keepsakes_slice.py (M1-42)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_lid_lg",
@@ -2422,17 +2270,12 @@
       ],
       "batch": "m1-reveal",
       "category": "pile_item",
-      "prompt": "keepsake: the lid off their coffee, sip hole, a ridge, the barista's accent marker on the rim. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "keepsake: the lid off their coffee, sip hole, a ridge, the barista's accent marker on the rim. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_718c36bf",
-        "script": "tools/pixelwright/ink/keepsakes.py -> keepsakes.js (run_script); export_build png sliced by ink/keepsakes_slice.py (M1-42)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_postit",
@@ -2444,17 +2287,12 @@
       ],
       "batch": "m1-reveal",
       "category": "pile_item",
-      "prompt": "keepsake: a post-it with accent tape and a scribble, corner curling. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "keepsake: a post-it with accent tape and a scribble, corner curling. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_718c36bf",
-        "script": "tools/pixelwright/ink/keepsakes.py -> keepsakes.js (run_script); export_build png sliced by ink/keepsakes_slice.py (M1-42)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "pile_postit_lg",
@@ -2466,17 +2304,12 @@
       ],
       "batch": "m1-reveal",
       "category": "pile_item",
-      "prompt": "keepsake: a post-it with accent tape, 'thx' in ink, underlined, the corner curling up. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "keepsake: a post-it with accent tape, 'thx' in ink, underlined, the corner curling up. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_718c36bf",
-        "script": "tools/pixelwright/ink/keepsakes.py -> keepsakes.js (run_script); export_build png sliced by ink/keepsakes_slice.py (M1-42)",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "meet_mute",
@@ -2598,17 +2431,12 @@
       ],
       "batch": "m1-shop",
       "category": "ui",
-      "prompt": "ScentVault's it bottle: soft pebble flask, big round accent cap, oval label with one accent dash, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "ScentVault's it bottle: soft pebble flask, big round accent cap, oval label with one accent dash. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ab3da07a",
-        "script": "tools/pixelwright/ink/shop_items.py -> shop_it.js (run_script); export_build png checked by ink/shop_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "cart_boxes",
@@ -2620,17 +2448,12 @@
       ],
       "batch": "m1-shop",
       "category": "ui",
-      "prompt": "cart thumbnail: three stacked storage boxes with lids and hand holes, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "cart thumbnail: three stacked storage boxes with lids and hand holes. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_13e5e8ca",
-        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "cart_bedding",
@@ -2642,17 +2465,12 @@
       ],
       "batch": "m1-shop",
       "category": "ui",
-      "prompt": "cart thumbnail: three folded linen sheets tied with a band, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "cart thumbnail: three folded linen sheets tied with a band. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_13e5e8ca",
-        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "cart_lamp",
@@ -2664,17 +2482,12 @@
       ],
       "batch": "m1-shop",
       "category": "ui",
-      "prompt": "cart thumbnail: jointed desk lamp with a cone shade and a dim glow, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "cart thumbnail: jointed desk lamp with a cone shade and a dim glow. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_13e5e8ca",
-        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "cart_footrest",
@@ -2686,17 +2499,12 @@
       ],
       "batch": "m1-shop",
       "category": "ui",
-      "prompt": "cart thumbnail: wedge-shaped ergonomic footrest with grip ridges, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "cart thumbnail: wedge-shaped ergonomic footrest with grip ridges. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_13e5e8ca",
-        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "cart_headphones",
@@ -2708,17 +2516,12 @@
       ],
       "batch": "m1-shop",
       "category": "ui",
-      "prompt": "cart thumbnail: over-ear headphones with cushioned cups, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "cart thumbnail: over-ear headphones with cushioned cups. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "1c1820",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_13e5e8ca",
-        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "cart_planner",
@@ -2730,17 +2533,12 @@
       ],
       "batch": "m1-shop",
       "category": "ui",
-      "prompt": "cart thumbnail: stitched planner with an elastic band and ribbon, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "cart thumbnail: stitched planner with an elastic band and ribbon. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_13e5e8ca",
-        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "scent_bottle_0",
@@ -2752,17 +2550,12 @@
       ],
       "batch": "m1-shop",
       "category": "ui",
-      "prompt": "perfume bottle thumbnail, shape 1 of 5, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "perfume bottle thumbnail, shape 1 of 5. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_13e5e8ca",
-        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "scent_bottle_1",
@@ -2774,17 +2567,12 @@
       ],
       "batch": "m1-shop",
       "category": "ui",
-      "prompt": "perfume bottle thumbnail, shape 2 of 5, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "perfume bottle thumbnail, shape 2 of 5. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_13e5e8ca",
-        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "scent_bottle_2",
@@ -2796,17 +2584,12 @@
       ],
       "batch": "m1-shop",
       "category": "ui",
-      "prompt": "perfume bottle thumbnail, shape 3 of 5, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "perfume bottle thumbnail, shape 3 of 5. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_13e5e8ca",
-        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "scent_bottle_3",
@@ -2818,17 +2601,12 @@
       ],
       "batch": "m1-shop",
       "category": "ui",
-      "prompt": "perfume bottle thumbnail, shape 4 of 5, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "perfume bottle thumbnail, shape 4 of 5. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_13e5e8ca",
-        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "scent_bottle_4",
@@ -2840,17 +2618,12 @@
       ],
       "batch": "m1-shop",
       "category": "ui",
-      "prompt": "perfume bottle thumbnail, shape 5 of 5, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
-      "generator": "mcp:pixelwright",
+      "prompt": "perfume bottle thumbnail, shape 5 of 5. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
       "fallback_color": "f6d6c8",
-      "palette_mode": "strict",
-      "mcp": {
-        "server": "Pixelwright",
-        "project": "prj_568b5225dba5f03a",
-        "asset": "spr_13e5e8ca",
-        "script": "tools/pixelwright/ink/shop_items.py -> shop_items.js (run_script); export_build png sliced by ink/shop_slice.py",
-        "export": "export_build preset png, 1x"
-      }
+      "style": "painted",
+      "source": "tools/paint/items.py",
+      "palette_mode": "strict"
     },
     {
       "id": "face_hendrik",
