@@ -136,6 +136,10 @@ assets = [
     a("care_walk", (24, 24), "m1-care", "ui", "self-care: a sneaker in side view, laces and heel patch in accent, toe cap seam, accent sole stripe", "f6d6c8"),
     a("care_meal", (24, 24), "m1-care", "ui", "self-care: a cheap meal, a bowl with an accent band, a heap of rice and three steam wisps", "f6d6c8"),
     a("care_call", (24, 24), "m1-care", "ui", "self-care: a phone ringing, a contact's head and shoulders on the screen, accent call button, two sound arcs", "f6d6c8"),
+    a("hobby_reading", (24, 24), "m1-hobby", "ui", "hobby: an open book, pages dipping to the spine, lines of text, a pen in accent across the right page", "f6d6c8"),
+    a("hobby_style", (24, 24), "m1-hobby", "ui", "hobby: a tall lace-up boot in side view, eyelets, accent pull loop, chunky sole with an accent welt", "f6d6c8"),
+    a("hobby_fitness", (24, 24), "m1-hobby", "ui", "hobby: a dumbbell, accent inner plates with a shine, paper outer plates, knurled grip", "c9584a"),
+    a("hobby_music", (24, 24), "m1-hobby", "ui", "hobby: a small MIDI keyboard with knobs, one in accent, a tiny screen, keys and a cable", "f6d6c8"),
     a("icon_rungs", (16, 16), "m1-jobs", "dock_icon", "Rungs job app: a paper ladder on a rounded ink tile, its top rung in the accent", "1c1820"),
     a("icon_secondly", (16, 16), "m1-resale", "dock_icon", "Secondly resale app: paper price tag pointing left with a punched hole and two ink price lines, on a rounded accent tile", "c9584a"),
     a("scent_it_bottle", (16, 28), "m1-shop", "ui", "ScentVault's it bottle: soft pebble flask, big round accent cap, oval label with one accent dash, three inks", "f6d6c8"),
@@ -192,6 +196,8 @@ PIXELWRIGHT = {
     # heap in three inks (M1-20): one studio sheet, converted from the earlier studio art by ink/convert.py
     **{n: ("spr_aa9c751c", "tools/pixelwright/ink/care_items.py -> care_items.js (run_script); export_build png sliced by ink/care_slice.py")
        for n in ["care_water", "care_walk", "care_meal", "care_call"]},
+    **{n: ("spr_9c9eec6c", "tools/pixelwright/ink/hobby_items.py -> hobby_items.js (run_script); export_build png sliced by ink/hobby_slice.py")
+       for n in ["hobby_reading", "hobby_style", "hobby_fitness", "hobby_music"]},
     "icon_rungs": ("spr_6a106bc8", "tools/pixelwright/ink/icon_rungs.js (run_script); export_build png checked by ink/secondly_slice.py"),
     "icon_secondly": ("spr_f9232d5f", "tools/pixelwright/ink/icon_secondly.js (run_script); export_build png checked by ink/secondly_slice.py"),
     "scent_it_bottle": ("spr_ab3da07a", "tools/pixelwright/ink/shop_items.py -> shop_it.js (run_script); export_build png checked by ink/shop_slice.py"),

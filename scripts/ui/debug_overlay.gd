@@ -18,8 +18,8 @@ func _ready() -> void:
 	layer = 50
 	var toggle := UI.button(_root(), "dbg", Vector2(2, 342), 28, toggle_panel, 15)
 	_panel = Control.new()
-	_panel.position = Vector2(2, 156)
-	_panel.size = Vector2(176, 188)
+	_panel.position = Vector2(2, 144)
+	_panel.size = Vector2(176, 200)
 	_panel.visible = false
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root().add_child(_panel)
@@ -58,7 +58,18 @@ func _ready() -> void:
 		GameState.apply_job(ops[0], "own")["status"] = "interview"
 		GameState.apply_job(ops[1], "hat")["status"] = "offer"
 		force_game.emit(GameState.Game.JOBS))
-	UI.text(_panel, "F1 / ` toggles  ·  M mutes", Vector2(6, 168), "mauve")
+	UI.button(_panel, "hobby", Vector2(6, 166), 52, func():   # plant one and open Projects (M1-35)
+		if GameState.hobby.is_empty():
+			GameState.hobby_cool = 0
+			var ids := GameState.hobby_open_ids()
+			if not ids.is_empty():
+				GameState.start_hobby(ids[0])
+		force_game.emit(GameState.Game.PROJECTS))
+	UI.button(_panel, "deeper", Vector2(60, 166), 52, func():   # one stage deeper, gear included
+		if not GameState.hobby.is_empty():
+			GameState.hobby["gear"] = true
+			GameState.hobby["stage"] = mini(GameState.hobby_stage() + 1, GameState.HOBBY_TOP))
+	UI.text(_panel, "F1 / ` toggles  ·  M mutes", Vector2(6, 184), "mauve")
 
 
 func _root() -> Control:

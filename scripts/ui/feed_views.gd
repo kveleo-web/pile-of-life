@@ -23,6 +23,7 @@ const REEL_UP_NEXT := [
 	["desk setup tour 2026", 1], ["a calm morning routine (no 5am)", 3], ["what I eat in a week", 3],
 	["closet clear-out, 40 pieces gone", 4], ["evening reset, candles on", 6],
 ]
+const HOBBY_ROOM := {"reading": 5, "style": 4, "fitness": 3, "music": 1}   # a seed video's room (M1-35)
 const SCENTS := [
 	["Fig Leaf No. 3", 89], ["Paper & Smoke", 124], ["Clean Linen", 62], ["Iris, Late", 140],
 	["Second Skin", 98], ["Rainroom", 76], ["Orange Peel Tea", 54], ["Velvet Hours", 165],
@@ -482,6 +483,14 @@ class ReelTubeView extends Control:
 		var taken: Array = [_now[0] if not _now.is_empty() else ""]
 		for v in _next:
 			taken.append(v[0])
+		# a video that plants a hobby (M1-35), while she has none: watching it is enough
+		var open := GameState.hobby_open_ids()
+		if not open.is_empty() and _rng.randf() < 0.3:
+			var id: String = open[_rng.randi() % open.size()]
+			var seeds: Array = GameState.hobby_defs()[id]["seed"]
+			var title: String = seeds[_rng.randi() % seeds.size()]
+			if not taken.has(title):
+				return [title, "", HOBBY_ROOM.get(id, 1), who, _rng.randi_range(30, 74), id]
 		var k := _rng.randi() % REEL_UP_NEXT.size()
 		while taken.has(REEL_UP_NEXT[k][0]):        # the queue never shows the same video twice
 			k = (k + 1) % REEL_UP_NEXT.size()
@@ -516,6 +525,8 @@ class ReelTubeView extends Control:
 		var v: Array = _next[k]
 		_next.remove_at(k)
 		_play(v)
+		if v.size() > 5:
+			GameState.start_hobby(v[5])
 		_next.append(_pick(_rng.randf() < 0.4))
 		_show_next()
 

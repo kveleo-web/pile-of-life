@@ -2274,6 +2274,94 @@
       }
     },
     {
+      "id": "hobby_reading",
+      "file": "sprites/hobby_reading.png",
+      "raw": "raw/hobby_reading.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-hobby",
+      "category": "ui",
+      "prompt": "hobby: an open book, pages dipping to the spine, lines of text, a pen in accent across the right page. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9c9eec6c",
+        "script": "tools/pixelwright/ink/hobby_items.py -> hobby_items.js (run_script); export_build png sliced by ink/hobby_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "hobby_style",
+      "file": "sprites/hobby_style.png",
+      "raw": "raw/hobby_style.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-hobby",
+      "category": "ui",
+      "prompt": "hobby: a tall lace-up boot in side view, eyelets, accent pull loop, chunky sole with an accent welt. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9c9eec6c",
+        "script": "tools/pixelwright/ink/hobby_items.py -> hobby_items.js (run_script); export_build png sliced by ink/hobby_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "hobby_fitness",
+      "file": "sprites/hobby_fitness.png",
+      "raw": "raw/hobby_fitness.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-hobby",
+      "category": "ui",
+      "prompt": "hobby: a dumbbell, accent inner plates with a shine, paper outer plates, knurled grip. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "c9584a",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9c9eec6c",
+        "script": "tools/pixelwright/ink/hobby_items.py -> hobby_items.js (run_script); export_build png sliced by ink/hobby_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "hobby_music",
+      "file": "sprites/hobby_music.png",
+      "raw": "raw/hobby_music.png",
+      "size": [
+        24,
+        24
+      ],
+      "batch": "m1-hobby",
+      "category": "ui",
+      "prompt": "hobby: a small MIDI keyboard with knobs, one in accent, a tiny screen, keys and a cable. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_9c9eec6c",
+        "script": "tools/pixelwright/ink/hobby_items.py -> hobby_items.js (run_script); export_build png sliced by ink/hobby_slice.py",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
       "id": "icon_rungs",
       "file": "sprites/icon_rungs.png",
       "raw": "raw/icon_rungs.png",

@@ -1,0 +1,65 @@
+{
+  "_doc": "Hobbies (M1-35), the Projects app on the folder in the dock. A video in the feed plants one; she takes to it at once. Five stages. 'A little' keeps it where it is; 'go deeper' moves it a stage and lifts more, now. Stage 2 -> 3 needs the gear (money, onto the pile). That is the thin line: from stage 3 the hobby adds to the drain, little sessions stop being enough, and at night it can pull her a stage deeper on its own. Stage 5 is the crash: she drops it, the gear stays on the pile. Kept small (stage 2 or below) with a session on three days, it becomes hers: it eases the drain like a self-care habit. Nothing here is a diagnosis; it is how she is. Brands are invented.",
+  "hobbies": [
+    {
+      "id": "reading", "name": "reading", "sprite": "hobby_reading",
+      "seed": ["I read 100 books this year (how)", "annotate my books with me", "the 5 books that rewired my brain"],
+      "seeded": "she watched one video about reading. she has a list of forty books now.",
+      "stages": [
+        {"name": "a chapter at lunch", "small": "a chapter at lunch. she forgot the office for twenty minutes.", "deep": "she stayed with the book past the end of lunch. it was worth it."},
+        {"name": "a book a week", "small": "a few pages on the tram. it's enough.", "deep": "a book a week. she's ahead of her goal already."},
+        {"name": "the reading log", "small": "she logged the chapter and rated it. four stars.", "deep": "a spreadsheet: pages, ratings, quotes, a chart of the year."},
+        {"name": "outlining her own novel", "small": "she read a little. it felt like slacking.", "deep": "she could write one of these. she has an outline. it's good, she thinks."},
+        {"name": "the novel, at 2am", "small": "a little isn't a thing anymore. the novel is waiting.", "deep": "chapter four, again. the first line, nine times."}
+      ],
+      "gear": {"name": "the special editions with sprayed edges", "price": 64, "pile": "pile_book"},
+      "night": ["02:10. chapter four again.", "she fell asleep on the outline. the laptop was still warm."],
+      "burnout": "she can't open a book now. the file is called novel_final_FINAL."
+    },
+    {
+      "id": "style", "name": "her style", "sprite": "hobby_style",
+      "seed": ["the only boots you'll ever need", "closet reset: sorting by colour", "10 outfits, 1 pair of boots"],
+      "seeded": "one outfit video. she's been looking at her wardrobe differently since.",
+      "stages": [
+        {"name": "outfit videos", "small": "two outfit videos. she has nicer clothes than she thought.", "deep": "she tried on four outfits before work. one of them was really good."},
+        {"name": "the wardrobe, by colour", "small": "she hung three things back by colour. calm.", "deep": "the whole wardrobe, by colour. it looks like a shop."},
+        {"name": "a capsule list", "small": "she checked the capsule list. nothing missing, really.", "deep": "a spreadsheet of every piece. one thing is missing: the boots."},
+        {"name": "planning a style channel", "small": "she looked at the wardrobe. it needs filming, not looking.", "deep": "she could do this for people. she's drafting a channel name."},
+        {"name": "filming outfits at midnight", "small": "a little doesn't count if nobody sees it.", "deep": "eleven takes of the same turn. the light was wrong in all of them."}
+      ],
+      "gear": {"name": "Stompwell boots, the cherry ones", "price": 189, "pile": "pile_bag"},
+      "night": ["00:40. the ring light is still on.", "she reorganised the shoes. then again, by height."],
+      "burnout": "the ring light faces the wall. the boots still pinch."
+    },
+    {
+      "id": "fitness", "name": "lifting", "sprite": "hobby_fitness",
+      "seed": ["lifting for women: week one", "strength training changed my life", "what I eat to get stronger"],
+      "seeded": "one video about lifting for women. she's read twelve articles since.",
+      "stages": [
+        {"name": "reading about lifting", "small": "an article on the break. she feels stronger already.", "deep": "she went to the gym after work. it felt amazing."},
+        {"name": "a plan, three days a week", "small": "a short session. her shoulders feel like hers.", "deep": "three days a week. she's never been this regular with anything."},
+        {"name": "logging every set", "small": "a light day. logged, done.", "deep": "every set, every weight, in a chart. the line goes up."},
+        {"name": "tracking every meal", "small": "she skipped the session. the log looks like a hole.", "deep": "she built an app to track it all. meals too. everything is a number now."},
+        {"name": "the app decides", "small": "a little is a failure, the app says.", "deep": "the app said no to dinner. she listened."}
+      ],
+      "gear": {"name": "lifting shoes and a belt", "price": 95, "pile": "pile_gift"},
+      "night": ["23:50. she logged the day twice.", "she couldn't sleep. she recounted the day's numbers."],
+      "burnout": "she deleted the app. the scale is in the cupboard. she knows exactly where."
+    },
+    {
+      "id": "music", "name": "making music", "sprite": "hobby_music",
+      "seed": ["I made a song from nothing in a day", "lo-fi beats, the whole process", "you don't need talent, just this"],
+      "seeded": "one video of a song made from nothing. she downloaded a synth app.",
+      "stages": [
+        {"name": "lo-fi tutorials", "small": "a tutorial with headphones on. the office went quiet.", "deep": "she made a loop. four bars. she played it twenty times."},
+        {"name": "a free synth app", "small": "she found a sound she liked. saved it.", "deep": "a beat, from scratch. it's rough. it's hers."},
+        {"name": "a beat a day", "small": "today's beat. short, fine.", "deep": "a beat a day. she's not missing one. she needs a real keyboard."},
+        {"name": "an EP, from scratch", "small": "a little is a beat nobody will hear.", "deep": "five tracks. an EP. she has a name for it."},
+        {"name": "mixing until 3am", "small": "she can't touch a little. it all needs mixing.", "deep": "03:00. the kick is wrong. it's been wrong for two hours."}
+      ],
+      "gear": {"name": "a little MIDI keyboard", "price": 129, "pile": "pile_gift"},
+      "night": ["01:30. one more mix.", "she woke at 4 with the bassline in her head."],
+      "burnout": "the keyboard is under the bed, still plugged in."
+    }
+  ]
+}

@@ -359,6 +359,56 @@ func _ready() -> void:
 	GameState.start_day()
 	GameState.set_balance(500.0)
 
+	print("== hobbies")
+	GameState.hobby = {}
+	GameState.hobbies_dropped.clear()
+	GameState.hobby_cool = 0
+	check(GameState.hobby_open_ids().size() == 4, "four hobbies a video could plant")
+	check(GameState.start_hobby("reading") and not GameState.start_hobby("music"), "one hobby at a time")
+	GameState.set_mood(50.0)
+	GameState.set_balance(500.0)
+	var pj := ProjectsGame.new()
+	add_child(pj)
+	var hm0 := GameState.mood
+	var hclk := GameState.clock_min
+	check(pj.session(false) != "" and GameState.mood > hm0 and GameState.clock_min >= hclk + 20.0, "a little: 20 minutes and a lift")
+	check(pj.session(true) == "", "one session a day")
+	GameState.hobby["done_day"] = 0
+	var hm1 := GameState.mood
+	check(pj.session(true) != "" and GameState.hobby_stage() == 1 and GameState.mood - hm1 >= 5.0, "go deeper: a stage, a bigger lift")
+	GameState.hobby["done_day"] = 0
+	pj.session(true)
+	GameState.hobby["done_day"] = 0
+	check(GameState.hobby_stage() == 2 and GameState.hobby_needs_gear() and pj.session(true) == "", "the thin line needs the gear")
+	var hp0 := GameState.pile.size()
+	var hb0 := GameState.balance
+	check(pj.gear() and GameState.pile.size() == hp0 + 1 and GameState.balance < hb0, "the gear costs money and lands on the heap")
+	var dr0 := GameState.DRAIN_PER_HOBBY_STAGE * maxf(0.0, GameState.hobby_stage() - 2)
+	pj.session(true)
+	check(GameState.hobby_stage() == 3 and dr0 == 0.0, "past the line (stage 4 of 5)")
+	var hdsave := GameState.day
+	GameState.hobby_news.clear()
+	GameState._hobby_night(0.1)
+	check(GameState.hobby_stage() == 4 and GameState.hobby_news.size() == 1, "a night pulls her deeper on its own")
+	GameState.hobby["done_day"] = 0
+	var hm2 := GameState.mood
+	pj.session(true)
+	check(GameState.hobby.is_empty() and GameState.hobbies_dropped.has("reading") and GameState.mood < hm2, "deeper than the top: the crash")
+	check(not GameState.start_hobby("reading") and GameState.hobby_open_ids().is_empty(), "nothing new the same day, and never that one again")
+	pj.free()
+	GameState.hobby_cool = 0
+	GameState.start_hobby("music")
+	GameState.hobby["small_days"] = 2
+	GameState.hobby["done_day"] = GameState.day
+	var hk0 := GameState.habits_kept()
+	GameState.end_day_and_sleep()
+	check(GameState.hobby.get("hers", false) and GameState.habits_kept() >= 1, "kept small three days: it's hers, and eases the drain")
+	GameState.day = hdsave
+	GameState.start_day()
+	GameState.hobby = {}
+	GameState.hobbies_dropped.clear()
+	GameState.hobby_news.clear()
+
 	print("== connectinn")
 	var ops := ConnectinnGame.openings(GameState.day)
 	check(ops.size() == 3 and ConnectinnGame.openings(GameState.day) == ops, "three openings a day, the same all day")

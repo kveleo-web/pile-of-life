@@ -31,6 +31,7 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 		["pile, total", str(pile_total)],
 		["sold on Secondly", "%d · €%d" % [stats.get("resold", 0), stats.get("earned", 0)]],
 		["a buyer made her doubt", str(stats.get("doubts", 0))],
+		["her thing", _hobby()],
 		["in the account", ("-€%d" % int(ceilf(-GameState.balance))) if GameState.balance < 0.0 else "€%d" % int(GameState.balance)],
 	]
 	var y := 46.0
@@ -50,3 +51,9 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 	if debt > 0.0:
 		UI.text(self, "tomorrow already has something in it.", Vector2(22, y + 22), "mood_3_amber")
 	UI.button(self, "log off", Vector2(186, 226), 72, func(): log_off.emit(), 16)
+
+
+func _hobby() -> String:
+	if GameState.hobby.is_empty():
+		return "nothing right now"
+	return "%s · %d/5%s" % [GameState.hobby_def()["name"], GameState.hobby_stage() + 1, " · hers" if GameState.hobby.get("hers", false) else ""]

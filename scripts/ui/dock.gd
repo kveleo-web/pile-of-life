@@ -118,7 +118,7 @@ func _on_icon(id: String) -> void:
 			alert_pressed.emit()
 		"speaker":
 			mute_pressed.emit()
-		"start", "files":
+		"start":
 			Sfx.play("click", 0.8)
 		_:
 			app_pressed.emit(id)

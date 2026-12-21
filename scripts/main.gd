@@ -39,6 +39,7 @@ func _ready() -> void:
 	theme = Assets.theme
 	_build()
 	GameState.pile_added.connect(func(id): pile.add_item(id))
+	GameState.hobby_started.connect(_on_hobby_started)
 	GameState.pile_changed.connect(func():
 		pile.reset()
 		for id in GameState.pile:
@@ -133,6 +134,12 @@ func show_tutorial() -> void:
 		monitor.browser.set_interactive(true)
 		GameState.transition(S.DESKTOP_IDLE))
 	monitor.windows.add_child(t)
+
+
+func _on_hobby_started(id: String) -> void:
+	var d: Dictionary = GameState.hobby_defs().get(id, {})
+	monitor.show_toast("icon_files", "Projects", d.get("seeded", ""), 3.5)
+	monitor.dock.set_badge("files", true)
 
 
 func _begin_day() -> void:
@@ -272,6 +279,12 @@ func _on_app(app: String) -> void:
 			monitor.hide_toast()
 			monitor.dock.clear_badges()
 			_open_game(G.BREAK, {})
+		"files":   # her projects: the hobby (M1-35)
+			Sfx.play("click")
+			_pending.clear()
+			monitor.hide_toast()
+			monitor.dock.set_badge("files", false)
+			_open_game(G.PROJECTS, {})
 		"connectinn":   # the job app (M1-32)
 			Sfx.play("click")
 			_pending.clear()
@@ -314,6 +327,8 @@ func _open_game(game: int, payload: Dictionary) -> void:
 			w = sg
 		G.BREAK:
 			w = BreakGame.new()
+		G.PROJECTS:
+			w = ProjectsGame.new()
 		G.JOBS:
 			var rg := ConnectinnGame.new()
 			rg.accepted.connect(_new_job)
@@ -372,8 +387,9 @@ func _show_summary() -> void:
 	monitor.windows.add_child(s)
 
 
-## Morning: the bank first (M1-33), then Connectinn.
+## Morning: the bank first (M1-33), then last night's project (M1-35), then Connectinn.
 func _morning() -> void:
+	var queue: Array = []
 	if not GameState.money_news.is_empty():
 		var parts: Array = []
 		for n in GameState.money_news:
@@ -382,11 +398,15 @@ func _morning() -> void:
 		var line := " · ".join(parts)
 		if GameState.balance < 0.0:
 			line += ". payday in %d days." % GameState.days_to_pay()
-		monitor.show_toast("icon_alert", "Bank", line, 3.5)
-		if not GameState.job_news.is_empty():
-			await get_tree().create_timer(3.8).timeout
-			if GameState.state != S.DESKTOP_IDLE or not _pending.is_empty():
-				return
+		queue.append(["icon_alert", "Bank", line])
+	for l in GameState.hobby_news:
+		queue.append(["icon_files", "Projects", l])
+	GameState.hobby_news.clear()
+	for q in queue:
+		monitor.show_toast(q[0], q[1], q[2], 3.5)
+		await get_tree().create_timer(3.8).timeout
+		if GameState.state != S.DESKTOP_IDLE or not _pending.is_empty():
+			return
 	_job_news()
 
 

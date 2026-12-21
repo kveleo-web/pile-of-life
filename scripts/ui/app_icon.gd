@@ -5,7 +5,7 @@ extends Control
 ## Hover: a 1-px light frame. A missing sprite falls back to a flat palette tile.
 
 const SPRITE := {
-	"postbox": "icon_postbox", "ping": "icon_ping", "files": "icon_files", "sheets": "icon_sheets", "connectinn": "icon_rungs",
+	"postbox": "icon_postbox", "ping": "icon_ping", "files": "icon_files", "sheets": "icon_sheets", "connectinn": "icon_rungs", "projects": "icon_files",
 	"home": "icon_home", "secondly": "icon_secondly", "start": "icon_start", "alert": "icon_alert",
 	"cliptok": "fav_cliptok", "reeltube": "fav_reeltube", "scentvault": "fav_scentvault",
 	"cartgrave": "fav_cartgrave",

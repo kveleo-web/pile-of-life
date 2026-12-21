@@ -5,7 +5,7 @@ extends Node
 ## Any state except BOOT may go to COLLAPSE_ENDING. COLLAPSE_ENDING -> BOOT restarts the run.
 
 enum State { BOOT, DESKTOP_IDLE, INTERRUPT_TRANSITION, MINIGAME, DAY_SUMMARY, COLLAPSE_ENDING, NEW_JOB }
-enum Game { NONE, PING, POSTBOX, REPACK, RESALE, BREAK, JOBS }
+enum Game { NONE, PING, POSTBOX, REPACK, RESALE, BREAK, JOBS, PROJECTS }
 
 const TRANSITIONS := {
 	State.BOOT: [State.DESKTOP_IDLE],
@@ -48,6 +48,16 @@ const PAY_DAY := 5
 const OVERDRAFT_LIMIT := -250.0                    # past this the card is declined
 const OVERDRAFT_FEE := 8.0                         # each morning in the red
 const DRAIN_IN_RED := 0.012                        # the drain while the balance is below zero
+# hobbies (M1-35): five stages; past the gear (stage 3+) it takes more than it gives
+const HOBBY_SMALL_LIFT := [3.0, 3.0, 2.0, 0.0, -1.0]   # "a little", by stage
+const HOBBY_DEEP_LIFT := [5.0, 5.0, 6.0, 3.0, -2.0]    # "go deeper", by the stage it leaves
+const HOBBY_SMALL_MIN := 20.0
+const HOBBY_DEEP_MIN := 45.0
+const HOBBY_LINE := 3                               # the thin line: from here it drains
+const HOBBY_TOP := 4                                # deeper than this is the crash
+const DRAIN_PER_HOBBY_STAGE := 0.01                 # per stage past the line's eve
+const HOBBY_HERS_DAYS := 3                          # kept small this many days: it's hers
+const HOBBY_NIGHT_PULL := 0.5                       # chance a night pulls her a stage deeper
 
 signal state_changed(from: int, to: int)
 signal mood_changed(value: float, tier: int)
@@ -56,6 +66,7 @@ signal pile_added(item_id: String)
 signal pile_changed                 # something came off the heap (M1-24): redraw it
 signal clock_changed(minutes: int)
 signal balance_changed(eur: float)
+signal hobby_started(id: String)
 
 var state: int = State.BOOT
 var game: int = Game.NONE
@@ -75,6 +86,11 @@ var applications: Array = []   # Connectinn (M1-32): {"job", "style", "due", "st
 var job_news: Array = []       # what Connectinn has to tell her this morning
 var balance := BALANCE_START   # euros (M1-33)
 var money_news: Array = []     # this morning's rent, pay and fees: [kind, eur]
+var hobby := {}                # (M1-35) {"id", "stage", "gear", "small_days", "done_day", "since", "hers"}
+var hobbies_dropped: Array = []   # ids she burned out on; they don't come back this run
+var hobby_news: Array = []     # this morning's lines from her project
+var hobby_cool := 0            # no new hobby before this day (the day after a crash)
+var _hobby_defs := {}
 const APPLY_ODDS := {"own": 0.4, "hat": 0.12, "easy": 0.05}   # chance of an interview
 const OFFER_ODDS := [0.1, 0.4, 0.75]                          # by own answers in the interview
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
@@ -105,6 +121,10 @@ func reset_run() -> void:
 	applications.clear()
 	job_news.clear()
 	money_news.clear()
+	hobby = {}
+	hobbies_dropped.clear()
+	hobby_news.clear()
+	hobby_cool = 0
 	set_balance(BALANCE_START)
 	start_day()
 
@@ -183,7 +203,8 @@ func mood01() -> float:
 func tick_desktop(delta: float, open_tabs: int) -> void:
 	var drain := DRAIN_BASE + DRAIN_PER_DAY * (day - 1) + DRAIN_PER_TAB * open_tabs \
 		+ DRAIN_PER_PILE_ITEM * pile.size() + DRAIN_PER_CLUTTER * clutter() + DRAIN_PER_DOUBT * doubt \
-		+ (DRAIN_IN_RED if balance < 0.0 else 0.0)
+		+ (DRAIN_IN_RED if balance < 0.0 else 0.0) \
+		+ DRAIN_PER_HOBBY_STAGE * maxf(0.0, hobby_stage() - (HOBBY_LINE - 1))
 	drain *= 1.0 - HABIT_EASE * habits_kept()
 	add_mood(-drain * delta)
 	var before := int(clock_min)
@@ -210,10 +231,19 @@ func end_day_and_sleep() -> float:
 	# self-care streaks (M1-31): a day with it adds a day, a day without breaks the streak
 	for h in HABITS:
 		habits[h] = habits.get(h, 0) + 1 if stats.get("care_" + h, 0) > 0 else 0
+	if not hobby.is_empty():   # kept small and done today: a day closer to being hers
+		if int(hobby["stage"]) >= HOBBY_LINE:
+			hobby["small_days"] = 0
+			hobby["hers"] = false
+		elif int(hobby["done_day"]) == day:
+			hobby["small_days"] = int(hobby["small_days"]) + 1
+			if int(hobby["small_days"]) >= HOBBY_HERS_DAYS:
+				hobby["hers"] = true
 	day += 1
 	start_day()
 	resolve_jobs()
 	settle_money()
+	_hobby_night()
 	# the morning: each new thing gets used once more; after its second use it is just stuff
 	for o in owned:
 		if o["uses"] > 0:
@@ -357,7 +387,129 @@ func habits_kept() -> int:
 	for h in HABITS:
 		if habits.get(h, 0) >= 2:
 			n += 1
+	if hobby.get("hers", false):   # a hobby kept small counts like a habit (M1-35)
+		n += 1
 	return n
+
+
+# ---- hobbies (M1-35) ----------------------------------------------------------
+func hobby_defs() -> Dictionary:
+	if _hobby_defs.is_empty():
+		var f := FileAccess.open("res://data/hobbies.json", FileAccess.READ)
+		if f:
+			var d = JSON.parse_string(f.get_as_text())
+			if d is Dictionary:
+				for h in d.get("hobbies", []):
+					_hobby_defs[h["id"]] = h
+	return _hobby_defs
+
+
+func hobby_def() -> Dictionary:
+	return hobby_defs().get(hobby.get("id", ""), {})
+
+
+func hobby_stage() -> int:
+	return int(hobby.get("stage", 0)) if not hobby.is_empty() else 0
+
+
+## Ids a feed video could still plant: not the current one, not one she burned out on.
+func hobby_open_ids() -> Array:
+	if not hobby.is_empty() or day < hobby_cool:
+		return []
+	return hobby_defs().keys().filter(func(k): return not hobbies_dropped.has(k))
+
+
+## A video planted it. She takes to it at once.
+func start_hobby(id: String) -> bool:
+	if not hobby_open_ids().has(id):
+		return false
+	hobby = {"id": id, "stage": 0, "gear": false, "small_days": 0, "done_day": 0, "since": day, "hers": false}
+	count("hobbies")
+	add_mood(2.0)
+	hobby_started.emit(id)
+	return true
+
+
+## Whether today's session is still open, and whether going deeper needs the gear first.
+func hobby_free_today() -> bool:
+	return not hobby.is_empty() and int(hobby["done_day"]) != day
+
+
+func hobby_needs_gear() -> bool:
+	return hobby_stage() == HOBBY_LINE - 1 and not hobby.get("gear", false)
+
+
+## One session a day. Returns the line for it, or "" if there's none to have.
+func hobby_session(deep: bool) -> String:
+	if not hobby_free_today() or (deep and hobby_needs_gear()):
+		return ""
+	var st := hobby_stage()
+	var d := hobby_def()
+	var stg: Dictionary = d["stages"][st]
+	hobby["done_day"] = day
+	count("hobby_sessions")
+	clock_min = minf(clock_min + (HOBBY_DEEP_MIN if deep else HOBBY_SMALL_MIN), DAY_END_MIN)
+	if not deep:
+		add_mood(HOBBY_SMALL_LIFT[st])
+		return stg["small"]
+	add_mood(HOBBY_DEEP_LIFT[st])
+	if st >= HOBBY_TOP:
+		var line: String = stg["deep"]
+		hobby_burnout()
+		return line
+	hobby["stage"] = st + 1
+	return d["stages"][st + 1]["deep"]
+
+
+## The gear: money, onto the pile, a rush. It opens the next stage.
+func buy_hobby_gear() -> bool:
+	if not hobby_needs_gear():
+		return false
+	var g: Dictionary = hobby_def()["gear"]
+	if not buy(g["pile"], float(g["price"]), 4.0):
+		return false
+	hobby["gear"] = true
+	return true
+
+
+## She puts it down a little: one stage back, and that costs something too.
+func hobby_put_down() -> bool:
+	if not hobby_free_today() or hobby_stage() == 0:
+		return false
+	hobby["stage"] = hobby_stage() - 1
+	hobby["done_day"] = day
+	add_mood(-1.0)
+	return true
+
+
+## Nights: past the line, it can pull her a stage deeper on its own.
+func _hobby_night(roll: float = -1.0) -> void:
+	if hobby.is_empty() or hobby_stage() < HOBBY_LINE:
+		return
+	var r := randf() if roll < 0.0 else roll
+	if r >= HOBBY_NIGHT_PULL:
+		return
+	var d := hobby_def()
+	var nights: Array = d.get("night", [""])
+	hobby_news.append(nights[randi() % nights.size()])
+	add_mood(-3.0)
+	next_day_debt += 2.0
+	if hobby_stage() >= HOBBY_TOP:
+		hobby_burnout()
+	else:
+		hobby["stage"] = hobby_stage() + 1
+
+
+## The crash: she drops it. The gear stays on the pile; nothing comes of the rest.
+func hobby_burnout() -> void:
+	if hobby.is_empty():
+		return
+	hobby_news.append(String(hobby_def().get("burnout", "")))
+	hobbies_dropped.append(hobby["id"])
+	hobby = {}
+	hobby_cool = day + 1
+	add_mood(-10.0)
+	count("burnouts")
 
 
 ## Secondly (M1-29): a thing from the resale box waits for a buyer. It is already off the heap.

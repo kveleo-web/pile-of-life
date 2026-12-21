@@ -685,3 +685,15 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Request: rename the job app to "Connectinn" (an invented parody name; no real platform's name, logo or layout used).
 - RungsGame -> ConnectinnGame (scripts/minigames/connectinn.gd), dock app id "connectinn", window "CONNECTINN · JOBS", morning toast "Connectinn". The ladder sprite keeps its asset id icon_rungs. Earlier log entries keep the old name as history.
 - Cards 1 px shorter and spaced 57 px so the third no longer touches the message plate. No MCP calls. Smoke test 107/107.
+
+## M1-35 — hobbies: Projects, and the thin line
+
+- Request: she throws herself into new hobbies; each starts as a real improvement and can tip into burnout (reading -> writing a novel, outfit videos -> a style channel and invented-brand boots, lifting -> tracking everything, making music). Her intensity is written as personality, not a diagnosis.
+- MCP: new Pixelwright sprite spr_9c9eec6c "hobby_sheet" (104×24), four 24×24 pictures in the three inks from tools/pixelwright/ink/hobby_items.py -> hobby_items.js (run_script): an open book with a pen, a lace-up boot, a dumbbell, a small MIDI keyboard. First draft had a ragged page edge and muddled keys; both redrawn before the studio write. Audit: 17 findings, all deliberate (eyelets, spine, black keys, pull loop, cover edge), accepted one by one by key. export_build png checked by ink/hobby_slice.py: 0 mismatched pixels. Manifest 117 sprites, 113 strict.
+- Seeding: while she has no hobby, ~30% of ReelTube's Up Next queue are seed videos ("I read 100 books this year (how)", "the only boots you'll ever need"...). Watching one, by click or autoplay, plants that hobby: +2, a Projects toast, a badge on the folder.
+- The folder in the dock (dead until now) opens PROJECTS (scripts/minigames/projects.gd, data/hobbies.json). One session a day: "a little" (20 min; +3/+3/+2/0/-1 by stage) or "go deeper" (45 min; +5/+5/+6/+3/-2, one stage on). "Put it down a bit" steps back a stage for -1. Stage 2 -> 3 needs the gear (Stompwell boots €189, special editions €64, lifting shoes €95, a MIDI keyboard €129): money and the pile.
+- The thin line: from stage 3 the hobby drains +0.01/s per stage, and each night has a 50% pull one stage deeper (-3 now, +2 debt, a morning line: "02:10. chapter four again."). Deeper than stage 5 is the crash: -10, the hobby is dropped for the run, its gear stays on the pile, no new hobby until tomorrow. The window shows where she's been and only the next step; the line "it stopped being fun about here" appears once she's past it.
+- The long reward for restraint: kept at stage 3 or lower with a session on three days, it becomes HERS and counts as a habit (the drain 6% slower).
+- Fitness's last stages show disordered tracking only as harm (negative lifts, drain); nothing rewards it and no numbers are given.
+- Morning toasts now queue: bank, then last night's project, then Connectinn. Day summary: "her thing · n/5 · hers". Debug panel: "hobby" plants one and opens Projects, "deeper" moves a stage.
+- Smoke test 119/119.
