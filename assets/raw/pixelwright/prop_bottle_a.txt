@@ -1,0 +1,28 @@
+# pixelwright project prj_568b5225dba5f03a asset spr_253c9713 (heap_props_people) v74, pixels_read; slot x=192 y=4 w=12 h=26
+....aaaaa...
+...ajjjjja..
+...ajjjjja..
+...ajjjjja..
+...aiiiiia..
+....addda...
+..aaadddaa..
+.addddddjja.
+admdddddjjja
+admdddddjjja
+admdddddjjja
+admdddddjjja
+admdddddjjja
+admdddddjjja
+admdddddjjja
+admdddddjjja
+alllllllkkka
+alllllllkkka
+alljjjjlkkka
+alllllllkkka
+alllllllkkka
+admdddddjjja
+adddddddjjja
+adddddddjjja
+adddddddjjja
+.aaaaaaaaaa.
+legend: a=1c1820 d=d98fb0 i=5a5066 j=7f7489 k=b4a3b8 l=d6cbd8 m=f2ecef

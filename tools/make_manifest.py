@@ -93,12 +93,30 @@ assets = [
     a("lab_player", (12, 12), "m1-room", "actor", "top-down woman seen from above, brown hair bun, teal sweater", "3f7a7c"),
     a("lab_bin", (12, 12), "m1-room", "actor", "top-down round grey trash bin with lid handle", "7f7489"),
     a("lab_trash", (12, 12), "m1-room", "actor", "top-down clutter, crumpled receipts and a red takeaway box", "c9584a"),
+    # ---- batch m1-heap / m1-feed (Pixelwright, replaced the in-engine rect drawings) -------
+    a("prop_carton_a", (40, 24), "m1-heap", "prop", "cardboard carton, 2:1 top face, tape, shipping label", "d08a54"),
+    a("prop_carton_b", (30, 19), "m1-heap", "prop", "small cardboard carton, 2:1 top face, tape, label", "d08a54"),
+    a("prop_carton_c", (48, 29), "m1-heap", "prop", "big cardboard carton, 2:1 top face, tape, label", "d08a54"),
+    a("prop_books_a", (34, 22), "m1-heap", "prop", "stack of four closed books lying flat, page edges", "2f5bea"),
+    a("prop_books_b", (30, 27), "m1-heap", "prop", "stack of five closed books lying flat, page edges", "ff4d5e"),
+    a("prop_bottle_a", (12, 26), "m1-heap", "prop", "tall pink bottle, grey cap, label", "ff7ab6"),
+    a("prop_bottle_b", (14, 22), "m1-heap", "prop", "blue bottle, lilac cap, label", "7fa8ff"),
+    a("prop_bag_a", (26, 28), "m1-heap", "prop", "red shopping bag, rope handle, tag, shaded gusset", "ff4d5e"),
+    a("prop_bag_b", (24, 26), "m1-heap", "prop", "amber shopping bag, rope handle, tag", "ffc94a"),
+    a("clip_person_a", (44, 52), "m1-feed", "ui", "head-and-shoulders bust talking to camera, long brown hair, white top", "eceef7"),
+    a("clip_person_b", (44, 52), "m1-feed", "ui", "bust, short black hair, dark top, holding a phone up", "1b2b4a"),
+    a("clip_person_c", (44, 52), "m1-feed", "ui", "bust, ginger bob, amber top", "ffc94a"),
+    a("clip_person_d", (44, 52), "m1-feed", "ui", "bust, dark bun, teal top, holding a mug", "34d399"),
 ]
 
 # Assets drawn with the Pixelwright pixel-art MCP (project prj_568b5225dba5f03a). Their raw PNGs
 # come from tools/pixelwright_import.py, not from the procedural generator.
 PIXELWRIGHT_PROJECT = "prj_568b5225dba5f03a"
 PIXELWRIGHT = {
+    **{n: ("spr_253c9713", "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)")
+       for n in ["prop_carton_a", "prop_carton_b", "prop_carton_c", "prop_books_a", "prop_books_b",
+                 "prop_bottle_a", "prop_bottle_b", "prop_bag_a", "prop_bag_b",
+                 "clip_person_a", "clip_person_b", "clip_person_c", "clip_person_d"]},
     **{n: ("spr_9e5505ac", "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)")
        for n in ["pile_tab", "pile_mail", "pile_notif", "pile_shard", "pile_bag", "pile_plush", "pile_perfume",
                  "pile_gift", "pile_book", "pile_decor", "fav_cliptok", "fav_reeltube", "fav_scentvault",

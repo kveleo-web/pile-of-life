@@ -1334,6 +1334,292 @@
         "script": "pixels_write, tools/pixelwright/sheets.md (maze_sprites, one sheet sliced by slot)",
         "dump": "raw/pixelwright/lab_trash.txt"
       }
+    },
+    {
+      "id": "prop_carton_a",
+      "file": "sprites/prop_carton_a.png",
+      "raw": "raw/prop_carton_a.png",
+      "size": [
+        40,
+        24
+      ],
+      "batch": "m1-heap",
+      "category": "prop",
+      "prompt": "cardboard carton, 2:1 top face, tape, shipping label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "d08a54",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/prop_carton_a.txt"
+      }
+    },
+    {
+      "id": "prop_carton_b",
+      "file": "sprites/prop_carton_b.png",
+      "raw": "raw/prop_carton_b.png",
+      "size": [
+        30,
+        19
+      ],
+      "batch": "m1-heap",
+      "category": "prop",
+      "prompt": "small cardboard carton, 2:1 top face, tape, label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "d08a54",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/prop_carton_b.txt"
+      }
+    },
+    {
+      "id": "prop_carton_c",
+      "file": "sprites/prop_carton_c.png",
+      "raw": "raw/prop_carton_c.png",
+      "size": [
+        48,
+        29
+      ],
+      "batch": "m1-heap",
+      "category": "prop",
+      "prompt": "big cardboard carton, 2:1 top face, tape, label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "d08a54",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/prop_carton_c.txt"
+      }
+    },
+    {
+      "id": "prop_books_a",
+      "file": "sprites/prop_books_a.png",
+      "raw": "raw/prop_books_a.png",
+      "size": [
+        34,
+        22
+      ],
+      "batch": "m1-heap",
+      "category": "prop",
+      "prompt": "stack of four closed books lying flat, page edges. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "2f5bea",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/prop_books_a.txt"
+      }
+    },
+    {
+      "id": "prop_books_b",
+      "file": "sprites/prop_books_b.png",
+      "raw": "raw/prop_books_b.png",
+      "size": [
+        30,
+        27
+      ],
+      "batch": "m1-heap",
+      "category": "prop",
+      "prompt": "stack of five closed books lying flat, page edges. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "ff4d5e",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/prop_books_b.txt"
+      }
+    },
+    {
+      "id": "prop_bottle_a",
+      "file": "sprites/prop_bottle_a.png",
+      "raw": "raw/prop_bottle_a.png",
+      "size": [
+        12,
+        26
+      ],
+      "batch": "m1-heap",
+      "category": "prop",
+      "prompt": "tall pink bottle, grey cap, label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "ff7ab6",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/prop_bottle_a.txt"
+      }
+    },
+    {
+      "id": "prop_bottle_b",
+      "file": "sprites/prop_bottle_b.png",
+      "raw": "raw/prop_bottle_b.png",
+      "size": [
+        14,
+        22
+      ],
+      "batch": "m1-heap",
+      "category": "prop",
+      "prompt": "blue bottle, lilac cap, label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "7fa8ff",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/prop_bottle_b.txt"
+      }
+    },
+    {
+      "id": "prop_bag_a",
+      "file": "sprites/prop_bag_a.png",
+      "raw": "raw/prop_bag_a.png",
+      "size": [
+        26,
+        28
+      ],
+      "batch": "m1-heap",
+      "category": "prop",
+      "prompt": "red shopping bag, rope handle, tag, shaded gusset. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "ff4d5e",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/prop_bag_a.txt"
+      }
+    },
+    {
+      "id": "prop_bag_b",
+      "file": "sprites/prop_bag_b.png",
+      "raw": "raw/prop_bag_b.png",
+      "size": [
+        24,
+        26
+      ],
+      "batch": "m1-heap",
+      "category": "prop",
+      "prompt": "amber shopping bag, rope handle, tag. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "ffc94a",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/prop_bag_b.txt"
+      }
+    },
+    {
+      "id": "clip_person_a",
+      "file": "sprites/clip_person_a.png",
+      "raw": "raw/clip_person_a.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "head-and-shoulders bust talking to camera, long brown hair, white top. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "eceef7",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/clip_person_a.txt"
+      }
+    },
+    {
+      "id": "clip_person_b",
+      "file": "sprites/clip_person_b.png",
+      "raw": "raw/clip_person_b.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "bust, short black hair, dark top, holding a phone up. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1b2b4a",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/clip_person_b.txt"
+      }
+    },
+    {
+      "id": "clip_person_c",
+      "file": "sprites/clip_person_c.png",
+      "raw": "raw/clip_person_c.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "bust, ginger bob, amber top. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "ffc94a",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/clip_person_c.txt"
+      }
+    },
+    {
+      "id": "clip_person_d",
+      "file": "sprites/clip_person_d.png",
+      "raw": "raw/clip_person_d.png",
+      "size": [
+        44,
+        52
+      ],
+      "batch": "m1-feed",
+      "category": "ui",
+      "prompt": "bust, dark bun, teal top, holding a mug. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "34d399",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_253c9713",
+        "script": "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)",
+        "dump": "raw/pixelwright/clip_person_d.txt"
+      }
     }
   ]
 }

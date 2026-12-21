@@ -1,0 +1,26 @@
+# pixelwright project prj_568b5225dba5f03a asset spr_253c9713 (heap_props_people) v74, pixels_read; slot x=0 y=6 w=40 h=24
+.........aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.
+.......aawwwwwwwwwwwwwwlllwwwwwwwwwwwwwa
+.....aawwwwwwwwwwwwwwlllwwwwwwwwwwwwwuua
+...aawwwwwwwwwwwwwwlllwwwwwwwwwwwwwuuuua
+.aawwwwwwwwwwwwwwlllwwwwwwwwwwwwwuuuuuua
+awwwwwwwwwwwwwwwwwwwwwwwwwwwwwwuuuuuuuua
+avvvvvvvvvvvvvvlllvvvvvvvvvvvvvuuuuuuuua
+avvvvvvvvvvvvvvlllvvvvvvvvvvvvvuuuuuuuua
+avvvvvvvvvvvvvvlllvvvvvvvvvvvvvuuuuuuuua
+avvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuua
+avvvmmmmmmmmmmmvvvvvvvvvvvvvvvvuuuuuuuua
+avvvmmmmmmmmmmmvvvvvvvvvvvvvvvvuuuuuuuua
+avvvmjjjjjjjmmmvvvvvvvvvvvvvvvvuuuuuuuua
+avvvmmmmmmmmmmmvvvvvvvvvvvvvvvvuuuuuuuua
+avvvmjjjjjmmmmmvvvvvvvvvvvvvvvvuuuuuuuua
+avvvmmmmmmmmmmmvvvvvvvvvvvvvvvvuuuuuuuua
+avvvmmmmmmmmmmmvvvvvvvvvvvvvvvvuuuuuuuua
+avvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuua
+avvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuua
+avvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuua
+avvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuaa.
+avvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuaa...
+auuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuaa.....
+.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.......
+legend: a=1c1820 j=7f7489 l=d6cbd8 m=f2ecef u=6b4034 v=b97e68 w=e8946a
