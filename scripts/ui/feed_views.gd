@@ -222,13 +222,13 @@ class ThreadbareView extends Control:
 		for i in range(first, mini(shown, reps.size())):
 			var rep: Dictionary = reps[i]
 			var bad: bool = rep["k"] == "toxic"
-			UI.plate(_main, Vector2(110, y), Vector2(326, 41))
-			UI.rect(_main, Vector2(111, y + 1), Vector2(3, 39), "alert_red" if bad else "ink")
+			UI.plate(_main, Vector2(110, y), Vector2(326, 45))
+			UI.rect(_main, Vector2(111, y + 1), Vector2(3, 43), "alert_red" if bad else "ink")
 			UI.text(_main, "%s · %d pts" % [rep["u"], 3 + (i * 17) % 41], Vector2(118, y), "mauve")
 			var t := UI.text(_main, GameState.fill(String(rep["t"])), Vector2(118, y + 12), "ink", 312)
 			t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			t.max_lines_visible = 2
-			y += 44.0
+			y += 47.0
 		if shown < reps.size():
 			FeedViews.tag_button(_main, "more replies · 5 min", Vector2(112, y + 2), func():
 				GameState.forum_read_more()

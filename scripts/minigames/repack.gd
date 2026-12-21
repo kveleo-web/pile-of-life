@@ -102,7 +102,7 @@ func _draw_tray() -> void:
 		if i >= energy - done_count:
 			UI.rect(_tray_box, Vector2(px + 1, 24), Vector2(4, 4), "dusk")   # spent
 	if tray.is_empty():
-		UI.text(_tray_box, "nothing on the heap she can put in a box tonight.", Vector2(14, 52), "ink")
+		UI.text(_tray_box, "nothing on the heap I can put in a box tonight.", Vector2(14, 52), "ink")
 		return
 	var x0 := 6.0 + floorf((426.0 - (tray.size() * 70.0 - 6.0)) / 2.0)
 	for k in tray.size():

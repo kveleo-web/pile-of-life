@@ -750,3 +750,11 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - UI: toasts with a long line widen to 224 px and wrap up to four lines, and stay on screen about 16 characters a second; Connectinn posts and crush cards wrap to two lines; the forum's address bar shows the board she is on.
 - tools/lint_text.py: every data string uses only glyphs the bitmap font has, placeholders are known, slot lengths hold, ids are unique.
 - Smoke test 147/147 (11 new checks). Balance sim unchanged within noise.
+
+## M1-39 — her inner voice in the first person
+
+- Request: her thoughts should be "I", not "she" ("she knows their dog's name now. she has never been told." -> "I know their dog's name now. nobody ever told me.").
+- Converted 372 data lines (crushes, hobbies) with a small grammar pass (she reads -> I read, she's been -> I've been, she's not -> I'm not, her + noun -> my, her at a clause end -> me, herself -> myself), then read every line by hand and fixed what the rules got wrong ("does I?", "I actually wears", "me first thought", "I've already looking"). Lines where "she/her" is someone else stay: Dana's husband, Mara's girlfriend, Mara's mug and Lotte's cold brew (person details), her mum on the phone, Dana's status on Connectinn, and every forum stranger and colleague, who keep their own voices.
+- Room and self-care narration, which said "you", now says "I" too ("The scarf from my mom.", "third glass. I am almost a person."); the resale thoughts were already first person. In code: the morning toast title "my head", the day summary ("replies in my words", "things I said yes to", "a buyer made me doubt", "my thing", "I feel ..."), the collapse and new-job cards ("I start on Monday. the heap comes with me."), the Projects and Repack lines. The tutorial stays third person: it explains the game to the player.
+- Found on screen: wrapped lines are 15 px apart, not 11, so two-line Connectinn posts ran into their likes and the profile sank behind the message bar. The profile now shows the two newest posts with room for two lines and a one-line headline; forum replies, crush cards and toasts use the real line height. Personal readings wait until day 4, so they never refer to a post that doesn't exist yet.
+- Smoke test 147/147. Text lint ok.

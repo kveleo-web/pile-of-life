@@ -23,32 +23,32 @@
     "spot on"
   ],
   "seed_line": [
-    "'{word}.' she reads it again.",
-    "'{word}.' she looks at it a while.",
-    "'{word}.' huh. she reads it again."
+    "'{word}.' I read it again.",
+    "'{word}.' I look at it a while.",
+    "'{word}.' huh. I read it again."
   ],
   "fed_lines": [
-    "'{word}.' she reads it four times.",
-    "'{word}.' she screenshots it. for no reason.",
+    "'{word}.' I read it four times.",
+    "'{word}.' I screenshot it. for no reason.",
     "'{word}.' the day is better now. it shouldn't be.",
     "'{word}.' did anyone else get one? probably not.",
-    "'{word}.' she's smiling at a spreadsheet.",
+    "'{word}.' I'm smiling at a spreadsheet.",
     "'{word}.' sent at 14:07. a good minute.",
     "'{word}.' into the notes app. the list is long.",
-    "'{word}.' that one was for her. it had to be.",
+    "'{word}.' that one was for me. it had to be.",
     "'{word}.' three emails answered, glowing.",
-    "'{word}.' she reads it again in a nicer voice."
+    "'{word}.' I read it again in a nicer voice."
   ],
   "cold_lines": [
-    "no '{word}' this time. what did she do?",
-    "just that. she rereads her message for the mistake.",
-    "no '{word}'. was it her full stop?",
+    "no '{word}' this time. what did I do?",
+    "just that. I reread my message for the mistake.",
+    "no '{word}'. was it my full stop?",
     "nothing warm. three theories before lunch.",
     "{first} replied in four words. still four.",
     "nothing kind. busy, probably. probably.",
-    "'ok'. she reads the 'ok' for a tone.",
-    "no '{word}'. she was fine today. was.",
-    "a normal reply. she knows. she rereads it.",
+    "'ok'. I read the 'ok' for a tone.",
+    "no '{word}'. I was fine today. was.",
+    "a normal reply. I know. I reread it.",
     "nothing. {first} is just busy. right?"
   ],
   "people": {
@@ -105,7 +105,7 @@
       ],
       "readings": [
         "he liked a cycling post at 05:12. he doesn't sleep either.",
-        "'hard decisions.' she wonders which. she wonders if she was one."
+        "'hard decisions.' I wonder which. I wonder if I was one."
       ],
       "reality": [
         "{first} called the whole floor 'legends' at the all-hands. 212 people.",
@@ -164,12 +164,12 @@
         ]
       ],
       "readings": [
-        "Biscuit is a greyhound. she knows that now. she has never been told.",
-        "'be gentle with each other.' she decides it was written to her."
+        "Biscuit is a greyhound. I know that now. nobody ever told me.",
+        "'be gentle with each other.' I decide it was written to me."
       ],
       "reality": [
         "{first}'s girlfriend picked her up from work. they were laughing at something.",
-        "{first} sent the same ':)' to the whole floor. she counted 31."
+        "{first} sent the same ':)' to the whole floor. I counted 31."
       ]
     },
     "Jonas Beck": {
@@ -224,12 +224,12 @@
         ]
       ],
       "readings": [
-        "'you know who you are.' does she?",
-        "his new company's photo: nine people on a roof. she zooms in. she doesn't know why."
+        "'you know who you are.' do I?",
+        "his new company's photo: nine people on a roof. I zoom in. I don't know why."
       ],
       "reality": [
-        "{first} wrote 'thanks for everything' in her card. it was in all the cards. she checked.",
-        "{first} has a new team photo. she isn't anyone there."
+        "{first} wrote me 'thanks for everything'. it was in every goodbye message. I checked.",
+        "{first} has a new team photo. I'm not anyone there."
       ]
     },
     "Dana Okafor": {
@@ -284,8 +284,8 @@
         ]
       ],
       "readings": [
-        "'people who say what they mean.' she rewrites one email four times.",
-        "she liked the rowing post. then unliked it. then liked it."
+        "'people who say what they mean.' I rewrite one email four times.",
+        "I liked the rowing post. then unliked it. then liked it."
       ],
       "reality": [
         "{first} mentioned her husband on the board call. twice. casually.",
@@ -344,12 +344,12 @@
         ]
       ],
       "readings": [
-        "'bring me your broken things.' she reads it more times than a radio post needs.",
-        "the only quiet room. she thinks about the server room for a whole meeting."
+        "'bring me your broken things.' I read it more times than a radio post needs.",
+        "the only quiet room. I think about the server room for a whole meeting."
       ],
       "reality": [
         "{first} says 'there you go, you did it' to everyone. it's in his ticket template.",
-        "{first} closed her ticket and sent a survey. the survey was automatic."
+        "{first} closed my ticket and sent a survey. the survey was automatic."
       ]
     },
     "Ruth Adeyemi": {
@@ -404,12 +404,12 @@
         ]
       ],
       "readings": [
-        "Ruth named a plant Accrual. she laughed out loud in the open office.",
-        "'alone, in the car.' she pictures it. she shouldn't."
+        "Ruth named a plant Accrual. I laughed out loud in the open office.",
+        "'alone, in the car.' I picture it. I shouldn't."
       ],
       "reality": [
-        "{first} writes 'Excellent.' to everyone. she found it in forty expense replies.",
-        "{first} rejected her taxi receipt. no exception. not even for her."
+        "{first} writes 'Excellent.' to everyone. I found it in forty expense replies.",
+        "{first} rejected my taxi receipt. no exception. not even for me."
       ]
     },
     "Felix Brandt": {
@@ -464,11 +464,11 @@
         ]
       ],
       "readings": [
-        "he posts at 22:00 too. she knew that. she likes knowing it.",
-        "'warm calls are back.' she lets her phone ring once, for practice."
+        "he posts at 22:00 too. I knew that. I like knowing it.",
+        "'warm calls are back.' I let my phone ring once, for practice."
       ],
       "reality": [
-        "{first} said 'brilliant' 31 times on one call. she counted. she was one of them.",
+        "{first} said 'brilliant' 31 times on one call. I counted. I was one of them.",
         "{first}'s out-of-office: 'on honeymoon. brilliant things ahead.'"
       ]
     },
@@ -524,75 +524,75 @@
         ]
       ],
       "readings": [
-        "'I say it because people forget.' she hasn't forgotten one.",
-        "1:58. she looks up what a good time is. it's a good time."
+        "'I say it because people forget.' I haven't forgotten one.",
+        "1:58. I look up what a good time is. it's a good time."
       ],
       "reality": [
         "{first} calls everyone a star. the team channel is a whole sky.",
-        "{first} asked her for the Q4 doc, not a coffee. it was always the doc."
+        "{first} asked me for the Q4 doc, not a coffee. it was always the doc."
       ]
     }
   },
   "readings": [
     "they liked a post at 23:14. so they were awake.",
-    "the endorsement is for everyone. she endorsed them back anyway.",
-    "she counts the people in their photos. she's in none of them.",
+    "the endorsement is for everyone. I endorsed them back anyway.",
+    "I count the people in their photos. I'm in none of them.",
     "their headline changed since last week. why?",
-    "'viewed by 3 people at your company.' she's one of the 3.",
-    "they endorsed six people this week. it's a list. she knows.",
-    "she scrolled back to 2019. a different haircut. someone in every photo.",
-    "they liked a post about burnout. she makes it about her for a while.",
-    "nothing new since yesterday. she checks anyway, like the fridge.",
-    "a new connection: someone from their gym. she looks at that one too."
+    "'viewed by 3 people at your company.' I'm one of the 3.",
+    "they endorsed six people this week. it's a list. I know.",
+    "I scrolled back to 2019. a different haircut. someone in every photo.",
+    "they liked a post about burnout. I make it about me for a while.",
+    "nothing new since yesterday. I check anyway, like the fridge.",
+    "a new connection: someone from their gym. I look at that one too."
   ],
   "moments": {
     "2": [
-      "she knows how {first} takes coffee now: {coffee}.",
-      "she replayed '{word}' on the tram. it still worked.",
-      "she wore the green top today. in case.",
-      "{first} types in lowercase. she has started typing in lowercase.",
-      "she took the long way past the kitchen. {first} wasn't there.",
-      "she read {first}'s message out loud in {first}'s voice. it sounded nicer.",
-      "a green dot next to {first}'s name. nothing else. she checked twice.",
-      "she's told no one. there's nothing to tell. that's the point.",
-      "she saved '{word}' in her notes, with the date.",
-      "{first} is into {weekend}. she didn't ask. it was in a photo."
+      "I know how {first} takes coffee now: {coffee}.",
+      "I replayed '{word}' on the tram. it still worked.",
+      "I wore the green top today. in case.",
+      "{first} types in lowercase. I have started typing in lowercase.",
+      "I took the long way past the kitchen. {first} wasn't there.",
+      "I read {first}'s message out loud in {first}'s voice. it sounded nicer.",
+      "a green dot next to {first}'s name. nothing else. I checked twice.",
+      "I've told no one. there's nothing to tell. that's the point.",
+      "I saved '{word}' in my notes, with the date.",
+      "{first} is into {weekend}. I didn't ask. it was in a photo."
     ],
     "4": [
-      "she timed her coffee to {first}'s. {coffee}. she said 'oh, hi' like it was nothing.",
-      "she has a theory about why {first} put a full stop after '{word}'.",
-      "she rehearsed a joke about {thing} in the shower. she didn't use it.",
-      "she looked up {weekend} near her flat. there's a beginners' course. €140.",
-      "she asked a question in the meeting so {first} would answer it.",
-      "she knows {first}'s calendar better than her own. Tuesdays are bad for them.",
-      "she dreamt about the office. {first} was there. nothing happened. she woke up happy.",
-      "she typed a message to {first}, deleted it, and sent 'quick question' to someone else.",
-      "she typed '{first}' into the search bar of three apps before nine.",
-      "she leaves the house later on the days {first} works from home."
+      "I timed my coffee to {first}'s. {coffee}. I said 'oh, hi' like it was nothing.",
+      "I have a theory about why {first} put a full stop after '{word}'.",
+      "I rehearsed a joke about {thing} in the shower. I didn't use it.",
+      "I looked up {weekend} near my flat. there's a beginners' course. €140.",
+      "I asked a question in the meeting so {first} would answer it.",
+      "I know {first}'s calendar better than my own. Tuesdays are bad for them.",
+      "I dreamt about the office. {first} was there. nothing happened. I woke up happy.",
+      "I typed a message to {first}, deleted it, and sent 'quick question' to someone else.",
+      "I typed '{first}' into the search bar of three apps before nine.",
+      "I leave the house later on the days {first} works from home."
     ],
     "6": [
-      "{thing} is still on {first}'s desk. she checks it like a weather report.",
-      "she has a folder now. screenshots, with dates. she calls it 'reference'.",
-      "she imagined {first} reading her self-assessment. she rewrote it.",
-      "she couldn't sleep. she reread the whole chat from the start. it took an hour.",
-      "she bought {coffee} today. she doesn't like it. she drank all of it.",
-      "she found {first}'s posts from 2019. she wasn't looking. she was looking.",
-      "she said '{first}' to her mother by accident. 'a colleague.' 'just a colleague.'",
-      "she plans her whole day around two minutes of {first} in the stand-up.",
-      "she's been nicer to everyone, in case {first} hears about it.",
-      "she read about attachment styles until 1am. she's all of them."
+      "{thing} is still on {first}'s desk. I check it like a weather report.",
+      "I have a folder now. screenshots, with dates. I call it 'reference'.",
+      "I imagined {first} reading my self-assessment. I rewrote it.",
+      "I couldn't sleep. I reread the whole chat from the start. it took an hour.",
+      "I bought {coffee} today. I don't like it. I drank all of it.",
+      "I found {first}'s posts from 2019. I wasn't looking. I was looking.",
+      "I said '{first}' to my mother by accident. 'a colleague.' 'just a colleague.'",
+      "I plan my whole day around two minutes of {first} in the stand-up.",
+      "I've been nicer to everyone, in case {first} hears about it.",
+      "I read about attachment styles until 1am. I'm all of them."
     ],
     "8": [
-      "she has imagined the whole thing: the drinks, the walk home, the reason. it's very detailed.",
-      "she wrote {first} a long message. it lives in drafts. it's good. it can never go.",
-      "she checks {first}'s green dot the way other people check the weather.",
-      "she's sure {first} knows. she's sure {first} doesn't. both, every hour.",
-      "she has a playlist. it has no name. the name is the name.",
-      "she stayed online until {first} went offline. 23:12. she slept fine. she didn't.",
-      "she knows it isn't real. she knows it the way you know the oven is off.",
-      "she thought about quitting, and her first thought was: where would she see {first}?",
-      "she gave {first} a whole personality. most of it is hers.",
-      "she can't remember what she thought about before {first}."
+      "I have imagined the whole thing: the drinks, the walk home, the reason. it's very detailed.",
+      "I wrote {first} a long message. it lives in drafts. it's good. it can never go.",
+      "I check {first}'s green dot the way other people check the weather.",
+      "I'm sure {first} knows. I'm sure {first} doesn't. both, every hour.",
+      "I have a playlist. it has no name. the name is the name.",
+      "I stayed online until {first} went offline. 23:12. I slept fine. I didn't.",
+      "I know it isn't real. I know it the way you know the oven is off.",
+      "I thought about quitting, and my first thought was: where would I see {first}?",
+      "I gave {first} a whole personality. most of it is mine.",
+      "I can't remember what I thought about before {first}."
     ]
   },
   "forum": {
@@ -1191,7 +1191,7 @@
       "18:00. {first} is still online.",
       "everyone's gone. {first}'s dot is still green.",
       "18:02. {first} is typing in another channel.",
-      "she could log off. {first} hasn't."
+      "I could log off. {first} hasn't."
     ],
     "stay": [
       {
@@ -1199,74 +1199,74 @@
         "m": -2
       },
       {
-        "t": "{first} posted in the team channel: 'thanks all, great week!' she counts herself in.",
+        "t": "{first} posted in the team channel: 'thanks all, great week!' I count myself in.",
         "m": 1
       },
       {
-        "t": "{first} reacted to her message with a thumbs-up at 19:12. she looked at it all the way home.",
+        "t": "{first} reacted to my message with a thumbs-up at 19:12. I looked at it all the way home.",
         "m": 2
       },
       {
-        "t": "she finished the Q4 doc while she waited. {first} went offline at 18:40. the doc is very good.",
+        "t": "I finished the Q4 doc while I waited. {first} went offline at 18:40. the doc is very good.",
         "m": -1
       },
       {
-        "t": "{first} wrote 'night all'. all. she was in the all.",
+        "t": "{first} wrote 'night all'. all. I was in the all.",
         "m": 1
       },
       {
-        "t": "the cleaner switched the lights off around her. {first} had been offline for an hour.",
+        "t": "the cleaner switched the lights off around me. {first} had been offline for an hour.",
         "m": -2
       },
       {
-        "t": "{first} asked the channel for the vendor's number. she answered in nine seconds. 'thx'.",
+        "t": "{first} asked the channel for the vendor's number. I answered in nine seconds. 'thx'.",
         "m": 2
       },
       {
-        "t": "{first}'s dot went yellow, then grey. she stayed ten more minutes, for the grey.",
+        "t": "{first}'s dot went yellow, then grey. I stayed ten more minutes, for the grey.",
         "m": -2
       },
       {
-        "t": "she stayed until 19:30. she got one 'great', from someone else.",
+        "t": "I stayed until 19:30. I got one 'great', from someone else.",
         "m": -1
       },
       {
-        "t": "{first} sent the team a voice note. 41 seconds. she played it at home with headphones on.",
+        "t": "{first} sent the team a voice note. 41 seconds. I played it at home with headphones on.",
         "m": 2
       },
       {
-        "t": "{first} logged off. she noticed the sunset over the car park. then she checked again.",
+        "t": "{first} logged off. I noticed the sunset over the car park. then I checked again.",
         "m": -1
       },
       {
-        "t": "{first} was in a call until 19:00. she knows because she waited outside it, in the chat.",
+        "t": "{first} was in a call until 19:00. I know because I waited outside it, in the chat.",
         "m": -2
       }
     ],
     "leave": [
-      "she logged off. she checked on the tram anyway.",
-      "she logged off. her phone stayed face down for eleven minutes. a record.",
-      "she went home. {first} posted nothing. she'd have missed nothing.",
-      "she logged off and walked. cold air, and nobody needed anything.",
-      "she left at 18:01. it felt like skipping a class."
+      "I logged off. I checked on the tram anyway.",
+      "I logged off. my phone stayed face down for eleven minutes. a record.",
+      "I went home. {first} posted nothing. I'd have missed nothing.",
+      "I logged off and walked. cold air, and nobody needed anything.",
+      "I left at 18:01. it felt like skipping a class."
     ]
   },
   "fade": [
-    "she can't remember what was so special about '{word}'.",
+    "I can't remember what was so special about '{word}'.",
     "{first} said '{word}' today. it was just a word.",
-    "she noticed she hasn't checked in two days. it feels like air.",
-    "she walked past {first}'s desk and thought about the printer instead.",
-    "'{word}' is just a word again. she's almost sorry.",
-    "she deleted the screenshots. kept one. then that one too, a day later.",
+    "I noticed I haven't checked in two days. it feels like air.",
+    "I walked past {first}'s desk and thought about the printer instead.",
+    "'{word}' is just a word again. I'm almost sorry.",
+    "I deleted the screenshots. kept one. then that one too, a day later.",
     "{first} was funny in the stand-up. that's all it was. funny.",
-    "she forgot to check. then she forgot she'd forgotten."
+    "I forgot to check. then I forgot I'd forgotten."
   ],
   "reality": [
-    "{first} posted wedding photos. 300 likes. she liked them too.",
-    "{first} says '{word}' to everyone. she saw it in the team channel today.",
-    "{first} called her by the wrong name in the stand-up.",
-    "{first} mentioned 'my partner' in passing. in passing. she wasn't passing.",
-    "{first} asked her name again in the lift. kindly.",
+    "{first} posted wedding photos. 300 likes. I liked them too.",
+    "{first} says '{word}' to everyone. I saw it in the team channel today.",
+    "{first} called me by the wrong name in the stand-up.",
+    "{first} mentioned 'my partner' in passing. in passing. I wasn't passing.",
+    "{first} asked my name again in the lift. kindly.",
     "{first} is moving to another office. the farewell card is going round."
   ]
 }

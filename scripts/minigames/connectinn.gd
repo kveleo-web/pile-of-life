@@ -145,18 +145,16 @@ func _draw_profile() -> void:
 	UI.text(_right, "PRIVATE MODE", Vector2(3, -1), "dusk", 0, true)
 	UI.text(_right, "they won't see you", Vector2(w + 6, 0), "mauve")
 	UI.text(_right, name, Vector2(0, 16), "ink", 0, false, true)
-	var hl := UI.text(_right, p.get("headline", ""), Vector2(0, 28), "mauve", 194)
-	hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hl.max_lines_visible = 2
-	var y := 58.0
-	for post in GameState.crush_posts(3):   # newest first; most days there's something new (M1-38)
-		UI.plate(_right, Vector2(0, y), Vector2(194, 38))
+	_one_line(_right, p.get("headline", ""), Vector2(0, 28), "mauve", 194)
+	var y := 44.0
+	for post in GameState.crush_posts(2):   # newest first; most days there's something new (M1-38)
+		UI.plate(_right, Vector2(0, y), Vector2(194, 44))
 		var t := UI.text(_right, post[0], Vector2(4, y), "ink", 186)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.max_lines_visible = 2
 		var ago := GameState.day - int(post[2]) if post.size() > 2 else 9
-		UI.text(_right, "%d likes · %s" % [int(post[1]), "today" if ago <= 0 else ("%dd" % ago)], Vector2(4, y + 24), "mauve")
-		y += 40.0
+		UI.text(_right, "%d likes · %s" % [int(post[1]), "today" if ago <= 0 else ("%dd" % ago)], Vector2(4, y + 29), "mauve")
+		y += 46.0
 	_one_line(_right, "endorsed for: " + String(p.get("endorsed", "")), Vector2(0, y), "mauve", 194)
 	UI.button(_right, "close it", Vector2(0, y + 14), 60, func():
 		_profile = false

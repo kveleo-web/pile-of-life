@@ -14,10 +14,10 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 	var work := [
 		["tabs closed", str(stats.get("tabs_closed", 0))],
 		["tabs still open", str(tabs_open)],
-		["replies in your words", str(stats.get("replies_self", 0))],
+		["replies in my words", str(stats.get("replies_self", 0))],
 		["replies written by AI", str(stats.get("replies_ai", 0))],
 		["conflicts", str(stats.get("conflicts", 0))],
-		["things you said yes to", str(stats.get("folded", 0))],
+		["things I said yes to", str(stats.get("folded", 0))],
 		["things bought", "%d · €%.2f" % [stats.get("purchases", 0), stats.get("spent", 0.0)]],
 		["deals missed", str(stats.get("deals_missed", 0))],
 		["stayed late for someone", str(stats.get("late", 0))],
@@ -31,8 +31,8 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 		["repacked tonight", str(stats.get("repacked", 0))],
 		["pile, total", str(pile_total)],
 		["sold on Secondly", "%d · €%d" % [stats.get("resold", 0), stats.get("earned", 0)]],
-		["a buyer made her doubt", str(stats.get("doubts", 0))],
-		["her thing", _hobby()],
+		["a buyer made me doubt", str(stats.get("doubts", 0))],
+		["my thing", _hobby()],
 		["in the account", ("-€%d" % int(ceilf(-GameState.balance))) if GameState.balance < 0.0 else "€%d" % int(GameState.balance)],
 	]
 	var y := 46.0
@@ -48,7 +48,7 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 		feel = "worse than this morning."
 	elif delta >= 6.0:
 		feel = "a bit lighter than this morning."
-	UI.text(self, "you feel " + feel, Vector2(22, y + 10), "lilac_light")
+	UI.text(self, "I feel " + feel, Vector2(22, y + 10), "lilac_light")
 	if debt > 0.0:
 		UI.text(self, "tomorrow already has something in it.", Vector2(22, y + 22), "mood_3_amber")
 	UI.button(self, "log off", Vector2(186, 226), 72, func(): log_off.emit(), 16)

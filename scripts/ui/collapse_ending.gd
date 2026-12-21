@@ -20,10 +20,10 @@ func show_for(day: int, clock: String, run: Dictionary, pile_total: int) -> void
 	var rows := [
 		["days", str(day)],
 		["tabs closed", str(run.get("tabs_closed", 0))],
-		["replies in your words", str(run.get("replies_self", 0))],
+		["replies in my words", str(run.get("replies_self", 0))],
 		["replies written by AI", str(run.get("replies_ai", 0))],
 		["conflicts", str(run.get("conflicts", 0))],
-		["things you couldn't throw away", str(run.get("items_piled", 0))],
+		["things I couldn't throw away", str(run.get("items_piled", 0))],
 		["things on the pile", str(pile_total)],
 	]
 	var y := 92.0

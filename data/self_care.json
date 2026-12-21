@@ -2,17 +2,17 @@
   "_doc": "Self-care (M1-31), opened from Home in the dock during the workday. Each action costs workday minutes; water can be had three times a day, the rest once. Doing an action on consecutive days builds a streak; a streak of 2+ days is a habit, and each habit eases the desktop mood drain. Calls to her mother go one of four ways, weighted by mood and by how long since the last call.",
   "actions": [
     {"id": "water", "name": "drink water", "minutes": 1, "lift": 0.5, "per_day": 3, "sprite": "care_water", "word": "better",
-     "lines": ["a glass of water. that's it. it helps a bit.", "another glass. the headache backs off.", "third glass. you are almost a person."]},
+     "lines": ["a glass of water. that's it. it helps a bit.", "another glass. the headache backs off.", "third glass. I am almost a person."]},
     {"id": "walk", "name": "take a walk", "minutes": 20, "lift": 2.0, "per_day": 1, "sprite": "care_walk", "word": "outside",
-     "lines": ["around the block. cold air, and nobody wants anything from you.", "you walk past the shop window and keep walking.", "twenty minutes. the phone stays in your pocket."]},
+     "lines": ["around the block. cold air, and nobody wants anything from me.", "I walk past the shop window and keep walking.", "twenty minutes. the phone stays in my pocket."]},
     {"id": "cook", "name": "cook a meal", "minutes": 30, "lift": 2.0, "price": 3, "per_day": 1, "sprite": "care_meal", "word": "fed",
      "lines": ["pasta, garlic, the end of a lemon. three euros.", "rice and an egg. it's enough.", "soup from whatever was left. it's good, actually."]},
     {"id": "call", "name": "call mum", "minutes": 15, "per_day": 1, "sprite": "care_call", "word": "she's glad"}
   ],
   "call": [
-    {"kind": "warm", "lift": 6.0, "line": "she asks about you, not about work. twenty minutes go by."},
-    {"kind": "fine", "lift": 2.0, "line": "'are you eating properly?' you are, today."},
+    {"kind": "warm", "lift": 6.0, "line": "she asks about me, not about work. twenty minutes go by."},
+    {"kind": "fine", "lift": 2.0, "line": "'are you eating properly?' I am, today."},
     {"kind": "guilt", "lift": -1.0, "line": "'we haven't seen you since Easter.' she isn't wrong."},
-    {"kind": "voicemail", "lift": 1.0, "line": "voicemail. you leave a short one. it still counts."}
+    {"kind": "voicemail", "lift": 1.0, "line": "voicemail. I leave a short one. it still counts."}
   ]
 }

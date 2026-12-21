@@ -413,7 +413,7 @@ func _morning() -> void:
 		queue.append(["icon_files", "Projects", l])
 	GameState.hobby_news.clear()
 	for l in GameState.crush_news:
-		queue.append(["icon_ping", "her head", l])
+		queue.append(["icon_ping", "my head", l])
 	GameState.crush_news.clear()
 	for q in queue:
 		monitor.show_toast(q[0], q[1], q[2], 3.5)

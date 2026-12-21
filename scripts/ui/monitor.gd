@@ -133,7 +133,7 @@ func show_toast(icon_id: String, who: String, line: String, seconds: float) -> v
 		l.clip_text = true
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var lines := mini(4, l.get_line_count()) if wide else 1
-	_toast.size = Vector2(tw, 21.0 + 11.0 * lines)
+	_toast.size = Vector2(tw, 21.0 + l.get_line_height() * lines - (l.get_line_height() - 11.0))
 	bg.size = _toast.size
 	_toast.position = Vector2(444 - tw - 4, SCREEN.size.y - Dock.H - 6 - _toast.size.y)
 	_toast.gui_input.connect(func(e: InputEvent):

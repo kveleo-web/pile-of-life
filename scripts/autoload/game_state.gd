@@ -780,7 +780,7 @@ func lurk() -> String:
 	feed_crush(1)
 	count("lurked")
 	var own: Array = crush_person().get("readings", [])
-	if not own.is_empty() and randf() < 0.4:
+	if not own.is_empty() and day >= 4 and randf() < 0.4:   # their own posts need a few days to exist
 		return fill(pick("crush.readings." + String(crush["name"]), own))
 	return fill(pick("crush.readings", crush_data().get("readings", [""])))
 

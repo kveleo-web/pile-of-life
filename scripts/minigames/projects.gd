@@ -20,7 +20,7 @@ func _ready() -> void:
 	_line.max_lines_visible = 2
 	UI.button(body, "back to work", Vector2(334, 211), 98, finish, 16)
 	if GameState.hobby.is_empty():
-		_line.text = "nothing has her yet. the feed will find something."
+		_line.text = "nothing has me yet. the feed will find something."
 	else:
 		_line.text = "one session a day. a little keeps it light; deeper feels better, now."
 	_draw()
@@ -89,7 +89,7 @@ func _stages(d: Dictionary, st: int) -> void:
 		y += 15.0
 	if GameState.hobby_needs_gear():
 		var g: Dictionary = d["gear"]
-		var t := UI.text(_main, "to go on she'd need %s." % g["name"], Vector2(158, y + 4), "ink", 270)
+		var t := UI.text(_main, "to go on I'd need %s." % g["name"], Vector2(158, y + 4), "ink", 270)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
@@ -123,7 +123,7 @@ func _empty() -> void:
 	set_title("PROJECTS")
 	UI.plate(_main, Vector2(6, 4), Vector2(426, 150))
 	UI.text(_main, "NOTHING YET", Vector2(16, 12), "mauve", 0, true)
-	var t := UI.text(_main, "she doesn't have a thing right now. one video is usually all it takes.", Vector2(16, 28), "ink", 400)
+	var t := UI.text(_main, "I don't have a thing right now. one video is usually all it takes.", Vector2(16, 28), "ink", 400)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if not GameState.hobbies_dropped.is_empty():
 		var names: Array = []
@@ -166,7 +166,7 @@ func gear() -> bool:
 	if not GameState.can_afford(float(g["price"])):
 		GameState.pay(INF)
 		Sfx.play("erase")
-		_line.text = "card declined. she looked at %s for a long time anyway." % g["name"]
+		_line.text = "card declined. I looked at %s for a long time anyway." % g["name"]
 		return false
 	GameState.buy_hobby_gear()
 	Juice.win(self, Vector2(80, 60), "it's here", true)
@@ -179,6 +179,6 @@ func put_down() -> bool:
 	if not GameState.hobby_put_down():
 		return false
 	Sfx.play("let_go")
-	_line.text = "she put it down a little. it itches. it's fine."
+	_line.text = "I put it down a little. it itches. it's fine."
 	_draw()
 	return true
