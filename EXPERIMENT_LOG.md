@@ -487,3 +487,12 @@ The user asked for clips richer in personal backgrounds that signal lives never 
   - Web screenshots of both shops. For the ScentVault screenshot, `browser.gd` was patched in a local build to always open ScentVault, then restored; the patch was never committed.
   - Smoke test 59/59.
 - **Audit.** PX003 notes on the sheet come from the dot patterns and stay unaccepted.
+
+## M1-21b · Shop tweaks
+- **Ask.** "Tweak the shops", with nothing specific named, so these come from my own review of the M1-21 screenshots.
+- **ScentVault: bottle repeats.** Each card took bottle `(shape + i) % 5`. With five columns, every column showed the same bottle twice. The index is now `(shape + 2i + i/5) % 5`, so no shape repeats within a row or a column.
+- **ScentVault: tally line.** A line under the sign now reads "14 saved · 0 bought · 3 price drops this week": the habit is saving, never buying. To make room, cards are 4 px shorter and start at y 34.
+- **CartGrave.** An "also bought" box fills the empty bottom-right corner. It offers a box to store your storage boxes, using the existing `cart_boxes` thumbnail: the heap feeding itself.
+- **Verify.**
+  - Forced-tab local builds of both shops, then restored; `browser.gd` was not changed.
+  - Smoke test 59/59.

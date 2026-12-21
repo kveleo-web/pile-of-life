@@ -226,13 +226,15 @@ class ScentVaultView extends Control:
 		size = Vector2(W, H)
 		UI.rect(self, Vector2.ZERO, size, "dusk")
 		FeedViews.shop_sign(self, "SCENTVAULT", "wishlist (14)")
+		# the tally under the sign: saving is the hobby, buying never happens
+		UI.text(self, "14 saved · 0 bought · 3 price drops this week", Vector2(8, 20), "ink")
 		var shape := rng.randi() % 5
 		for i in 10:
-			var p := Vector2(8 + (i % 5) * 87, 24 + (i / 5) * 99)
-			UI.plate(self, p, Vector2(82, 95))
+			var p := Vector2(8 + (i % 5) * 87, 34 + (i / 5) * 94)
+			UI.plate(self, p, Vector2(82, 91))
 			# the bottle stands in a dotted display niche on an ink shelf; text stays on paper
 			UI.dither(self, p + Vector2(4, 4), Vector2(74, 54)).color = Assets.raw("mauve")  # ink dots on paper
-			UI.sprite(self, "scent_bottle_%d" % ((shape + i) % 5), p + Vector2(10, 2), 2)
+			UI.sprite(self, "scent_bottle_%d" % ((shape + i * 2 + i / 5) % 5), p + Vector2(10, 2), 2)
 			UI.rect(self, p + Vector2(4, 57), Vector2(74, 2), "ink")
 			UI.text(self, SCENTS[i][0], p + Vector2(4, 61), "ink", 74)
 			# the price hangs on the shelf as an accent tag, so two-line names keep their room
@@ -242,8 +244,8 @@ class ScentVaultView extends Control:
 			UI.text(self, price, p + Vector2(80 - pw, 45), "dusk", 0, false, true)
 			if i == 0:
 				var tag := "back in stock"
-				UI.rect(self, p + Vector2(3, 78), Vector2(UI.text_width(tag) + 6, 13), "alert_red")
-				UI.text(self, tag, p + Vector2(6, 78), "dusk")
+				UI.rect(self, p + Vector2(3, 76), Vector2(UI.text_width(tag) + 6, 13), "alert_red")
+				UI.text(self, tag, p + Vector2(6, 76), "dusk")
 
 
 class CartGraveView extends Control:
@@ -285,3 +287,10 @@ class CartGraveView extends Control:
 		UI.rect(self, Vector2(331, 95), Vector2(102, 13), "alert_red")
 		UI.text(self, "! LOW STOCK", Vector2(335, 96), "dusk", 0, false, true)
 		UI.text(self, "2 items almost sold out", Vector2(335, 109), "ink", 94)
+		# the recommendation: more storage, for the storage
+		UI.plate(self, Vector2(330, 152), Vector2(104, 62))
+		UI.text(self, "also bought", Vector2(335, 155), "ink", 0, false, true)
+		UI.dither(self, Vector2(334, 168), Vector2(96, 1), true)
+		UI.sprite(self, "cart_boxes", Vector2(334, 172))
+		UI.text(self, "a box for your boxes", Vector2(361, 171), "ink", 70)
+		UI.text(self, "€24.99", Vector2(361, 197), "alert_red", 0, false, true)
