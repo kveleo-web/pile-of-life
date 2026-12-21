@@ -7,6 +7,7 @@ const S := GameState.State
 const G := GameState.Game
 const NOTIFY_SECONDS := 7.0
 const TRANSITION_SECONDS := 0.45
+const PLANT_KINDS := ["plant", "monstera", "avocado"]   # each run gets one desk plant
 
 var frame: ColorRect
 var monitor: Monitor
@@ -15,6 +16,7 @@ var plant: TextureRect
 var debug: DebugOverlay
 var tone: Tone
 var rng := RandomNumberGenerator.new()
+var plant_kind := "plant"
 
 var _shown_mood := 1.0
 var _tab_in := 6.0
@@ -34,7 +36,7 @@ func _ready() -> void:
 	theme = Assets.theme
 	_build()
 	GameState.pile_added.connect(func(id): pile.add_item(id))
-	GameState.tier_changed.connect(func(_o, n): plant.texture = Assets.tex("plant_tier_%d" % n))
+	GameState.tier_changed.connect(func(_o, n): plant.texture = Assets.tex("%s_tier_%d" % [plant_kind, n]))
 	monitor.toast_pressed.connect(func(): _answer_pending(true))
 	monitor.dock.app_pressed.connect(_on_app)
 	monitor.dock.alert_pressed.connect(func():
@@ -87,7 +89,8 @@ func _start_run() -> void:
 	monitor.dock.clear_badges()
 	_set_collapse(0.0)
 	_shown_mood = GameState.mood01()
-	plant.texture = Assets.tex("plant_tier_%d" % GameState.tier)
+	plant_kind = PLANT_KINDS[rng.randi() % PLANT_KINDS.size()]
+	plant.texture = Assets.tex("%s_tier_%d" % [plant_kind, GameState.tier])
 	_begin_day()
 	GameState.transition(S.DESKTOP_IDLE)
 

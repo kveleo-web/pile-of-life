@@ -313,3 +313,38 @@ The user sent reference boards: two- and three-ink posters, halftone dots, old-O
 - **Result.** `docs/style_tests/tritone_in_monitor.png` shows the test composited into the real monitor at 2×; `tritone_screen_1x.png` is the bare screen.
   - The game's red is pinker and its paper more peach than the references' vermilion and beige; matching them would mean changing two palette entries.
   - The teal mood frame clashes with the warm screen.
+
+## M1-17 · Three inks in the game: tone layer, room, three desk plants
+
+The user liked the M1-16 test and asked for every item, asset and screen in that style. The two-tone set should change with the game's mood and status. Mid-turn they also asked for a wider, bigger monitor stand foot, a pixel monstera, and then to keep the spiky plant and add another kind such as an avocado.
+
+- **Tone layer.** `shaders/tone_remap.gdshader` with `scripts/ui/tone.gd`, a CanvasLayer at 100 above everything.
+  - Every screen pixel is matched to its nearest palette colour.
+  - That colour's role picks paper, accent or ink, or a fixed dot or checker mix of two of them.
+  - The three inks come from the mood step, the same 0–5 the mood frame uses:
+    - calm: blue on pale blue;
+    - then sketch blue;
+    - then orange, red, red on rot, and blood on rot.
+  - Evening swaps the paper to lilac; the collapse ending has its own set.
+  - A set change dissolves over 0.5 s in 4×4 blocks along a Bayer threshold, so it never cross-fades into off-palette colours.
+  - Art stays on the 32-colour palette, and the procedural fallbacks still work underneath.
+- **UI flip.** The first pass came out ink-heavy because the code-drawn panels were dark. `Assets.col()` now translates dark panel names to paper and light text names to ink (`INK_UI`); `Assets.raw()` keeps the old meaning for the tone layer. Buttons lost their rounded corners and gained a 2-px bottom edge.
+- **Room.** Redrawn in the three studio inks (outline, red, warm.3) by `tools/pixelwright/ink/desk_monitor.js` and `bezel.js` with run_script. The desk sits on dotted and checkered materials, and the bezel is paper with dotted shade bands. The stand foot is now 148 × 5 + 11 px deep, up from 104 × 4 + 9, as asked.
+- **Material converter.** `tools/pixelwright/ink/convert.py` maps each studio token of an existing sprite to K, A, P or a fixed pattern, with per-asset overrides. It writes run-length run_script programs, so a sprite reaches the studio in one call of 2–3 KB.
+  - Dumps of ids now exported straight from the studio moved to `tools/pixelwright/ink/src/`, so `pixelwright_import.py` no longer overwrites their PNGs.
+- **Three desk plants, five health tiers each, same pot.** `Main` picks one kind per run.
+  - `plant_tier_*` is the spiky plant, converted (`ink/spiky_*.js`).
+  - `monstera_tier_*` is drawn analytically by `tools/pixelwright/drafts/monstera.py`: heart-based leaves split from the edge, holes by the midrib, a 1-px paper gap around each leaf, sick leaves in accent with rot specks.
+    - First draft: small leaves on long stems read as lollipops. Fixed with bigger leaves on shorter stems.
+  - `avocado_tier_*` comes from `drafts/avocado.py`: a cracked pit at the rim and a thin trunk with long oval leaves hanging from a crown.
+    - First draft: evenly spaced leaves up the whole trunk read as a fishbone fern. Fixed with fewer, larger leaves crowded at the top and a bare lower trunk.
+  - Slip: the monstera was first written over the spiky plant's five studio assets. The spiky plant was re-drawn into five new assets, and the monstera kept the old ones; the manifest maps each id.
+- **Checks.**
+  - Pipeline validation ok: 83 sprites, 73 strict.
+  - Web build ok; the desktop screenshot shows the calm blue set.
+  - Smoke test 59/59.
+  - The studio flags the pot's accent dots as stray pixels; they are on purpose and stay unaccepted.
+- **Still to do.**
+  - The tab bar and title bar boxes are still ink.
+  - Heap, screen sprites and the code screens are not yet in three inks.
+  - New references (old-OS error dialogs, cascaded windows, halftone-dither figures) are for the window restyle. Japanese lettering and the slogans are not to be copied.

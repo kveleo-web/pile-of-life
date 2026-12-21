@@ -36,10 +36,19 @@ assets = [
     a("ui_tab_active", (16, 14), "m1-ui", "ui", "nine-slice active browser tab, cut top corners, steel blue with highlight", "3f5a78", nine_patch=[4, 4, 4, 2]),
     a("app_icon", (64, 64), "m1-ui", "ui", "app icon, small computer monitor beside a tall heap of household clutter, teal rounded square", "3f7a7c"),
     # ---- batch m1-mood -----------------------------------------------------
-    *[a(f"plant_tier_{t}", (64, 88), "m1-mood", "mood_state",
-        ["dead desk plant, bare dark stems, one fallen leaf", "wilted desk plant, brown leaves hanging over the pot",
-         "drooping desk plant, yellowing leaves", "desk plant, leaves starting to droop",
-         "healthy desk plant, upright green leaves"][t] + ", terracotta pot, front view", "2f8a6e")
+    # three plant kinds share the pot and the five health tiers; Room picks one per run (M1-17)
+    *[a(f"{kind}_tier_{t}", (64, 88), "m1-mood", "mood_state",
+        desc[t] + ", terracotta pot, front view, three inks", "2f8a6e")
+      for kind, desc in (
+          ("plant", ["spiky desk plant, bare ink stumps, dry blades on the floor",
+                     "spiky desk plant, short sagging accent blades", "spiky desk plant, accent blades fanned and limp",
+                     "spiky desk plant, ink blades starting to splay", "spiky desk plant, tall upright ink blades"]),
+          ("monstera", ["monstera, bare stems, one shrivelled leaf, leaves on the floor",
+                        "monstera, two drooping sick leaves, one fallen", "monstera, three sagging accent leaves with rot specks",
+                        "monstera, four split leaves", "monstera, five big split leaves in a clump"]),
+          ("avocado", ["avocado pit tree, bare trunk from the cracked pit, dry leaves on the floor",
+                       "avocado pit tree, two limp accent leaves, one fallen", "avocado pit tree, sick leaves hanging low",
+                       "avocado pit tree, crown starting to sag", "avocado pit tree, full crown of long hanging leaves"]))
       for t in range(5)],
     a("mood_noise", (64, 64), "m1-mood", "shader_data", "seamless tileable soft value noise, grayscale, used as rot mask", "5a5066",
       subpalette=list(range(0, 9))),
@@ -106,8 +115,8 @@ assets = [
     a("clip_person_a", (44, 52), "m1-feed", "ui", "head-and-shoulders bust talking to camera, long brown hair, white top", "eceef7"),
     a("clip_person_b", (44, 52), "m1-feed", "ui", "bust, short black hair, dark top, holding a phone up", "1b2b4a"),
     a("clip_person_c", (44, 52), "m1-feed", "ui", "bust, ginger bob, amber top", "ffc94a"),
-    a("desk_monitor_back", (640, 360), "m1-room", "scene", "semi-isometric desk top with grain and a coffee ring, monitor stand, monitor body and rear housing with side vents; drawn behind the bezel", "3d3546"),
-    a("monitor_front", (464, 306), "m1-room", "ui", "front bezel at screen size: graphite face, lit chamfer round a 2-px screen recess, chin under a dark seam, power slot and status LED", "3d3546"),
+    a("desk_monitor_back", (640, 360), "m1-room", "scene", "three-ink semi-isometric desk top with grain and a coffee ring, wide monitor stand foot and neck, monitor body and rear housing with vents; drawn behind the bezel", "3d3546"),
+    a("monitor_front", (464, 306), "m1-room", "ui", "front bezel at screen size: paper face with dotted shade bands, ink recess and chamfers, chin seam, vent slots, power key and accent LED", "3d3546"),
     a("clip_person_d", (44, 52), "m1-feed", "ui", "bust, dark bun, teal top, holding a mug", "34d399"),
 ]
 
@@ -115,8 +124,23 @@ assets = [
 # come from tools/pixelwright_import.py, not from the procedural generator.
 PIXELWRIGHT_PROJECT = "prj_568b5225dba5f03a"
 PIXELWRIGHT = {
-    "monitor_front": ("spr_7deedacd", "tools/pixelwright/bezel.js (run_script; raw from export_build png)"),
-    "desk_monitor_back": ("spr_f462a50a", "tools/pixelwright/desk_monitor.js (run_script; raw from export_build png)"),
+    "plant_tier_4": ("spr_569c4c34", "tools/pixelwright/ink/spiky_4.js (run_script, from ink/convert.py; raw from export_build png)"),
+    "plant_tier_3": ("spr_47a31281", "tools/pixelwright/ink/spiky_3.js (run_script, from ink/convert.py; raw from export_build png)"),
+    "plant_tier_2": ("spr_c1dd7138", "tools/pixelwright/ink/spiky_2.js (run_script, from ink/convert.py; raw from export_build png)"),
+    "plant_tier_1": ("spr_5ab3a1d7", "tools/pixelwright/ink/spiky_1.js (run_script, from ink/convert.py; raw from export_build png)"),
+    "plant_tier_0": ("spr_b290aecf", "tools/pixelwright/ink/spiky_0.js (run_script, from ink/convert.py; raw from export_build png)"),
+    "monstera_tier_4": ("spr_2cd4cf70", "tools/pixelwright/ink/monstera_4.js (run_script, from drafts/monstera.py; raw from export_build png)"),
+    "monstera_tier_3": ("spr_818ad8b1", "tools/pixelwright/ink/monstera_3.js (run_script, from drafts/monstera.py; raw from export_build png)"),
+    "monstera_tier_2": ("spr_a6d37dfe", "tools/pixelwright/ink/monstera_2.js (run_script, from drafts/monstera.py; raw from export_build png)"),
+    "monstera_tier_1": ("spr_18dcc127", "tools/pixelwright/ink/monstera_1.js (run_script, from drafts/monstera.py; raw from export_build png)"),
+    "monstera_tier_0": ("spr_b886d841", "tools/pixelwright/ink/monstera_0.js (run_script, from drafts/monstera.py; raw from export_build png)"),
+    "avocado_tier_4": ("spr_257b4a2a", "tools/pixelwright/ink/avocado_4.js (run_script, from drafts/avocado.py; raw from export_build png)"),
+    "avocado_tier_3": ("spr_16d67a55", "tools/pixelwright/ink/avocado_3.js (run_script, from drafts/avocado.py; raw from export_build png)"),
+    "avocado_tier_2": ("spr_62d5b32d", "tools/pixelwright/ink/avocado_2.js (run_script, from drafts/avocado.py; raw from export_build png)"),
+    "avocado_tier_1": ("spr_ad89c9e5", "tools/pixelwright/ink/avocado_1.js (run_script, from drafts/avocado.py; raw from export_build png)"),
+    "avocado_tier_0": ("spr_1f6717cd", "tools/pixelwright/ink/avocado_0.js (run_script, from drafts/avocado.py; raw from export_build png)"),
+    "monitor_front": ("spr_7deedacd", "tools/pixelwright/ink/bezel.js (run_script; raw from export_build png)"),
+    "desk_monitor_back": ("spr_f462a50a", "tools/pixelwright/ink/desk_monitor.js (run_script; raw from export_build png)"),
     **{n: ("spr_253c9713", "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)")
        for n in ["prop_carton_a", "prop_carton_b", "prop_carton_c", "prop_books_a", "prop_books_b",
                  "prop_bottle_a", "prop_bottle_b", "prop_bag_a", "prop_bag_b",
@@ -130,11 +154,6 @@ PIXELWRIGHT = {
                  "icon_alert", "icon_speaker_on", "icon_speaker_off"]},
     **{f"pile_{n}_lg": ("spr_8f13f6bd", "tools/pixelwright/pile_items_lg.js (one sheet, sliced by slot)")
        for n in ["tab", "mail", "notif", "shard", "bag", "plush", "perfume", "gift", "book", "decor"]},
-    "plant_tier_4": ("spr_2cd4cf70", "tools/pixelwright/plant64.js"),
-    "plant_tier_3": ("spr_818ad8b1", "tools/pixelwright/plant64.js"),
-    "plant_tier_2": ("spr_a6d37dfe", "tools/pixelwright/plant64.js"),
-    "plant_tier_1": ("spr_18dcc127", "tools/pixelwright/plant64.js"),
-    "plant_tier_0": ("spr_b886d841", "tools/pixelwright/plant64.js"),
     "lab_floor": ("spr_256dc900", "pixels_write + draw_ops replace (see EXPERIMENT_LOG M1-07)"),
     "lab_wall": ("spr_4951497b", "pixels_write (see EXPERIMENT_LOG M1-07)"),
     "pile_base_0": ("spr_cb93875b", "tools/pixelwright/pile.js"),
