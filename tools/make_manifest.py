@@ -106,6 +106,7 @@ assets = [
     a("clip_person_a", (44, 52), "m1-feed", "ui", "head-and-shoulders bust talking to camera, long brown hair, white top", "eceef7"),
     a("clip_person_b", (44, 52), "m1-feed", "ui", "bust, short black hair, dark top, holding a phone up", "1b2b4a"),
     a("clip_person_c", (44, 52), "m1-feed", "ui", "bust, ginger bob, amber top", "ffc94a"),
+    a("desk_monitor_back", (640, 360), "m1-room", "scene", "semi-isometric desk top with grain and a coffee ring, monitor stand, monitor body and rear housing with side vents; drawn behind the code bezel", "3d3546"),
     a("clip_person_d", (44, 52), "m1-feed", "ui", "bust, dark bun, teal top, holding a mug", "34d399"),
 ]
 
@@ -113,6 +114,7 @@ assets = [
 # come from tools/pixelwright_import.py, not from the procedural generator.
 PIXELWRIGHT_PROJECT = "prj_568b5225dba5f03a"
 PIXELWRIGHT = {
+    "desk_monitor_back": ("spr_f462a50a", "tools/pixelwright/desk_monitor.js (run_script; raw from export_build png)"),
     **{n: ("spr_253c9713", "pixels_write, tools/pixelwright/drafts/props.py + people.py (heap_props_people, sliced by slot)")
        for n in ["prop_carton_a", "prop_carton_b", "prop_carton_c", "prop_books_a", "prop_books_b",
                  "prop_bottle_a", "prop_bottle_b", "prop_bag_a", "prop_bag_b",
@@ -158,6 +160,9 @@ for e in assets:
         e["generator"] = "mcp:pixelwright"
         e["mcp"] = {"server": "Pixelwright", "project": PIXELWRIGHT_PROJECT, "asset": asset_id,
                     "script": script, "dump": f"raw/pixelwright/{e['id']}.txt"}
+        if "export_build" in script:   # big sheets come over as the studio's PNG export, not a text dump
+            e["mcp"].pop("dump")
+            e["mcp"]["export"] = "export_build preset png, 1x"
 
 manifest = {
     "schema": 1,

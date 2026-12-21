@@ -1600,6 +1600,28 @@
       }
     },
     {
+      "id": "desk_monitor_back",
+      "file": "sprites/desk_monitor_back.png",
+      "raw": "raw/desk_monitor_back.png",
+      "size": [
+        640,
+        360
+      ],
+      "batch": "m1-room",
+      "category": "scene",
+      "prompt": "semi-isometric desk top with grain and a coffee ring, monitor stand, monitor body and rear housing with side vents; drawn behind the code bezel. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "3d3546",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_f462a50a",
+        "script": "tools/pixelwright/desk_monitor.js (run_script; raw from export_build png)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
       "id": "clip_person_d",
       "file": "sprites/clip_person_d.png",
       "raw": "raw/clip_person_d.png",
