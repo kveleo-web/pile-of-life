@@ -43,7 +43,12 @@ const PROP_GONE_DOOR_LIFT := 4.0                  # letting go of a prop for som
 const DRAIN_PER_SHOWN_PROP := 0.004               # (M1-42) it had its day and nothing happened
 const MEET_LISTEN := -0.35                        # (M1-43) per slide: meetings are dull
 const MEET_WATCH := 0.4                           # per slide, watching their tile
-const MEET_DRIFT := 1.2                           # per slide, somewhere else entirely
+const MEET_DRIFT := 0.5                           # per slide, somewhere else entirely
+const MEET_CUE := 0.6                            # chance her name reaches her on the key slide, if she is away
+const MEET_CUE_PER_HEAT := 0.04                   # ...less the deeper she is in it
+const MEET_CUE_MIN := 0.25
+const MEET_DISCUSSED_STING := 1.2                 # a missed ask lands harder than it reads
+const MEET_DOUBT_EVERY := 3                       # every third ask she missed leaves a doubt for the rest of the run
 const MEET_GLIMMER := 0.15                        # per slide watched: they nodded, they laughed
 const MEET_GLIMMER_LIFT := 3.0
 const MEET_SLOTS := {"standup": 570, "filler": 660, "story": 840, "late": 960}   # minutes of the day
@@ -1211,6 +1216,15 @@ func meeting_slide(mode: String) -> String:
 	return ""
 
 
+## The key slide, and she's elsewhere: does her name reach her? (One roll per key slide.)
+func meeting_cue() -> bool:
+	return randf() < maxf(MEET_CUE_MIN, MEET_CUE - MEET_CUE_PER_HEAT * crush_heat())
+
+
+func meeting_cue_line(who: String) -> String:
+	return pick("meet.cue", meetings_data().get("cue", [""])).replace("{who}", who.get_slice(" ", 0))
+
+
 ## Where her head goes: by heat, the boldest rung she has reached; somewhere else entirely without a crush.
 func meeting_drift_line() -> String:
 	var dr: Dictionary = meetings_data().get("drift", {})
@@ -1246,8 +1260,10 @@ func land_discussed() -> Dictionary:
 		return {}
 	var d: Dictionary = as_discussed.pop_front()
 	next_day_debt += float(d.get("debt", 2))
-	add_mood(-float(d.get("mood", 1)))
+	add_mood(-float(d.get("mood", 1)) * MEET_DISCUSSED_STING)
 	count("as_discussed")
+	if int(stats.get("as_discussed", 0)) % MEET_DOUBT_EVERY == 0:
+		add_doubt()   # "they'll have noticed." they hadn't. it stays anyway
 	add_to_pile("pile_notif")
 	return d
 

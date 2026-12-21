@@ -17,6 +17,9 @@ var missed := false
 var glimmers: Array = []
 var _t := 0.0
 var _over := false
+var _cue := false        # her name is coming on this slide (key slide, she is away, the roll said so)
+var _cue_shown := false
+const CUE_AT := 1.2      # seconds into the slide
 var _slide_box: Control
 var _caption: Label
 var _drift_box: Control
@@ -116,6 +119,13 @@ func _process(delta: float) -> void:
 	if _over:
 		return
 	_t += delta
+	if _cue and not _cue_shown and _t >= CUE_AT and mode != "listen":
+		_cue_shown = true
+		_caption.text = GameState.meeting_cue_line(_speaker())
+		_caption.add_theme_color_override("font_color", Assets.col("alert_red"))
+		Sfx.play("notify", 0.8)
+	if _cue_shown and mode != "listen":   # the listen mark blinks: come back
+		_mode_marks["listen"].visible = int(_t / 0.3) % 2 == 0
 	if _t >= SLIDE_SECONDS:
 		_t = 0.0
 		_end_slide()
@@ -144,6 +154,9 @@ func _next_slide() -> void:
 		_end()
 		return
 	_draw_slide(ss[slide_i], ss.size())
+	_cue = slide_i == int(meeting.get("key", -1)) and mode != "listen" and GameState.meeting_cue()
+	_cue_shown = false
+	_caption.add_theme_color_override("font_color", Assets.col("ink"))
 	var who := _speaker()
 	if glimmers.size() == 0 or not _caption.text in glimmers:
 		_caption.text = "%s: %s" % [who.get_slice(" ", 0), GameState.fill(String(ss[slide_i].get("says", "")))] \

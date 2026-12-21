@@ -12,14 +12,15 @@ const PEOPLE := ["Hendrik Vos", "Mara Lind", "Jonas Beck", "Dana Okafor"]
 
 # a bot: what kind of player
 const BOTS := {
-	"drifter":   {"close": false, "answer": 0.5, "reply": "ai",  "shop": 1, "care": false, "repack": 0, "hobby": "", "crush": "refuse", "jobs": ""},
+	"drifter":   {"close": false, "answer": 0.5, "reply": "ai",  "shop": 1, "care": false, "repack": 0, "hobby": "", "crush": "refuse", "jobs": "", "meet": "drift"},
 	"worker":    {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": ""},
 	"shopper":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 2, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": ""},
 	"carer":     {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": true,  "repack": 3, "hobby": "", "crush": "refuse", "jobs": ""},
 	"maniac":    {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "deep", "crush": "refuse", "jobs": ""},
 	"steady":    {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "small", "crush": "refuse", "jobs": ""},
-	"limerent":  {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": ""},
-	"performer": {"close": true,  "answer": 1.0, "reply": "own", "shop": 1, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": ""},
+	"limerent":  {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": "", "meet": "watch", "react": 0.5},
+	"dreamer":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "", "meet": "drift", "react": 0.85},
+	"performer": {"close": true,  "answer": 1.0, "reply": "own", "shop": 1, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": "", "meet": "watch", "react": 0.5},
 	"hunter":    {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "own"},
 	"clicker":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "easy"},
 	"balanced":  {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": true,  "repack": 2, "hobby": "small", "crush": "refuse", "jobs": "own"},
@@ -27,6 +28,7 @@ const BOTS := {
 
 var rng := RandomNumberGenerator.new()
 var _reveals := {"nothing": 0, "crumb": 0, "blow": 0, "keepsakes": 0}
+var _meet := {"n": 0, "mood": 0.0, "missed": 0, "landed": 0, "glimmers": 0, "min": 0.0, "days": 0, "cues": 0}
 
 
 func _ready() -> void:
@@ -79,6 +81,12 @@ func _report(name: String, bot: Dictionary) -> void:
 		print("           reveals/run %.1f: nothing %d%% · crumb %d%% · blow %d%% · keepsakes/run %.1f" % [tot / RUNS,
 			int(100 * rv["nothing"] / tot), int(100 * rv["crumb"] / tot), int(100 * rv["blow"] / tot), rv["keepsakes"] / float(RUNS)])
 	_reveals = {"nothing": 0, "crumb": 0, "blow": 0, "keepsakes": 0}
+	var mt: Dictionary = _meet
+	if mt["n"] > 0:   # (M1-43) meetings met per run, their mood on the spot, and the asks that came back
+		print("           meetings/run %.1f (%.0f min/day): mood %+.1f each · missed %d%% · as-discussed/run %.1f · glimmers/run %.1f · caught by name %.1f" % [
+			mt["n"] / float(RUNS), mt["min"] / maxf(1.0, mt["days"]), mt["mood"] / mt["n"], int(100.0 * mt["missed"] / mt["n"]),
+			mt["landed"] / float(RUNS), mt["glimmers"] / float(RUNS), mt["cues"] / float(RUNS)])
+	_meet = {"n": 0, "mood": 0.0, "missed": 0, "landed": 0, "glimmers": 0, "min": 0.0, "days": 0, "cues": 0}
 
 
 ## One run. Returns {"day", "end": collapse|alive|job, "moods": end-of-day moods, ...}.
@@ -101,7 +109,25 @@ func _run(bot: Dictionary) -> Dictionary:
 		var shop_left: int = bot["shop"]
 		var shop_at := rng.randf_range(20.0, 120.0)
 		var t := 0.0
+		var meetings := G.meetings_today()
+		var discussed_in := -1.0
+		_meet["days"] += 1
+		while not G.as_discussed.is_empty():   # yesterday's misses land first thing
+			_land()
 		while not G.day_over():
+			if not meetings.is_empty() and G.clock_min >= float(meetings[0]["at"]):
+				_meeting(bot, meetings.pop_front())
+				if not G.as_discussed.is_empty() and discussed_in <= 0.0:
+					discussed_in = rng.randf_range(10.0, 20.0)
+				if G.mood <= 0.0:
+					return _end("collapse", moods, min_eur, pile7, away_total)
+				continue
+			if discussed_in > 0.0:
+				discussed_in -= DT
+				if discussed_in <= 0.0:
+					_land()
+					if not G.as_discussed.is_empty():
+						discussed_in = rng.randf_range(14.0, 24.0)
 			G.tick_desktop(DT, tabs)
 			t += DT
 			tab_in -= DT
@@ -266,3 +292,37 @@ func _kind(bot: Dictionary, person: String) -> void:
 			G.start_crush(person, "perfect")
 		else:
 			G.add_mood(0.5)
+
+
+## A meeting (M1-43), played slide by slide the bot's way: "listen", "watch" (their tile, when
+## they're on the call; otherwise drift) or "drift". The desktop doesn't run while the call is up.
+func _meeting(bot: Dictionary, m: Dictionary) -> void:
+	var G := GameState
+	var before := G.mood
+	var g0 := int(G.stats.get("glimmers", 0))
+	var mode: String = bot.get("meet", "listen")
+	if mode == "watch" and not (m.get("cast", []) as Array).has(G.crush.get("name", "-")):
+		mode = "drift"
+	var missed := false
+	var slides: Array = m.get("slides", [])
+	var react: float = bot.get("react", 0.0)   # how often she comes back when her name reaches her
+	for i in slides.size():
+		var here := mode
+		if i == int(m.get("key", -1)) and mode != "listen":
+			if G.meeting_cue() and rng.randf() < react:
+				here = "listen"
+				_meet["cues"] += 1
+			else:
+				missed = true
+		G.meeting_slide(here)
+	G.meeting_done(m, missed)
+	_meet["n"] += 1
+	_meet["mood"] += G.mood - before
+	_meet["min"] += float(m.get("min", 30))
+	_meet["missed"] += 1 if missed else 0
+	_meet["glimmers"] += int(G.stats.get("glimmers", 0)) - g0
+
+
+func _land() -> void:
+	if not GameState.land_discussed().is_empty():
+		_meet["landed"] += 1

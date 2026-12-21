@@ -768,6 +768,13 @@
       "we tell people we met in a meeting. people say 'aw'. we say 'it was a long meeting'."
     ]
   },
+  "cue": [
+    "wait. did {who} just say my name?",
+    "a pause. the kind of pause that's for me.",
+    "{who} said 'any thoughts' and looked at the camera. my camera.",
+    "everyone's gone quiet. that's never good.",
+    "my name, in {who}'s voice. coming back. coming back."
+  ],
   "after": {
     "caught": "meeting over. {noted}",
     "missed": "meeting over. something got decided on slide {n}. I wasn't there for it. I was there. I wasn't there."

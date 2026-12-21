@@ -812,6 +812,13 @@ func _meetings() -> void:
 	mg2.queue_free()
 	var line := GameState.meeting_drift_line()
 	check(line != "" and not line.contains("{"), "her head has somewhere to go")
+	var cue := GameState.meeting_cue_line("Hendrik Vos")
+	check(cue != "" and not cue.contains("{"), "her name, coming back to her")
+	var doubt0 := GameState.doubt
+	for i in GameState.MEET_DOUBT_EVERY:
+		GameState.as_discussed.append({"from": "Hendrik Vos", "line": "as discussed —", "debt": 1, "mood": 1})
+		GameState.land_discussed()
+	check(GameState.doubt > doubt0, "enough missed asks, and she starts to doubt herself")
 	for k in ["meet_mute", "meet_chart_up", "meet_arrows"]:
 		check(Assets.entries.has(k), "sprite %s" % k)
 	GameState.reset_run()

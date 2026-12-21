@@ -819,3 +819,17 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Found on screen: "camera off" ran out of the 64 px tile; it is now "cam off". The mute icon was drawn once, so it stayed on whoever spoke next; it now follows the speaker.
 - Debug: a "meeting" button (it replaces "mute") starts the stand-up now.
 - Smoke test 188/188 (13 new checks). The balance sim does not model meetings yet.
+
+## M1-43b — balancing meetings
+
+- Request: balance meetings before M1-44.
+- The sim now plays meetings (tests/balance_sim.gd): the real decks at their real times, slide by slide in each bot's mode. The desktop doesn't run during a call, decisions she missed land 10–20 s later or the next morning, and each run prints meetings, mood per meeting, missed decisions, as-discussed, glimmers and catches. Each bot has a meeting habit: most listen, the drifter drifts, the limerent and the performer watch their crush. A new bot, "dreamer", is the worker who drifts off.
+- First run: drifting won outright. The dreamer lasted as long as the worker and was happier all the way (day 7: 59 vs 49), even though she missed every decision. Drifting gave +4.6 a meeting and listening −1.3, and the debt from a missed decision mostly vanished under the morning cap. A drifting player also had no way to tell which slide mattered.
+- Changes:
+  - **The cue:** on the key slide, if she's away, her name may reach her ("wait. did Hendrik just say my name?"). The caption turns accent and the listen mark blinks. If she switches to listen before the slide ends, she catches it. Chance 60%, minus 4% per heat step, at least 25%.
+  - Drift +1.2 → +0.5 a slide.
+  - A missed decision lands at ×1.2 its mood, and every third one adds a doubt for the rest of the run ("they'll have noticed").
+- After (300 runs each): worker day 9, day-7 mood 49. The dreamer (who comes back 85% of the time when she hears her name) is also day 9: a little happier early (68 vs 64 on day 3), even by day 7 (52 vs 49), missing 48% of decisions. The limerent is day 8 as before, with 10% early collapses (0% before meetings): watching the crush is where the work slips. The performer's early collapses are 67% (74% before). The other bots are unchanged within noise. Meetings take about 50 min a day.
+- Text: data/meetings.json adds 5 cue lines. Lint allows {who}.
+- Smoke test 190/190 (2 new checks). Text lint ok.
+- Also: the web build is zipped for hosting elsewhere (build/pile-of-life-web.zip; build/ is not in git).
