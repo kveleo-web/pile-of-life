@@ -471,6 +471,37 @@ func _ready() -> void:
 	GameState.hobbies_dropped.clear()
 	GameState.hobby_news.clear()
 
+	print("== the fire and the grey days (M1-46)")
+	GameState.reset_run()
+	GameState.start_crush("Teo Marchetti", "there you go")
+	GameState.crush["heat"] = 5
+	check(GameState.fire_mult() < 1.0, "a kept fire eases the office")
+	GameState.crush["heat"] = 9
+	check(GameState.fire_mult() > 1.0, "too hot, it burns her")
+	GameState.crush["heat"] = 5
+	GameState._crush_night(0.1)
+	check(GameState.gap == 1 and is_equal_approx(GameState.fire_mult(), GameState.GAP_DRAIN[0]) and GameState.crush_news.size() == 2, "reality: the first grey day, a heavier drain, and a line for it")
+	var grey_inks := Tone.inks("2g")
+	check(grey_inks[Tone.A] == Tone.SETS[2][Tone.S] and grey_inks[Tone.P] == Tone.SETS[2][Tone.P] and Tone.inks("2eg")[Tone.P] == Tone.EVENING_PAPER[2], "the room loses its accent, evening too")
+	for i in 3:
+		GameState._fire_night()
+	check(GameState.gap == 0 and int(GameState.stats.get("thaws", 0)) == 1, "after three days the colour comes back by itself")
+	GameState.start_crush("Ruth Adeyemi", "excellent")
+	GameState._end_crush()
+	var gm := GameState.mood
+	GameState.start_crush("Mara Lind", "amazing")
+	check(GameState.gap == 0 and GameState.mood >= minf(gm + 7.0, 100.0) - 0.01, "or a kind word brings it back at once")
+	check(GameState.chain_line() == "it was Teo. then Ruth. then Mara.", "the chain: the names of the week")
+	GameState._end_crush(true)
+	check(GameState.gap == 3, "one that fades by itself leaves the lightest grey")
+	GameState.gap = 0
+	GameState.cold = 6
+	var fc := GameState.fire_mult()
+	GameState.habits["walk"] = 3
+	check(fc > 1.0 and GameState.fire_mult() < fc, "nobody for days: colder, and a habit keeps some of it out")
+	GameState.reset_run()
+	GameState.crush_news.clear()
+
 	print("== the audience (M1-45)")
 	for who in GameState.crush_data()["people"]:
 		GameState.crush = {}
@@ -584,13 +615,13 @@ func _ready() -> void:
 	var cdsave := GameState.day
 	GameState.crush["heat"] = 6
 	GameState._crush_night(0.1)
-	check(GameState.crush.is_empty() and GameState.crushes_over.has("Mara Lind") and GameState.crush_news.size() == 1, "reality ends it; nothing happens")
+	check(GameState.crush.is_empty() and GameState.crushes_over.has("Mara Lind") and GameState.crush_news.size() == 2, "reality ends it; nothing happens")
 	check(GameState.notice_reply("Mara Lind", "perfect, thank you!") == "", "and it doesn't come back")
 	GameState.start_crush("Jonas Beck", "thanks")
 	GameState.crush["heat"] = 1
 	GameState.crush["fed_day"] = GameState.day - 3
 	GameState._crush_night(0.9)
-	check(GameState.crush.is_empty() and GameState.crush_news.size() == 2, "unfed, it fades")
+	check(GameState.crush.is_empty() and GameState.crush_news.size() == 4, "unfed, it fades")
 	GameState.crush_news.clear()
 	GameState.crushes_over.clear()
 	GameState.day = cdsave

@@ -1,5 +1,5 @@
 {
-  "_doc": "Crushes (M1-36, deepened M1-38). A kind word from a person at work (Ping or Postbox) can stick: she reads it again, and it grows. Nothing ever happens: no romance, no reply that means what she hopes. Each kind word from them feeds it; each reply without one stings. It spreads into private-mode profile visits on Connectinn, the Threadbare forum (invented, its boards invented), and staying late in case they write. Every night it has a new thought for her ('moments', by heat: noticing, orbiting, consumed, the story), so it visibly escalates. It fades when nothing feeds it, or ends on a small piece of reality, often that person's own. Placeholders: {name} {first} {word} {role} and each person's details {coffee} {weekend} {thing}. Posts are [text, likes, first day]. People, boards and posts are invented.",
+  "_doc": "Crushes (M1-36, deepened M1-38). A kind word from a person at work (Ping or Postbox) can stick: she reads it again, and it grows. Nothing ever happens: no romance, no reply that means what she hopes. Each kind word from them feeds it; each reply without one stings. It spreads into private-mode profile visits on Connectinn, the Threadbare forum (invented, its boards invented), and staying late in case they write. Every night it has a new thought for her ('moments', by heat: noticing, orbiting, consumed, the story), so it visibly escalates. It fades when nothing feeds it, or ends on a small piece of reality, often that person's own. Placeholders: {name} {first} {word} {role} and each person's details {coffee} {weekend} {thing}. Posts are [text, likes, first day]. People, boards and posts are invented. (M1-46) `gap`: mornings of the grey days after someone, by day (first, second, last); {for} is who it was. `thaw`: the colour comes back on its own. `seed_gap`: a kind word on a grey day. `hot`: nights at heat 8 and up. `cold`: mornings after days with nobody.",
   "kind_words": [
     "legend",
     "you're the best",
@@ -1811,5 +1811,50 @@
     "{first} introduced me to someone as 'from the other team'. I'm not from the other team.",
     "{first} said 'you're so easy to talk to'. then talked to Lotte for an hour.",
     "I saw {first} on the street on Saturday, carrying one end of a lamp. someone I don't know had the other end."
+  ],
+  "gap": [
+    [
+      "I looked for my good mug. it's here. it's just a mug.",
+      "the lift, the badge, the chair. nobody to be early for.",
+      "I had a whole face ready for {for}. I've put it away.",
+      "I got to my desk without looking at anyone's dot. it took no time at all. it's very close, my desk."
+    ],
+    [
+      "the day has the same number of hours. somebody has checked, surely.",
+      "I heard myself say 'no worries' eleven times. I didn't have any. I didn't have anything.",
+      "I walked past the kitchen because it's on the way. it's always just been on the way.",
+      "somebody laughed in the corridor and I kept typing."
+    ],
+    [
+      "the coffee tasted of something. coffee, I think.",
+      "I walked past {for}'s dot. it's a green dot. there are nineteen.",
+      "I hummed in the lift. I stopped when I noticed. then I started again.",
+      "the plant has a new leaf. it must have been doing that the whole time."
+    ]
+  ],
+  "thaw": [
+    "the curtains have a colour again. nobody said anything. they just do.",
+    "I looked out of the window for no one, and there was a lot of it.",
+    "it's back. the colour. I was peeling an orange and there it was.",
+    "I've gone a whole morning without a theory."
+  ],
+  "seed_gap": [
+    "'{word}.' oh. the lamp's on.",
+    "'{word}.' I'd forgotten that was a sound.",
+    "'{word}.' one word, and the wall has a colour.",
+    "'{word}.' I didn't even like you yesterday."
+  ],
+  "hot": [
+    "02:40. I wrote {first} a message, read it as {first}, and deleted it as me.",
+    "awake at three, drafting what I'd say if {first} asked how I slept.",
+    "I slept in instalments. {first} was in every one, holding the wrong door.",
+    "04:10. '{word}.' '{word}.' it's stopped being a word. I'm still using it."
+  ],
+  "cold": [
+    "nobody's name did anything to me today. I read all of them.",
+    "three days of 'kind regards'. I looked at the 'kind' for a while.",
+    "I said 'morning' to the printer. it was the warmest one I got.",
+    "I've been so sensible lately. you could file me.",
+    "I moved my chair into the sun. the sun was on its way somewhere else."
   ]
 }

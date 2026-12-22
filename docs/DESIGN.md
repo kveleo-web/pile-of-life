@@ -150,6 +150,12 @@ The heat (0–10) already exists. From here it is also the fuel:
   **Targets:** tender lives longest; starved collapses about as fast as the drifter does now;
   bonfire burns out about day 8; performer runs out of money.
 
+As built (M1-46): heat 1-7 takes 4.5% per heat off everything the office drains; from 8 it adds 3% per
+heat, costs sleep and brings reality sooner. With nobody, it gets 8% colder a day after two free days (at
+most 50%); each habit, and a hobby of her own, holds off one day. In the simulation *tender* reaches day
+14 in 98% of runs, *limerent* (feeds everything) ends about day 8, *starved* day 7, *performer* is in the
+red in 99% of runs. Starved is slower than the drifter (day 2) on purpose: refusing is a way to play.
+
 ### 4.6 Hobbies mirror the crush
 
 The feed plants the hobby that mirrors who she's fixed on:
@@ -190,6 +196,10 @@ Reality ends a crush (their own reality lines, M1-38): a wedding photo, the wron
 - The office drain doubles. Their props on the heap turn heavy.
 - The next kind word **sticks almost instantly**. The run becomes a chain of crushes, and the
   names in it are the story of your week (listed on the ending card).
+
+As built (M1-46): the drain is 1.6, 1.3 and 1.1 times the normal over three grey days (a full double
+ended most runs by itself). Then the colour comes back on its own. A kind word brings it back at once.
+A crush that fades by itself leaves only the last grey day; a hobby of her own skips the first.
 
 ### 4.9 The office, through their eyes
 
@@ -293,7 +303,7 @@ that pools are reachable.
 | **M1-49** | **Yesly.** The agent: €89 a week, says yes to everyone, collects jobs; her free time ends as the heap, the bus stop or the ring light. | Done: three endings reachable in tests and in the simulation. |
 | **M3-03 to M3-05** | **Camera and mirror, task cards, calmer font and pace; the company phone; feed, hobbies, breaks and phone icons redrawn.** | Done. |
 
-M1-41 to M1-45 are done; M1-46 to M1-48 are open.
+M1-41 to M1-46 are done; M1-47 and M1-48 are open.
 
 Each milestone: EXPERIMENT_LOG entry, smoke test green, text lint green, a web build, and an
 updated artifact.

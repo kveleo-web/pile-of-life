@@ -35,5 +35,6 @@ func show_for(day: int, clock: String, run: Dictionary, pile_total: int) -> void
 		v.size.x = 30.0
 		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		y += 14.0
-	UI.button(self, "start over", o + Vector2(80, 170), 80, func(): restart.emit(), 16)
+	UI.text(self, GameState.chain_line(), Vector2(o.x + 16, y + 1), "lilac_light")   # (M1-46) who the week was for
+	UI.button(self, "start over", o + Vector2(80, 174), 80, func(): restart.emit(), 16)
 	create_tween().tween_property(self, "modulate:a", 1.0, 1.5)

@@ -111,7 +111,19 @@ const HOBBY_NIGHT_PULL := 0.6                       # chance a night pulls her a
 const CRUSH_SEED := 0.6                             # chance a kind word sticks, if no crush yet
 const CRUSH_MAX := 10
 const CRUSH_REALITY := 0.3                          # chance a night at heat 5+ brings reality
-const DRAIN_PER_HEAT := 0.002                       # rumination, from heat 4
+# the fire (M1-46): the heat of a crush is what she has against the office. It multiplies the drain.
+const FIRE_WARM := 0.045                            # less drain per heat, up to FIRE_HOT - 1
+const FIRE_HOT := 8                                 # from here it burns her too
+const FIRE_BURN := 0.03                             # more drain per heat from FIRE_HOT
+const FIRE_SLEEP := 1.0                             # sleep lost each night per heat from FIRE_HOT
+const FIRE_REALITY := 0.03                          # and reality comes sooner, per heat from FIRE_HOT
+const FIRE_COLD_FREE := 2                           # days without anyone before it gets colder
+const FIRE_COLD := 0.08                             # more drain per cold day; each habit, and a hobby of her own, is a day less
+const FIRE_COLD_MAX := 0.5
+const GAP_DRAIN := [1.6, 1.3, 1.1]                  # the grey days after someone: the drain by day, then the colour is back
+const GAP_SEED := 0.95                              # chance a kind word sticks on a grey day
+const GAP_RELIGHT := 4.0                            # and what it lifts, on top
+const GAP_THAW := 4.0                               # what it lifts when the colour comes back by itself
 
 const AGENT_EVERY := 7                               # (M1-49) Yesly bills her once a week
 const AGENT_EASE := 0.8                              # nobody asks her for anything: the drain is lighter
@@ -162,6 +174,10 @@ var crushes_over: Array = []   # names: once it's over, it's over
 var crush_news: Array = []
 var forum := {"thread": 0, "shown": 0, "read": []}   # Threadbare: which thread, how many replies she's read
 var _crush_data := {}
+var gap := 0                   # (M1-46) which grey day after a crush it is, 0 for none
+var gap_for := ""              # who it is after
+var cold := 0                  # nights in a row without anyone, outside the gap
+var chain: Array = []          # everyone it has been this run: {"name", "word", "since", "until"}
 var _bags := {}                # (M1-38) no-repeat line pools: key -> indices not drawn yet
 var seen_story := {}           # (M1-38) ping/postbox ids already played this run, in order
 var ping_recent: Array = []    # (M1-38) [contact, role] of recent Ping threads, newest first
@@ -226,6 +242,10 @@ func reset_run() -> void:
 	crush = {}
 	crushes_over.clear()
 	crush_news.clear()
+	gap = 0
+	gap_for = ""
+	cold = 0
+	chain.clear()
 	agent = {}
 	agent_news.clear()
 	forum = {"thread": 0, "shown": 0, "read": []}
@@ -312,9 +332,8 @@ func tick_desktop(delta: float, open_tabs: int) -> void:
 		+ DRAIN_PER_PILE_ITEM * pile.size() + DRAIN_PER_CLUTTER * clutter() + DRAIN_PER_DOUBT * doubt \
 		+ DRAIN_PER_GONE_PROP * props_in("gone") + DRAIN_PER_SHOWN_PROP * props_in("shown") \
 		+ (DRAIN_IN_RED if balance < 0.0 else 0.0) \
-		+ DRAIN_PER_HOBBY_STAGE * maxf(0.0, hobby_stage() - (HOBBY_LINE - 1)) \
-		+ (DRAIN_PER_HEAT * crush_heat() if crush_heat() >= 4 else 0.0)
-	drain *= 1.0 - HABIT_EASE * habits_kept()
+		+ DRAIN_PER_HOBBY_STAGE * maxf(0.0, hobby_stage() - (HOBBY_LINE - 1)) 
+	drain *= (1.0 - HABIT_EASE * habits_kept()) * fire_mult()
 	if agent_on():
 		drain = drain * AGENT_EASE + DRAIN_PER_COMPANY * agent["companies"].size()
 	add_mood(-drain * delta)
@@ -348,6 +367,7 @@ func clock_text() -> String:
 func end_day_and_sleep() -> float:
 	var before := mood
 	var restore := maxf(RESTORE_MIN, RESTORE - pile.size() * RESTORE_PER_PILE)
+	restore -= FIRE_SLEEP * maxi(0, crush_heat() - FIRE_HOT + 1)   # too hot to sleep
 	set_mood(minf(mood + restore - next_day_debt, MOOD_MAX * MORNING_CAP))
 	next_day_debt = 0.0
 	# self-care streaks (M1-31): a day with it adds a day, a day without breaks the streak
@@ -374,6 +394,7 @@ func end_day_and_sleep() -> float:
 	_hobby_night()
 	if hobby_was_for() != "" and int(hobby["alone"]) >= HOBBY_ALONE_DAYS:
 		_hobby_collapse()
+	_fire_night()
 	_crush_night()   # it may end tonight, and the hobby with it
 	if hobby_news.is_empty() and not hobby.is_empty():
 		hobby_news.append(hobby_muse())
@@ -976,7 +997,7 @@ func notice_reply(name: String, text: String) -> String:
 			return "fed"
 		add_mood(-2.0)
 		return "cold"
-	if w != "" and crush.is_empty() and not crushes_over.has(name) and randf() < CRUSH_SEED:
+	if w != "" and crush.is_empty() and not crushes_over.has(name) and randf() < (GAP_SEED if gap > 0 else CRUSH_SEED):
 		return "seed"
 	return ""
 
@@ -988,13 +1009,73 @@ func start_crush(name: String, word: String) -> bool:
 	var p: Dictionary = crush_data().get("people", {}).get(name, {})
 	crush = {"name": name, "role": p.get("role", ""), "word": word, "heat": 2, "since": day, "fed_day": day, "lurks_day": 0, "lurks": 0}
 	count("crushes")
-	add_mood(3.0)
+	add_mood(3.0 + (GAP_RELIGHT if gap > 0 else 0.0))   # (M1-46) the colour is back, and it has a name
+	gap = 0
+	cold = 0
+	chain.append({"name": name, "word": word, "since": day, "until": 0})
 	if not hobby.is_empty() and not hobby.get("hers", false):   # (M1-45) her hobby finds an audience
 		var was := hobby_was_for()
 		var k := "adopt" if was == "" else "reaim"
 		hobby_news.append(_hobby_line("hobby." + k, _hobby_file()[k], was if was != "" else name))
 		_hobby_audience()
 	return true
+
+
+# ---- the fire (M1-46) ----------------------------------------------------------
+## What the fire does to everything the office takes from her: a kept fire eases it, one that is
+## too hot adds to it, and with nobody there it slowly gets colder. After someone, it is grey:
+## a much heavier drain at first, less each day, and then the colour comes back by itself, unless a
+## kind word brings it back sooner.
+func fire_mult() -> float:
+	if gap > 0:
+		return GAP_DRAIN[mini(gap, GAP_DRAIN.size()) - 1]
+	var h := crush_heat()
+	if h >= FIRE_HOT:
+		return 1.0 + FIRE_BURN * (h - FIRE_HOT + 1)
+	if h > 0:
+		return 1.0 - FIRE_WARM * h
+	return 1.0 + minf(FIRE_COLD_MAX, FIRE_COLD * maxi(0, cold - FIRE_COLD_FREE - habits_kept()))
+
+
+func _fire_night() -> void:
+	if not crush.is_empty():
+		return
+	if gap > 0:
+		gap += 1
+		if gap > GAP_DRAIN.size():
+			gap = 0
+			crush_news.append(_gap_line("thaw", crush_data().get("thaw", [""])))
+			add_mood(GAP_THAW)
+			count("thaws")
+		else:
+			_gap_news()
+		return
+	if agent_on():   # (M1-49) her days are already filled with something
+		cold = 0
+		return
+	cold += 1
+	if cold > FIRE_COLD_FREE + habits_kept() and randf() < 0.5:
+		crush_news.append(crush_line("cold"))
+
+
+func _gap_line(key: String, pool) -> String:
+	return People.pronouns(pick("crush." + key, pool).replace("{for}", gap_for.get_slice(" ", 0)), gap_for)
+
+
+func _gap_news() -> void:
+	var days: Array = crush_data().get("gap", [])
+	if gap > 0 and gap <= days.size():
+		crush_news.append(_gap_line("gap.%d" % gap, days[gap - 1]))
+
+
+## The names of the week, oldest first: "it was Teo. then Ruth. then Mara."
+func chain_line() -> String:
+	var names: Array = chain.map(func(c): return String(c["name"]).get_slice(" ", 0))
+	if names.is_empty():
+		return "it was nobody. I'd have noticed."
+	if names.size() > 4:
+		return "it was %s. then %d more. then %s." % [names[0], names.size() - 2, names[-1]]
+	return "it was " + ". then ".join(names) + "."
 
 
 func feed_crush(n: int = 1) -> void:
@@ -1120,7 +1201,7 @@ func _crush_night(roll: float = -1.0) -> void:
 	if crush.is_empty():
 		return
 	var r := randf() if roll < 0.0 else roll
-	if crush_heat() >= 5 and r < CRUSH_REALITY:
+	if crush_heat() >= 5 and r < CRUSH_REALITY + FIRE_REALITY * maxi(0, crush_heat() - FIRE_HOT + 1):
 		var own: Array = crush_person().get("reality", [])
 		crush_news.append(fill(pick("crush.reality." + String(crush["name"]), own)) if not own.is_empty() and randf() < 0.6 else crush_line("reality"))
 		add_mood(-6.0)
@@ -1132,20 +1213,27 @@ func _crush_night(roll: float = -1.0) -> void:
 		if crush_heat() <= 0:
 			crush_news.append(crush_line("fade"))
 			add_mood(1.0)
-			_end_crush()
+			_end_crush(true)
 			return
-	var m := crush_moment_line()   # every night it survives, it has a new thought for her
+	var m := crush_line("hot") if crush_heat() >= FIRE_HOT and randf() < 0.5 else crush_moment_line()   # every night it survives, it has a new thought for her
 	if m != "":
 		crush_news.append(m)
 
 
-func _end_crush() -> void:
+## `faded`: it went out by itself, so only the last, lightest grey day follows.
+func _end_crush(faded: bool = false) -> void:
 	crushes_over.append(crush["name"])
 	for u in props:   # (M1-41) the show closed; its props stay on the heap
 		if props[u]["for"] == crush["name"] and props[u]["state"] != "gone":
 			props[u]["state"] = "gone"
 	var who := String(crush["name"])
 	crush = {}
+	if not chain.is_empty():
+		chain[-1]["until"] = day
+	gap = GAP_DRAIN.size() if faded else (2 if hobby.get("hers", false) else 1)   # something of her own: a day less
+	gap_for = who
+	cold = 0
+	_gap_news()
 	_hobby_lost(who)
 	pile_changed.emit()
 
@@ -1406,7 +1494,7 @@ func meeting_slide(mode: String) -> String:
 			add_mood(0.0 if dream_flat else MEET_DRIFT)
 			count("drifted")
 		_:
-			add_mood(MEET_LISTEN)
+			add_mood(MEET_LISTEN * fire_mult())
 	return ""
 
 

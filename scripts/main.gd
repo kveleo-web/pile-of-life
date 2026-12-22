@@ -355,7 +355,7 @@ func show_tutorial() -> void:
 
 ## Which tab opens itself next. With a crush running hot, sometimes it's the forum (M1-36).
 func _next_tab_kind() -> String:
-	if GameState.crush_heat() >= 3 and rng.randf() < 0.35:
+	if GameState.crush_heat() >= 3 and rng.randf() < (0.35 if GameState.crush_heat() < GameState.FIRE_HOT else 0.55):
 		for t in monitor.browser.tabs:
 			if t.kind == "threadbare":
 				return ""
@@ -388,6 +388,7 @@ func _process(delta: float) -> void:
 		_place_pile()
 	_shown_mood = move_toward(_shown_mood, GameState.mood01(), delta * 0.6)
 	(frame.material as ShaderMaterial).set_shader_parameter("mood", _shown_mood)
+	tone.grey = GameState.gap > 0 and not tone.poster   # (M1-46)
 	tone.update(_shown_mood, _evening, GameState.state == S.COLLAPSE_ENDING, delta)
 	backdrop.update(GameState.clock_min, _evening, GameState.tier_for(GameState.mood) <= 1, delta)
 	if title:

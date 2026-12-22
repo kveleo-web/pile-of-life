@@ -22,6 +22,11 @@ const BOTS := {
 	"dreamer":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "", "meet": "drift", "react": 0.85},
 	"romantic":  {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": "", "meet": "drift", "react": 0.5},
 	"performer": {"close": true,  "answer": 1.0, "reply": "own", "shop": 1, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": "", "meet": "watch", "react": 0.5},
+	# (M1-46) four ways to treat the fire
+	"starved":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": ""},
+	"tender":    {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": true,  "repack": 2, "hobby": "small", "crush": "tender", "jobs": ""},
+	"bonfire":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "deep", "crush": "feed", "jobs": "", "meet": "drift", "react": 0.5},
+	"spender":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 2, "care": false, "repack": 1, "hobby": "deep", "crush": "feed", "jobs": "", "meet": "watch", "react": 0.5},
 	"agent_shop":  {"close": true, "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "", "agent": "things"},
 	"agent_live":  {"close": true, "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": "", "meet": "watch", "agent": "live"},
 	"agent_film":  {"close": true, "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "", "agent": "film"},
@@ -35,6 +40,7 @@ const BOTS := {
 
 var rng := RandomNumberGenerator.new()
 var _reveals := {"nothing": 0, "crumb": 0, "blow": 0, "keepsakes": 0}
+var _fire := {"crushes": 0, "grey": 0, "hot": 0, "red": 0}
 var _meet := {"n": 0, "mood": 0.0, "missed": 0, "landed": 0, "glimmers": 0, "min": 0.0, "days": 0, "cues": 0, "dreams": 0}
 
 
@@ -82,6 +88,8 @@ func _report(name: String, bot: Dictionary) -> void:
 	print("%-10s %5.1f  %9d%%  %7d%%  %6d%%  %s  %7d  %6.1f  %6.0f" % [name, float(lasts[lasts.size() / 2]),
 		100 * early / RUNS, 100 * alive / RUNS, 100 * jobs / RUNS, ms.trim_suffix("/"),
 		int(min_eur / RUNS), pile7 / RUNS, away / RUNS])
+	print("           fire: crushes/run %.1f · grey days/run %.1f · hot days/run %.1f · in the red %d%%" % [_fire["crushes"] / float(RUNS), _fire["grey"] / float(RUNS), _fire["hot"] / float(RUNS), 100 * _fire["red"] / RUNS])
+	_fire = {"crushes": 0, "grey": 0, "hot": 0, "red": 0}
 	var rv: Dictionary = _reveals
 	var tot := float(rv["nothing"] + rv["crumb"] + rv["blow"])
 	if tot > 0.0:   # (M1-42) the reveals this bot met, per run, and the share of each outcome
@@ -106,6 +114,8 @@ func _run(bot: Dictionary) -> Dictionary:
 	var away_total := 0.0
 	for d in DAYS:
 		var morning_mood := G.mood
+		_fire["grey"] += 1 if G.gap > 0 else 0
+		_fire["hot"] += 1 if G.crush_heat() >= G.FIRE_HOT else 0
 		var away := G.clock_min
 		_morning(bot)
 		away = G.clock_min - away
@@ -197,6 +207,8 @@ var _trace_left := 1
 
 func _end(kind: String, moods: Array, min_eur: float, pile7: int, away: float) -> Dictionary:
 	_trace_left -= 1
+	_fire["crushes"] += GameState.chain.size()
+	_fire["red"] += 1 if min_eur < 0.0 else 0
 	for k in ["nothing", "crumb", "blow"]:
 		_reveals[k] += int(GameState.run_stats.get("reveal_" + k, 0))
 	_reveals["keepsakes"] += int(GameState.run_stats.get("keepsakes", 0))
@@ -307,7 +319,7 @@ func _kind(bot: Dictionary, person: String) -> void:
 	var G := GameState
 	var what := G.notice_reply(person, "perfect, thank you!" if rng.randf() < 0.8 or G.crush.get("name", "") != person else "ok")
 	if what == "seed":
-		if bot["crush"] == "feed":
+		if bot["crush"] != "refuse":
 			G.start_crush(person, "perfect")
 		else:
 			G.add_mood(0.5)

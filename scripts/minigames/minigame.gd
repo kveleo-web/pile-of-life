@@ -99,7 +99,7 @@ func crush_moment(name: String, reply: String, at: Vector2) -> String:
 	if what == "seed":
 		UI.rect(card, Vector2(3, 3), Vector2(196, 54), "ink")
 		UI.plate(card, Vector2.ZERO, Vector2(196, 54))
-		var seed := GameState.pick("crush.seed", GameState.crush_data().get("seed_line", "")).replace("{word}", word)
+		var seed := GameState.pick("crush.seed_gap" if GameState.gap > 0 else "crush.seed", GameState.crush_data().get("seed_gap" if GameState.gap > 0 else "seed_line", "")).replace("{word}", word)
 		var st := UI.text(card, seed, Vector2(6, 1), "ink", 186, false, true)
 		st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		st.max_lines_visible = 2

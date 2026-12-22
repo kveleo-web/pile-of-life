@@ -903,3 +903,14 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Failures: two lines tripped the pronoun lint and were reworded. The name tag in Projects was cut off at the top and moved down a pixel. The screenshot tool passed "true"/"false" as text; fixed.
 - Balance, median last day: new bots mirror_small 9, mirror_deep 8 (45% collapse early). No other bot has both a hobby and a crush, so the rules don't touch them.
 - Smoke test 264 checks, text lint ok.
+
+## M1-46 — the fire and the grey days
+
+- Request: "Build M1-46". No new art: the grey is a tone set (accent and second colour replaced), so every drawing follows.
+- **Fire:** `fire_mult()` multiplies the whole drain and what listening in meetings costs. Kept, it eases; from heat 8 it burns, costs sleep and brings reality sooner; with nobody it slowly gets colder.
+- **Grey days:** after a crush the room loses its accent for up to three days, with morning lines by day. The colour returns by itself, or at once with a new kind word (95% stick).
+- **Chain:** every name of the run is kept and listed on the collapse card ("it was Teo. then Ruth. then Mara.").
+- New bots: starved, tender, bonfire, spender. Median last day: tender 15 (98% alive at day 14), limerent 8, bonfire 7 (it also drifts through meetings and goes deep in a hobby), starved 7, performer 7 (99% in the red).
+- Side effect: every bot that refuses crushes and has no habits ends one or two days sooner than before (worker 9 to 7, steady 11 to 8, carer 15 to 13).
+- Failures on the way: a doubled drain on grey days ended the hungry bots at day 6; the cold broke two agent endings (99% collapse), so it doesn't count while the agent works. Two lines called things red in a room that is blue when she's calm; reworded.
+- Smoke test 273 checks, text lint ok.
