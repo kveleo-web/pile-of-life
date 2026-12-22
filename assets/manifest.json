@@ -1815,12 +1815,12 @@
       "file": "sprites/desk_monitor_back.png",
       "raw": "raw/desk_monitor_back.png",
       "size": [
-        640,
-        360
+        1280,
+        720
       ],
       "batch": "m1-room",
       "category": "scene",
-      "prompt": "semi-isometric desk top with grain and a coffee ring, wide monitor stand foot and neck, monitor body and rear housing with vents; drawn behind the bezel. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "prompt": "her whole room around the 640x360 core, night-dark, lit by the monitor: door, mirror, window, shelf of binders, a coat that is only a coat, towers of deliveries, a desk with drawers. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
       "generator": "procedural",
       "fallback_color": "3d3546",
       "style": "painted",
@@ -3235,6 +3235,295 @@
       "fallback_color": "9cc3e6",
       "style": "painted",
       "source": "tools/paint/room.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "mirror_0",
+      "file": "sprites/mirror_0.png",
+      "raw": "raw/mirror_0.png",
+      "size": [
+        94,
+        282
+      ],
+      "batch": "m3-room",
+      "category": "scene",
+      "prompt": "her in the mirror, turned to the screen. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/paint/room.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "mirror_1",
+      "file": "sprites/mirror_1.png",
+      "raw": "raw/mirror_1.png",
+      "size": [
+        94,
+        282
+      ],
+      "batch": "m3-room",
+      "category": "scene",
+      "prompt": "her in the mirror, looking at you. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/paint/room.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_back",
+      "file": "sprites/title_back.png",
+      "raw": "raw/title_back.png",
+      "size": [
+        1680,
+        720
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "red poster rays and a paper sun. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_her",
+      "file": "sprites/title_her.png",
+      "raw": "raw/title_her.png",
+      "size": [
+        176,
+        150
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "her face out of the heap, eyes left open as holes. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_lids",
+      "file": "sprites/title_lids.png",
+      "raw": "raw/title_lids.png",
+      "size": [
+        176,
+        150
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "her closed lids. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_iris",
+      "file": "sprites/title_iris.png",
+      "raw": "raw/title_iris.png",
+      "size": [
+        15,
+        15
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "one iris. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_of",
+      "file": "sprites/title_of.png",
+      "raw": "raw/title_of.png",
+      "size": [
+        46,
+        40
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "'OF' on a luggage tag. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_heap_back",
+      "file": "sprites/title_heap_back.png",
+      "raw": "raw/title_heap_back.png",
+      "size": [
+        1280,
+        260
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "the heap behind her. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_heap_front",
+      "file": "sprites/title_heap_front.png",
+      "raw": "raw/title_heap_front.png",
+      "size": [
+        1280,
+        260
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "the heap in front of her. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_l0",
+      "file": "sprites/title_l0.png",
+      "raw": "raw/title_l0.png",
+      "size": [
+        77,
+        97
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "a parcel in the shape of a letter. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_l1",
+      "file": "sprites/title_l1.png",
+      "raw": "raw/title_l1.png",
+      "size": [
+        46,
+        94
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "a parcel in the shape of a letter. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_l2",
+      "file": "sprites/title_l2.png",
+      "raw": "raw/title_l2.png",
+      "size": [
+        71,
+        95
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "a parcel in the shape of a letter. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_l3",
+      "file": "sprites/title_l3.png",
+      "raw": "raw/title_l3.png",
+      "size": [
+        75,
+        97
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "a parcel in the shape of a letter. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_l4",
+      "file": "sprites/title_l4.png",
+      "raw": "raw/title_l4.png",
+      "size": [
+        71,
+        95
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "a parcel in the shape of a letter. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_l5",
+      "file": "sprites/title_l5.png",
+      "raw": "raw/title_l5.png",
+      "size": [
+        50,
+        95
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "a parcel in the shape of a letter. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_l6",
+      "file": "sprites/title_l6.png",
+      "raw": "raw/title_l6.png",
+      "size": [
+        73,
+        96
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "a parcel in the shape of a letter. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
+      "palette_mode": "strict"
+    },
+    {
+      "id": "title_l7",
+      "file": "sprites/title_l7.png",
+      "raw": "raw/title_l7.png",
+      "size": [
+        73,
+        96
+      ],
+      "batch": "m3-title",
+      "category": "scene",
+      "prompt": "a parcel in the shape of a letter. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "procedural",
+      "fallback_color": "c9584a",
+      "style": "painted",
+      "source": "tools/paint/title.py",
       "palette_mode": "strict"
     }
   ]

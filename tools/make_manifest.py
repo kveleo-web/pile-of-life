@@ -125,7 +125,7 @@ assets = [
     a("clip_person_d", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, the wellness girl: blowout with side sweep, red lips, cashmere, matcha cup in both hands; hunter eyes, half-smile, three inks", "f6d6c8"),
     a("clip_person_e", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, the model: curtain hair, sharp jaw, coat over a turtleneck; hunter eyes, half-smile, three inks", "f6d6c8"),
     a("clip_person_f", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, old money: side part, polo collar, sweater knotted over the shoulders; hunter eyes, half-smile, three inks", "f6d6c8"),
-    a("desk_monitor_back", (640, 360), "m1-room", "scene", "three-ink semi-isometric desk top with grain and a coffee ring, wide monitor stand foot and neck, monitor body and rear housing with vents; drawn behind the bezel", "3d3546"),
+    a("desk_monitor_back", (1280, 720), "m1-room", "scene", "her whole room around the 640x360 core, night-dark, lit by the monitor: door, mirror, window, shelf of binders, a coat that is only a coat, towers of deliveries, a desk with drawers", "3d3546"),
     a("monitor_front", (464, 306), "m1-room", "ui", "front bezel at screen size: paper face with dotted shade bands, ink recess and chamfers, chin seam, vent slots, power key and accent LED", "3d3546"),
     # rooms of lives the player never lived, behind the clip people (M1-18)
     a("clip_scene_0", (140, 76), "m1-feed", "ui", "designer living room: floor-to-ceiling window on the skyline, long low sofa, framed art, floor lamp, three inks", "f6d6c8"),
@@ -193,12 +193,23 @@ for _k, _d in CAST.items():
         assets.append(a(f"face_{_k}{_x}", (88, 100), "m2-cast", "portrait", f"bust portrait, {_d}; {_m}", "e0a27e"))
 for _k, _d in SKIES.items():
     assets.append(a(f"sky_{_k}", (120, 126), "m2-room", "scene", f"the city through the window, {_d}", "9cc3e6"))
-PAINTED = {**{f"clip_scene_{n}": "scenes" for n in range(8)}, **{f"clip_person_{c}": "people" for c in "abcdef"},
+def _raw(id):
+    from PIL import Image
+    return Image.open(ROOT / "assets/raw" / f"{id}.png").size
+for _k, _d in {"mirror_0": "her in the mirror, turned to the screen", "mirror_1": "her in the mirror, looking at you"}.items():
+    assets.append(a(_k, _raw(_k), "m3-room", "scene", _d, "1c1820"))
+for _k, _d in {"title_back": "red poster rays and a paper sun", "title_her": "her face out of the heap, eyes left open as holes", "title_lids": "her closed lids", "title_iris": "one iris",
+               "title_of": "'OF' on a luggage tag", "title_heap_back": "the heap behind her", "title_heap_front": "the heap in front of her",
+               **{f"title_l{n}": "a parcel in the shape of a letter" for n in range(8)}}.items():
+    assets.append(a(_k, _raw(_k), "m3-title", "scene", _d, "c9584a"))
+PAINTED = {"mirror_0": "room", "mirror_1": "room", **{f"clip_scene_{n}": "scenes" for n in range(8)}, **{f"clip_person_{c}": "people" for c in "abcdef"},
            **{f"icon_{n}": "icons" for n in ("postbox", "ping", "files", "sheets", "home", "meeting", "start", "alert", "speaker_on", "speaker_off")},
            "desk_monitor_back": "room", **{f"sky_{k}": "room" for k in SKIES}}
 for e in assets:
     if e["id"].startswith(("pile_", "prop_", "cart_", "care_", "hobby_", "scent_")) and not e["id"].startswith("prop_tag"):
         PAINTED[e["id"]] = "items"   # M2-05
+    if e["batch"] == "m3-title":
+        PAINTED[e["id"]] = "title"
     if e["batch"] == "m2-cast":
         PAINTED[e["id"]] = "people"
     if e["id"] in PAINTED:
