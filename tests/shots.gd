@@ -48,7 +48,7 @@ func _ready() -> void:
 						print("shot sizes: bad ", want, " ", get_window().size, " x", k, " got ", got)
 				print("shot sizes: ", a[1], " tried, ", bad, " bad")
 			"press":   # a method of the open window
-				main._window.callv(a[1], Array(a.slice(2)))
+				main._window.callv(a[1], Array(a.slice(2)).map(func(v): return v == "true" if v in ["true", "false"] else v))
 			"agent":   # hired some days ago, with this much of each free time behind her
 				GameState.start_crush("Teo Marchetti", "there you go")
 				GameState.agent_hire()
@@ -56,8 +56,14 @@ func _ready() -> void:
 				GameState.agent["companies"] = ["Fenwick Rail", "Vantage Loop", "Bread, mostly"]
 				GameState.agent["yes"] = 47
 				GameState.agent["free"] = {"things": int(a[1]), "live": int(a[2]), "film": int(a[3])}
+			"crush":   # by first name
+				for n in GameState.crush_data()["people"]:
+					if n.begins_with(a[1]):
+						GameState.start_crush(n, "perfect")
+			"uncrush":
+				GameState._end_crush()
 			"hobby":
-				GameState.start_hobby(GameState.hobby_open_ids()[0])
+				GameState.start_hobby(GameState.hobby_seed_ids()[0])
 			"size":
 				get_window().size = Vector2i(int(a[1]), int(a[2]))
 				await get_tree().create_timer(0.5).timeout

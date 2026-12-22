@@ -1,5 +1,5 @@
 {
-  "_doc": "Hobbies (M1-35, deepened M1-38), the Projects app on the folder in the dock. A video in the feed plants one; she takes to it at once. Five stages. 'A little' keeps it where it is (a line from `small`); 'go deeper' moves it a stage and lifts more (a line from the next stage's `deep`). Stage 2 -> 3 needs the gear. That is the thin line: from stage 3 the hobby adds to the drain and nights can pull her deeper (`night`). Every night she has a thought about it from her stage's `muse`, which leans towards the next stage. Optional per stage: `eur` (money when she arrives there by going deeper: trading wins small early and loses late) and `pile` (a thing on the heap when she arrives: organizing buys boxes). `night_eur` is money a night pull costs. Lines are drawn without repeats. Nothing here is a diagnosis; it is how she is. Brands are invented.",
+  "_doc": "Hobbies (M1-35, deepened M1-38), the Projects app on the folder in the dock. A video in the feed plants one; she takes to it at once. Five stages. 'A little' keeps it where it is (a line from `small`); 'go deeper' moves it a stage and lifts more (a line from the next stage's `deep`). Stage 2 -> 3 needs the gear. That is the thin line: from stage 3 the hobby adds to the drain and nights can pull her deeper (`night`). Every night she has a thought about it from her stage's `muse`, which leans towards the next stage. Optional per stage: `eur` (money when she arrives there by going deeper: trading wins small early and loses late) and `pile` (a thing on the heap when she arrives: organizing buys boxes). `night_eur` is money a night pull costs. Lines are drawn without repeats. Nothing here is a diagnosis; it is how she is. Brands are invented. (M1-45) A hobby she picks up while a crush runs has an audience. `mirror`: whose thing it copies, in order of preference, with the videos that plant it. Per hobby, `audience` replaces about half the lines while it is for someone; `after` is what follows when that person is over: `lost`, then either kept small three days (`small`, then `hers`) or left alone two days (`collapse`). `adopt`: a hobby she already had finds an audience; `reaim`: it finds the next one. {for} is the person it was for.",
   "hobbies": [
     {
       "id": "reading",
@@ -143,7 +143,44 @@
         "the special editions face the wall. I can't look at the spines.",
         "I deleted the novel. restored it. closed the laptop for a week.",
         "the outline's in the recycling. I walked it down myself, in slippers."
-      ]
+      ],
+      "audience": {
+        "small": [
+          "one chapter, by the window {first} walks past. I turned pages at a natural speed.",
+          "I read a page and thought of how I'd sum it up for {first}. then I read the summary.",
+          "I left the book on my desk, face up, at an angle. the angle took ten minutes."
+        ],
+        "deep": [
+          "I read the ending first, in case {first} asks tomorrow.",
+          "two books a week now. I have an opinion ready on each, nine words, for the lift.",
+          "I underlined a sentence for {first}. I've been carrying the book around open."
+        ],
+        "muse": [
+          "if I finish it, I can mention it at the stand-up. 'just something I'm reading.'",
+          "I imagined {first} asking what I'm reading. I imagined it with three different books.",
+          "I bought a second copy, in case {first} wants to borrow the first."
+        ]
+      },
+      "after": {
+        "lost": [
+          "forty books on the list. I picked thirty-one of them for {for}.",
+          "there's a bookmark at page 90. that's where I was going to be when {for} asked."
+        ],
+        "small": [
+          "a chapter in bed, with toast. nobody would be impressed. there were crumbs.",
+          "I read one I'd never admit to. it has a dragon. it's great.",
+          "I read three pages and didn't sum them up for anyone."
+        ],
+        "hers": [
+          "I finished a book and told nobody. it's just in me now.",
+          "I read on the tram and missed my stop. nobody was watching. I checked, then I stopped checking."
+        ],
+        "collapse": [
+          "the books were for conversations with {for}. they're back on the shelf, spines in.",
+          "I never liked that author. {for} did. I returned eleven books and one opinion."
+        ]
+      },
+      "deep_prop": "pile_mail"
     },
     {
       "id": "style",
@@ -287,7 +324,44 @@
         "I wore the same jumper for four days. it was a relief.",
         "I deleted the channel. 4 subscribers. I knew all of them but one.",
         "everything I own is black now. it saves on deciding. it saves on being seen."
-      ]
+      ],
+      "audience": {
+        "small": [
+          "I tried the outfit on for tomorrow. I sat down in it, like in a meeting. {first} would be on the left.",
+          "wore the good collar. only the collar is on camera. {first} gets the collar.",
+          "I ironed one sleeve. it's the side {first} sits on."
+        ],
+        "deep": [
+          "three outfits, photographed, numbered. number two is for days when {first} is in.",
+          "I found out what colour {first} likes. I own it in four things now.",
+          "I walked to the bathroom the long way, past {first}, in the coat. indoors. in the coat."
+        ],
+        "muse": [
+          "if {first} says 'nice jacket', I say 'this?'. I've practised 'this?'.",
+          "I dress for a person who has looked at me twice. once was a fire drill.",
+          "tomorrow's outfit is on the chair. it looks more like someone {first} would know than I do."
+        ]
+      },
+      "after": {
+        "lost": [
+          "a wardrobe sorted by what {for} might notice. {for} noticed nothing. it's very well sorted.",
+          "I got dressed and there was nobody to get dressed at."
+        ],
+        "small": [
+          "I wore the yellow socks. under the desk. for the desk.",
+          "I put on the big jumper. it has no angles. it's perfect.",
+          "I wore the boots to buy bread. the bread didn't comment."
+        ],
+        "hers": [
+          "I bought nothing and wore the coat. I like the coat. it turns out I like the coat.",
+          "the woman in the shop window had nice boots on. it took me a second."
+        ],
+        "collapse": [
+          "everything on the rail was for {for}. I'm wearing the hoodie. the hoodie never asked for anything.",
+          "I took the mirror off the door. it kept asking who it was for."
+        ]
+      },
+      "deep_prop": "pile_decor"
     },
     {
       "id": "fitness",
@@ -431,7 +505,44 @@
         "I sat on the gym steps and didn't go in. then I went home.",
         "the lifting shoes are back in their box. I ate pasta and didn't count it. it was hard.",
         "I took the stairs and stopped halfway and sat there. it was a nice stair."
-      ]
+      ],
+      "audience": {
+        "small": [
+          "twenty minutes. I left the gym bag where {first} would trip over it.",
+          "I took the stairs, loudly, at the time {first} takes the lift.",
+          "a short one. I said 'leg day' in the kitchen. {first} was in another kitchen."
+        ],
+        "deep": [
+          "I added five kilos and pictured {first} holding the door. I didn't need the door held.",
+          "I can do one pull-up. I'm waiting for a natural moment to do it near {first}.",
+          "sore in a way I hoped {first} would ask about. I went 'oof' on every chair."
+        ],
+        "muse": [
+          "one day {first} says 'we're one short this weekend' and I say 'oh, I could'. that's the whole plan.",
+          "I walk differently now. {first} walks past the same.",
+          "I looked up {first}'s time. then mine. then I closed the laptop."
+        ]
+      },
+      "after": {
+        "lost": [
+          "I can lift forty kilos for someone who never asked what was in the bag.",
+          "{for} never found out about the pull-up. there's just one, and it's mine now, I suppose."
+        ],
+        "small": [
+          "I went, did half, and had a coffee on the steps. best session yet.",
+          "I lifted the thing. I put it down. nobody was told.",
+          "I went on a rainy day with no one there. I sang between sets."
+        ],
+        "hers": [
+          "I carried all the shopping up in one go. nobody saw. I took a small bow for the stairs.",
+          "I do it on Tuesdays because I like Tuesdays now. that's all there is to it."
+        ],
+        "collapse": [
+          "the lifting was for a weekend {for} never planned. the shoes are by the bins.",
+          "I cancelled the gym. they asked for a reason. there was a box. I wrote '{for}', then 'moving'."
+        ]
+      },
+      "deep_prop": "pile_gift"
     },
     {
       "id": "music",
@@ -575,7 +686,44 @@
         "I deleted the project folder. the kettle loop too. I'm sorry about the kettle loop.",
         "I can't listen to my own songs. or anyone else's.",
         "I listened to nothing on the tram. it had a very long intro."
-      ]
+      ],
+      "audience": {
+        "small": [
+          "one loop. I named the file after {first}, then renamed it 'loop'.",
+          "I played the kettle loop on speakers when {first} was near. {first} said 'is that the fridge?'",
+          "eight bars. I hummed all eight in the lift. {first} was looking at the floor numbers."
+        ],
+        "deep": [
+          "I put {first}'s laugh in it. from the all-hands recording. nobody could tell. I can tell.",
+          "the chorus has a gap in it exactly as long as '{word}'.",
+          "I made a track for the walk {first} takes home. I guessed the length. I didn't guess, I timed it."
+        ],
+        "muse": [
+          "if I finish the EP, I can mention it at the stand-up. 'oh, it's just a little thing.'",
+          "I wrote the message with the link. I haven't sent it. there's no link.",
+          "I listened to my own track as {first}. {first} liked it. I was very convincing."
+        ]
+      },
+      "after": {
+        "lost": [
+          "I opened the project. every track is called something {for} said.",
+          "the song has a gap in the middle where '{for}' was going to go."
+        ],
+        "small": [
+          "I made the kettle loop again. just for me. it's still good.",
+          "I recorded the rain on the bins. it's a bit much. I love it.",
+          "I played one note for eleven minutes. it was the right one."
+        ],
+        "hers": [
+          "I made a song about the tram. it doesn't mean anything. it goes very well.",
+          "someone asked what I was humming. 'nothing,' I said. it was mine. it's nearly finished."
+        ],
+        "collapse": [
+          "the EP was one long message to {for}. I've stopped typing.",
+          "I muted every track that was about {for}. it's four minutes of kettle. then I muted that."
+        ]
+      },
+      "deep_prop": "pile_mail"
     },
     {
       "id": "organizing",
@@ -722,7 +870,44 @@
         "I tipped every box into one big box, labelled it 'stuff' and slept ten hours.",
         "the boxes are on the heap now. matching.",
         "there's a pile in the middle of the room now. it's the only honest thing in here."
-      ]
+      ],
+      "audience": {
+        "small": [
+          "I lined up my pens. {first} walked past. very parallel, for pens.",
+          "one drawer, the top one, the one {first} can see when it's open. I left it open.",
+          "I alphabetised my tea. {first} might want one. A for 'anything you like'."
+        ],
+        "deep": [
+          "I colour-coded the team folder overnight. {first} wrote 'who did this?'. I'm choosing to hear it warmly.",
+          "I tidied {first}'s shelf in the kitchen. anonymously. I hope it's obvious.",
+          "my desk looks like a photo of a desk. it's turned ten degrees towards {first}."
+        ],
+        "muse": [
+          "if my desk is perfect, {first} will wonder who sits there. then I'd be sitting there.",
+          "I made a label with {first}'s name on it. there's nothing to stick it on.",
+          "I cleared a chair, in case {first} ever stops by. it's been clear for days. it's very clear."
+        ]
+      },
+      "after": {
+        "lost": [
+          "the desk is perfect and {for} was never going to stop by. it's the tidiest empty chair in the building.",
+          "I found a label that says '{for}'. I don't know which box that goes in."
+        ],
+        "small": [
+          "one drawer. I found my good scissors. I've missed them.",
+          "I sorted the buttons, for no reason. there's a duck one.",
+          "I put the tea back how I like it, which is wrong, alphabetically."
+        ],
+        "hers": [
+          "the kitchen drawer opens now. it opens every time. I open it sometimes just to feel it.",
+          "I tidied until I liked it and then I stopped. there's still a pile. it's a nice pile."
+        ],
+        "collapse": [
+          "the order was for {for}. I took one thing out of its box. then I couldn't stop.",
+          "the labels are still up. nothing they say is true any more."
+        ]
+      },
+      "deep_prop": "pile_mail"
     },
     {
       "id": "trading",
@@ -871,7 +1056,169 @@
         "I sold everything at the bottom. the relief cost €212.",
         "the second monitor shows a screensaver now. clouds.",
         "I deleted the app. my thumb still goes to where it was."
+      ],
+      "audience": {
+        "small": [
+          "I checked one price and said 'interesting' near {first}. it was a sandwich shop's shares.",
+          "up €2. I walked past {first} like someone who is up.",
+          "I read the market news so I could sigh about it at the same time as {first}."
+        ],
+        "deep": [
+          "I bought what {first} mentioned in the lift. I may have misheard. I own a lot of tin.",
+          "I put in more. I'd like to say 'I got in early' to {first}, casually, in a year.",
+          "I learned the word 'exposure'. I've used it on {first} twice. once about the sun."
+        ],
+        "muse": [
+          "one good week and I could tell {first}. one bad week and I could tell nobody. it's mostly the second.",
+          "I've worked out what I'd wear to be rich near {first}. it's what I'm wearing.",
+          "{first} says you have to be patient. I refreshed it eleven times, patiently."
+        ]
+      },
+      "after": {
+        "lost": [
+          "I own forty shares in something {for} once said in a lift.",
+          "the line goes up, the line goes down. {for} isn't at either end of it."
+        ],
+        "small": [
+          "I looked once, at lunch, and then I had lunch.",
+          "I sold the tin. €3 up. I bought a very good pastry with the tin.",
+          "I put ten euros somewhere boring. it's still ten euros. how restful."
+        ],
+        "hers": [
+          "it's twelve euros a month in something dull. I called it 'the sea'. it's for the sea.",
+          "I didn't check all day. I found out at the sink and laughed."
+        ],
+        "collapse": [
+          "it was all so I'd have something to say to {for}. I sold it. I've nothing to say, minus fees.",
+          "I closed the account. 'are you sure?' it asked. nobody's asked me that in weeks."
+        ]
+      },
+      "deep_prop": "pile_mail"
+    }
+  ],
+  "mirror": {
+    "Jonas Beck": {
+      "hobbies": [
+        "fitness"
+      ],
+      "seed": [
+        "bouldering for people with a desk job",
+        "your first wall: what to wear, what to fear",
+        "grip strength: why yours is a lie"
+      ],
+      "seeded": [
+        "one video about climbing. {first} climbs. that's a coincidence I arranged.",
+        "I can't climb. I can lift until I can. {first} doesn't need to know the order."
+      ]
+    },
+    "Lotte Smit": {
+      "hobbies": [
+        "fitness"
+      ],
+      "seed": [
+        "couch to half marathon in 90 days",
+        "strength for runners who hate strength",
+        "I ran at 6am for a month (I was late for a month)"
+      ],
+      "seeded": [
+        "{first} runs. I'll start with legs. legs are where running is kept.",
+        "one video about running. I own the socks already. I've checked where {first} runs."
+      ]
+    },
+    "Mara Lind": {
+      "hobbies": [
+        "style"
+      ],
+      "seed": [
+        "the coat that does the talking",
+        "dressing like someone with a kiln",
+        "five wonky things, one good outfit"
+      ],
+      "seeded": [
+        "{first} has a coat for every kind of rain. I have a raincoat. this changes now.",
+        "one video about coats. I paused it on the green one. {first} would pause it there too."
+      ]
+    },
+    "Teo Marchetti": {
+      "hobbies": [
+        "music"
+      ],
+      "seed": [
+        "I made a song out of an old radio",
+        "the warm hum, explained in 40 minutes",
+        "sampling things that are broken"
+      ],
+      "seeded": [
+        "{first} fixes old radios. I could make something for one to play.",
+        "one video about hum. there's good hum and bad hum. {first} knows this. now I do."
+      ]
+    },
+    "Dana Okafor": {
+      "hobbies": [
+        "reading"
+      ],
+      "seed": [
+        "7 books for people who say no",
+        "read like a client lead",
+        "short books, long silences"
+      ],
+      "seeded": [
+        "{first} quoted a book in a meeting. I've ordered it. I've ordered what it quotes.",
+        "one video about reading more. {first} reads on the train. I've started taking the train."
+      ]
+    },
+    "Hendrik Vos": {
+      "hobbies": [
+        "trading"
+      ],
+      "seed": [
+        "5am: gym, markets, silence",
+        "make your coffee money work",
+        "what winners check before breakfast"
+      ],
+      "seeded": [
+        "{first} said 'markets' in the lift. I nodded. now I have to know what I nodded at.",
+        "one video about markets. I have twelve euros in something called an instrument."
+      ]
+    },
+    "Ruth Adeyemi": {
+      "hobbies": [
+        "organizing"
+      ],
+      "seed": [
+        "file your life like a year-end",
+        "a label for everything (yes, that too)",
+        "my receipts, by feeling, then by date"
+      ],
+      "seeded": [
+        "{first}'s desk has one pen on it. mine has a layer. I'm starting with the layer.",
+        "one video about order. I put my receipts in date order. I'd like {first} to audit me."
+      ]
+    },
+    "Felix Brandt": {
+      "hobbies": [
+        "style",
+        "trading"
+      ],
+      "seed": [
+        "dress for the call you want",
+        "from the waist up: a masterclass",
+        "what your lanyard says about you"
+      ],
+      "seeded": [
+        "{first} is always on camera. I'd like to be worth a camera too. from the waist up.",
+        "one video about dressing for calls. I've moved my lamp twice. {first} would say 'brilliant'."
       ]
     }
+  },
+  "adopt": [
+    "it turns out I do this for {first} now. it was for me yesterday.",
+    "I wondered what {first} would think of my little project. now that's all it's about.",
+    "I've started describing my hobby out loud. to {first}. in the shower."
+  ],
+  "reaim": [
+    "this was for {for}. it turns out {first} would like it too. nobody has said so.",
+    "same hobby, new audience. I changed the pronouns in my head and carried on.",
+    "I picked it up again. for {first}, this time. it still smells a bit of {for}."
   ]
 }

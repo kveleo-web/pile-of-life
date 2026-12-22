@@ -610,10 +610,11 @@ class ReelTubeView extends Control:
 		for v in _next:
 			taken.append(v[0])
 		# a video that plants a hobby (M1-35), while she has none: watching it is enough
-		var open := GameState.hobby_open_ids()
-		if not open.is_empty() and _rng.randf() < 0.3:
+		# (M1-45) while a crush runs, it's their thing, and the feed is keener
+		var open := GameState.hobby_seed_ids()
+		if not open.is_empty() and _rng.randf() < (0.3 if GameState.crush.is_empty() else 0.5):
 			var id: String = open[_rng.randi() % open.size()]
-			var seeds: Array = GameState.hobby_defs()[id]["seed"]
+			var seeds: Array = GameState.hobby_seed_titles(id)
 			var title: String = seeds[_rng.randi() % seeds.size()]
 			if not taken.has(title):
 				return [title, "", HOBBY_ROOM.get(id, 1), who, _rng.randi_range(30, 74), id]

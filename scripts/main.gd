@@ -364,8 +364,7 @@ func _next_tab_kind() -> String:
 
 
 func _on_hobby_started(id: String) -> void:
-	var d: Dictionary = GameState.hobby_defs().get(id, {})
-	monitor.show_toast("icon_files", "Projects", GameState.pick("hobby.seeded", d.get("seeded", "")), 3.5)
+	monitor.show_toast("icon_files", "Projects", GameState.hobby_seeded_line(id), 3.5)
 	monitor.dock.set_badge("files", true)
 
 

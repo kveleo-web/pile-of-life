@@ -4,6 +4,7 @@ extends Minigame
 ## a little or go deeper; deeper lifts more, now. The gear opens stage 3, and from there it takes
 ## more than it gives: it drains, little sessions stop counting, nights pull her further, and
 ## stage 5 is the crash. Kept small for three days, it becomes hers and eases the drain.
+## (M1-45) While a crush runs it is for them, and can't become hers until they are over.
 
 var _line: Label
 var _main: Control
@@ -24,6 +25,8 @@ func _ready() -> void:
 	UI.button(body, "back to work", Vector2(body.size.x - 104, 319 if ph else 211), 98, finish, 16)
 	if GameState.hobby.is_empty():
 		_line.text = "nothing has me yet. the feed will find something."
+	elif GameState.hobby_was_for() != "":
+		_line.text = "a little for three days and it's mine. leave it for two and it's gone."
 	else:
 		_line.text = "one session a day. a little keeps it light; deeper feels better, now."
 	_draw()
@@ -50,23 +53,33 @@ func _draw() -> void:
 	if Assets.entries.has(d["sprite"]):
 		UI.sprite(_main, d["sprite"] + "_lg", Vector2(14, 6) if ph else Vector2(40, 14))
 	UI.text(_main, d["name"], Vector2(tx, 98 + ty), "ink", 0, false, true)
-	UI.text(_main, "since day %d" % int(h["since"]), Vector2(tx, 110 + ty), "mauve")
-	# kept small: three pips, then it's hers
+	var who := String(h.get("for", ""))
+	var was := GameState.hobby_was_for()
+	if who != "" or was != "":        # (M1-45) whose eyes it's for, or was
+		var tag := ("FOR " if who != "" else "WAS FOR ") + (who if who != "" else was).get_slice(" ", 0).to_upper()
+		UI.rect(_main, Vector2(tx, 112 + ty), Vector2(UI.text_width(tag) + 6, 12), "alert_red" if who != "" else "ink")
+		UI.text(_main, tag, Vector2(tx + 3, 111 + ty), "dusk", 0, true)
+	else:
+		UI.text(_main, "since day %d" % int(h["since"]), Vector2(tx, 110 + ty), "mauve")
+	# kept small: three pips, then it's mine
 	if h.get("hers", false):
-		UI.rect(_main, Vector2(tx, 128 + ty), Vector2(UI.text_width("HERS") + 6, 11), "alert_red")
-		UI.text(_main, "HERS", Vector2(tx + 3, 126 + ty), "dusk", 0, true)
-		UI.text(_main, "the drain is gentler", Vector2(tx, 140 + ty), "mauve")
+		UI.rect(_main, Vector2(tx, 128 + ty), Vector2(UI.text_width("MINE") + 6, 12), "alert_red")
+		UI.text(_main, "MINE", Vector2(tx + 3, 127 + ty), "dusk", 0, true)
+		UI.text(_main, "the drain is gentler", Vector2(tx, 141 + ty), "mauve")
 	elif st >= GameState.HOBBY_LINE:
-		var t := UI.text(_main, "it takes more than it gives now", Vector2(tx, 122 + ty), "alert_red", 128)
+		var t := UI.text(_main, "it takes more than it gives now", Vector2(tx, 125 + ty), "alert_red", 128)
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	elif who != "":
+		var t := UI.text(_main, People.pronouns("it isn't about {them}. I'd do it anyway.", who), Vector2(tx, 125 + ty), "mauve", 128)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	else:
-		UI.text(_main, "KEPT SMALL %d/%d" % [int(h["small_days"]), GameState.HOBBY_HERS_DAYS], Vector2(tx, 124 + ty), "mauve", 0, true)
+		UI.text(_main, "KEPT SMALL %d/%d" % [int(h["small_days"]), GameState.HOBBY_HERS_DAYS], Vector2(tx, 125 + ty), "mauve", 0, true)
 		for i in GameState.HOBBY_HERS_DAYS:
 			var filled := i < int(h["small_days"])
 			UI.rect(_main, Vector2(tx + i * 10, 140 + ty), Vector2(8, 8), "ink")
 			if not filled:
 				UI.rect(_main, Vector2(tx + 1 + i * 10, 141 + ty), Vector2(6, 6), "dusk")
-		UI.text(_main, "then it's hers", Vector2(tx + 34, 137 + ty), "mauve")
+		UI.text(_main, "then it's mine", Vector2(tx + 34, 137 + ty), "mauve")
 	_stages(d, st)
 	_actions(d, st)
 

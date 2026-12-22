@@ -28,6 +28,8 @@ const BOTS := {
 	"agent_mix":   {"close": true, "answer": 1.0, "reply": "own", "shop": 0, "care": true, "repack": 2, "hobby": "", "crush": "refuse", "jobs": "", "agent": "mix"},
 	"hunter":    {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "own"},
 	"clicker":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "easy"},
+	"mirror_deep":  {"close": true, "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "deep", "crush": "feed", "jobs": "", "meet": "watch", "react": 0.5},
+	"mirror_small": {"close": true, "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "small", "crush": "feed", "jobs": "", "meet": "watch", "react": 0.5},
 	"balanced":  {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": true,  "repack": 2, "hobby": "small", "crush": "refuse", "jobs": "own"},
 }
 
@@ -221,7 +223,7 @@ func _morning(bot: Dictionary) -> void:
 			G.add_mood(a[2])
 	if bot["hobby"] != "":
 		if G.hobby.is_empty():
-			var open := G.hobby_open_ids()
+			var open := G.hobby_seed_ids()
 			if not open.is_empty() and rng.randf() < 0.6:   # a seed video, watched
 				G.start_hobby(open[rng.randi() % open.size()])
 		if not G.hobby.is_empty():

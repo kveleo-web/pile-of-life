@@ -102,6 +102,10 @@ const HOBBY_LINE := 3                               # the thin line: from here i
 const HOBBY_TOP := 4                                # deeper than this is the crash
 const DRAIN_PER_HOBBY_STAGE := 0.02                 # per stage past the line's eve
 const HOBBY_HERS_DAYS := 3                          # kept small this many days: it's hers
+const HOBBY_AUDIENCE_LIFT := 1.0                    # (M1-45) extra per session while it is for someone
+const HOBBY_ALONE_DAYS := 2                         # its audience is gone: left alone this long, it collapses
+const HOBBY_OWN_LIFT := 6.0                         # it was for someone, and now it is hers
+const HOBBY_COLLAPSE_DROP := 5.0
 const HOBBY_NIGHT_PULL := 0.6                       # chance a night pulls her a stage deeper
 # crushes (M1-36): a kind word grows in her head. nothing ever happens.
 const CRUSH_SEED := 0.6                             # chance a kind word sticks, if no crush yet
@@ -147,11 +151,12 @@ var applications: Array = []   # Connectinn (M1-32): {"job", "style", "due", "st
 var job_news: Array = []       # what Connectinn has to tell her this morning
 var balance := BALANCE_START   # euros (M1-33)
 var money_news: Array = []     # this morning's rent, pay and fees: [kind, eur]
-var hobby := {}                # (M1-35) {"id", "stage", "gear", "small_days", "done_day", "since", "hers"}
+var hobby := {}                # (M1-35) {"id", "stage", "gear", "small_days", "done_day", "since", "hers", "for", "was_for", "alone"}
 var hobbies_dropped: Array = []   # ids she burned out on; they don't come back this run
 var hobby_news: Array = []     # this morning's lines from her project
 var hobby_cool := 0            # no new hobby before this day (the day after a crash)
 var _hobby_defs := {}
+var _hobby_extra := {}         # (M1-45) mirror, adopt, reaim
 var crush := {}                # (M1-36) {"name", "role", "word", "heat", "since", "fed_day", "lurks_day", "lurks"}
 var crushes_over: Array = []   # names: once it's over, it's over
 var crush_news: Array = []
@@ -352,19 +357,26 @@ func end_day_and_sleep() -> float:
 		if int(hobby["stage"]) >= HOBBY_LINE:
 			hobby["small_days"] = 0
 			hobby["hers"] = false
+			_hobby_audience()
+		elif _hobby_for() != "":   # (M1-45) for someone: it can't become hers yet
+			hobby["small_days"] = 0
 		elif int(hobby["done_day"]) == day:
 			hobby["small_days"] = int(hobby["small_days"]) + 1
 			if int(hobby["small_days"]) >= HOBBY_HERS_DAYS:
-				hobby["hers"] = true
+				_hobby_hers()
+		if hobby_was_for() != "":
+			hobby["alone"] = 0 if int(hobby["done_day"]) == day else int(hobby["alone"]) + 1
 	day += 1
 	start_day()
 	resolve_jobs()
 	settle_money()
 	_agent_night()
 	_hobby_night()
+	if hobby_was_for() != "" and int(hobby["alone"]) >= HOBBY_ALONE_DAYS:
+		_hobby_collapse()
+	_crush_night()   # it may end tonight, and the hobby with it
 	if hobby_news.is_empty() and not hobby.is_empty():
 		hobby_news.append(hobby_muse())
-	_crush_night()
 	_props_reveal()
 	_props_morning()
 	# the morning: each new thing gets used once more; after its second use it is just stuff
@@ -450,7 +462,7 @@ func buy(pile_id: String, price: float, lift: float = BUY_LIFT, prop_key: String
 func clutter() -> int:
 	var n := 0
 	for o in owned:
-		if o["uses"] <= 0 and not prop_state(int(o.get("uid", 0))) in ["waiting", "crumb"]:   # hope, and luck, aren't clutter
+		if o["uses"] <= 0 and not prop_state(int(o.get("uid", 0))) in ["waiting", "crumb", "mine"]:   # hope, luck and what is hers aren't clutter
 			n += 1
 	return n
 
@@ -535,6 +547,7 @@ func hobby_defs() -> Dictionary:
 		if f:
 			var d = JSON.parse_string(f.get_as_text())
 			if d is Dictionary:
+				_hobby_extra = d
 				for h in d.get("hobbies", []):
 					_hobby_defs[h["id"]] = h
 	return _hobby_defs
@@ -559,11 +572,111 @@ func hobby_open_ids() -> Array:
 func start_hobby(id: String) -> bool:
 	if not hobby_open_ids().has(id):
 		return false
-	hobby = {"id": id, "stage": 0, "gear": false, "small_days": 0, "done_day": 0, "since": day, "hers": false}
+	hobby = {"id": id, "stage": 0, "gear": false, "small_days": 0, "done_day": 0, "since": day, "hers": false,
+		"for": "", "was_for": "", "alone": 0}
+	_hobby_audience()
 	count("hobbies")
 	add_mood(2.0)
 	hobby_started.emit(id)
 	return true
+
+
+# ---- the audience (M1-45) ------------------------------------------------------
+## While a crush runs, her hobby is for them: the feed plants the one that mirrors what they do,
+## and a hobby she already had (unless it is hers) finds an audience. When the crush is over, the
+## hobby is left without one. Kept small for three days it becomes hers; left alone for two, it goes.
+func _hobby_file() -> Dictionary:
+	hobby_defs()
+	return _hobby_extra
+
+
+func _hobby_for() -> String:
+	return String(hobby.get("for", ""))
+
+
+func hobby_was_for() -> String:
+	return String(hobby.get("was_for", ""))
+
+
+## What a video can plant now: the crush's own thing if it is still open, else anything open.
+func hobby_seed_ids() -> Array:
+	var open := hobby_open_ids()
+	if not crush.is_empty():
+		for id in _hobby_file().get("mirror", {}).get(crush["name"], {}).get("hobbies", []):
+			if open.has(id):
+				return [id]
+	return open
+
+
+func hobby_mirrors(id: String) -> bool:
+	return not crush.is_empty() and _hobby_file().get("mirror", {}).get(crush["name"], {}).get("hobbies", []).has(id)
+
+
+func hobby_seed_titles(id: String) -> Array:
+	return _hobby_file()["mirror"][crush["name"]]["seed"] if hobby_mirrors(id) else hobby_defs()[id]["seed"]
+
+
+func hobby_seeded_line(id: String) -> String:
+	if hobby_mirrors(id):
+		return fill(pick("hobby.mirror." + String(crush["name"]), _hobby_file()["mirror"][crush["name"]]["seeded"]))
+	return pick("hobby.seeded", hobby_defs().get(id, {}).get("seeded", ""))
+
+
+## A line about the person it was for ({for}) and, if there is one, the person now ({first}).
+func _hobby_line(key: String, pool, who: String) -> String:
+	var line := fill(pick(key, pool).replace("{for}", who.get_slice(" ", 0)))
+	return People.pronouns(line, who)
+
+
+func _hobby_after(key: String, who: String) -> String:
+	return _hobby_line("hobby.%s.after.%s" % [hobby["id"], key], hobby_def()["after"][key], who)
+
+
+func _hobby_audience() -> void:
+	if hobby.is_empty() or crush.is_empty() or hobby.get("hers", false) or _hobby_for() == crush["name"]:
+		return
+	hobby["for"] = crush["name"]
+	hobby["was_for"] = ""
+	hobby["alone"] = 0
+	hobby["small_days"] = 0
+
+
+## The crush is over. Whatever is hers stays hers; the rest has lost its audience.
+func _hobby_lost(who: String) -> void:
+	if hobby.is_empty() or _hobby_for() != who:
+		return
+	hobby["for"] = ""
+	hobby["was_for"] = who
+	hobby["small_days"] = 0
+	hobby["alone"] = 0
+	hobby_news.append(_hobby_after("lost", who))
+
+
+func _hobby_hers() -> void:
+	var first: bool = not hobby.get("hers", false)
+	hobby["hers"] = true
+	var who := hobby_was_for()
+	if who == "":
+		return
+	hobby["was_for"] = ""
+	if first:
+		hobby_news.append(_hobby_after("hers", who))
+		add_mood(HOBBY_OWN_LIFT)
+		count("hobbies_own")
+	var kinds := [hobby["id"], hobby["id"] + "_deep"] + (["boxes"] if hobby["id"] == "organizing" else [])
+	for u in props:   # the gear stops being for anyone, and stops weighing
+		if props[u]["for"] == who and props[u]["state"] == "gone" and kinds.has(props[u]["kind"]):
+			props[u]["state"] = "mine"
+	pile_changed.emit()
+
+
+func _hobby_collapse() -> void:
+	hobby_news.append(_hobby_after("collapse", hobby_was_for()))
+	hobbies_dropped.append(hobby["id"])
+	hobby = {}
+	hobby_cool = day + 1
+	add_mood(-HOBBY_COLLAPSE_DROP)
+	count("hobbies_collapsed")
 
 
 ## Whether today's session is still open, and whether going deeper needs the gear first.
@@ -586,8 +699,15 @@ func hobby_session(deep: bool) -> String:
 	count("hobby_sessions")
 	spend_minutes(HOBBY_DEEP_MIN if deep else HOBBY_SMALL_MIN)
 	var key := "hobby.%s.%d." % [hobby["id"], st]
+	var aud: bool = _hobby_for() != ""
+	if aud:
+		add_mood(HOBBY_AUDIENCE_LIFT)
 	if not deep:
 		add_mood(HOBBY_SMALL_LIFT[st])
+		if hobby_was_for() != "" and st < HOBBY_LINE:
+			return _hobby_after("small", hobby_was_for())
+		if aud and randf() < 0.5:
+			return fill(pick("hobby.%s.audience.small" % hobby["id"], d["audience"]["small"]))
 		return pick(key + "small", stg["small"])
 	add_mood(HOBBY_DEEP_LIFT[st])
 	if st >= HOBBY_TOP:
@@ -600,6 +720,12 @@ func hobby_session(deep: bool) -> String:
 		set_balance(balance + float(nxt["eur"]))
 	if nxt.has("pile"):         # organizing: every system needs more boxes
 		add_to_pile(String(nxt["pile"]), make_prop(String(nxt["pile"]), "boxes", "hobby"))
+	if aud:
+		feed_crush(1)            # every step deeper is a step towards them
+		if st + 1 == HOBBY_LINE:   # past the line it makes something to show
+			add_to_pile(String(d["deep_prop"]), make_prop(String(d["deep_prop"]), String(hobby["id"]) + "_deep", "hobby"))
+		if randf() < 0.5:
+			return fill(pick("hobby.%s.audience.deep" % hobby["id"], d["audience"]["deep"]))
 	return pick("hobby.%s.%d.deep" % [hobby["id"], st + 1], nxt["deep"])
 
 
@@ -607,6 +733,8 @@ func hobby_session(deep: bool) -> String:
 func hobby_muse() -> String:
 	if hobby.is_empty():
 		return ""
+	if _hobby_for() != "" and randf() < 0.6:
+		return fill(pick("hobby.%s.audience.muse" % hobby["id"], hobby_def()["audience"]["muse"]))
 	var stg: Dictionary = hobby_def()["stages"][hobby_stage()]
 	return pick("hobby.%s.%d.muse" % [hobby["id"], hobby_stage()], stg.get("muse", []))
 
@@ -861,6 +989,11 @@ func start_crush(name: String, word: String) -> bool:
 	crush = {"name": name, "role": p.get("role", ""), "word": word, "heat": 2, "since": day, "fed_day": day, "lurks_day": 0, "lurks": 0}
 	count("crushes")
 	add_mood(3.0)
+	if not hobby.is_empty() and not hobby.get("hers", false):   # (M1-45) her hobby finds an audience
+		var was := hobby_was_for()
+		var k := "adopt" if was == "" else "reaim"
+		hobby_news.append(_hobby_line("hobby." + k, _hobby_file()[k], was if was != "" else name))
+		_hobby_audience()
 	return true
 
 
@@ -1011,7 +1144,9 @@ func _end_crush() -> void:
 	for u in props:   # (M1-41) the show closed; its props stay on the heap
 		if props[u]["for"] == crush["name"] and props[u]["state"] != "gone":
 			props[u]["state"] = "gone"
+	var who := String(crush["name"])
 	crush = {}
+	_hobby_lost(who)
 	pile_changed.emit()
 
 

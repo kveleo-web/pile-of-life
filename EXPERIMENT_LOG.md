@@ -893,3 +893,13 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Failures: the first ClipTok favicon was a music note, too close to a real app, replaced by a clapperboard. The sixth large bottle fell one pixel outside the sheet and was skipped. One script stopped on a null colour and drew nothing; fixed and run again.
 - Left as they were: the plants (kept on request), the title letters, the window frames, the 1x heap items that only serve as a fallback, and five old maze sprites nothing uses.
 - Smoke test 243/243, 266 sprites valid.
+
+## M1-45 — mirror hobbies and the audience
+
+- Request: "Build M1-45". No new art; code and text only.
+- **Mirror:** each of the eight people has a hobby the feed plants while she's fixed on them, with their own videos and first lines.
+- **Audience:** a hobby she already has, unless it is hers, turns towards the crush too. Sessions lift 1 more, going deeper feeds the crush, and passing the thin line makes a prop to show them (chapter one, the ring light, the shaker, the EP's cover, the desk plan, the printed chart).
+- **After:** kept small three days it becomes hers (+6, its things stop weighing); left alone two days it collapses (-5); a new crush takes it over.
+- Failures: two lines tripped the pronoun lint and were reworded. The name tag in Projects was cut off at the top and moved down a pixel. The screenshot tool passed "true"/"false" as text; fixed.
+- Balance, median last day: new bots mirror_small 9, mirror_deep 8 (45% collapse early). No other bot has both a hobby and a crush, so the rules don't touch them.
+- Smoke test 264 checks, text lint ok.

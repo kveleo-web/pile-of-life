@@ -471,6 +471,67 @@ func _ready() -> void:
 	GameState.hobbies_dropped.clear()
 	GameState.hobby_news.clear()
 
+	print("== the audience (M1-45)")
+	for who in GameState.crush_data()["people"]:
+		GameState.crush = {}
+		GameState.crushes_over.clear()
+		GameState.start_crush(who, "perfect")
+		var ids := GameState.hobby_seed_ids()
+		check(ids.size() == 1 and GameState.hobby_mirrors(ids[0]) and GameState.hobby_seed_titles(ids[0]).size() >= 3
+			and not GameState.hobby_seeded_line(ids[0]).contains("{"), "%s plants %s" % [who, ids[0]])
+	GameState.crush = {}
+	GameState.crushes_over.clear()
+	GameState.start_crush("Teo Marchetti", "there you go")
+	GameState.start_hobby("music")
+	check(GameState.hobby["for"] == "Teo Marchetti", "picked up while a crush runs: it's for them")
+	GameState.hobby["small_days"] = 2
+	GameState.hobby["done_day"] = GameState.day
+	GameState.crush["fed_day"] = GameState.day
+	GameState.end_day_and_sleep()
+	check(not GameState.hobby["hers"] and int(GameState.hobby["small_days"]) == 0, "for someone: it can't become hers")
+	GameState.hobby["stage"] = 2
+	GameState.hobby["gear"] = true
+	GameState.set_mood(50.0)
+	var aud_n := GameState.pile.size()
+	GameState.hobby_session(true)
+	check(GameState.pile.size() == aud_n + 1 and GameState.prop_state(int(GameState.pile_prop[-1])) == "waiting", "past the line it makes something to show them")
+	var deep_uid := int(GameState.pile_prop[-1])
+	GameState.hobby_news.clear()
+	GameState._end_crush()
+	check(GameState.hobby_was_for() == "Teo Marchetti" and GameState.hobby_news.size() == 1 and GameState.prop_state(deep_uid) == "gone", "they're over: the hobby lost its audience")
+	GameState.hobby["stage"] = 1
+	for i in 3:
+		GameState.hobby["done_day"] = 0
+		check(not GameState.hobby_session(false).contains("{"), "a little, day %d" % (i + 1))
+		GameState.end_day_and_sleep()
+	check(GameState.hobby["hers"] and GameState.hobby_was_for() == "" and GameState.prop_state(deep_uid) == "mine" and GameState.prop_tag_at(GameState.pile.size() - 1) == "", "kept small three days after: it's hers, and its things stop weighing")
+	GameState.start_crush("Ruth Adeyemi", "perfect")
+	check(GameState.hobby["for"] == "", "what's hers stays hers")
+	GameState.crush = {}
+	GameState.hobby = {}
+	GameState.start_hobby("reading")
+	GameState.hobby_news.clear()
+	GameState.start_crush("Dana Okafor", "perfect")
+	check(GameState.hobby["for"] == "Dana Okafor" and GameState.hobby_news.size() == 1, "a hobby she already had finds an audience")
+	GameState._end_crush()
+	GameState.start_crush("Mara Lind", "perfect")
+	check(GameState.hobby["for"] == "Mara Lind" and GameState.hobby_was_for() == "" and not GameState.hobby_news[-1].contains("{"), "and then the next one")
+	GameState._end_crush()
+	GameState.end_day_and_sleep()
+	check(not GameState.hobby.is_empty(), "one day alone: still there")
+	GameState.end_day_and_sleep()
+	check(GameState.hobby.is_empty() and GameState.hobbies_dropped.has("reading"), "two days alone: it was for them")
+	GameState.crushes_over.clear()
+	GameState.day = hdsave
+	GameState.start_day()
+	GameState.hobby_cool = 0
+	GameState.hobbies_dropped.clear()
+	GameState.hobby_news.clear()
+	GameState.crush_news.clear()
+	GameState.pile.clear()
+	GameState.pile_prop.clear()
+	GameState.props.clear()
+
 	print("== crushes")
 	GameState.crush = {}
 	GameState.crushes_over.clear()

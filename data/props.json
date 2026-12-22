@@ -1,5 +1,5 @@
 {
-  "_doc": "Props (M1-41, docs/DESIGN.md 4.1). While a crush runs, what she buys or makes for someone's imagined eyes lands on the heap as a prop: it remembers who it was for and what it promised. Waiting props weigh nothing and lift a little in the morning; props for someone who's gone weigh the most until she lets them go. {prop} is the thing, {first} the crush now, {for} the person it was for. Keys under `promise` are heap item ids, hobby ids, or `boxes` (organizing's extra boxes); `any` is the fallback. `names` gives each prop its short name, by gear hobby id, CartGrave thumbnail or heap item id. Lines avoid verb agreement with {prop}: it may be one thing or several. (M1-42) `reveal`: a few days after it is bought, a waiting prop has its day: nothing (it is `shown`, and heavier), a crumb (it is `crumb`, weightless, and a `keepsake` lands on the heap) or a blow. Pools by outcome and prop kind, plus `any`; the two are drawn as one pool.",
+  "_doc": "Props (M1-41, docs/DESIGN.md 4.1). While a crush runs, what she buys or makes for someone's imagined eyes lands on the heap as a prop: it remembers who it was for and what it promised. Waiting props weigh nothing and lift a little in the morning; props for someone who's gone weigh the most until she lets them go. {prop} is the thing, {first} the crush now, {for} the person it was for. Keys under `promise` are heap item ids, hobby ids, or `boxes` (organizing's extra boxes); `any` is the fallback. `names` gives each prop its short name, by gear hobby id, CartGrave thumbnail or heap item id. Lines avoid verb agreement with {prop}: it may be one thing or several. (M1-42) `reveal`: a few days after it is bought, a waiting prop has its day: nothing (it is `shown`, and heavier), a crumb (it is `crumb`, weightless, and a `keepsake` lands on the heap) or a blow. Pools by outcome and prop kind, plus `any`; the two are drawn as one pool. (M1-45) `<hobby>_deep` is what a hobby past the thin line makes for its audience. State `mine`: the hobby it belongs to became hers, so it weighs nothing and has no tag.",
   "promise": {
     "pile_perfume": [
       "{prop}. if I wear it on a day {first} is in, maybe {they}'ll ask what it is.",
@@ -56,6 +56,24 @@
       "{prop}. it isn't for {first}. it's for if {first} asks.",
       "{prop}. {first}'s side of the camera.",
       "{prop}. when {first} asks, I'll have had it for ages."
+    ],
+    "reading_deep": [
+      "{prop}. double-spaced, on my desk, where {first} could ask what it is."
+    ],
+    "style_deep": [
+      "{prop}. on low, during calls. {first} should think that's just my face."
+    ],
+    "fitness_deep": [
+      "{prop}. on my desk, label out. {first} will ask. people ask about shakers."
+    ],
+    "music_deep": [
+      "{prop}. printed, on my wall, just inside the camera. {first} might ask who that band is."
+    ],
+    "organizing_deep": [
+      "{prop}. if {first} ever needs to find something on my desk, there's a map."
+    ],
+    "trading_deep": [
+      "{prop}, on the wall by my desk. I've drawn an arrow on it. {first} likes arrows."
     ]
   },
   "waiting": [
@@ -82,7 +100,8 @@
     "gone": "{prop}, for {for}. that's over. it's still here.",
     "shown": "{prop}. it had its day. {for} didn't notice.",
     "crumb": "{prop}. it worked, once. I'm keeping that.",
-    "keepsake": "{prop}. from {for}. technically."
+    "keepsake": "{prop}. from {for}. technically.",
+    "mine": "{prop}. it isn't for {for} any more. it's just mine."
   },
   "backstage": {
     "waiting": {
@@ -114,6 +133,12 @@
       "door": "{prop}, in the bin. it was rubbish. it was {for}'s rubbish. it's in the bin.",
       "resell": "{prop}, given away with the rest. a stranger has a piece of {for} now.",
       "stay": "{prop}: staying. obviously."
+    },
+    "mine": {
+      "memory": "{prop} into the box. not because it hurts. because it's nice.",
+      "door": "{prop}, out the door. I had a good time with it. bye.",
+      "resell": "{prop} on Secondly. 'used, by me, a lot.'",
+      "stay": "{prop}: staying. I'm using it tomorrow."
     }
   },
   "names": {
@@ -139,7 +164,13 @@
     "pile_plush": "the soft toy",
     "pile_mail": "the printouts",
     "pile_lid": "the coffee lid",
-    "pile_postit": "the post-it"
+    "pile_postit": "the post-it",
+    "reading_deep": "chapter one, printed",
+    "style_deep": "the ring light",
+    "fitness_deep": "the shaker bottle",
+    "music_deep": "the EP's cover",
+    "organizing_deep": "the laminated desk plan",
+    "trading_deep": "the printed chart"
   },
   "reveal": {
     "nothing": {
@@ -206,6 +237,24 @@
       "trading": [
         "{first} talked rates at lunch. I had an opinion ready. {they}'d moved on to the weather.",
         "I said 'the market's interesting today'. {first} said 'is it?'. and that was that."
+      ],
+      "reading_deep": [
+        "I left chapter one by the printer with my name on it. it came back in my tray. so did someone's tax form."
+      ],
+      "style_deep": [
+        "I had the ring light on for the whole call. {first} had {their} camera off."
+      ],
+      "fitness_deep": [
+        "I shook the shaker through the entire stand-up. {first} moved {their} chair a little."
+      ],
+      "music_deep": [
+        "the EP's cover was behind my head all week. nobody asked who the band was. I am the band."
+      ],
+      "organizing_deep": [
+        "the desk plan is up. {first} hasn't needed anything from my desk. it says where everything is."
+      ],
+      "trading_deep": [
+        "I stood in front of the chart with my arms crossed for a while. {first} walked by with soup."
       ]
     },
     "crumb": {
@@ -266,6 +315,24 @@
       "trading": [
         "{first} asked what I thought about rates. I had an opinion. {they} nodded. NODDED.",
         "{first} said 'you know about this stuff?' I said 'a bit'. I lost €240 learning a bit."
+      ],
+      "reading_deep": [
+        "{first} picked up chapter one and read a whole line. '{word},' {they} said. to the page, but I was near the page."
+      ],
+      "style_deep": [
+        "'you look well,' {first} said. it was the ring light. I'll take it on behalf of the ring light."
+      ],
+      "fitness_deep": [
+        "'is that chocolate?' {first} said, about my shaker. three words and a flavour."
+      ],
+      "music_deep": [
+        "{first} said 'cool poster'. it's my EP. I said 'thanks, it's a band'."
+      ],
+      "organizing_deep": [
+        "{first} borrowed a pen and put it back in the right place. {they} used the plan. {they} used the plan."
+      ],
+      "trading_deep": [
+        "{first} looked at my chart and said 'nice'. it goes down after that bit. I'd folded that bit."
       ]
     },
     "blow": {
@@ -312,6 +379,24 @@
       ],
       "trading": [
         "{first} called trading 'gambling for people with spreadsheets'. I closed the app under the table."
+      ],
+      "reading_deep": [
+        "{first} used the back of chapter one for a phone number. it's a good back."
+      ],
+      "style_deep": [
+        "{first} asked if I was in a hospital. it was the ring light."
+      ],
+      "fitness_deep": [
+        "{first} asked who keeps shaking. everyone looked at me. I was mid-shake."
+      ],
+      "music_deep": [
+        "{first} said the poster behind me looked like a dentist's. it's my EP."
+      ],
+      "organizing_deep": [
+        "{first} thought the desk plan was the fire exit."
+      ],
+      "trading_deep": [
+        "{first} turned my chart the right way up."
       ]
     }
   },

@@ -67,4 +67,6 @@ func _hobby() -> String:
 		return "nothing yet"
 	if GameState.hobby.get("hers", false):
 		return "%s · mine" % GameState.hobby_def()["name"]
+	if GameState.hobby.get("for", "") != "":   # (M1-45)
+		return "%s, for %s" % [GameState.hobby_def()["name"], String(GameState.hobby["for"]).get_slice(" ", 0)]
 	return "%s %d/5" % [GameState.hobby_def()["name"], GameState.hobby_stage() + 1]

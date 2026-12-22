@@ -172,6 +172,10 @@ The feed plants the hobby that mirrors who she's fixed on:
     it's still good."). This is the best outcome in the game;
   - **or it collapses** ("the climbing shoes were for someone who never asked.").
 
+As built (M1-45): while the crush runs, small sessions don't count towards making it hers. After it
+ends, three days kept small in a row make it hers (its gear stops weighing); two days left alone and it
+collapses. A new crush before then takes the hobby over. Whatever is already hers stays hers.
+
 ### 4.7 Being liked at work
 
 Folding and agreeing earns "legend" and "you're a star", which feed the fire. Saying no in her
@@ -289,7 +293,7 @@ that pools are reachable.
 | **M1-49** | **Yesly.** The agent: €89 a week, says yes to everyone, collects jobs; her free time ends as the heap, the bus stop or the ring light. | Done: three endings reachable in tests and in the simulation. |
 | **M3-03 to M3-05** | **Camera and mirror, task cards, calmer font and pace; the company phone; feed, hobbies, breaks and phone icons redrawn.** | Done. |
 
-M1-41 to M1-44 are done; M1-45 to M1-48 are open.
+M1-41 to M1-45 are done; M1-46 to M1-48 are open.
 
 Each milestone: EXPERIMENT_LOG entry, smoke test green, text lint green, a web build, and an
 updated artifact.
