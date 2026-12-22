@@ -163,3 +163,6 @@ k.polygon(q,s<0?PT:T);for(const d of[0,1,2])k.curve([[X+s*10,Y+2+d],[X+s*15,Y+6+
 k.curve([[X+s*12,Y-7],[X+s*21,Y-12],[X+s*33,Y-8]],K);for(const a of[16,22,28])k.line(X+s*a,Y+9,X+s*(a+1),Y+12,K)}
 k.disc(359,7,6,K);k.disc(359,7,5,B);k.disc(359,7,3,K);k.rect(355,3,357,5,P,{filled:true});k.line(361,10,362,9,BP)
 
+// 5. run_script on "her", frame 0: brown eyes, not blue
+const K='outline',T='plum.2';k.disc(359,7,6,K);k.disc(359,7,5,T);k.disc(359,8,4,T);for(const [x,y] of [[355,8],[357,11],[361,11],[363,8],[363,6],[361,3]])k.px(x,y,'plum.4');k.disc(359,7,3,K);k.rect(355,3,357,5,'warm.3',{filled:true});
+

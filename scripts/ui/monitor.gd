@@ -11,6 +11,7 @@ const SCREEN := Rect2(10, 10, 444, 278)   # relative to the monitor: 10 px sides
 var screen: Control
 var browser: Browser
 var dock: Dock
+var camera: CameraWindow
 var windows: Control      # minigame windows live here
 var overlay: Control      # summaries / ending text
 var _toast: Control
@@ -34,6 +35,9 @@ func _ready() -> void:
 	dock = Dock.new()
 	dock.position = Vector2(0, SCREEN.size.y - Dock.H)
 	screen.add_child(dock)
+	camera = CameraWindow.new()
+	camera.visible = false
+	screen.add_child(camera)
 	windows = Control.new()
 	windows.size = Vector2(444, SCREEN.size.y - Dock.H)
 	windows.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -151,6 +155,68 @@ func show_toast(icon_id: String, who: String, line: String, seconds: float) -> v
 	Sfx.play("notify")
 
 
+## Someone needs her (M3-03): a card nobody can miss. Who, what, one big button, and the time left,
+## because it opens by itself when that runs out.
+const TASK := Vector2(236, 104)
+var _task_bar: ColorRect
+var _task_left: Label
+var _task_edge: Array[ColorRect] = []
+var _task_t := 0.0
+var _task_len := 1.0
+
+func show_task(icon: String, head: String, who: String, line: String, action: String, seconds: float) -> void:
+	hide_toast()
+	_toast = Control.new()
+	_toast.size = TASK
+	_toast.position = Vector2(444 - TASK.x - 6, SCREEN.size.y - Dock.H - 8 - TASK.y)
+	_toast.mouse_filter = Control.MOUSE_FILTER_STOP
+	screen.add_child(_toast)   # before its button: outside the tree the theme makes it taller
+	screen.move_child(_toast, windows.get_index() + 1)
+	UI.rect(_toast, Vector2(4, 4), TASK, "ink")
+	UI.rect(_toast, Vector2.ZERO, TASK, "ink")
+	_task_edge = [UI.rect(_toast, Vector2.ONE, TASK - Vector2(2, 2), "alert_red")]
+	UI.rect(_toast, Vector2(4, 20), TASK - Vector2(8, 24), "dusk")
+	var ic := AppIcon.make(icon, 16.0)
+	ic.position = Vector2(4, 2)
+	_toast.add_child(ic)
+	UI.text(_toast, head, Vector2(25, 3), "dusk", 0, false, true)
+	var x := 10.0
+	if People.who(who) != "":
+		People.portrait(_toast, who, Vector2(8, 24), Vector2(44, 48))
+		x = 58.0
+	var w := UI.text(_toast, who, Vector2(x, 22), "ink", 0, false, true)
+	w.clip_text = true
+	w.size.x = TASK.x - x - 8
+	var l := UI.text(_toast, line, Vector2(x, 37), "ink", TASK.x - x - 10)
+	l.max_lines_visible = 2
+	UI.button(_toast, action, Vector2(TASK.x - 98, 76), 90, func(): toast_pressed.emit(), 20)
+	_task_left = UI.text(_toast, "", Vector2(9, 74), "mauve")
+	UI.rect(_toast, Vector2(9, 90), Vector2(118, 5), "ink")
+	_task_bar = UI.rect(_toast, Vector2(10, 91), Vector2(116, 3), "alert_red")
+	_toast.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			toast_pressed.emit())
+	_task_len = seconds
+	_task_t = seconds
+	_toast_timer = seconds + 1.0
+	var y := _toast.position.y
+	_toast.position.y = SCREEN.size.y
+	var tw := _toast.create_tween()
+	tw.tween_property(_toast, "position:y", y - 5.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_toast, "position:y", y, 0.08)
+	Sfx.play("notify")
+
+
+func _tick_task(delta: float) -> void:
+	if not is_instance_valid(_task_bar) or _task_bar.get_parent() != _toast:
+		return
+	_task_t = maxf(0.0, _task_t - delta)
+	_task_bar.size.x = roundf(116.0 * _task_t / _task_len)
+	_task_left.text = "opens in %d" % ceili(_task_t)
+	var hot := _task_len - _task_t < 1.2 or _task_t < 4.0   # it flashes as it lands, and again near the end
+	_task_edge[0].color = Assets.col("ink" if hot and int(_task_t * 5.0) % 2 == 0 else "alert_red")
+
+
 ## Once the label is laid out, the toast takes its real line count (the estimate can be one over).
 func _fit_toast(l: Label, bg: Control) -> void:
 	if not is_instance_valid(l) or not is_instance_valid(_toast) or l.get_parent() != _toast:
@@ -188,6 +254,7 @@ func hide_toast() -> void:
 
 func _process(delta: float) -> void:
 	if _toast:
+		_tick_task(delta)
 		_toast_timer -= delta
 		if _toast_timer <= 0.0:
 			hide_toast()

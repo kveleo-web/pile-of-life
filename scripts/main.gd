@@ -5,7 +5,9 @@ extends Control
 
 const S := GameState.State
 const G := GameState.Game
-const NOTIFY_SECONDS := 7.0
+const NOTIFY_SECONDS := 14.0
+const TAB_EVERY := Vector2(16.0, 23.0)     # seconds between tabs that open themselves, on a good day
+const TASK_EVERY := Vector2(22.0, 32.0)    # and between people who need her
 const TRANSITION_SECONDS := 0.45
 const PLANT_KINDS := ["plant", "monstera", "avocado"]   # each run gets one desk plant
 
@@ -23,6 +25,7 @@ const CORE := Vector2(640, 360)      # what every layout is drawn for
 const NEED := Vector2(640, 302)      # the least of it that has to be on screen: everything above the desk
 var view := CORE                     # the whole picture, in game pixels: the core and the room around it
 var title: TitleScreen
+var mirror: MirrorView
 var _win := Vector2i.ZERO            # the window _fit() last laid out for
 var _title_layer: CanvasLayer
 var _shown_mood := 1.0
@@ -135,6 +138,8 @@ func _fit() -> void:
 	tone.rect.size = view
 	if title:
 		title.fit(view)
+	if mirror:
+		mirror.fit(position, view)
 
 
 # ---------------------------------------------------------------- start screen (M3-01)
@@ -176,11 +181,36 @@ func _leave_title(tutorial: bool) -> void:
 	tw.tween_callback(_title_layer.queue_free)
 
 
+## The mirror, close up (M3-03): from the one on the wall, or from the camera window.
+func open_mirror() -> void:
+	if mirror or title or GameState.state != S.DESKTOP_IDLE:
+		return
+	Sfx.play("click")
+	monitor.browser.set_interactive(false)
+	mirror = MirrorView.new()
+	mirror.fit(position, view)
+	mirror.closed.connect(func():
+		mirror.queue_free()
+		mirror = null
+		monitor.browser.set_interactive(GameState.state == S.DESKTOP_IDLE))
+	add_child(mirror)
+	move_child(mirror, debug.get_index())
+
+
 func _build() -> void:
 	backdrop = Backdrop.new()
 	add_child(backdrop)
+	var glass := Control.new()   # the mirror on the wall can be clicked
+	glass.position = Backdrop.MIRROR_AT
+	glass.size = Vector2(94, 282)
+	glass.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	glass.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			open_mirror())
+	add_child(glass)
 	monitor = Monitor.new()
 	add_child(monitor)
+	monitor.camera.mirror_pressed.connect(open_mirror)
 	frame = ColorRect.new()
 	frame.size = size
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -214,6 +244,7 @@ func _start_run() -> void:
 	monitor.browser.clear()
 	monitor.browser.set_interactive(true)
 	monitor.set_power(true)
+	monitor.camera.visible = false
 	monitor.dock.clear_badges()
 	_set_collapse(0.0)
 	_shown_mood = GameState.mood01()
@@ -279,23 +310,26 @@ func _process(delta: float) -> void:
 	backdrop.update(GameState.clock_min, _evening, GameState.tier_for(GameState.mood) <= 1, delta)
 	if title:
 		return
+	monitor.camera.live = GameState.state == S.DESKTOP_IDLE and mirror == null
 	if GameState.state != S.COLLAPSE_ENDING:
 		Sfx.update_drone(_shown_mood)
 	monitor.dock.set_clock(GameState.day, GameState.clock_text())
 	match GameState.state:
 		S.DESKTOP_IDLE:
-			_tick_desktop(delta)
+			if mirror == null:   # the day waits while she looks
+				_tick_desktop(delta)
 	if GameState.mood <= 0.0 and not GameState.state in [S.COLLAPSE_ENDING, S.BOOT, S.NEW_JOB]:
 		_collapse()
 
 
 func _tick_desktop(delta: float) -> void:
 	GameState.tick_desktop(delta, monitor.browser.tabs.size())
-	_tab_in -= delta
+	if _pending.is_empty():   # one thing at a time: no new tabs while somebody's waiting (M3-03)
+		_tab_in -= delta
 	if _tab_in <= 0.0:
 		monitor.browser.open_tab(_next_tab_kind(), true)
 		var pace := lerpf(0.55, 1.0, GameState.mood01()) / (1.0 + 0.12 * (GameState.day - 1))
-		_tab_in = rng.randf_range(13.0, 19.0) * pace
+		_tab_in = rng.randf_range(TAB_EVERY.x, TAB_EVERY.y) * pace
 	if GameState.day_over():
 		_end_of_workday()
 		return
@@ -355,7 +389,7 @@ func _on_fomo(kind: String, line: String) -> void:
 func _raise_meeting(m: Dictionary) -> void:
 	_shop_toast = ""
 	_pending = {"game": G.MEET, "payload": m, "t": NOTIFY_SECONDS}
-	monitor.show_toast("icon_meeting", "starting now", String(m.get("title", "meeting")), NOTIFY_SECONDS)
+	monitor.show_task("meeting", "meeting, now", String(m.get("title", "meeting")), "they're all in there already.", "join", NOTIFY_SECONDS)
 
 
 ## "As discussed" (M1-43): the ask she missed lands, in the voice of whoever made it.
@@ -377,13 +411,15 @@ func _raise_notification(game: int) -> void:
 		return
 	_pending = {"game": game, "payload": p, "t": NOTIFY_SECONDS}
 	if game == G.RESALE:
-		monitor.show_toast("icon_secondly", "Secondly", "%s: about your %s" % [p["buyer"]["name"], p["listing"]["name"]], NOTIFY_SECONDS)
+		monitor.show_task("secondly", "a buyer on Secondly", String(p["buyer"]["name"]), "about your %s" % p["listing"]["name"], "reply", NOTIFY_SECONDS)
 	elif game == G.PING:
 		monitor.dock.set_badge("ping", true)
-		monitor.show_toast("icon_ping", p["contact"], p["toast"], NOTIFY_SECONDS)
+		monitor.dock.call_app("ping")
+		monitor.show_task("ping", "new message on Ping", p["contact"], p["toast"], "answer", NOTIFY_SECONDS)
 	else:
 		monitor.dock.set_badge("postbox", true)
-		monitor.show_toast("icon_postbox", p["from"], p["toast"], NOTIFY_SECONDS)
+		monitor.dock.call_app("postbox")
+		monitor.show_task("postbox", "new mail in Postbox", p["from"], p["toast"], "answer", NOTIFY_SECONDS)
 
 
 func _answer_pending(by_player: bool) -> void:
@@ -406,6 +442,9 @@ func _on_app(app: String) -> void:
 	if GameState.state != S.DESKTOP_IDLE:
 		return
 	match app:
+		"camera":
+			Sfx.play("click")
+			monitor.camera.toggle()
 		"ping", "postbox":
 			var g: int = G.PING if app == "ping" else G.POSTBOX
 			if not _pending.is_empty() and _pending["game"] == g:
@@ -508,7 +547,7 @@ func _on_game_finished() -> void:
 	if _evening:
 		_show_summary()
 	else:
-		_interrupt_in = rng.randf_range(18.0, 28.0) / (1.0 + 0.1 * (GameState.day - 1))
+		_interrupt_in = rng.randf_range(TASK_EVERY.x, TASK_EVERY.y) / (1.0 + 0.1 * (GameState.day - 1))
 		if not GameState.as_discussed.is_empty() and _discussed_in <= 0.0:
 			_discussed_in = rng.randf_range(10.0, 20.0)
 		GameState.transition(S.DESKTOP_IDLE)

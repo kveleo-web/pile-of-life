@@ -92,5 +92,80 @@
         "actually don't"
       ]
     ]
+  },
+  "camera": {
+    "on": [
+      "the little light's on. nobody asked for it.",
+      "just checking. it's still me.",
+      "one meeting participant. me.",
+      "camera's fine. it's the rest."
+    ],
+    "fine": [
+      "I look like someone who answers the phone.",
+      "good light today. wasted on Hendrik.",
+      "from here you can't see the socks.",
+      "I tilt my head. there. a professional.",
+      "this angle has a job title.",
+      "I look rested. it's the resolution."
+    ],
+    "tired": [
+      "the headset is doing most of the work.",
+      "I nod at nobody. it's a good nod.",
+      "I look like I'm on hold.",
+      "there's a delay. I blink, then I blink.",
+      "I could freeze and nobody would know.",
+      "my face says 'let's circle back'."
+    ],
+    "bad": [
+      "I look like the 'before'.",
+      "is it buffering or is that me.",
+      "the camera asks if anyone's there.",
+      "I hold still. it still moves.",
+      "I look like a voicemail.",
+      "there's a filter for this. it says no."
+    ]
+  },
+  "mirror": {
+    "fine": [
+      "there she is. on time and everything.",
+      "my hair did this by itself. I'll allow it.",
+      "I practise 'happy to help'. I nearly am.",
+      "I look like my photo. that's never happened.",
+      "everything's where I left it."
+    ],
+    "tired": [
+      "I say good morning. she says it at the same time.",
+      "that's a line. that's a new one. hello.",
+      "I've had this face since the 9:30.",
+      "lipstick for a day with the camera off.",
+      "she looks like she has a follow-up question."
+    ],
+    "bad": [
+      "we look away at the same time.",
+      "the bear's looking. I can see it from here.",
+      "I wave. it takes a second.",
+      "someone should tell her. not me.",
+      "I fix one hair. it helps the hair."
+    ],
+    "smile": [
+      "that's the one from the badge.",
+      "too many teeth. again.",
+      "held it for two seconds. that's a record this week.",
+      "it goes out by itself, like the hallway light.",
+      "that one's for {first}. I'll save it."
+    ],
+    "smile_none": [
+      "that's the one from the badge.",
+      "too many teeth. again.",
+      "held it for two seconds. that's a record this week.",
+      "it goes out by itself, like the hallway light."
+    ],
+    "closer": [
+      "there's ink on my chin. since when.",
+      "a freckle, a crumb, a freckle.",
+      "I can see the monitor in my eyes. there's a tab open.",
+      "one eyebrow's in a different meeting.",
+      "there's a bit of tape in my hair. it says 'fragile'."
+    ]
   }
 }

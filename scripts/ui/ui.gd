@@ -73,7 +73,7 @@ static func text(parent: Node, s: String, pos: Vector2, color_name: String = "li
 		l.custom_minimum_size.x = width
 	parent.add_child(l)
 	# size after entering the tree, or the theme pass resets it (same issue as buttons)
-	l.position = pos
+	l.position = pos - Vector2(0, Assets.LABEL_LIFT if caps else 0.0)
 	if width > 0.0:
 		l.size = Vector2(width, 0)
 	return l

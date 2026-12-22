@@ -4936,6 +4936,78 @@
         "script": "tools/pixelwright/studio/dreams.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
         "export": "export_build preset png, 1x"
       }
+    },
+    {
+      "id": "mirror_big",
+      "file": "sprites/mirror_big.png",
+      "raw": "raw/mirror_big.png",
+      "size": [
+        240,
+        250
+      ],
+      "batch": "m3-room",
+      "category": "scene",
+      "prompt": "the mirror close up, her room behind the glass. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/mirror.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_533fc50f",
+        "script": "tools/pixelwright/studio/mirror.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "icon_camera",
+      "file": "sprites/icon_camera.png",
+      "raw": "raw/icon_camera.png",
+      "size": [
+        16,
+        16
+      ],
+      "batch": "m3-room",
+      "category": "icon",
+      "prompt": "a camera with its light on. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/mirror-big.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_6ee9b51d",
+        "script": "tools/pixelwright/studio/mirror-big.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "icon_agent",
+      "file": "sprites/icon_agent.png",
+      "raw": "raw/icon_agent.png",
+      "size": [
+        16,
+        16
+      ],
+      "batch": "m3-room",
+      "category": "icon",
+      "prompt": "a face with nobody in it. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/mirror-big.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_6ee9b51d",
+        "script": "tools/pixelwright/studio/mirror-big.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     }
   ]
 }

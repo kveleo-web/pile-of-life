@@ -10,7 +10,7 @@ signal mute_pressed
 const H := 24.0
 const ICON := 16.0
 const GAP := 8.0
-const APPS := ["files", "connectinn", "postbox", "ping", "home"]
+const APPS := ["files", "connectinn", "postbox", "ping", "home", "camera"]
 
 var _icons: Dictionary = {}
 var _badges: Dictionary = {}
@@ -21,6 +21,8 @@ var _clock: Label
 var _money: Label
 var _money_bg: ColorRect
 var _pulse := 0.0
+var _calling := ""
+var _hop := 0.0
 
 
 func _ready() -> void:
@@ -130,7 +132,15 @@ func set_badge(app: String, on: bool) -> void:
 	_bell_badge.visible = on or _any_badge()
 
 
+## The app a task is waiting in hops on the dock; "" for none.
+func call_app(app: String) -> void:
+	if _calling != "":
+		_icons[_calling].position.y = 4.0
+	_calling = app if _icons.has(app) else ""
+
+
 func clear_badges() -> void:
+	call_app("")
 	for b in _badges.values():
 		b.visible = false
 	_bell_badge.visible = false
@@ -158,6 +168,9 @@ func set_clock(day: int, text: String) -> void:
 
 
 func _process(delta: float) -> void:
+	if _calling != "":   # a task is waiting: its icon hops until she answers (M3-03)
+		_hop += delta
+		_icons[_calling].position.y = 4.0 - (2.0 if int(_hop * 5.0) % 2 == 0 else 0.0)
 	if _bell_badge.visible:
 		_pulse += delta
 		# ring: a 1-px shake in bursts, on the pixel grid

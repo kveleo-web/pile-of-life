@@ -8,11 +8,12 @@ extends Node
 const MANIFEST_PATH := "res://assets/manifest.json"
 const PALETTE_PATH := "res://assets/palette.hex"
 # Pixel lock (M1-10): every glyph is a bitmap on the 640x360 grid, no anti-aliasing, no hinting.
-const FONT_BODY := "res://assets/fonts/pile_regular.fnt"   # Pixelify Sans rasterized at 11 px by tools/make_bitmap_font.py
+const FONT_BODY := "res://assets/fonts/pile_regular.fnt"   # Departure Mono rasterized at 11 px by tools/make_bitmap_font.py
 const FONT_BOLD := "res://assets/fonts/pile_bold.fnt"
-const FONT_LABEL := "res://assets/fonts/Silkscreen-Regular.ttf"   # caps labels at 8 px, AA off
+const FONT_LABEL := FONT_BODY   # caps labels share the body face (M3-03): tracked 8-px caps strained the eye
 const BODY_SIZE := 11
-const LABEL_SIZE := 8
+const LABEL_SIZE := BODY_SIZE
+const LABEL_LIFT := 2.0      # layouts place caps for the old 8-px face; the 11-px one starts higher
 
 var palette: PackedColorArray = PackedColorArray()
 var palette_names: Dictionary = {}   # name -> Color

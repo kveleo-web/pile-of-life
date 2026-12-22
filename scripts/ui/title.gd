@@ -9,17 +9,14 @@ const KINDS := ["prop_carton_a", "prop_carton_b", "prop_books_b", "prop_bag_a", 
 	"pile_plush_lg", "pile_perfume_lg", "pile_mail_lg", "pile_decor_lg", "pile_diary_lg", "pile_key_lg", "scent_it_bottle"]
 const HEAP_H := 260
 const HER := Vector2(88, 228)            # her sprite: middle, and height above the bottom edge
-const EYE := Vector2(22, 144)            # pupil from her middle, and above the bottom edge
 const GRAVITY := 900.0
 const MAX_DROPS := 90
 
 static var enabled := true
 
 var count := 0
-var _face: Control
+var _face: HerFace
 var _drops: Control                      # behind her menu, in front of the heap
-var _irises: Array[TextureRect] = []
-var _lids: TextureRect
 var _letters: Array[TextureRect] = []
 var _homes: Array[Vector2] = []
 var _falling: Array = []                 # [sprite, speed, resting y]
@@ -28,7 +25,6 @@ var _menu: Control
 var _count_l: Label
 var _bubble: Control
 var _t := 0.0
-var _blink := 2.0
 var _nag := 4.0
 var _idle := 5.0
 var _refused := 0
@@ -47,7 +43,6 @@ func fit(view: Vector2) -> void:
 	size = view
 	for c in get_children():
 		c.queue_free()
-	_irises.clear()
 	_letters.clear()
 	_homes.clear()
 	_falling.clear()
@@ -58,15 +53,10 @@ func fit(view: Vector2) -> void:
 	UI.sprite(self, "title_back", _sun - Vector2(840, 360))
 	var hx := int(w / 2.0) - 640
 	_heap("title_heap_back", hx, h)
-	_face = Control.new()
-	_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_face = HerFace.new()
+	_face.step = 2
+	_face.position = Vector2(_sun.x - HER.x, h - HER.y)
 	add_child(_face)
-	UI.rect(_face, Vector2(_sun.x - 40, h - 158), Vector2(80, 28), "white").color = Assets.raw("white")
-	for s in [-1, 1]:
-		_irises.append(UI.sprite(_face, "title_iris", Vector2(_sun.x + s * EYE.x - 7, h - EYE.y - 7)))
-	UI.sprite(_face, "her_2", Vector2(_sun.x - HER.x, h - HER.y))
-	_lids = UI.sprite(_face, "title_lids", Vector2(_sun.x - HER.x, h - HER.y))
-	_lids.visible = false
 	_heap("title_heap_front", hx, h)
 	_drops = Control.new()
 	_drops.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -127,7 +117,7 @@ func _title(w: int) -> void:
 
 
 func _jolt() -> void:
-	_blink = minf(_blink, 0.02)
+	_face.blink()
 
 
 func _build_menu(h: int) -> void:
@@ -188,8 +178,8 @@ func drop(x: float, from_y: float = -40.0) -> void:
 	s.flip_h = _rng.randf() < 0.5
 	var sw := int(s.size.x)
 	var px := clampi(int(x) - sw / 2, 0, int(size.x) - sw)
-	if absf(px + sw / 2.0 - _sun.x) < 62.0 + sw / 2.0:   # not on her face. she has a meeting
-		px = clampi(int(_sun.x + (66 if x > _sun.x else -66 - sw)), 0, int(size.x) - sw)
+	if absf(px + sw / 2.0 - _sun.x) < 80.0 + sw / 2.0:   # not on her face. she has a meeting
+		px = clampi(int(_sun.x + (84 if x > _sun.x else -84 - sw)), 0, int(size.x) - sw)
 	s.position = Vector2(px, from_y - s.size.y)
 	var top := int(size.y)
 	for i in range(px + 3, px + sw - 3):
@@ -217,19 +207,11 @@ func _process(delta: float) -> void:
 	if _face == null:
 		return
 	_t += delta
-	var h := size.y
 	# her eyes: the thing falling nearest her first, then the cursor
 	var look := get_local_mouse_position()
 	if not _falling.is_empty():
 		look = (_falling[0][0] as Control).position
-	for i in _irises.size():
-		var home := Vector2(_sun.x + (-1 if i == 0 else 1) * EYE.x, h - EYE.y)
-		var d := look - home
-		_irises[i].position = (home + Vector2(clampf(d.x / 26.0, -8, 8), clampf(d.y / 40.0, -4, 3)) - Vector2(7, 7)).round()
-	_blink -= delta
-	if _blink <= 0.0:
-		_lids.visible = not _lids.visible
-		_blink = 0.11 if _lids.visible else (0.14 if _rng.randf() < 0.2 else _rng.randf_range(1.6, 5.0))
+	_face.look_at_point(look)
 	for f in _falling.duplicate():
 		var s: Control = f[0]
 		f[1] += GRAVITY * delta

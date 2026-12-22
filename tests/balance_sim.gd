@@ -135,7 +135,7 @@ func _run(bot: Dictionary) -> Dictionary:
 			if tab_in <= 0.0:
 				tabs = mini(tabs + 1, 16)
 				var pace := lerpf(0.55, 1.0, G.mood01()) / (1.0 + 0.12 * (G.day - 1))
-				tab_in = rng.randf_range(13.0, 19.0) * pace
+				tab_in = rng.randf_range(16.0, 23.0) * pace
 				if G.crush_heat() >= 3 and rng.randf() < 0.35 and bot["crush"] == "feed":
 					for i in 2:
 						G.forum_read_more()
@@ -147,7 +147,7 @@ func _run(bot: Dictionary) -> Dictionary:
 			int_in -= DT
 			if int_in <= 0.0:
 				_interrupt(bot)
-				int_in = rng.randf_range(18.0, 28.0) / (1.0 + 0.1 * (G.day - 1))
+				int_in = rng.randf_range(22.0, 32.0) / (1.0 + 0.1 * (G.day - 1))
 			if shop_left > 0 and t >= shop_at:
 				shop_left -= 1
 				shop_at = t + rng.randf_range(20.0, 60.0)

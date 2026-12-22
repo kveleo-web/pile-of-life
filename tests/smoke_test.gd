@@ -102,7 +102,7 @@ func _ready() -> void:
 		clear = clear and absf(f[0].position.x + f[0].size.x / 2.0 - ts._sun.x) > 60.0
 	check(clear, "title: never on her face")
 	ts.fit(Vector2(640, 316))
-	check(ts._letters.size() == 9 and ts._irises.size() == 2, "title: laid out again for a smaller window")
+	check(ts._letters.size() == 9 and ts._face._irises.size() == 2, "title: laid out again for a smaller window")
 	ts._go(false)
 	ts._go(true)
 	check(went == [false], "title: log in starts the day once")
@@ -119,6 +119,35 @@ func _ready() -> void:
 	check(main.plant.get_index() > main.pile.get_index() and not Rect2(main.plant.position, main.plant.size).intersects(Rect2(Monitor.POS + Monitor.SCREEN.position, Monitor.SCREEN.size)),
 		"plant stands in front of the heap and clear of the screen")
 	GameState.debug_freeze_mood = false
+
+	print("== camera, mirror, task card")
+	main.monitor.dock.app_pressed.emit("camera")
+	await get_tree().process_frame
+	check(CameraWindow.on and main.monitor.camera.visible and main.monitor.camera._line.text != "", "the dock switches her camera on")
+	main.open_mirror()
+	var before_mirror := GameState.clock_min
+	await wait(0.3)
+	check(main.mirror != null and GameState.clock_min == before_mirror and not main.monitor.camera.visible, "the mirror opens and the day waits")
+	main.mirror._try_smile()
+	check(main.mirror._face.step == 0, "she tries the smile")
+	main.mirror._process(5.0)
+	check(main.mirror._face.step == -1 and main.mirror._line.text != "", "it doesn't stay on")
+	main.mirror.closed.emit()
+	main.monitor.camera.toggle()
+	check(main.mirror == null and not CameraWindow.on, "and both close again")
+	var fits_lines := true
+	for k in GameState._lines["camera"]:
+		for l in GameState._lines["camera"][k]:
+			fits_lines = fits_lines and Monitor.wrap_count(l, 164.0) <= 2
+	for k in GameState._lines["mirror"]:
+		for l in GameState._lines["mirror"][k]:
+			fits_lines = fits_lines and Monitor.wrap_count(String(l).replace("{first}", "Annelies"), 180.0) <= 3
+	check(fits_lines, "every camera and mirror line fits its box")
+	main._raise_notification(G.PING)
+	check(is_instance_valid(main.monitor._task_bar) and main.monitor.dock._calling == "ping", "a task is a card with a clock on it, and its icon hops")
+	main._pending.clear()
+	main.monitor.hide_toast()
+	main.monitor.dock.clear_badges()
 
 	print("== tabs")
 	GameState.set_mood(80.0)

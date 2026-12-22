@@ -27,3 +27,9 @@ const bar=(a,r0,r1,w,c)=>{const s=Math.sin(a),o=-Math.cos(a),n=[-o*w/2,s*w/2];k.
 for(let i=0;i<60;i++){const a=i*Math.PI/30;if(i%5==0)bar(a,i%15==0?102:110,131,i%15==0?9:6,K);else bar(a,125,131,2,K)}
 bar(Math.PI*2*(8+59/60)/12,-18,76,10,K);bar(Math.PI*2*59/60,-24,112,7,K);bar(Math.PI*2*57/60,-30,120,2,A);E(8,K);E(4,A);
 
+// 2. run_script on "title-back", frame all: halftone: a dotted glow round the clock, a shaded clock face, towers catching the red
+const P='warm.3',PT='plum.6',PD='plum.4',A='red',AP='pink',GL='mood.4';const D=f.frame*840,cx=840-D,cy=334;
+for(let y=cy-206;y<=cy+206;y++){const h=y-cy,w=Math.floor(Math.sqrt(206*206-h*h));let run=null,x0=0;const a=Math.max(0,cx-w),b=Math.min(839,cx+w);
+for(let x=a;x<=b+1;x++){let to=null;if(x<=b){const d=Math.hypot(x-cx,h);const c=k.get(x,y);if(c===A&&d>150)to=d<176?AP:GL;else if(c===P&&d<146){const s=(x-cx)*.75+h*.6;to=s>98?PD:s>42?PT:null}}
+if(to!==run){if(run)k.line(x0,y,x-1,y,run);run=to;x0=x}}}
+

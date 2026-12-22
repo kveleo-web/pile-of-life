@@ -88,7 +88,18 @@ func _build_tiles() -> void:
 		t.set_meta("who", who)
 		body.add_child(t)
 		UI.rect(t, Vector2.ZERO, TILE, "ink")
-		if who == "me":   # her camera is off; it has been off since March
+		if who == "me" and CameraWindow.on:   # she switched it on. everyone can see
+			var box := Control.new()
+			box.position = Vector2.ONE
+			box.size = TILE - Vector2(2, 2)
+			box.clip_contents = true
+			t.add_child(box)
+			var room := UI.sprite(box, "mirror_big", Vector2(-90, -60))
+			room.name = "room"
+			var f := HerFace.new()
+			f.position = Vector2(-57, -52)
+			box.add_child(f)
+		elif who == "me":   # her camera is off; it has been off since March
 			UI.rect(t, Vector2.ONE, TILE - Vector2(2, 2), "ink")
 			UI.text(t, "cam off", Vector2(14, 16), "dusk")
 		else:

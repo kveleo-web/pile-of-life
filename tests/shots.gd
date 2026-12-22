@@ -57,7 +57,7 @@ func _ready() -> void:
 			"choose":
 				main._window._dream.show_view(GameState.dream_choose(int(a[1])))
 			"call":   # any method of the main scene
-				main.callv(a[1], [])
+				main.callv(a[1], Array(a.slice(2)).map(func(x): return int(x) if x.is_valid_int() else x))
 			"collapse":
 				GameState.set_mood(0.0)
 			"shot":

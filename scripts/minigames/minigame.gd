@@ -62,12 +62,12 @@ func set_title(t: String) -> void:
 
 func _layout_title() -> void:
 	var tw := Assets.font_label.get_string_size(_title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, Assets.LABEL_SIZE).x
-	var w := 12.0 + ceilf(tw)
+	var w := 14.0 + ceilf(tw)
 	var x := floorf((W - 2.0 - w) / 2.0)
 	_cut.position = Vector2(x - 5, 2)
 	_cut.size = Vector2(w + 10, 12)
 	_icon.position = Vector2(x, 3)
-	_title.position = Vector2(x + 13, 3)
+	_title.position = Vector2(x + 15, 1)
 
 
 func finish() -> void:

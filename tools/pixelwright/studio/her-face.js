@@ -117,3 +117,12 @@ for(const s of[-1,1]){const x=X+s*66,cy=84+(s<0?t:0),r=(a,b,c)=>k.ellipse(x-a,cy
 L([[24,104+t],[34,124+t/2],[52,132+t/2],[70,127+t/2]],K,1);L([[24,105+t],[34,126+t/2],[52,134+t/2],[68,129+t/2]],K);M([[66,122],[74,120],[78,124],[75,129],[67,129]].map(([x,y])=>[x,y+t/2]),K);R(69,122+t/2,4,1,P);R(20,81+t,2,2,A);
 if(m>3){k.polygon([[78,30],[99,27],[102,46],[81,49]],K);k.polygon([[76,28],[97,25],[100,44],[79,47]],P);k.polygon([[76,28],[97,25],[100,44],[79,47]],K,{filled:false});for(const d of[0,1,2])k.line(77,30+d,97,27+d,A);k.line(81,38,94,36,K);k.line(82,42,91,41,K)}
 
+// 3. run_script on "her-face", frame all: more screentone: hair and face turn away from the light in dots
+const P='warm.3',T='plum.2',A='red',PT='plum.6',PD='plum.4',TK='warm.0',TD='plum.5',AK='ink.0',AP='pink';
+for(let y=0;y<150;y++){let run=null,x0=0;for(let x=0;x<=176;x++){let to=null;if(x<176){const c=k.get(x,y);
+ if(c===T||c===P||c===A){const s=(x-88)/70*.75+(y-70)/75*.55+Math.sin(y*.21+x*.05)*.05;const face=x>50&&x<127&&y>22;
+  if(c===T&&!(x>62&&x<128&&y>55&&y<128))to=s<-.62?PD:s<-.3?null:s<.05?TD:TK;
+  else if(c===P&&face){const q=(x-88)/36*.8+(y-84)/50*.45;const brow=y<62&&y>62-(x-52)*.5-9&&x<104;to=q>.62?PD:q>.22||brow?PT:null}
+  else if(c===A&&y>120)to=x<42?AP:x>112?AK:null}}
+ if(to!==run){if(run)k.line(x0,y,x-1,y,run);run=to;x0=x}}}
+

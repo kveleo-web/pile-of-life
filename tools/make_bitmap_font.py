@@ -1,53 +1,40 @@
 #!/usr/bin/env python3
-"""Rasterize Pixelify Sans (OFL) once, at its native pixel size, into BMFont files Godot imports.
+"""Rasterize Departure Mono (OFL) once, at its native pixel size, into BMFont files Godot imports.
 
-Why: Pixelify's glyphs sit on a ~91-unit grid (crisp at 11 px) but its advances are not whole
-pixels, so Godot's per-glyph rounding gives uneven gaps. Here every glyph gets its ink width
-+ TRACKING as advance, so spacing is even and every pixel lands on the 640x360 grid.
+Why: a calm face for long texts (M3-03; Pixelify Sans before that: its open r, crossed f and S-like
+5 were tiring). Departure Mono is drawn on a pixel grid at 11 px. Here every glyph gets its ink
+width + TRACKING as advance, so it sets like a proportional face and every pixel lands on the grid.
 
 Deterministic: same font file + same settings -> byte-identical .png/.fnt.
-Output: assets/fonts/pile_<style>.png + .fnt   (derived font, renamed per OFL; see OFL-PixelifySans.txt)
+Output: assets/fonts/pile_<style>.png + .fnt   (derived font, renamed per OFL; see OFL-DepartureMono.txt)
 """
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "assets/fonts/PixelifySans-Variable.ttf"
-SIZE = 11            # 1000 / 91 units: one design pixel = one screen pixel
+SRC = ROOT / "assets/fonts/DepartureMono-Regular.otf"
+SIZE = 11            # the size it is drawn for: one design pixel = one screen pixel
 TRACKING = 1
 SPACE = 3
 LINE_HEIGHT = 14
 CHARS = [chr(c) for c in range(32, 127)] + list("’‘“”…–—é·×€£›‹")
-# Hand-set glyphs (M1-30): Pixelify's 11-px euro rasterizes as a 6 with one extra bar and reads as
-# a 6 ("€4" looked like "64"). This one is an open C, its mouth on the right, with two bars that
-# cross out to the left: drawn on the digits' 7-row cap height, starting at the digits' top row.
-OVERRIDES = {
-    "€": ["..###.",
-          ".#...#",
-          "####..",
-          ".#....",
-          "####..",
-          ".#...#",
-          "..###."],
-    # Pixelify's 5 rasterizes as an S at 11 px and reads as 8 ("35 hours" looked like "38"):
-    # a flat top bar and a left stem make it a 5 (M1-32).
-    "5": ["#####",
-          "#....",
-          "####.",
-          "....#",
-          "....#",
-          "#...#",
-          ".###."],
+# glyphs set by hand: {char: rows}; none needed since M3-03
+OVERRIDES = {}
+# a smear closes these up in bold, so they are set by hand; the last row stands on the baseline
+BOLD = {
+    "m": ["######.", "##.#.##", "##.#.##", "##.#.##", "##.#.##", "##.#.##"],
+    "w": ["##.#.##", "##.#.##", "##.#.##", "##.#.##", "#######", ".##.##."],
+    "M": ["##...##", "###.###", "#######", "##.#.##", "##.#.##", "##...##", "##...##", "##...##"],
+    "W": ["##...##", "##...##", "##.#.##", "##.#.##", "##.#.##", "#######", "###.###", "##...##"],
 }
 OVERRIDE_TOP = 4
-# bold: the variable wght axis barely changes 11-px rasters, so bold is a 1-px smear (classic pixel bold)
+# bold is a 1-px smear (classic pixel bold)
 STYLES = {"regular": False, "bold": True}
 
 
 def build(style: str, smear: bool, out_dir: Path) -> None:
     font = ImageFont.truetype(str(SRC), SIZE)
-    font.set_variation_by_axes([400])
     ascent, _ = font.getmetrics()
     glyphs = []
     for ch in CHARS:
@@ -63,6 +50,14 @@ def build(style: str, smear: bool, out_dir: Path) -> None:
                     if c == "#":
                         for sx in ((0, 1) if smear else (0,)):
                             img.putpixel((SIZE + x + sx, OVERRIDE_TOP + y), 255)
+        elif smear and ch in BOLD:
+            d.text((SIZE, 0), ch, font=font, fill=255)
+            top = img.getbbox()[3] - len(BOLD[ch])
+            img.paste(0, (0, 0) + img.size)
+            for y, row in enumerate(BOLD[ch]):
+                for x, c in enumerate(row):
+                    if c == "#":
+                        img.putpixel((SIZE + x, top + y), 255)
         else:
             d.text((SIZE, 0), ch, font=font, fill=255)
             if smear:

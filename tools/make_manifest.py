@@ -207,6 +207,9 @@ for _s, _d in {"coffee": "the office kitchen", "lift": "the lift, between 3 and 
     for _p, _w in (("b", "behind them"), ("f", "in front of them")):
         for _f in (0, 1):
             assets.append(a(f"dream_{_s}_{_p}{_f}", (284, 86), "m3-dreams", "scene", f"a daydream: {_d}, {_w}, frame {_f + 1} of 2", "3f5a78"))
+assets.append(a("mirror_big", (240, 250), "m3-room", "scene", "the mirror close up, her room behind the glass", "1c1820"))
+assets.append(a("icon_camera", (16, 16), "m3-room", "icon", "a camera with its light on", "1c1820"))
+assets.append(a("icon_agent", (16, 16), "m3-room", "icon", "a face with nobody in it", "1c1820"))
 PAINTED = {"mirror_0": "room", "mirror_1": "room", **{f"clip_scene_{n}": "scenes" for n in range(8)}, **{f"clip_person_{c}": "people" for c in "abcdef"},
            **{f"icon_{n}": "icons" for n in ("postbox", "ping", "files", "sheets", "home", "meeting", "start", "alert", "speaker_on", "speaker_off")},
            "desk_monitor_back": "room", **{f"sky_{k}": "room" for k in SKIES}}
@@ -290,13 +293,13 @@ def _studio(id):
     """M3-02: which studio sheet (tools/pixelwright/studio) a sprite was cut from."""
     from importlib import util as _u
     sp = _u.spec_from_file_location("studio_slice", pathlib.Path(__file__).parent / "pixelwright/studio_slice.py"); m = _u.module_from_spec(sp); sp.loader.exec_module(m)
-    out = {"desk_monitor_back": "room", "title_back": "title-back", "title_iris": "her", "title_lids": "her", **{q.split()[0]: "things" for q in m.THINGS.split("|")}}
+    out = {"mirror_big": "mirror-big", "icon_camera": "mirror-big", "icon_agent": "mirror-big", "desk_monitor_back": "room", "title_back": "title-back", "title_iris": "her", "title_lids": "her", **{q.split()[0]: "things" for q in m.THINGS.split("|")}}
     if id.startswith("face_"): return "cast"
     if id.startswith("her_"): return "her-face"
     if id.startswith("dream_"): return "dreams"
     if id.startswith("mirror_"): return "mirror"
     return out.get(id)
-STUDIO = {"her": "spr_a11864ff", "her-face": "spr_04ad0bf0", "mirror": "spr_533fc50f", "dreams": "spr_87e0a7b4", "cast": "spr_37b46506", "title-back": "spr_e4175523",
+STUDIO = {"mirror-big": "spr_6ee9b51d", "her": "spr_a11864ff", "her-face": "spr_04ad0bf0", "mirror": "spr_533fc50f", "dreams": "spr_87e0a7b4", "cast": "spr_37b46506", "title-back": "spr_e4175523",
           "room": "spr_121b9919", "things": "spr_dca382ac"}
 for e in assets:
     _n = _studio(e["id"])
