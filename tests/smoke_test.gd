@@ -76,6 +76,37 @@ func _ready() -> void:
 	check(tut_done[0], "tutorial: start day 1 closes it")
 	tut.queue_free()
 	Tutorial.enabled = false   # the run below boots straight to the desk
+	TitleScreen.enabled = false
+	print("== the window and the start screen (M3-01)")
+	var main_s: GDScript = load("res://scripts/main.gd")
+	var fits := true
+	for win in [Vector2(1920, 1080), Vector2(1920, 945), Vector2(1920, 911), Vector2(1536, 730), Vector2(1440, 780), Vector2(1366, 650), Vector2(2560, 1300), Vector2(2880, 1600), Vector2(3440, 1300)]:
+		var k: int = main_s.fit_scale(win)
+		var v: Vector2 = main_s.fit_view(win)
+		var o: Vector2 = main_s.fit_origin(v)
+		# no bars beyond the rounding of one pixel, and everything down to the monitor's chin is on screen
+		if win.x - v.x * k >= k or win.y - v.y * k >= k or o.x < 0 or o.y + 10 < 5 or v.y < o.y + 300 or k < 2:
+			fits = false
+			print("   bad fit ", win, " x", k, " ", v, " ", o)
+	check(fits, "the picture fills common desktop windows at a whole-number scale")
+	var ts := TitleScreen.new()
+	add_child(ts)
+	ts.fit(Vector2(960, 475))
+	var went := []
+	ts.start.connect(func(t): went.append(t))
+	for i in 5:
+		ts.drop(ts._sun.x)
+	check(ts.count == 5 and ts._falling.size() == 5, "title: things fall on the heap and are counted")
+	var clear := true
+	for f in ts._falling:
+		clear = clear and absf(f[0].position.x + f[0].size.x / 2.0 - ts._sun.x) > 60.0
+	check(clear, "title: never on her face")
+	ts.fit(Vector2(640, 316))
+	check(ts._letters.size() == 9 and ts._irises.size() == 2, "title: laid out again for a smaller window")
+	ts._go(false)
+	ts._go(true)
+	check(went == [false], "title: log in starts the day once")
+	ts.queue_free()
 
 	print("== boot")
 	await get_tree().process_frame

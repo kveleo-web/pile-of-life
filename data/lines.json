@@ -42,5 +42,55 @@
     "I moved it from the chair to the floor in March. that was the tidying.",
     "it's fine. there's nothing wrong with it. that's the problem.",
     "someone's going to love this. I've been saying that for two years."
-  ]
+  ],
+  "title": {
+    "no": [
+      "it's Monday.",
+      "nice try.",
+      "you're online already.",
+      "Hendrik saw that.",
+      "there's a form for it.",
+      "it's on the heap now.",
+      "ok. but who'd do it?",
+      "not today either."
+    ],
+    "ping": [
+      [
+        "Hendrik Vos",
+        "quick one?"
+      ],
+      [
+        "Lotte Smit",
+        "you up? it's 6 am!"
+      ],
+      [
+        "Ruth Adeyemi",
+        "Your receipt is crooked."
+      ],
+      [
+        "Felix Brandt",
+        "brilliant weekend?"
+      ],
+      [
+        "Mara Lind",
+        "tiny thing :)"
+      ],
+      [
+        "Teo Marchetti",
+        "is that you under there"
+      ],
+      [
+        "Dana Okafor",
+        "No."
+      ],
+      [
+        "Hendrik Vos",
+        "ignore that"
+      ],
+      [
+        "Hendrik Vos",
+        "actually don't"
+      ]
+    ]
+  }
 }

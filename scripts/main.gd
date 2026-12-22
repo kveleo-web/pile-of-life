@@ -19,6 +19,12 @@ var backdrop: Backdrop
 var rng := RandomNumberGenerator.new()
 var plant_kind := "plant"
 
+const CORE := Vector2(640, 360)      # what every layout is drawn for
+const NEED := Vector2(640, 302)      # the least of it that has to be on screen: everything above the desk
+var view := CORE                     # the whole picture, in game pixels: the core and the room around it
+var title: TitleScreen
+var _win := Vector2i.ZERO            # the window _fit() last laid out for
+var _title_layer: CanvasLayer
 var _shown_mood := 1.0
 var _tab_in := 6.0
 var _interrupt_in := 14.0
@@ -39,6 +45,7 @@ func _ready() -> void:
 	size = Vector2(640, 360)
 	theme = Assets.theme
 	_build()
+	_fit()
 	GameState.pile_added.connect(func(id): pile.add_item(id, true, GameState.prop_tag_at(GameState.pile.size() - 1)))
 	GameState.hobby_started.connect(_on_hobby_started)
 	GameState.pile_changed.connect(func():
@@ -86,7 +93,87 @@ func _ready() -> void:
 		GameState.reveal_news.clear()
 		GameState.reveal(uid, roll)
 		_morning())
-	_start_run()
+	if TitleScreen.enabled:
+		_open_title()
+	else:
+		_start_run()
+
+
+## The picture fills the window (M3-01): the biggest whole-number scale that still shows the core,
+## and more of the room wherever there is space left over. Pixels stay square and equal.
+static func fit_scale(win: Vector2) -> int:
+	return maxi(1, int(minf(win.x / NEED.x, win.y / NEED.y)))
+
+
+static func fit_view(win: Vector2) -> Vector2:
+	if win.x < NEED.x or win.y < NEED.y:
+		return CORE
+	return (win / fit_scale(win)).floor()
+
+
+static func fit_origin(v: Vector2) -> Vector2:
+	var y := floorf((v.y - CORE.y) * 0.6) if v.y > CORE.y else maxf(v.y - 319.0, -3.0) if v.y < 319.0 else 0.0
+	return Vector2(floorf((v.x - CORE.x) / 2.0), y)
+
+
+func _fit() -> void:
+	var w := get_window()
+	_win = w.size
+	var win := Vector2(_win)
+	view = fit_view(win) if DisplayServer.get_name() != "headless" else CORE
+	w.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER if win.x >= NEED.x and win.y >= NEED.y else Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+	# KEEP derives one side from the other in floats and can lose a pixel, and with it a whole step of scale
+	w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE if win.x >= NEED.x and win.y >= NEED.y else Window.CONTENT_SCALE_ASPECT_KEEP
+	w.content_scale_size = Vector2i(view)
+	position = fit_origin(view)
+	debug.get_child(0).position = Vector2(position.x, position.y + minf(0.0, view.y - position.y - CORE.y))
+	frame.position = -position
+	frame.size = view
+	var m := frame.material as ShaderMaterial
+	m.set_shader_parameter("rect_size", view)
+	m.set_shader_parameter("monitor", Vector4(Monitor.POS.x + position.x, Monitor.POS.y + position.y, Monitor.SIZE.x, Monitor.SIZE.y))
+	tone.rect.size = view
+	if title:
+		title.fit(view)
+
+
+# ---------------------------------------------------------------- start screen (M3-01)
+func _open_title() -> void:
+	_title_layer = CanvasLayer.new()
+	_title_layer.layer = 60
+	add_child(_title_layer)
+	title = TitleScreen.new()
+	_title_layer.add_child(title)
+	title.fit(view)
+	title.start.connect(_leave_title)
+	tone.poster = true
+	tone.update(1.0, false, false, 1.0)
+	tone.update(1.0, false, false, 1.0)
+
+
+## Everything that was above her comes down; when it has passed, it's Monday.
+func _leave_title(tutorial: bool) -> void:
+	var fall := Control.new()
+	fall.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_title_layer.add_child(fall)
+	var h := view.y
+	UI.rect(fall, Vector2.ZERO, Vector2(view.x, h), "ink").color = Assets.raw("ink")
+	for r in ceili((h + 260.0) / 150.0):
+		UI.sprite(fall, "title_heap_front" if r % 2 else "title_heap_back", Vector2(floorf(view.x / 2.0) - 640.0, h - 170.0 - r * 150.0))
+	fall.position.y = -h - 200.0
+	var tw := create_tween()
+	tw.tween_property(fall, "position:y", 0.0, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func():
+		Sfx.play("collapse", 1.8)
+		title.queue_free()
+		title = null
+		tone.poster = false
+		_start_run()
+		if tutorial:
+			show_tutorial())
+	tw.tween_interval(0.35)
+	tw.tween_property(fall, "position:y", h + 260.0, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(_title_layer.queue_free)
 
 
 func _build() -> void:
@@ -141,7 +228,7 @@ func _start_run() -> void:
 
 ## Before day 1 (M1-28): the run waits in BOOT, the browser frozen, until the tutorial closes.
 func show_tutorial() -> void:
-	if _window or (GameState.state != S.BOOT and GameState.state != S.DESKTOP_IDLE):
+	if _window or title or (GameState.state != S.BOOT and GameState.state != S.DESKTOP_IDLE):
 		return
 	if GameState.state == S.DESKTOP_IDLE:
 		GameState.transition(S.BOOT)
@@ -184,10 +271,14 @@ func _begin_day() -> void:
 
 
 func _process(delta: float) -> void:
+	if get_window().size != _win:   # size_changed stays silent when the scaled picture keeps its size
+		_fit()
 	_shown_mood = move_toward(_shown_mood, GameState.mood01(), delta * 0.6)
 	(frame.material as ShaderMaterial).set_shader_parameter("mood", _shown_mood)
 	tone.update(_shown_mood, _evening, GameState.state == S.COLLAPSE_ENDING, delta)
 	backdrop.update(GameState.clock_min, _evening, GameState.tier_for(GameState.mood) <= 1, delta)
+	if title:
+		return
 	if GameState.state != S.COLLAPSE_ENDING:
 		Sfx.update_drone(_shown_mood)
 	monitor.dock.set_clock(GameState.day, GameState.clock_text())
@@ -571,3 +662,5 @@ func _collapse() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M:
 		Sfx.toggle_mute()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
+		TitleScreen.toggle_fullscreen()

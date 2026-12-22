@@ -32,11 +32,13 @@ const SETS := [
 ## after hours the page goes grey-blue; the bad moods stay the colour they are, only darker
 const EVENING_PAPER := ["a9b0bf", "a6abb5", "a8a08f", "a08e78", "83aa1c", "6f8e15"]
 const EVENING_TONE := ["7a8399", "7c8290", "7d705c", "745f4b", "567f16", "486810"]
+const TITLE := ["140f10", "e6dfcc", "a8987c", "c2331c", "2a6d8c", "665a4a"]   # the poster (M3-01)
 const COLLAPSE := ["120406", "a3180c", "5e0d0b", "120406", "3a0808", "120406"]
 const SWAP_SECONDS := 0.5
 
 var rect: ColorRect
 var current := ""
+var poster := false      # the start screen has its own set
 var _t := 1.0
 var _old := ""
 
@@ -81,6 +83,8 @@ static func key_for(mood01: float, evening: bool, collapsed: bool) -> String:
 static func inks(key: String) -> Array:
 	if key == "x":
 		return COLLAPSE
+	if key == "t":
+		return TITLE
 	var i := int(key.left(1))
 	var s: Array = SETS[i].duplicate()
 	if key.ends_with("e"):
@@ -91,7 +95,7 @@ static func inks(key: String) -> Array:
 
 ## Called every frame by the director; a new set dissolves in over SWAP_SECONDS.
 func update(mood01: float, evening: bool, collapsed: bool, delta: float) -> void:
-	var want := key_for(mood01, evening, collapsed)
+	var want := "t" if poster else key_for(mood01, evening, collapsed)
 	if want != current:
 		_old = current
 		current = want

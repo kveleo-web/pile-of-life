@@ -223,12 +223,15 @@ two days, then Lotte") and the prop she kept longest.
 
 ---
 
-## 6. Art (M2-01–M2-05: deterministic scripts, five inks, no manual art)
+## 6. Art (M2-01–M3-01: deterministic scripts, five inks, no manual art)
 
 Pixelwright drew the first pass. From M2-03 on, `tools/paint/*.py` draws the room, the cast
 and everything that lies on the heap or sits in a shop directly: five inks (ink, paper, a mid
 tone, an accent, a second colour), one light from the top left, solid shadow, and screentone
 only where the light turns. No gradients pretending to be smooth, no flat cartoon colour.
+
+The room is dark and the monitor is its only lamp (M3-01). It is painted at 1280x720 around the
+640x360 core, and the window decides how much of it shows.
 
 `shaders/tone_remap.gdshader` recolours those five inks by mood — calm is one pen on one page,
 stress adds red and a colder blue, critical goes acid green with a last drop of red. The style

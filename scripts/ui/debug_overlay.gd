@@ -19,6 +19,7 @@ var _freeze: Button
 func _ready() -> void:
 	layer = 50
 	var toggle := UI.button(_root(), "dbg", Vector2(2, 342), 28, toggle_panel, 15)
+	toggle.visible = OS.is_debug_build()   # players use F1 (M3-01)
 	_panel = Control.new()
 	_panel.position = Vector2(2, 126)
 	_panel.size = Vector2(176, 218)

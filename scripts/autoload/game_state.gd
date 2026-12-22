@@ -728,14 +728,18 @@ func fill(line: String) -> String:
 ## A line for the end of something (M2-04), from data/lines.json; "day_end.worse" goes one level down.
 var _lines := {}
 func line_of(key: String) -> String:
+	return pick("lines." + key, lines_at(key))
+
+
+func lines_at(key: String):
 	if _lines.is_empty():
 		var f := FileAccess.open("res://data/lines.json", FileAccess.READ)
 		var d = JSON.parse_string(f.get_as_text()) if f else null
 		_lines = d if d is Dictionary else {"none": []}
 	var pool = _lines
 	for k in key.split("."):
-		pool = pool.get(k, {}) if pool is Dictionary else {}
-	return pick("lines." + key, pool)
+		pool = pool.get(k, []) if pool is Dictionary else []
+	return pool
 
 
 func crush_data() -> Dictionary:
