@@ -9,7 +9,7 @@ const KINDS := ["prop_carton_a", "prop_carton_b", "prop_books_b", "prop_bag_a", 
 	"pile_plush_lg", "pile_perfume_lg", "pile_mail_lg", "pile_decor_lg", "pile_diary_lg", "pile_key_lg", "scent_it_bottle"]
 const HEAP_H := 260
 const HER := Vector2(88, 228)            # her sprite: middle, and height above the bottom edge
-const EYE := Vector2(24, 144)            # pupil from her middle, and above the bottom edge
+const EYE := Vector2(22, 144)            # pupil from her middle, and above the bottom edge
 const GRAVITY := 900.0
 const MAX_DROPS := 90
 
@@ -61,10 +61,10 @@ func fit(view: Vector2) -> void:
 	_face = Control.new()
 	_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_face)
-	UI.rect(_face, Vector2(_sun.x - 46, h - 156), Vector2(92, 26), "white").color = Assets.raw("white")
+	UI.rect(_face, Vector2(_sun.x - 40, h - 158), Vector2(80, 28), "white").color = Assets.raw("white")
 	for s in [-1, 1]:
 		_irises.append(UI.sprite(_face, "title_iris", Vector2(_sun.x + s * EYE.x - 7, h - EYE.y - 7)))
-	UI.sprite(_face, "title_her", Vector2(_sun.x - HER.x, h - HER.y))
+	UI.sprite(_face, "her_2", Vector2(_sun.x - HER.x, h - HER.y))
 	_lids = UI.sprite(_face, "title_lids", Vector2(_sun.x - HER.x, h - HER.y))
 	_lids.visible = false
 	_heap("title_heap_front", hx, h)

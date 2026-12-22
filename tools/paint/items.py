@@ -556,11 +556,15 @@ def build():
     for f in (cart_boxes, cart_bedding, cart_lamp, cart_footrest, cart_headphones, cart_planner, care_water, care_walk, care_meal, care_call,
               hobby_reading, hobby_style, hobby_fitness, hobby_music, hobby_organizing, hobby_trading):
         I[f.__name__] = f()
+    from studio import adopt                             # drawn in Pixelwright since M3-02: the heap is packed from those
+    I.update(adopt())
     for k, h in enumerate((28, 48, 72, 104)): I[f"pile_base_{k}"] = heap(h, I)
     return I
 
 
 if __name__ == "__main__":
+    from studio import STUDIO
     I = build()
-    for n, c in I.items(): c.save(n)
+    for n, c in I.items():
+        if n not in STUDIO: c.save(n)
     print("items", len(I))

@@ -198,10 +198,15 @@ def _raw(id):
     return Image.open(ROOT / "assets/raw" / f"{id}.png").size
 for _k, _d in {"mirror_0": "her in the mirror, turned to the screen", "mirror_1": "her in the mirror, looking at you"}.items():
     assets.append(a(_k, _raw(_k), "m3-room", "scene", _d, "1c1820"))
-for _k, _d in {"title_back": "red poster rays and a paper sun", "title_her": "her face out of the heap, eyes left open as holes", "title_lids": "her closed lids", "title_iris": "one iris",
+for _k, _d in {"title_back": "office towers with the lights on, a wall clock at 8:59", **{f"her_{n}": f"her face, {t}, eyes left open as holes" for n, t in enumerate(("a good day", "an ordinary day", "a long day", "a bad day", "a worse day", "the last of the mascara"))}, "title_lids": "her closed lids", "title_iris": "one iris",
                "title_of": "'OF' on a luggage tag", "title_heap_back": "the heap behind her", "title_heap_front": "the heap in front of her",
                **{f"title_l{n}": "a parcel in the shape of a letter" for n in range(8)}}.items():
     assets.append(a(_k, _raw(_k), "m3-title", "scene", _d, "c9584a"))
+for _s, _d in {"coffee": "the office kitchen", "lift": "the lift, between 3 and 4", "drinks": "a bar with two glasses", "tram": "the last tram", "lunch": "her mum's kitchen",
+               "sea": "a hotel by the sea", "speech": "a wedding with the third floor", "tuesday": "a kitchen on a Tuesday", "none": "an island with one chair"}.items():
+    for _p, _w in (("b", "behind them"), ("f", "in front of them")):
+        for _f in (0, 1):
+            assets.append(a(f"dream_{_s}_{_p}{_f}", (284, 86), "m3-dreams", "scene", f"a daydream: {_d}, {_w}, frame {_f + 1} of 2", "3f5a78"))
 PAINTED = {"mirror_0": "room", "mirror_1": "room", **{f"clip_scene_{n}": "scenes" for n in range(8)}, **{f"clip_person_{c}": "people" for c in "abcdef"},
            **{f"icon_{n}": "icons" for n in ("postbox", "ping", "files", "sheets", "home", "meeting", "start", "alert", "speaker_on", "speaker_off")},
            "desk_monitor_back": "room", **{f"sky_{k}": "room" for k in SKIES}}
@@ -281,6 +286,26 @@ PIXELWRIGHT = {
 # shades; they broke visual unity, so they are quarantined: still generated and logged, written
 # to assets/quarantine/ (ignored by Godot, never loaded). The engine draws that chrome as flat
 # palette boxes instead.
+def _studio(id):
+    """M3-02: which studio sheet (tools/pixelwright/studio) a sprite was cut from."""
+    from importlib import util as _u
+    sp = _u.spec_from_file_location("studio_slice", pathlib.Path(__file__).parent / "pixelwright/studio_slice.py"); m = _u.module_from_spec(sp); sp.loader.exec_module(m)
+    out = {"desk_monitor_back": "room", "title_back": "title-back", "title_iris": "her", "title_lids": "her", **{q.split()[0]: "things" for q in m.THINGS.split("|")}}
+    if id.startswith("face_"): return "cast"
+    if id.startswith("her_"): return "her-face"
+    if id.startswith("dream_"): return "dreams"
+    if id.startswith("mirror_"): return "mirror"
+    if "_tier_" in id: return "plants"
+    return out.get(id)
+STUDIO = {"her": "spr_a11864ff", "her-face": "spr_04ad0bf0", "mirror": "spr_533fc50f", "dreams": "spr_87e0a7b4", "cast": "spr_37b46506", "title-back": "spr_e4175523",
+          "room": "spr_121b9919", "things": "spr_dca382ac", "plants": "spr_ecc820af", "feed": "spr_9de999d7"}
+for e in assets:
+    _n = _studio(e["id"])
+    if _n:
+        PAINTED.pop(e["id"], None)
+        e["style"] = "painted"
+        e["source"] = f"tools/pixelwright/studio/{_n}.js"
+        PIXELWRIGHT[e["id"]] = (STUDIO[_n], f"tools/pixelwright/studio/{_n}.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)")
 QUARANTINE = {"monitor_bezel", "monitor_stand", "app_icon", "mood_noise"}
 for e in assets:
     if e["id"] in QUARANTINE:

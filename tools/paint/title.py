@@ -162,7 +162,7 @@ def heap(front):
 
 
 if __name__ == "__main__":
-    back().save("title_back"); her().save("title_her"); lids().save("title_lids"); iris().save("title_iris"); tag().save("title_of")
+    tag().save("title_of")
     for k, (ch, d, l) in enumerate((("P", -5, "box"), ("I", 4, "blue"), ("L", -3, "red"), ("E", 6, "box"), ("L", 3, "box"), ("I", -7, "red"), ("F", 4, "blue"), ("E", -4, "box"))): letter(ch, d, l).save(f"title_l{k}")
     heap(False).save("title_heap_back"); heap(True).save("title_heap_front")
     print("title")
