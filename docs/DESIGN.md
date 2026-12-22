@@ -173,7 +173,7 @@ The feed plants the hobby that mirrors who she's fixed on:
   - **or it collapses** ("the climbing shoes were for someone who never asked.").
 
 As built (M1-45): while the crush runs, small sessions don't count towards making it hers. After it
-ends, three days kept small in a row make it hers (its gear stops weighing); two days left alone and it
+ends, three days kept small make it hers (one skipped day is fine) (its gear stops weighing); two days left alone and it
 collapses. A new crush before then takes the hobby over. Whatever is already hers stays hers.
 
 ### 4.7 Being liked at work
