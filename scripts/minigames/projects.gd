@@ -48,7 +48,7 @@ func _draw() -> void:
 	fl.color = Assets.raw("mauve")
 	UI.rect(_main, Vector2(7, 78 if ph else 86), Vector2(86 if ph else 138, 1), "ink")
 	if Assets.entries.has(d["sprite"]):
-		UI.sprite(_main, d["sprite"], Vector2(14, 6) if ph else Vector2(40, 14), 3)
+		UI.sprite(_main, d["sprite"] + "_lg", Vector2(14, 6) if ph else Vector2(40, 14))
 	UI.text(_main, d["name"], Vector2(tx, 98 + ty), "ink", 0, false, true)
 	UI.text(_main, "since day %d" % int(h["since"]), Vector2(tx, 110 + ty), "mauve")
 	# kept small: three pips, then it's hers

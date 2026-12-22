@@ -46,7 +46,11 @@ func _draw() -> void:
 	if t == null:
 		draw_rect(Rect2(Vector2.ZERO, size), Assets.col("mauve_dark"))
 		return
-	var ts := t.get_size() * zoom
+	var z := zoom
+	if z == 2 and Assets.entries.has(id + "_lg"):   # drawn at that size, not blown up to it
+		t = Assets.tex(id + "_lg")
+		z = 1
+	var ts := t.get_size() * z
 	# favicons are 8x8: shown 1:1 even in a 9-px slot; never scaled off the grid
 	var off := ((size - ts) / 2.0).floor()
 	draw_texture_rect(t, Rect2(off, ts), false)

@@ -119,12 +119,12 @@ assets = [
     a("prop_bottle_b", (14, 22), "m1-heap", "prop", "blue bottle, lilac cap, label", "7fa8ff"),
     a("prop_bag_a", (26, 28), "m1-heap", "prop", "red shopping bag, rope handle, tag, shaded gusset", "ff4d5e"),
     a("prop_bag_b", (24, 26), "m1-heap", "prop", "amber shopping bag, rope handle, tag", "ffc94a"),
-    a("clip_person_a", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, the heiress: glossy centre-part hair, gold hoop, red lips, black turtleneck, gold chain; hunter eyes, half-smile, three inks", "f6d6c8"),
-    a("clip_person_b", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, the founder: swept-back hair, cut jaw with stubble, blazer over an open collar, chain, phone held up; hunter eyes, half-smile, three inks", "f6d6c8"),
-    a("clip_person_c", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, the it-girl: slick high bun, sunglasses pushed up, drop earring, red lips, sharp-shouldered blazer; hunter eyes, half-smile, three inks", "f6d6c8"),
-    a("clip_person_d", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, the wellness girl: blowout with side sweep, red lips, cashmere, matcha cup in both hands; hunter eyes, half-smile, three inks", "f6d6c8"),
-    a("clip_person_e", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, the model: curtain hair, sharp jaw, coat over a turtleneck; hunter eyes, half-smile, three inks", "f6d6c8"),
-    a("clip_person_f", (72, 72), "m1-feed", "ui", "bust that mogs the viewer, old money: side part, polo collar, sweater knotted over the shoulders; hunter eyes, half-smile, three inks", "f6d6c8"),
+    a("clip_person_a", (72, 72), "m1-feed", "ui", "someone who films themselves: long dark hair, hoops, a closed smile", "f6d6c8"),
+    a("clip_person_b", (72, 72), "m1-feed", "ui", "someone who films themselves: cropped hair, stubble, honestly", "f6d6c8"),
+    a("clip_person_c", (72, 72), "m1-feed", "ui", "someone who films themselves: a plait over one shoulder, sunglasses indoors", "f6d6c8"),
+    a("clip_person_d", (72, 72), "m1-feed", "ui", "someone who films themselves: long pale hair, a fringe, a knitted collar", "f6d6c8"),
+    a("clip_person_e", (72, 72), "m1-feed", "ui", "someone who films themselves: a short fade, an open shirt, not impressed", "f6d6c8"),
+    a("clip_person_f", (72, 72), "m1-feed", "ui", "someone who films themselves: side parting, freckles, a hoodie", "f6d6c8"),
     a("desk_monitor_back", (1280, 720), "m1-room", "scene", "her whole room around the 640x360 core, night-dark, lit by the monitor: door, mirror, window, shelf of binders, a coat that is only a coat, towers of deliveries, a desk with drawers", "3d3546"),
     a("monitor_front", (464, 306), "m1-room", "ui", "front bezel at screen size: paper face with dotted shade bands, ink recess and chamfers, chin seam, vent slots, power key and accent LED", "3d3546"),
     # rooms of lives the player never lived, behind the clip people (M1-18)
@@ -211,6 +211,11 @@ assets.append(a("phone_front", (292, 430), "m3-phone", "scene", "the company pho
 assets.append(a("mirror_big", (240, 250), "m3-room", "scene", "the mirror close up, her room behind the glass", "1c1820"))
 assets.append(a("icon_camera", (16, 16), "m3-room", "icon", "a camera with its light on", "1c1820"))
 assets.append(a("icon_agent", (16, 16), "m3-room", "icon", "a face with nobody in it", "1c1820"))
+for _n, _d in {"files": "a folder with a red label", "rungs": "a ladder, one rung in accent", "postbox": "a sealed letter", "ping": "two speech bubbles", "home": "a small house, one light on", "camera": "a camera", "agent": "a robot with a full set of teeth", "sheets": "a sheet of figures"}.items():
+    assets.append(a(f"icon_{_n}_lg", (32, 32), "m3-close", "icon", f"phone app icon: {_d}", "1c1820"))
+for _n, _d in {"hobby_reading": "an open book, a ribbon", "hobby_style": "a laced boot, red sole", "hobby_fitness": "a hex dumbbell on a towel", "hobby_music": "a small keyboard, one lit key", "hobby_organizing": "a labelled drawer of labelled dividers", "hobby_trading": "a phone, one long falling candle",
+        "care_water": "a glass of water, a slice, a straw", "care_walk": "a running shoe", "care_meal": "a bowl of noodles, an egg", "care_call": "a phone ringing, someone she knows"}.items():
+    assets.append(a(_n + "_lg", (72, 72), "m3-close", "ui", f"close up: {_d}", "f6d6c8"))
 PAINTED = {"mirror_0": "room", "mirror_1": "room", **{f"clip_scene_{n}": "scenes" for n in range(8)}, **{f"clip_person_{c}": "people" for c in "abcdef"},
            **{f"icon_{n}": "icons" for n in ("postbox", "ping", "files", "sheets", "home", "meeting", "start", "alert", "speaker_on", "speaker_off")},
            "desk_monitor_back": "room", **{f"sky_{k}": "room" for k in SKIES}}
@@ -295,12 +300,15 @@ def _studio(id):
     from importlib import util as _u
     sp = _u.spec_from_file_location("studio_slice", pathlib.Path(__file__).parent / "pixelwright/studio_slice.py"); m = _u.module_from_spec(sp); sp.loader.exec_module(m)
     out = {"phone_front": "phone", "mirror_big": "mirror-big", "icon_camera": "mirror-big", "icon_agent": "mirror-big", "desk_monitor_back": "room", "title_back": "title-back", "title_iris": "her", "title_lids": "her", **{q.split()[0]: "things" for q in m.THINGS.split("|")}}
+    if id.startswith("clip_person_"): return "feed-people"
+    if id.startswith("clip_scene_"): return "feed-scenes"
+    if id.endswith("_lg") and id.startswith(("icon_", "hobby_", "care_")): return "close-things"
     if id.startswith("face_"): return "cast"
     if id.startswith("her_"): return "her-face"
     if id.startswith("dream_"): return "dreams"
     if id.startswith("mirror_"): return "mirror"
     return out.get(id)
-STUDIO = {"phone": "spr_96dd6065", "mirror-big": "spr_6ee9b51d", "her": "spr_a11864ff", "her-face": "spr_04ad0bf0", "mirror": "spr_533fc50f", "dreams": "spr_87e0a7b4", "cast": "spr_37b46506", "title-back": "spr_e4175523",
+STUDIO = {"feed-people": "spr_cf4e0aeb", "feed-scenes": "spr_f44e34e9", "close-things": "spr_839af5a1", "phone": "spr_96dd6065", "mirror-big": "spr_6ee9b51d", "her": "spr_a11864ff", "her-face": "spr_04ad0bf0", "mirror": "spr_533fc50f", "dreams": "spr_87e0a7b4", "cast": "spr_37b46506", "title-back": "spr_e4175523",
           "room": "spr_121b9919", "things": "spr_dca382ac"}
 for e in assets:
     _n = _studio(e["id"])

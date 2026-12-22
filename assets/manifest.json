@@ -1865,12 +1865,19 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the heiress: glossy centre-part hair, gold hoop, red lips, black turtleneck, gold chain; hunter eyes, half-smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "prompt": "someone who films themselves: long dark hair, hoops, a closed smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-people.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_cf4e0aeb",
+        "script": "tools/pixelwright/studio/feed-people.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "clip_person_b",
@@ -1882,12 +1889,19 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the founder: swept-back hair, cut jaw with stubble, blazer over an open collar, chain, phone held up; hunter eyes, half-smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "prompt": "someone who films themselves: cropped hair, stubble, honestly. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-people.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_cf4e0aeb",
+        "script": "tools/pixelwright/studio/feed-people.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "clip_person_c",
@@ -1899,12 +1913,19 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the it-girl: slick high bun, sunglasses pushed up, drop earring, red lips, sharp-shouldered blazer; hunter eyes, half-smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "prompt": "someone who films themselves: a plait over one shoulder, sunglasses indoors. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-people.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_cf4e0aeb",
+        "script": "tools/pixelwright/studio/feed-people.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "clip_person_d",
@@ -1916,12 +1937,19 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the wellness girl: blowout with side sweep, red lips, cashmere, matcha cup in both hands; hunter eyes, half-smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "prompt": "someone who films themselves: long pale hair, a fringe, a knitted collar. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-people.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_cf4e0aeb",
+        "script": "tools/pixelwright/studio/feed-people.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "clip_person_e",
@@ -1933,12 +1961,19 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, the model: curtain hair, sharp jaw, coat over a turtleneck; hunter eyes, half-smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "prompt": "someone who films themselves: a short fade, an open shirt, not impressed. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-people.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_cf4e0aeb",
+        "script": "tools/pixelwright/studio/feed-people.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "clip_person_f",
@@ -1950,12 +1985,19 @@
       ],
       "batch": "m1-feed",
       "category": "ui",
-      "prompt": "bust that mogs the viewer, old money: side part, polo collar, sweater knotted over the shoulders; hunter eyes, half-smile. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "prompt": "someone who films themselves: side parting, freckles, a hoodie. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/people.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-people.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_cf4e0aeb",
+        "script": "tools/pixelwright/studio/feed-people.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "desk_monitor_back",
@@ -2014,11 +2056,18 @@
       "batch": "m1-feed",
       "category": "ui",
       "prompt": "designer living room: floor-to-ceiling window on the skyline, long low sofa, framed art, floor lamp. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/scenes.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-scenes.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_f44e34e9",
+        "script": "tools/pixelwright/studio/feed-scenes.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "clip_scene_1",
@@ -2031,11 +2080,18 @@
       "batch": "m1-feed",
       "category": "ui",
       "prompt": "corner office over the skyline at sunrise: glass walls, slim desk, monitor, orchid. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/scenes.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-scenes.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_f44e34e9",
+        "script": "tools/pixelwright/studio/feed-scenes.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "clip_scene_2",
@@ -2048,11 +2104,18 @@
       "batch": "m1-feed",
       "category": "ui",
       "prompt": "home gym: slatted wall, tall mirror, dumbbells sorted by size, plant. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/scenes.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-scenes.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_f44e34e9",
+        "script": "tools/pixelwright/studio/feed-scenes.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "clip_scene_3",
@@ -2065,11 +2128,18 @@
       "batch": "m1-feed",
       "category": "ui",
       "prompt": "marble kitchen: island with veins, three pendants, matching labelled jars, fruit bowl. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/scenes.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-scenes.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_f44e34e9",
+        "script": "tools/pixelwright/studio/feed-scenes.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "clip_scene_4",
@@ -2082,11 +2152,18 @@
       "batch": "m1-feed",
       "category": "ui",
       "prompt": "walk-in wardrobe: rails of evenly spaced clothes, lit shoe shelves, handbags on display. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/scenes.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-scenes.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_f44e34e9",
+        "script": "tools/pixelwright/studio/feed-scenes.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "clip_scene_5",
@@ -2099,11 +2176,18 @@
       "batch": "m1-feed",
       "category": "ui",
       "prompt": "library with spines sorted by colour, rolling ladder, armchair, reading lamp. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/scenes.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-scenes.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_f44e34e9",
+        "script": "tools/pixelwright/studio/feed-scenes.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "clip_scene_6",
@@ -2116,11 +2200,18 @@
       "batch": "m1-feed",
       "category": "ui",
       "prompt": "spa bathroom: freestanding tub, wide window on the sea, folded towels, candles. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/scenes.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-scenes.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_f44e34e9",
+        "script": "tools/pixelwright/studio/feed-scenes.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "clip_scene_7",
@@ -2133,11 +2224,18 @@
       "batch": "m1-feed",
       "category": "ui",
       "prompt": "infinity pool terrace over the sea at sunset: loungers with folded towels, palm. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
-      "generator": "procedural",
+      "generator": "mcp:pixelwright",
       "fallback_color": "f6d6c8",
       "style": "painted",
-      "source": "tools/paint/scenes.py",
-      "palette_mode": "strict"
+      "source": "tools/pixelwright/studio/feed-scenes.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_f44e34e9",
+        "script": "tools/pixelwright/studio/feed-scenes.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     },
     {
       "id": "care_water",
@@ -5030,6 +5128,438 @@
         "project": "prj_568b5225dba5f03a",
         "asset": "spr_6ee9b51d",
         "script": "tools/pixelwright/studio/mirror-big.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "icon_files_lg",
+      "file": "sprites/icon_files_lg.png",
+      "raw": "raw/icon_files_lg.png",
+      "size": [
+        32,
+        32
+      ],
+      "batch": "m3-close",
+      "category": "icon",
+      "prompt": "phone app icon: a folder with a red label. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "icon_rungs_lg",
+      "file": "sprites/icon_rungs_lg.png",
+      "raw": "raw/icon_rungs_lg.png",
+      "size": [
+        32,
+        32
+      ],
+      "batch": "m3-close",
+      "category": "icon",
+      "prompt": "phone app icon: a ladder, one rung in accent. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "icon_postbox_lg",
+      "file": "sprites/icon_postbox_lg.png",
+      "raw": "raw/icon_postbox_lg.png",
+      "size": [
+        32,
+        32
+      ],
+      "batch": "m3-close",
+      "category": "icon",
+      "prompt": "phone app icon: a sealed letter. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "icon_ping_lg",
+      "file": "sprites/icon_ping_lg.png",
+      "raw": "raw/icon_ping_lg.png",
+      "size": [
+        32,
+        32
+      ],
+      "batch": "m3-close",
+      "category": "icon",
+      "prompt": "phone app icon: two speech bubbles. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "icon_home_lg",
+      "file": "sprites/icon_home_lg.png",
+      "raw": "raw/icon_home_lg.png",
+      "size": [
+        32,
+        32
+      ],
+      "batch": "m3-close",
+      "category": "icon",
+      "prompt": "phone app icon: a small house, one light on. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "icon_camera_lg",
+      "file": "sprites/icon_camera_lg.png",
+      "raw": "raw/icon_camera_lg.png",
+      "size": [
+        32,
+        32
+      ],
+      "batch": "m3-close",
+      "category": "icon",
+      "prompt": "phone app icon: a camera. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "icon_agent_lg",
+      "file": "sprites/icon_agent_lg.png",
+      "raw": "raw/icon_agent_lg.png",
+      "size": [
+        32,
+        32
+      ],
+      "batch": "m3-close",
+      "category": "icon",
+      "prompt": "phone app icon: a robot with a full set of teeth. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "icon_sheets_lg",
+      "file": "sprites/icon_sheets_lg.png",
+      "raw": "raw/icon_sheets_lg.png",
+      "size": [
+        32,
+        32
+      ],
+      "batch": "m3-close",
+      "category": "icon",
+      "prompt": "phone app icon: a sheet of figures. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "hobby_reading_lg",
+      "file": "sprites/hobby_reading_lg.png",
+      "raw": "raw/hobby_reading_lg.png",
+      "size": [
+        72,
+        72
+      ],
+      "batch": "m3-close",
+      "category": "ui",
+      "prompt": "close up: an open book, a ribbon. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "hobby_style_lg",
+      "file": "sprites/hobby_style_lg.png",
+      "raw": "raw/hobby_style_lg.png",
+      "size": [
+        72,
+        72
+      ],
+      "batch": "m3-close",
+      "category": "ui",
+      "prompt": "close up: a laced boot, red sole. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "hobby_fitness_lg",
+      "file": "sprites/hobby_fitness_lg.png",
+      "raw": "raw/hobby_fitness_lg.png",
+      "size": [
+        72,
+        72
+      ],
+      "batch": "m3-close",
+      "category": "ui",
+      "prompt": "close up: a hex dumbbell on a towel. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "hobby_music_lg",
+      "file": "sprites/hobby_music_lg.png",
+      "raw": "raw/hobby_music_lg.png",
+      "size": [
+        72,
+        72
+      ],
+      "batch": "m3-close",
+      "category": "ui",
+      "prompt": "close up: a small keyboard, one lit key. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "hobby_organizing_lg",
+      "file": "sprites/hobby_organizing_lg.png",
+      "raw": "raw/hobby_organizing_lg.png",
+      "size": [
+        72,
+        72
+      ],
+      "batch": "m3-close",
+      "category": "ui",
+      "prompt": "close up: a labelled drawer of labelled dividers. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "hobby_trading_lg",
+      "file": "sprites/hobby_trading_lg.png",
+      "raw": "raw/hobby_trading_lg.png",
+      "size": [
+        72,
+        72
+      ],
+      "batch": "m3-close",
+      "category": "ui",
+      "prompt": "close up: a phone, one long falling candle. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "care_water_lg",
+      "file": "sprites/care_water_lg.png",
+      "raw": "raw/care_water_lg.png",
+      "size": [
+        72,
+        72
+      ],
+      "batch": "m3-close",
+      "category": "ui",
+      "prompt": "close up: a glass of water, a slice, a straw. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "care_walk_lg",
+      "file": "sprites/care_walk_lg.png",
+      "raw": "raw/care_walk_lg.png",
+      "size": [
+        72,
+        72
+      ],
+      "batch": "m3-close",
+      "category": "ui",
+      "prompt": "close up: a running shoe. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "care_meal_lg",
+      "file": "sprites/care_meal_lg.png",
+      "raw": "raw/care_meal_lg.png",
+      "size": [
+        72,
+        72
+      ],
+      "batch": "m3-close",
+      "category": "ui",
+      "prompt": "close up: a bowl of noodles, an egg. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "care_call_lg",
+      "file": "sprites/care_call_lg.png",
+      "raw": "raw/care_call_lg.png",
+      "size": [
+        72,
+        72
+      ],
+      "batch": "m3-close",
+      "category": "ui",
+      "prompt": "close up: a phone ringing, someone she knows. five inks: ink line and solid blacks, bare paper, one mid tone, two flat colours, screentone; light from the left",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "f6d6c8",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/close-things.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_839af5a1",
+        "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
         "export": "export_build preset png, 1x"
       }
     }

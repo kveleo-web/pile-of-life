@@ -33,22 +33,22 @@ func _ready() -> void:
 	UI.text(body, "what would help, right now? each one costs a bit of the workday.", Vector2(6, 2), "ink", 262.0 if Monitor.phone else 0.0)
 	for k in actions().size():
 		_cards.append(Control.new())
-		_cards[k].position = Vector2(6 + (k % 2) * 132, 32 + (k / 2) * 98) if Monitor.phone else Vector2(6 + k * 108, 18)
-		_cards[k].size = Vector2(130, 96) if Monitor.phone else Vector2(102, 152)
+		_cards[k].position = Vector2(6 + (k % 2) * 132, 32 + (k / 2) * 114) if Monitor.phone else Vector2(6 + k * 108, 18)
+		_cards[k].size = Vector2(130, 112) if Monitor.phone else Vector2(102, 152)
 		_cards[k].mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		body.add_child(_cards[k])
 		var kk := k
 		_cards[k].gui_input.connect(func(e: InputEvent):
 			if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 				take(actions()[kk]["id"]))
-	var ly := 230.0 if Monitor.phone else 176.0
-	var lh := 41.0 if Monitor.phone else 26.0
+	var ly := 259.0 if Monitor.phone else 172.0
+	var lh := 41.0 if Monitor.phone else 33.0
 	UI.plate(body, Vector2(6, ly), Vector2(body.size.x - 12, lh))
 	UI.rect(body, Vector2(7, ly + 1), Vector2(3, lh - 2), "alert_red")
 	_line = UI.text(body, "a habit is two days in a row. each one makes the workday drain a little slower.", Vector2(14, ly), "ink", body.size.x - 24)
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_line.max_lines_visible = 3 if Monitor.phone else 2
-	_habits_l = UI.text(body, "", Vector2(6, 278 if Monitor.phone else 216), "mauve")
+	_habits_l = UI.text(body, "", Vector2(6, 302 if Monitor.phone else 216), "mauve")
 	UI.button(body, "back to work", Vector2(body.size.x - 102, 318 if Monitor.phone else 214), 96, finish, 16)
 	_draw_cards()
 
@@ -65,29 +65,29 @@ func _draw_cards() -> void:
 			ch.free()
 		var used := _done_today(a) >= int(a.get("per_day", 1))
 		var ph := Monitor.phone
-		var ty := -62.0 if ph else 0.0      # the phone's card: words on the left, the picture beside them
-		UI.plate(c, Vector2.ZERO, Vector2(128, 92) if ph else Vector2(100, 150))
+		var ys: Array = [3, 17, 42, 57, 93] if ph else [75, 88, 104, 119, 132]   # name, cost, streak, pips, today
+		UI.plate(c, Vector2.ZERO, Vector2(128, 110) if ph else Vector2(100, 150))
 		if not ph:
-			var fl := UI.rect(c, Vector2(1, 58), Vector2(98, 6), "dusk")
+			var fl := UI.rect(c, Vector2(1, 66), Vector2(98, 6), "dusk")
 			fl.color = Assets.raw("mauve")
-			UI.rect(c, Vector2(1, 58), Vector2(98, 1), "ink")
+			UI.rect(c, Vector2(1, 66), Vector2(98, 1), "ink")
 		if Assets.entries.has(a["sprite"]):
-			UI.sprite(c, a["sprite"], Vector2(78, 24) if ph else Vector2(26, 12), 2)
-		UI.text(c, a["name"], Vector2(5, 66 + ty), "ink", 0, false, true)
+			UI.sprite(c, a["sprite"] + "_lg", Vector2(54, 20) if ph else Vector2(14, 1))
+		UI.text(c, a["name"], Vector2(5, ys[0]), "ink", 0, false, true)
 		var cost := "%d min" % int(a["minutes"])
 		if a.has("price"):
 			cost += " · €%d" % int(a["price"])
-		UI.text(c, cost, Vector2(5, 80 + ty), "mauve")
+		UI.text(c, cost, Vector2(5, ys[1]), "mauve")
 		# the streak, as pips: one per day in a row, up to seven
 		var streak: int = GameState.habits.get(a["id"], 0)
-		UI.text(c, "habit" if streak >= 2 else "streak", Vector2(5, 100 + ty), "ink" if streak >= 2 else "mauve", 0, true)
+		UI.text(c, "habit" if streak >= 2 else "streak", Vector2(5, ys[2]), "ink" if streak >= 2 else "mauve", 0, true)
 		for i in 7:
-			var px := Vector2(5 + i * 9, 114 + ty)
+			var px := Vector2(5 + i * (6 if ph else 9), ys[3])
 			UI.rect(c, px, Vector2(7, 7), "ink")
 			if i >= streak:
 				UI.rect(c, px + Vector2.ONE, Vector2(5, 5), "dusk")
 		var today := "done today" if used else ("%d of %d today" % [_done_today(a), int(a["per_day"])] if int(a.get("per_day", 1)) > 1 else "not yet today")
-		UI.text(c, today, Vector2(5, 128 + ty + (8 if ph else 0)), "alert_red" if used else "mauve")
+		UI.text(c, today, Vector2(5, ys[4]), "alert_red" if used else "mauve")
 		if used:   # a stamp, not a cover: the picture stays
 			var r := 122.0 if ph else 94.0
 			var sw := UI.text_width("done", Assets.BODY_SIZE, true) + 8

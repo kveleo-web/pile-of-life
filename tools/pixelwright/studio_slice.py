@@ -12,6 +12,9 @@ DREAMS = "coffee lift drinks tram lunch sea speech tuesday none".split()
 
 THINGS = """prop_carton_a 40 24|prop_carton_b 30 19|prop_carton_c 48 29|prop_books_a 34 22|prop_books_b 30 27|prop_bottle_a 12 26|prop_bottle_b 14 22|prop_bag_a 26 28|prop_bag_b 24 26|pile_tab_lg 32 20|pile_mail_lg 24 24|pile_notif_lg 28 16|pile_shard_lg 24 20|pile_bag_lg 32 32|pile_plush_lg 32 32|pile_perfume_lg 20 32|pile_gift_lg 28 28|pile_book_lg 32 20|pile_decor_lg 24 32|pile_lid_lg 24 11|pile_postit_lg 20 20|pile_key_lg 24 24|pile_diary_lg 24 26|scent_it_bottle 16 28"""
 
+ICONS32 = "files rungs postbox ping home camera agent sheets".split()
+CLOSE = ["hobby_reading hobby_style hobby_fitness hobby_music hobby_organizing hobby_trading".split(), "care_water care_walk care_meal care_call".split()]
+
 def things():
     """The same shelf packing as the script that drew the sheet: left to right, 2 px apart, 480 wide."""
     x = y = tall = 0
@@ -33,6 +36,12 @@ def main():
     b.save(RAW / "desk_monitor_back.png")
     cut(sheet("mirror-big"), 0, 0, 240, 250, "mirror_big")
     cut(sheet("phone"), 0, 0, 292, 430, "phone_front")
+    for i in range(6): cut(sheet("feed-people"), i * 72, 0, 72, 72, "clip_person_" + "abcdef"[i])
+    for i in range(8): cut(sheet("feed-scenes"), i % 4 * 140, i // 4 * 76, 140, 76, f"clip_scene_{i}")
+    z = sheet("close-things")
+    for i, n in enumerate(ICONS32): cut(z, i * 34, 0, 32, 32, f"icon_{n}_lg")
+    for r, row in enumerate(CLOSE):
+        for i, n in enumerate(row): cut(z, i * 73, 34 + r * 73, 72, 72, n + "_lg")
     cut(sheet("mirror-big"), 250, 0, 16, 16, "icon_camera")
     cut(sheet("mirror-big"), 270, 0, 16, 16, "icon_agent")
     cut(sheet("her"), 0, 0, 176, 150, "title_lids")
