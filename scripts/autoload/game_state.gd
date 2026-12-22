@@ -44,6 +44,10 @@ const DRAIN_PER_SHOWN_PROP := 0.004               # (M1-42) it had its day and n
 const MEET_LISTEN := -0.35                        # (M1-43) per slide: meetings are dull
 const MEET_WATCH := 0.4                           # per slide, watching their tile
 const MEET_DRIFT := 0.5                           # per slide, somewhere else entirely
+const DREAM_LIFT := 2.0                            # (M1-44) finishing a daydream, more for each further one
+const DREAM_LIFT_STEP := 0.5
+const DREAM_DEBT := 1.0                            # and tomorrow is a bit further from it
+const DREAM_AGAIN := 0.5                           # the same dream with somebody else in it: half
 const MEET_CUE := 0.6                            # chance her name reaches her on the key slide, if she is away
 const MEET_CUE_PER_HEAT := 0.04                   # ...less the deeper she is in it
 const MEET_CUE_MIN := 0.25
@@ -153,6 +157,11 @@ var _next_prop := 1
 var _props_data := {}
 var as_discussed: Array = []   # (M1-43) asks she missed in meetings; they land later as messages
 var _meet_data := {}
+var dreamt := {}              # (M1-44) dream id -> the first name she dreamt it with
+var dream_keep := {}          # dream id -> the phrase she took out of it
+var dream_used := false       # one new dream per meeting
+var dream_flat := false       # what she's looking at now has nothing left in it
+var _dream_data := {}
 var reveal_news: Array = []   # (M1-42) this morning's reveal: [{"uid", "outcome", "line", "who"}]
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
 
@@ -174,6 +183,10 @@ func reset_run() -> void:
 	_next_prop = 1
 	reveal_news.clear()
 	as_discussed.clear()
+	dreamt = {}
+	dream_keep = {}
+	dream_used = false
+	dream_flat = false
 	next_day_debt = 0.0
 	run_stats = _blank_stats()
 	shop = {}
@@ -717,6 +730,10 @@ func fill(line: String) -> String:
 		return line
 	var n := String(crush.get("name", ""))
 	var p: Dictionary = crush_data().get("people", {}).get(n, {})
+	for q in dreams():   # (M1-44) what she kept from earlier dreams
+		var kk := "{k_%s}" % q["id"]
+		if line.contains(kk):
+			line = line.replace(kk, String(dream_keep.get(q["id"], q["a"][0].get("keep", ""))))
 	line = line.replace("{name}", n).replace("{first}", n.get_slice(" ", 0)) \
 		.replace("{word}", String(crush.get("word", "great"))).replace("{role}", String(crush.get("role", "")))
 	for k in p.get("details", {}):
@@ -1231,7 +1248,7 @@ func meeting_slide(mode: String) -> String:
 				count("glimmers")
 				return fill(pick("meet.glimmer", meetings_data().get("glimmers", [])))
 		"drift":
-			add_mood(MEET_DRIFT)
+			add_mood(0.0 if dream_flat else MEET_DRIFT)
 			count("drifted")
 		_:
 			add_mood(MEET_LISTEN)
@@ -1247,16 +1264,97 @@ func meeting_cue_line(who: String) -> String:
 	return pick("meet.cue", meetings_data().get("cue", [""])).replace("{who}", who.get_slice(" ", 0))
 
 
-## Where her head goes: by heat, the boldest rung she has reached; somewhere else entirely without a crush.
+## Where her head goes without anyone in it.
 func meeting_drift_line() -> String:
-	var dr: Dictionary = meetings_data().get("drift", {})
+	return pick("meet.drift.none", meetings_data().get("drift", {}).get("none", [""]))
+
+
+# ---- daydreams (M1-44) ---------------------------------------------------------
+## A ladder of eight, climbed in order: at most one new dream a meeting, and only once her heat
+## allows it. An unfinished one waits in crush["dream"]; a finished one has nothing left in it.
+func dream_data() -> Dictionary:
+	if _dream_data.is_empty():
+		var f := FileAccess.open("res://data/dreams.json", FileAccess.READ)
+		var d = JSON.parse_string(f.get_as_text()) if f else null
+		_dream_data = d if d is Dictionary else {"dreams": []}
+	return _dream_data
+
+
+func dreams() -> Array:
+	return dream_data().get("dreams", [])
+
+
+## What she sees when she drifts off: {"id", "title", "text", "options": [], "beat"}.
+## beat: "none" (nobody in it), "a", "b" (choose), "end" (go on), "back", "flat".
+func dream_view() -> Dictionary:
+	dream_flat = false
 	if crush.is_empty():
-		return pick("meet.drift.none", dr.get("none", [""]))
-	var rung := "2"
-	for k in ["2", "4", "6", "8"]:
-		if crush_heat() >= int(k):
-			rung = k
-	return fill(pick("meet.drift." + rung, dr.get(rung, [""])))
+		return {"id": "none", "title": "somewhere else", "text": meeting_drift_line(), "options": [], "beat": "none"}
+	var cur: Dictionary = crush.get("dream", {})
+	if not cur.is_empty():
+		return _dream_beat(cur)
+	var step := int(crush.get("dreams", 0))
+	var ds := dreams()
+	if not dream_used and step < ds.size() and crush_heat() >= int(ds[step]["need"]):
+		dream_used = true
+		var q: Dictionary = ds[step]
+		var ex := String(dreamt.get(q["id"], ""))
+		cur = {"i": step, "beat": "a", "text": fill(String(q["again"]).replace("{ex}", ex) if ex != "" else String(q["open"])), "again": ex != "", "heat": 0}
+		crush["dream"] = cur
+		return _dream_beat(cur)
+	dream_flat = true
+	var last: Dictionary = ds[maxi(0, step - 1)]
+	var stuck := step < ds.size() and not dream_used
+	return {"id": last["id"], "title": last["title"], "options": [], "beat": "flat",
+		"text": fill(pick("dream.not_yet", dream_data().get("not_yet", [""])) if stuck else String(last["flat"]))}
+
+
+func _dream_beat(cur: Dictionary) -> Dictionary:
+	var q: Dictionary = dreams()[int(cur["i"])]
+	var opts: Array = []
+	if cur["beat"] in ["a", "b"]:
+		for o in q[cur["beat"]]:
+			opts.append(fill(String(o["t"])))
+	return {"id": q["id"], "title": q["title"], "text": cur["text"], "turn": cur.get("turn", ""), "options": opts, "beat": cur["beat"]}
+
+
+func dream_choose(i: int) -> Dictionary:
+	var cur: Dictionary = crush.get("dream", {})
+	if cur.is_empty() or not cur["beat"] in ["a", "b"]:
+		return dream_view()
+	var q: Dictionary = dreams()[int(cur["i"])]
+	var o: Dictionary = q[cur["beat"]][i]
+	if o.has("keep"):
+		dream_keep[q["id"]] = o["keep"]
+	if o.get("bold", false):
+		cur["heat"] = 1
+	cur["text"] = fill(String(o["out"]))
+	cur["turn"] = fill(String(q["turn"] if cur["beat"] == "a" else q["end"]))
+	cur["beat"] = "b" if cur["beat"] == "a" else "end"
+	return _dream_beat(cur)
+
+
+## Out of the last picture and back into the room: the lift, the heat, and what was really going on.
+func dream_finish() -> Dictionary:
+	var cur: Dictionary = crush.get("dream", {})
+	if cur.is_empty() or cur["beat"] != "end":
+		return dream_view()
+	var q: Dictionary = dreams()[int(cur["i"])]
+	var by := DREAM_AGAIN if cur["again"] else 1.0
+	add_mood((DREAM_LIFT + DREAM_LIFT_STEP * int(cur["i"])) * by)
+	next_day_debt += DREAM_DEBT * by
+	crush["heat"] = mini(crush_heat() + 1 + int(cur["heat"]), CRUSH_MAX)
+	crush["dreams"] = int(cur["i"]) + 1
+	crush.erase("dream")
+	dreamt[q["id"]] = String(crush["name"]).get_slice(" ", 0)
+	count("dreams")
+	dream_flat = true
+	return {"id": q["id"], "title": q["title"], "text": fill(String(q["back"])), "options": [], "beat": "back"}
+
+
+## The call ended in the middle of it.
+func dream_cut_line() -> String:
+	return "" if crush.get("dream", {}).is_empty() else pick("dream.cut", dream_data().get("cut", [""]))
 
 
 ## The meeting is over: the clock moves on (work, not time away), and a missed ask waits to land.
@@ -1264,6 +1362,7 @@ func meeting_done(m: Dictionary, missed: bool) -> String:
 	clock_min = minf(clock_min + float(m.get("min", 30)), DAY_END_MIN)
 	clock_changed.emit(int(clock_min))
 	count("meetings")
+	dream_used = false
 	var seen: Array = seen_story.get("meeting", [])
 	seen.append(m.get("id", ""))
 	seen_story["meeting"] = seen

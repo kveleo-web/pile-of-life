@@ -295,10 +295,9 @@ def _studio(id):
     if id.startswith("her_"): return "her-face"
     if id.startswith("dream_"): return "dreams"
     if id.startswith("mirror_"): return "mirror"
-    if "_tier_" in id: return "plants"
     return out.get(id)
 STUDIO = {"her": "spr_a11864ff", "her-face": "spr_04ad0bf0", "mirror": "spr_533fc50f", "dreams": "spr_87e0a7b4", "cast": "spr_37b46506", "title-back": "spr_e4175523",
-          "room": "spr_121b9919", "things": "spr_dca382ac", "plants": "spr_ecc820af", "feed": "spr_9de999d7"}
+          "room": "spr_121b9919", "things": "spr_dca382ac"}
 for e in assets:
     _n = _studio(e["id"])
     if _n:

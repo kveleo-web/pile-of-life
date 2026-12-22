@@ -298,14 +298,12 @@
       "prompt": "spiky desk plant, bare ink stumps, dry blades on the floor, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_b290aecf",
+        "script": "tools/pixelwright/ink/spiky_0.js (run_script, from ink/convert.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -322,14 +320,12 @@
       "prompt": "spiky desk plant, short sagging accent blades, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_5ab3a1d7",
+        "script": "tools/pixelwright/ink/spiky_1.js (run_script, from ink/convert.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -346,14 +342,12 @@
       "prompt": "spiky desk plant, accent blades fanned and limp, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_c1dd7138",
+        "script": "tools/pixelwright/ink/spiky_2.js (run_script, from ink/convert.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -370,14 +364,12 @@
       "prompt": "spiky desk plant, ink blades starting to splay, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_47a31281",
+        "script": "tools/pixelwright/ink/spiky_3.js (run_script, from ink/convert.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -394,14 +386,12 @@
       "prompt": "spiky desk plant, tall upright ink blades, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_569c4c34",
+        "script": "tools/pixelwright/ink/spiky_4.js (run_script, from ink/convert.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -418,14 +408,12 @@
       "prompt": "monstera, bare stems, one shrivelled leaf, leaves on the floor, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_b886d841",
+        "script": "tools/pixelwright/ink/monstera_0.js (run_script, from drafts/monstera.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -442,14 +430,12 @@
       "prompt": "monstera, two drooping sick leaves, one fallen, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_18dcc127",
+        "script": "tools/pixelwright/ink/monstera_1.js (run_script, from drafts/monstera.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -466,14 +452,12 @@
       "prompt": "monstera, three sagging accent leaves with rot specks, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_a6d37dfe",
+        "script": "tools/pixelwright/ink/monstera_2.js (run_script, from drafts/monstera.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -490,14 +474,12 @@
       "prompt": "monstera, four split leaves, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_818ad8b1",
+        "script": "tools/pixelwright/ink/monstera_3.js (run_script, from drafts/monstera.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -514,14 +496,12 @@
       "prompt": "monstera, five big split leaves in a clump, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_2cd4cf70",
+        "script": "tools/pixelwright/ink/monstera_4.js (run_script, from drafts/monstera.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -538,14 +518,12 @@
       "prompt": "avocado pit tree, bare trunk from the cracked pit, dry leaves on the floor, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_1f6717cd",
+        "script": "tools/pixelwright/ink/avocado_0.js (run_script, from drafts/avocado.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -562,14 +540,12 @@
       "prompt": "avocado pit tree, two limp accent leaves, one fallen, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_ad89c9e5",
+        "script": "tools/pixelwright/ink/avocado_1.js (run_script, from drafts/avocado.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -586,14 +562,12 @@
       "prompt": "avocado pit tree, sick leaves hanging low, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_62d5b32d",
+        "script": "tools/pixelwright/ink/avocado_2.js (run_script, from drafts/avocado.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -610,14 +584,12 @@
       "prompt": "avocado pit tree, crown starting to sag, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_16d67a55",
+        "script": "tools/pixelwright/ink/avocado_3.js (run_script, from drafts/avocado.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },
@@ -634,14 +606,12 @@
       "prompt": "avocado pit tree, full crown of long hanging leaves, terracotta pot, front view, three inks. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
       "generator": "mcp:pixelwright",
       "fallback_color": "2f8a6e",
-      "style": "painted",
-      "source": "tools/pixelwright/studio/plants.js",
       "palette_mode": "strict",
       "mcp": {
         "server": "Pixelwright",
         "project": "prj_568b5225dba5f03a",
-        "asset": "spr_ecc820af",
-        "script": "tools/pixelwright/studio/plants.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "asset": "spr_257b4a2a",
+        "script": "tools/pixelwright/ink/avocado_4.js (run_script, from drafts/avocado.py; raw from export_build png)",
         "export": "export_build preset png, 1x"
       }
     },

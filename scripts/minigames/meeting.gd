@@ -5,7 +5,7 @@ extends Minigame
 ## tile (warmth, and now and then a glimmer) or drift off (a lift, a daydream, and she misses
 ## things). Miss the key slide and an "as discussed" lands later. Effects apply per slide.
 
-const SLIDE_SECONDS := 4.5
+const SLIDE_SECONDS := 6.0
 const SLIDE := Rect2(6, 4, 284, 150)
 const TILE := Vector2(64, 52)
 
@@ -21,8 +21,7 @@ var _cue_shown := false
 const CUE_AT := 1.2      # seconds into the slide
 var _slide_box: Control
 var _caption: Label
-var _drift_box: Control
-var _drift_line: Label
+var _dream: Daydream
 var _watch_box: Control   # watching: the slide is gone, there is only the face
 var _watch_pic: TextureRect
 var _tiles: Array[Control] = []
@@ -49,17 +48,10 @@ func _ready() -> void:
 	_caption = UI.text(body, "", Vector2(14, 160), "ink", 272)
 	_caption.max_lines_visible = 2
 	_build_tiles()
-	_drift_box = Control.new()
-	_drift_box.position = SLIDE.position
-	_drift_box.size = SLIDE.size
-	_drift_box.visible = false
-	body.add_child(_drift_box)
-	var veil := UI.dither(_drift_box, Vector2.ZERO, SLIDE.size, true)
-	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI.plate(_drift_box, Vector2(24, 44), Vector2(236, 62))
-	UI.text(_drift_box, "SOMEWHERE ELSE", Vector2(32, 46), "alert_red", 0, true)
-	_drift_line = UI.text(_drift_box, "", Vector2(32, 58), "ink", 220)
-	_drift_line.max_lines_visible = 3
+	_dream = Daydream.new()
+	_dream.position = SLIDE.position
+	_dream.visible = false
+	body.add_child(_dream)
 	_watch_box = Control.new()
 	_watch_box.position = SLIDE.position
 	_watch_box.size = SLIDE.size
@@ -152,8 +144,8 @@ func _end_slide() -> void:
 		_caption.text = g
 		_react(String(GameState.crush.get("name", "")), "warm")
 		Sfx.play("notify", 1.4)
-	if mode == "drift" and slide_i % 2 == 1:
-		_drift_line.text = GameState.meeting_drift_line()
+	if mode == "drift":
+		_dream.slide_passed()
 
 
 func _next_slide() -> void:
@@ -208,17 +200,17 @@ func _draw_slide(sl: Dictionary, n: int) -> void:
 func set_mode(m: String) -> void:
 	if _over or not _mode_btns.has(m):
 		return
+	if m == "drift" and mode != "drift":
+		_dream.enter()
 	mode = m
 	Sfx.play("click")
 	_update_mode()
-	if m == "drift" and _drift_line.text == "":
-		_drift_line.text = GameState.meeting_drift_line()
 
 
 func _update_mode() -> void:
 	for k in _mode_marks:
 		_mode_marks[k].visible = k == mode
-	_drift_box.visible = mode == "drift"
+	_dream.visible = mode == "drift"
 	_watch_box.visible = mode == "watch"
 	var crush_name := String(GameState.crush.get("name", ""))
 	for t in _tiles:
@@ -230,8 +222,9 @@ func _update_mode() -> void:
 
 func _end() -> void:
 	_over = true
-	_drift_box.visible = false
+	_dream.visible = false
 	_watch_box.visible = false
+	var cut := GameState.dream_cut_line() if mode == "drift" else ""
 	var line := GameState.meeting_done(meeting, missed)
 	for p in _pics:
 		_react(p, "warm" if not missed else "")   # everyone waves at the camera
@@ -242,6 +235,8 @@ func _end() -> void:
 	UI.text(_slide_box, "THE MEETING HAS ENDED", Vector2(10, 9), "alert_red", 0, true)
 	var l := UI.text(_slide_box, line, Vector2(10, 30), "ink", 264)
 	l.max_lines_visible = 5
+	if cut != "":
+		UI.text(_slide_box, cut, Vector2(10, 110), "mauve", 264).max_lines_visible = 2
 	_caption.text = "%d minutes. it could have been an email. it was an email, too." % int(meeting.get("min", 30))
 	for k in _mode_btns:
 		_mode_btns[k].queue_free()

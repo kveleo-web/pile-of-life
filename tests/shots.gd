@@ -47,6 +47,17 @@ func _ready() -> void:
 						bad += 1
 						print("shot sizes: bad ", want, " ", get_window().size, " x", k, " got ", got)
 				print("shot sizes: ", a[1], " tried, ", bad, " bad")
+			"dream":   # a meeting she has drifted out of, with the dream ladder at step n
+				GameState.start_crush("Teo Marchetti", "there you go")
+				GameState.crush["heat"] = 10
+				GameState.crush["dreams"] = int(a[1])
+				main._open_game(GameState.Game.MEET, GameState.standup())
+				await get_tree().create_timer(0.8).timeout
+				main._window.set_mode("drift")
+			"choose":
+				main._window._dream.show_view(GameState.dream_choose(int(a[1])))
+			"call":   # any method of the main scene
+				main.callv(a[1], [])
 			"collapse":
 				GameState.set_mood(0.0)
 			"shot":

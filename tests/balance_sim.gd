@@ -20,6 +20,7 @@ const BOTS := {
 	"steady":    {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "small", "crush": "refuse", "jobs": ""},
 	"limerent":  {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": "", "meet": "watch", "react": 0.5},
 	"dreamer":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "", "meet": "drift", "react": 0.85},
+	"romantic":  {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": "", "meet": "drift", "react": 0.5},
 	"performer": {"close": true,  "answer": 1.0, "reply": "own", "shop": 1, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": "", "meet": "watch", "react": 0.5},
 	"hunter":    {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "own"},
 	"clicker":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "easy"},
@@ -28,7 +29,7 @@ const BOTS := {
 
 var rng := RandomNumberGenerator.new()
 var _reveals := {"nothing": 0, "crumb": 0, "blow": 0, "keepsakes": 0}
-var _meet := {"n": 0, "mood": 0.0, "missed": 0, "landed": 0, "glimmers": 0, "min": 0.0, "days": 0, "cues": 0}
+var _meet := {"n": 0, "mood": 0.0, "missed": 0, "landed": 0, "glimmers": 0, "min": 0.0, "days": 0, "cues": 0, "dreams": 0}
 
 
 func _ready() -> void:
@@ -83,10 +84,10 @@ func _report(name: String, bot: Dictionary) -> void:
 	_reveals = {"nothing": 0, "crumb": 0, "blow": 0, "keepsakes": 0}
 	var mt: Dictionary = _meet
 	if mt["n"] > 0:   # (M1-43) meetings met per run, their mood on the spot, and the asks that came back
-		print("           meetings/run %.1f (%.0f min/day): mood %+.1f each · missed %d%% · as-discussed/run %.1f · glimmers/run %.1f · caught by name %.1f" % [
+		print("           meetings/run %.1f (%.0f min/day): mood %+.1f each · missed %d%% · as-discussed/run %.1f · glimmers/run %.1f · caught by name %.1f · dreams %.1f" % [
 			mt["n"] / float(RUNS), mt["min"] / maxf(1.0, mt["days"]), mt["mood"] / mt["n"], int(100.0 * mt["missed"] / mt["n"]),
-			mt["landed"] / float(RUNS), mt["glimmers"] / float(RUNS), mt["cues"] / float(RUNS)])
-	_meet = {"n": 0, "mood": 0.0, "missed": 0, "landed": 0, "glimmers": 0, "min": 0.0, "days": 0, "cues": 0}
+			mt["landed"] / float(RUNS), mt["glimmers"] / float(RUNS), mt["cues"] / float(RUNS), mt["dreams"] / float(RUNS)])
+	_meet = {"n": 0, "mood": 0.0, "missed": 0, "landed": 0, "glimmers": 0, "min": 0.0, "days": 0, "cues": 0, "dreams": 0}
 
 
 ## One run. Returns {"day", "end": collapse|alive|job, "moods": end-of-day moods, ...}.
@@ -308,6 +309,13 @@ func _meeting(bot: Dictionary, m: Dictionary) -> void:
 	var react: float = bot.get("react", 0.0)   # how often she comes back when her name reaches her
 	for i in slides.size():
 		var here := mode
+		if mode == "drift":   # (M1-44) about two slides to a beat
+			var v := G.dream_view()
+			if v["beat"] in ["a", "b"]:
+				G.dream_choose(rng.randi() % 3)
+			elif v["beat"] == "end":
+				G.dream_finish()
+				_meet["dreams"] += 1
 		if i == int(m.get("key", -1)) and mode != "listen":
 			if G.meeting_cue() and rng.randf() < react:
 				here = "listen"

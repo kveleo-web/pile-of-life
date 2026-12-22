@@ -604,6 +604,7 @@ func _ready() -> void:
 	_stage()
 	_reveal()
 	await _meetings()
+	await _daydreams()
 
 	print("\n%d checks, %d failed" % [checks, failures.size()])
 	for f in failures:
@@ -853,6 +854,81 @@ func _meetings() -> void:
 	for k in ["meet_mute", "meet_chart_up", "meet_arrows"]:
 		check(Assets.entries.has(k), "sprite %s" % k)
 	GameState.reset_run()
+
+
+## Daydreams (M1-44): eight, in order, one a meeting, and every word fits whoever is in it.
+func _daydreams() -> void:
+	GameState.reset_run()
+	var ds := GameState.dreams()
+	var bad := []
+	for n in GameState.crush_data()["people"]:
+		GameState.crush = {"name": n, "word": "great", "heat": 10}
+		for q in ds:
+			for k in ["open", "turn", "end", "back", "flat", "again"]:
+				bad.append_array(_dream_fit(String(q[k]).replace("{ex}", "Annelies"), n, q["id"] + "." + k))
+			for o in q["a"] + q["b"]:
+				bad.append_array(_dream_fit(String(o["out"]), n, q["id"] + "." + o["t"]))
+				if UI.text_width(GameState.fill(String(o["t"]))) > 82.0:
+					bad.append("label " + o["t"])
+		for l in GameState.dream_data()["not_yet"] + GameState.dream_data()["cut"]:
+			bad.append_array(_dream_fit(String(l), n, "line"))
+	check(ds.size() == 8 and bad.is_empty(), "every dream fits its box, for everyone %s" % str(bad.slice(0, 6)))
+	var pics := true
+	for id in ds.map(func(q): return q["id"]) + ["none"]:
+		for l in ["b0", "b1", "f0", "f1"]:
+			pics = pics and Assets.entries.has("dream_%s_%s" % [id, l])
+	check(pics, "every dream has its picture")
+	GameState.reset_run()
+	check(GameState.dream_view()["beat"] == "none", "with nobody in it, her head just goes somewhere")
+	GameState.start_crush("Teo Marchetti", "there you go")
+	var v := GameState.dream_view()
+	check(v["id"] == "coffee" and v["beat"] == "a" and v["options"].size() == 3, "the first dream is the kitchen")
+	v = GameState.dream_choose(1)
+	check(v["beat"] == "b" and GameState.dream_view()["text"] == v["text"], "left halfway, it's still there")
+	check(GameState.dream_cut_line() != "", "and the call can end in the middle of it")
+	v = GameState.dream_choose(2)
+	var m0 := GameState.mood
+	var h0 := GameState.crush_heat()
+	v = GameState.dream_finish()
+	check(v["beat"] == "back" and GameState.mood > m0 and GameState.crush_heat() == h0 + 2, "finished: a lift, and the bold one runs hotter")
+	check(GameState.dream_view()["beat"] == "flat", "one new dream a meeting; the old one is flat")
+	m0 = GameState.mood
+	GameState.meeting_slide("drift")
+	check(GameState.mood == m0, "and does nothing for her")
+	check(GameState.fill("{k_coffee}") == "the oat milk", "what she kept comes back later")
+	GameState.meeting_done({}, false)
+	GameState.crush["heat"] = 1
+	check(GameState.dream_view()["beat"] == "flat", "the next one waits until she's further in")
+	GameState._end_crush()
+	GameState.start_crush("Mara Lind", "perfect")
+	check(String(GameState.dream_view()["text"]).contains("Teo"), "someone new, the same kitchen, the cups moved")
+	GameState.crush["heat"] = 10
+	for i in 8:
+		GameState.dream_used = false
+		GameState.dream_view()
+		GameState.dream_choose(0)
+		GameState.dream_choose(0)
+		GameState.dream_finish()
+	GameState.dream_used = false
+	check(int(GameState.crush["dreams"]) == 8 and GameState.dream_view()["beat"] == "flat", "after the Tuesday there is only the Tuesday")
+	GameState.crush = {}
+	GameState.start_crush("Lotte Smit", "perfect")
+	GameState.dream_used = false
+	var mg := MeetingGame.new()
+	mg.setup(GameState.standup())
+	add_child(mg)
+	await get_tree().process_frame
+	mg.set_mode("drift")
+	check(mg._dream.visible and mg._dream._row.get_child_count() == 3, "in the meeting: the picture and three ways on")
+	mg.queue_free()
+	GameState.reset_run()
+
+
+func _dream_fit(s: String, who: String, key: String) -> Array:
+	var t := GameState.fill(s)
+	if t.contains("{") or Monitor.wrap_count(t, Daydream.TEXT_W) > 3:
+		return ["%s/%s" % [key, who]]
+	return []
 
 
 func _text_vault() -> void:
