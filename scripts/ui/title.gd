@@ -116,11 +116,11 @@ func _title_two_rows(w: int) -> void:
 		var x := floorf((w - total) / 2.0)
 		for i in 4:
 			var id := "title_l%d" % (r * 4 + i)
-			var at := Vector2(x, 4 + r * 84 + [0, 3, -2, 2][i])
+			var at := Vector2(x, 4 + r * 102 + [0, 3, -2, 2][i])
 			_letters.append(UI.sprite(self, id, at))
 			_homes.append(at)
 			x += Assets.tex(id).get_width() - 6
-	var at := Vector2(floorf(w / 2.0) - 23, 76)
+	var at := Vector2(floorf(w / 2.0) - 20, 80)
 	_letters.append(UI.sprite(self, "title_of", at))
 	_homes.append(at)
 	_land_letters()

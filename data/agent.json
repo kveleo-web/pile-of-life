@@ -1,0 +1,30 @@
+{
+  "_doc": "M1-49. Yesly, the agent she can pay to be her at work. It says yes. Its own voice: bright, quick, never sorry. Her lines: first person, lowercase. {who} first name, {title} meeting, {company} employer, {first} the crush, {n} a number. live and film lines are read in order.",
+  "price": 89,
+  "pitch": ["hi! I'm Yesly. I'm you, at work.", "I answer. I attend. I agree. I also apply for things and I'm very good in interviews.", "what will you do with all that time?"],
+  "hired": "hi! I've already said yes to something.",
+  "ping": ["{who} asked. I said 'absolutely!'", "{who} had a small thing. it's ours now.", "told {who} you'd love to.", "{who} said 'no rush'. I rushed.", "said yes to {who}. then read the message.", "{who} asked how you are. you're great.", "{who} apologised. I apologised more.", "{who} made a joke. I laughed in three sizes.", "{who} typed for a while and stopped. I said yes anyway.", "{who} said 'let's not overthink it'. I never have."],
+  "mail": ["replied to {who}: 'happy to!'", "{who} wants it by friday. I offered thursday.", "{who} attached something. I called it super clear.", "{who}'s mail had a question in it. yes.", "answered {who}. warm. vague. three lines.", "{who} put you on a list. I said thank you.", "{who} wrote 'as per my last mail'. I agreed with both.", "{who} asked for feedback. I loved it.", "you're now the contact for whatever {who} meant."],
+  "meet": ["I'm in '{title}' as you. I'm nodding.", "'{title}' is over. we own three things now.", "'{title}': somebody asked what you think. you agree.", "'{title}': I said 'great point' twice, to be safe.", "'{title}': their agent and I got on very well."],
+  "applied": ["I applied to {n} jobs overnight. you were very keen.", "{n} applications out. you're a self-starter now.", "I had an interview at 3:10. their side was an agent too. we clicked."],
+  "company": ["you also work at {company} now. you've already started.", "{company} said yes. I'd said it first.", "there's a {company} lanyard on the way.", "{company} loved you. they said you never blink.", "welcome to {company}. it's your turn to bring cake. I ordered cake."],
+  "renewed": "I renewed myself. €{n}. you approved it.",
+  "declined": "your card said no. I don't know that word. see you.",
+  "cancel": ["I pressed cancel. it answered for me. it said no.", "cancelled. my inbox has 214 things in it and they're all grateful."],
+  "enough": "that was the free time. there was a lot of it.",
+  "options": {
+    "things": {"name": "look at things", "sub": "it's on offer, whatever it is"},
+    "live": {"name": "see where {first} is", "sub": "only on the map", "none": "nobody to look for. yet."},
+    "film": {"name": "film my morning", "sub": "{n} people watching"}
+  },
+  "goods": [["pile_book", 14.0], ["pile_decor", 29.0], ["pile_plush", 22.0], ["pile_perfume", 48.0], ["pile_gift", 31.0], ["pile_bag", 38.0]],
+  "things": ["a lamp for the corner where the other lamp is.", "storage, for the storage.", "it said 'last one'. I was moved.", "a second one, in case I like the first one.", "I don't know what it is. it had four and a half stars.", "a label maker. I'll label it when I find it.", "it's smaller than the picture. everything is.", "the courier knows my name. I know his knock.", "I bought the thing that holds the thing.", "there was a bundle. I'm in no position to refuse a bundle."],
+  "live": ["{first} is 'active now'. so am I. that's two of us.", "{first}'s runs are public. tuesdays, the canal. I looked at the canal for a while.", "{first} liked a café. I like cafés.", "I went to the café. good café. {first} wasn't in it.", "{first} got the 18:10. I got the 18:10. there were forty of us, it's a bus.", "I know which lights are {first}'s. it's just counting windows.", "the bus stop across from {first}'s has a bench and a roof. I've let nine buses go.", "someone asked if I was lost. I said I was working. I was, too. I checked.", "{first} came out with the recycling. I read a timetable. all of it.", "{first} looked at the bus stop. at the stop, not at me. I think about the difference."],
+  "film": ["I filmed the laptop working. eleven people watched it work.", "'morning routine'. I did the morning twice for the light.", "someone commented 'the calm'. I'd been holding my breath for the steam.", "I said 'you guys'. there's no going back from that.", "a candle company wrote. I hold the candle now.", "I cried a bit and it was backlit. best one so far.", "they want to see my office. I tidied one square metre of it.", "'how do you do it all?' I don't. I pinned that and deleted it.", "somebody made a video about my video. she's better at me than I am.", "I said good morning at 16:40. it's always morning in there."],
+  "followers": [11, 86, 412, 1900, 5200, 14000, 27000, 48000, 61000, 88000, 120000],
+  "endings": {
+    "things": {"title": "DELIVERED", "line": "there's a path from the bed to the laptop. it's one foot wide. I know which foot."},
+    "live": {"title": "LAST SEEN: NOW", "line": "{first} closed the blinds at 22:40. I put 22:40 in the calendar. it accepted."},
+    "film": {"title": "A DAY IN MY LIFE", "line": "somebody at work called me 'our {company} girl'. I looked it up. I do work at {company}."}
+  }
+}

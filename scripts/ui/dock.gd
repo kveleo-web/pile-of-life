@@ -1,7 +1,7 @@
 class_name Dock
 extends Control
 ## Bottom bar inside the monitor: launcher, search, work apps, alert bell, speaker, clock.
-## Layout: 24 high, 16x16 pixel icons on an 8-px gap, centred app group, status group on the right.
+## Layout: 24 high, 16x16 pixel icons on a 6-px gap, centred app group, status group on the right.
 
 signal app_pressed(app: String)
 signal alert_pressed
@@ -9,8 +9,8 @@ signal mute_pressed
 
 const H := 24.0
 const ICON := 16.0
-const GAP := 8.0
-const APPS := ["files", "connectinn", "postbox", "ping", "home", "camera"]
+const GAP := 6.0
+const APPS := ["files", "connectinn", "postbox", "ping", "home", "camera", "agent"]
 
 var _icons: Dictionary = {}
 var _badges: Dictionary = {}

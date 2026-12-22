@@ -858,3 +858,27 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - **Start screen** (scripts/ui/title.gd, tools/paint/title.py): a red poster, the title as parcels that drop in one by one, her face out of the heap. Her eyes follow the cursor or whatever is falling, she blinks, clicks drop things, "not today" is refused in varying words, colleagues ping. Logging in buries the screen under the heap.
 - Found while testing: the "full screen" label was wider than its button; the ping bubble's timer outlived the bubble; Godot's `size_changed` did not fire when the window was resized in the browser and left black bars, so the window size is now compared every frame. The engine's KEEP aspect then lost a pixel to float rounding at some sizes (1920x940) and dropped from x3 to x2; the aspect is now IGNORE, which is safe because `_fit()` already chose a matching size.
 - `tests/shots.tscn` is a dev tool: the real game in a window of any size, scripted, saved as PNG.
+
+## M3-04 — the company phone
+
+- Request: "a mobilos méretezéshez ugorjon cégessmobil-kijelzővé össze a screen" (for mobile sizes the screen should fold into a company phone's display).
+- Pixelwright: asset "phone" (spr_96dd6065, v200, 292x430, run_script): case, speaker, asset sticker, a chipped corner. Fallback: a flat bezel.
+- A window taller than 1.15x its width gets the phone. Every app has its own layout; the change waits until nothing is open or asking.
+- Fixed after screenshots: the plant pot stood in front of the clock; "log off" grew over the icons (built outside the tree, the theme makes it taller); tutorial cards and a perfume name overran; a toast freed too early raised an error.
+- New smoke checks open every window at phone size and list any text or button outside it.
+
+## M3-05 — feed, hobbies, breaks, phone icons
+
+- Request: every drawing redrawn, more elaborate but not overly so.
+- Pixelwright (run_script): "feed people" (spr_cf4e0aeb, v203, v205), "feed scenes" (spr_f44e34e9, v204), "close things" (spr_839af5a1, v207).
+- First pass of the people was wrong in three places: two smiles read as clowns, the plait as a ladder, the stubble as scratches. Repaired in v205.
+- Break and hobby pictures were 24 px shown at x2 and x3. They are now drawn at 72 px. Phone icons are drawn at 32 px, not doubled.
+- An empty sheet "feed" (spr_9de999d7) and a rejected set of plants stay in the studio project, unused.
+
+## M1-49 — Yesly
+
+- Request: an agent bought with money that does the work, approves everything, applies and interviews, and leads to different ends: total hoarding, live stalking, or influencer beside a full-time job she can't name.
+- Rules in game_state.gd (AGENT_*), text in data/agent.json, window agent_game.gd, card agent_ending.gd.
+- Pixelwright: "agent endings" (spr_d6c707e4, v209). The studio stopped answering for some minutes: run_script, render_preview and asset_get each timed out after 60 s. The drawing had landed; checked with a preview before exporting, not run twice. The card falls back to screentone without the pictures.
+- Balance, 300 runs each: with the agent hired on day 1 and all free time spent, a run ends on day 6 (shop, film and mixed 100%, live 93% with 3% early collapse). The other bots did not change.
+- Smoke test 243/243, text lint ok. Web build checked in Chromium at 390x844 (x3, touch), turned to landscape, and at 1440x790.

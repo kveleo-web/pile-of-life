@@ -5562,6 +5562,78 @@
         "script": "tools/pixelwright/studio/close-things.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
         "export": "export_build preset png, 1x"
       }
+    },
+    {
+      "id": "end_things",
+      "file": "sprites/end_things.png",
+      "raw": "raw/end_things.png",
+      "size": [
+        264,
+        100
+      ],
+      "batch": "m1-agent",
+      "category": "scene",
+      "prompt": "a path one foot wide between towers of boxes, her from behind at the laptop. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "3a3142",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/agent-endings.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_d6c707e4",
+        "script": "tools/pixelwright/studio/agent-endings.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "end_live",
+      "file": "sprites/end_live.png",
+      "raw": "raw/end_live.png",
+      "size": [
+        264,
+        100
+      ],
+      "batch": "m1-agent",
+      "category": "scene",
+      "prompt": "a bus stop at night across from a building with one lit window. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "3a3142",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/agent-endings.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_d6c707e4",
+        "script": "tools/pixelwright/studio/agent-endings.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
+      "id": "end_film",
+      "file": "sprites/end_film.png",
+      "raw": "raw/end_film.png",
+      "size": [
+        264,
+        100
+      ],
+      "batch": "m1-agent",
+      "category": "scene",
+      "prompt": "a ring light, four laptops in four meetings, four lanyards. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "3a3142",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/agent-endings.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_d6c707e4",
+        "script": "tools/pixelwright/studio/agent-endings.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
     }
   ]
 }

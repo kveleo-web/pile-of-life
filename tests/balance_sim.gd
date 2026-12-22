@@ -22,6 +22,10 @@ const BOTS := {
 	"dreamer":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "", "meet": "drift", "react": 0.85},
 	"romantic":  {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": "", "meet": "drift", "react": 0.5},
 	"performer": {"close": true,  "answer": 1.0, "reply": "own", "shop": 1, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": "", "meet": "watch", "react": 0.5},
+	"agent_shop":  {"close": true, "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "", "agent": "things"},
+	"agent_live":  {"close": true, "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "feed", "jobs": "", "meet": "watch", "agent": "live"},
+	"agent_film":  {"close": true, "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "", "agent": "film"},
+	"agent_mix":   {"close": true, "answer": 1.0, "reply": "own", "shop": 0, "care": true, "repack": 2, "hobby": "", "crush": "refuse", "jobs": "", "agent": "mix"},
 	"hunter":    {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "own"},
 	"clicker":   {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": false, "repack": 1, "hobby": "", "crush": "refuse", "jobs": "easy"},
 	"balanced":  {"close": true,  "answer": 1.0, "reply": "own", "shop": 0, "care": true,  "repack": 2, "hobby": "small", "crush": "refuse", "jobs": "own"},
@@ -169,6 +173,8 @@ func _run(bot: Dictionary) -> Dictionary:
 		if G.mood <= 0.0:
 			return _end("collapse", moods, min_eur, pile7, away_total)
 		moods.append(G.mood)
+		if G.agent_ending() != "":
+			return _end("job", moods, min_eur, pile7, away_total)
 		if OS.get_environment("TRACE") != "" and _trace_left > 0:
 			print("  day %2d  morning %5.1f  evening %5.1f  pile %3d  tabs %2d  debt %4.1f  habits %d  bal %6.0f" % [G.day, morning_mood, G.mood, G.pile.size(), tabs, G.next_day_debt, G.habits_kept(), G.balance])
 		if G.day == 7:
@@ -198,6 +204,13 @@ func _end(kind: String, moods: Array, min_eur: float, pile7: int, away: float) -
 ## What she does with the time between: breaks, her hobby, applications, interviews, private mode.
 func _morning(bot: Dictionary) -> void:
 	var G := GameState
+	if bot.has("agent"):   # (M1-49; its ending is counted under "new job")
+		if not G.agent_on():
+			G.agent_hire()
+		if bot["agent"] == "live" and G.crush.is_empty() and G.day >= 2:
+			G.start_crush(PEOPLE[rng.randi() % PEOPLE.size()], "perfect")
+		for i in 3:
+			G.agent_spend(["things", "film"][rng.randi() % 2] if bot["agent"] == "mix" else bot["agent"])
 	if bot["care"]:
 		for a in [["water", 1, 0.5], ["water", 1, 0.5], ["water", 1, 0.5], ["walk", 20, 2.0], ["cook", 30, 2.0], ["call", 15, 2.0]]:
 			if a[0] == "cook" and not G.pay(3.0):
@@ -244,6 +257,9 @@ func _morning(bot: Dictionary) -> void:
 ## A Ping, a Postbox mail. Answered or missed; in her own words, folded, or by the hat.
 func _interrupt(bot: Dictionary) -> void:
 	var G := GameState
+	if G.agent_on():
+		G.agent_handle("ping", "Mara Lind")
+		return
 	if rng.randf() > bot["answer"]:
 		G.add_mood(G.MISS_HIT)
 		G.count("notifications_missed")
@@ -299,6 +315,9 @@ func _kind(bot: Dictionary, person: String) -> void:
 ## they're on the call; otherwise drift) or "drift". The desktop doesn't run while the call is up.
 func _meeting(bot: Dictionary, m: Dictionary) -> void:
 	var G := GameState
+	if G.agent_on():
+		G.agent_handle("meet", "standup")
+		return
 	var before := G.mood
 	var g0 := int(G.stats.get("glimmers", 0))
 	var mode: String = bot.get("meet", "listen")

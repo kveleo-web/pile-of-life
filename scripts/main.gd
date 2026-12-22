@@ -471,6 +471,9 @@ func _on_fomo(kind: String, line: String) -> void:
 ## A meeting is starting (M1-43). Join now, or a few seconds late (and they notice).
 func _raise_meeting(m: Dictionary) -> void:
 	_shop_toast = ""
+	if GameState.agent_on():
+		_agent_says(GameState.agent_handle("meet", String(m.get("title", "meeting"))))
+		return
 	_pending = {"game": G.MEET, "payload": m, "t": NOTIFY_SECONDS}
 	monitor.show_task("meeting", "meeting, now", String(m.get("title", "meeting")), "they're all in there already.", "join", NOTIFY_SECONDS)
 
@@ -486,11 +489,20 @@ func _land_discussed() -> void:
 		_discussed_in = rng.randf_range(14.0, 24.0)
 
 
+func _agent_says(line: String) -> void:
+	Sfx.play("notify", 1.4)
+	monitor.show_toast("icon_agent", "Yesly", line, 4.0)
+
+
 func _raise_notification(game: int) -> void:
 	_shop_toast = ""
 	var p := _payload(game)
 	if p.is_empty():
 		_interrupt_in = 20.0
+		return
+	if GameState.agent_on() and game in [G.PING, G.POSTBOX]:   # (M1-49) not her problem any more
+		_agent_says(GameState.agent_handle("ping" if game == G.PING else "mail", String(p["contact"] if game == G.PING else p["from"])))
+		_interrupt_in = rng.randf_range(TASK_EVERY.x, TASK_EVERY.y) * 0.8
 		return
 	_pending = {"game": game, "payload": p, "t": NOTIFY_SECONDS}
 	if game == G.RESALE:
@@ -547,6 +559,12 @@ func _on_app(app: String) -> void:
 			monitor.hide_toast()
 			monitor.dock.set_badge("files", false)
 			_open_game(G.PROJECTS, {})
+		"agent":   # Yesly (M1-49)
+			Sfx.play("click")
+			_pending.clear()
+			monitor.hide_toast()
+			monitor.dock.set_badge("agent", false)
+			_open_game(G.AGENT, {})
 		"connectinn":   # the job app (M1-32)
 			Sfx.play("click")
 			_pending.clear()
@@ -597,6 +615,8 @@ func _open_game(game: int, payload: Dictionary) -> void:
 			var mg := MeetingGame.new()
 			mg.setup(payload)
 			w = mg
+		G.AGENT:
+			w = AgentGame.new()
 		G.JOBS:
 			var rg := ConnectinnGame.new()
 			rg.accepted.connect(_new_job)
@@ -628,7 +648,11 @@ func _on_game_finished() -> void:
 	_close_window()
 	monitor.browser.set_interactive(true)
 	if _evening:
-		_show_summary()
+		var how := GameState.agent_ending()
+		if how != "":
+			_agent_end(how)
+		else:
+			_show_summary()
 	else:
 		_interrupt_in = rng.randf_range(TASK_EVERY.x, TASK_EVERY.y) / (1.0 + 0.1 * (GameState.day - 1))
 		if not GameState.as_discussed.is_empty() and _discussed_in <= 0.0:
@@ -688,6 +712,12 @@ func _morning() -> void:
 	while not GameState.as_discussed.is_empty():   # (M1-43) yesterday's meetings, catching up with her
 		var d := GameState.land_discussed()
 		queue.append(["icon_ping", String(d.get("from", "")), String(d.get("line", ""))])
+	for l in GameState.agent_news:
+		queue.append(["icon_agent", "Yesly", l])
+	GameState.agent_news.clear()
+	if GameState.day == 2 and GameState.agent.is_empty():   # an advert, before anything else goes wrong
+		queue.append(["icon_agent", "Yesly", GameState.agent_data()["pitch"][0]])
+		monitor.dock.set_badge("agent", true)
 	for l in GameState.hobby_news:
 		queue.append(["icon_files", "Projects", l])
 	GameState.hobby_news.clear()
@@ -732,6 +762,21 @@ func _new_job(a: Dictionary) -> void:
 	Sfx.play("win")
 	var e := NewJobEnding.new()
 	e.show_for(GameState.day, a, GameState.run_stats, pile.total())
+	e.restart.connect(func():
+		e.queue_free()
+		_start_run())
+	monitor.windows.add_child(e)
+
+
+## Where the free time went (M1-49).
+func _agent_end(how: String) -> void:
+	if not GameState.transition(S.NEW_JOB):
+		return
+	monitor.hide_toast()
+	monitor.browser.set_interactive(false)
+	Sfx.play("day_end")
+	var e := AgentEnding.new()
+	e.show_for(how, GameState.day, pile.total())
 	e.restart.connect(func():
 		e.queue_free()
 		_start_run())

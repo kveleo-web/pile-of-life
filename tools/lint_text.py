@@ -4,7 +4,7 @@ import json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 CHARS = set([chr(c) for c in range(32, 127)] + list("’‘“”…–—é·×€£›‹"))
-OK_PH = {"ex", "k_coffee", "k_lift", "k_drinks", "k_tram", "k_lunch", "k_sea", "word", "name", "first", "role", "coffee", "weekend", "thing", "item", "price", "low", "prop", "for", "promise", "noted", "n", "who",
+OK_PH = {"title", "company", "ex", "k_coffee", "k_lift", "k_drinks", "k_tram", "k_lunch", "k_sea", "word", "name", "first", "role", "coffee", "weekend", "thing", "item", "price", "low", "prop", "for", "promise", "noted", "n", "who",
          "they", "them", "their", "theirs"}
 LIMITS = {"ping_threads.json": {"in": 130, "calm": 110, "fold": 110, "sharp": 110, "ai": 110},
           "postbox_mails.json": {"subject": 46, "body": 190, "draft": 160, "draft_hedged": 160}}

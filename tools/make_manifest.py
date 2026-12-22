@@ -216,6 +216,8 @@ for _n, _d in {"files": "a folder with a red label", "rungs": "a ladder, one run
 for _n, _d in {"hobby_reading": "an open book, a ribbon", "hobby_style": "a laced boot, red sole", "hobby_fitness": "a hex dumbbell on a towel", "hobby_music": "a small keyboard, one lit key", "hobby_organizing": "a labelled drawer of labelled dividers", "hobby_trading": "a phone, one long falling candle",
         "care_water": "a glass of water, a slice, a straw", "care_walk": "a running shoe", "care_meal": "a bowl of noodles, an egg", "care_call": "a phone ringing, someone she knows"}.items():
     assets.append(a(_n + "_lg", (72, 72), "m3-close", "ui", f"close up: {_d}", "f6d6c8"))
+for _n, _d in {"things": "a path one foot wide between towers of boxes, her from behind at the laptop", "live": "a bus stop at night across from a building with one lit window", "film": "a ring light, four laptops in four meetings, four lanyards"}.items():
+    assets.append(a(f"end_{_n}", (264, 100), "m1-agent", "scene", _d, "3a3142"))
 PAINTED = {"mirror_0": "room", "mirror_1": "room", **{f"clip_scene_{n}": "scenes" for n in range(8)}, **{f"clip_person_{c}": "people" for c in "abcdef"},
            **{f"icon_{n}": "icons" for n in ("postbox", "ping", "files", "sheets", "home", "meeting", "start", "alert", "speaker_on", "speaker_off")},
            "desk_monitor_back": "room", **{f"sky_{k}": "room" for k in SKIES}}
@@ -300,6 +302,7 @@ def _studio(id):
     from importlib import util as _u
     sp = _u.spec_from_file_location("studio_slice", pathlib.Path(__file__).parent / "pixelwright/studio_slice.py"); m = _u.module_from_spec(sp); sp.loader.exec_module(m)
     out = {"phone_front": "phone", "mirror_big": "mirror-big", "icon_camera": "mirror-big", "icon_agent": "mirror-big", "desk_monitor_back": "room", "title_back": "title-back", "title_iris": "her", "title_lids": "her", **{q.split()[0]: "things" for q in m.THINGS.split("|")}}
+    if id.startswith("end_"): return "agent-endings"
     if id.startswith("clip_person_"): return "feed-people"
     if id.startswith("clip_scene_"): return "feed-scenes"
     if id.endswith("_lg") and id.startswith(("icon_", "hobby_", "care_")): return "close-things"
@@ -308,7 +311,7 @@ def _studio(id):
     if id.startswith("dream_"): return "dreams"
     if id.startswith("mirror_"): return "mirror"
     return out.get(id)
-STUDIO = {"feed-people": "spr_cf4e0aeb", "feed-scenes": "spr_f44e34e9", "close-things": "spr_839af5a1", "phone": "spr_96dd6065", "mirror-big": "spr_6ee9b51d", "her": "spr_a11864ff", "her-face": "spr_04ad0bf0", "mirror": "spr_533fc50f", "dreams": "spr_87e0a7b4", "cast": "spr_37b46506", "title-back": "spr_e4175523",
+STUDIO = {"agent-endings": "spr_d6c707e4", "feed-people": "spr_cf4e0aeb", "feed-scenes": "spr_f44e34e9", "close-things": "spr_839af5a1", "phone": "spr_96dd6065", "mirror-big": "spr_6ee9b51d", "her": "spr_a11864ff", "her-face": "spr_04ad0bf0", "mirror": "spr_533fc50f", "dreams": "spr_87e0a7b4", "cast": "spr_37b46506", "title-back": "spr_e4175523",
           "room": "spr_121b9919", "things": "spr_dca382ac"}
 for e in assets:
     _n = _studio(e["id"])

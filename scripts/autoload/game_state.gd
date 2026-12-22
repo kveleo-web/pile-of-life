@@ -5,7 +5,7 @@ extends Node
 ## Any state except BOOT may go to COLLAPSE_ENDING. COLLAPSE_ENDING -> BOOT restarts the run.
 
 enum State { BOOT, DESKTOP_IDLE, INTERRUPT_TRANSITION, MINIGAME, DAY_SUMMARY, COLLAPSE_ENDING, NEW_JOB }
-enum Game { NONE, PING, POSTBOX, REPACK, RESALE, BREAK, JOBS, PROJECTS, LATE, MEET }
+enum Game { NONE, PING, POSTBOX, REPACK, RESALE, BREAK, JOBS, PROJECTS, LATE, MEET, AGENT }
 
 const TRANSITIONS := {
 	State.BOOT: [State.DESKTOP_IDLE],
@@ -109,6 +109,17 @@ const CRUSH_MAX := 10
 const CRUSH_REALITY := 0.3                          # chance a night at heat 5+ brings reality
 const DRAIN_PER_HEAT := 0.002                       # rumination, from heat 4
 
+const AGENT_EVERY := 7                               # (M1-49) Yesly bills her once a week
+const AGENT_EASE := 0.8                              # nobody asks her for anything: the drain is lighter
+const DRAIN_PER_COMPANY := 0.006                     # but somebody works at all these places
+const AGENT_PAY := 240.0                             # payday, per extra job it got her
+const AGENT_USES := 3                                # how often a day the free time can be spent
+const AGENT_LIFT := [3.0, 1.5, 0.0]                  # and what each time does, less and less
+const AGENT_MINUTES := 40.0
+const AGENT_YES_PILE := 3                            # every third yes lands on the heap
+const AGENT_END_DAYS := 5                            # the soonest it can end, in days since she hired it
+const AGENT_END_AT := 9                              # and how far into one thing she has to be
+
 signal state_changed(from: int, to: int)
 signal mood_changed(value: float, tier: int)
 signal tier_changed(old_tier: int, new_tier: int)
@@ -165,6 +176,9 @@ var _dream_data := {}
 var reveal_news: Array = []   # (M1-42) this morning's reveal: [{"uid", "outcome", "line", "who"}]
 var owned: Array = []  # purchases: {"uses": mornings of lift left, "lift": per use}; 0 uses = clutter
 
+var agent := {}        # (M1-49) {"since", "on", "bill", "yes", "companies", "cancel", "today", "free": {"things", "live", "film"}}
+var agent_news: Array = []
+var _agent_data := {}
 var stats := {}       # per-day counters, reset by start_day()
 var run_stats := {}   # whole-run counters
 
@@ -207,6 +221,8 @@ func reset_run() -> void:
 	crush = {}
 	crushes_over.clear()
 	crush_news.clear()
+	agent = {}
+	agent_news.clear()
 	forum = {"thread": 0, "shown": 0, "read": []}
 	_bags = {}
 	seen_story = {}
@@ -294,6 +310,8 @@ func tick_desktop(delta: float, open_tabs: int) -> void:
 		+ DRAIN_PER_HOBBY_STAGE * maxf(0.0, hobby_stage() - (HOBBY_LINE - 1)) \
 		+ (DRAIN_PER_HEAT * crush_heat() if crush_heat() >= 4 else 0.0)
 	drain *= 1.0 - HABIT_EASE * habits_kept()
+	if agent_on():
+		drain = drain * AGENT_EASE + DRAIN_PER_COMPANY * agent["companies"].size()
 	add_mood(-drain * delta)
 	var before := int(clock_min)
 	clock_min = minf(clock_min + delta * (DAY_END_MIN - DAY_START_MIN) / DAY_REAL_SECONDS, DAY_END_MIN)
@@ -342,6 +360,7 @@ func end_day_and_sleep() -> float:
 	start_day()
 	resolve_jobs()
 	settle_money()
+	_agent_night()
 	_hobby_night()
 	if hobby_news.is_empty() and not hobby.is_empty():
 		hobby_news.append(hobby_muse())
@@ -392,9 +411,10 @@ func settle_money() -> void:
 		add_mood(-2.0)
 		money_news.append(["rent", RENT])
 	if day % 7 == PAY_DAY % 7:
-		set_balance(balance + PAY)
+		var pay_in: float = PAY + (AGENT_PAY * agent["companies"].size() if agent_on() else 0.0)
+		set_balance(balance + pay_in)
 		add_mood(4.0)
-		money_news.append(["pay", PAY])
+		money_news.append(["pay", pay_in])
 	if balance < 0.0:
 		set_balance(balance - OVERDRAFT_FEE)
 		add_mood(-1.0)
@@ -1388,3 +1408,131 @@ func land_discussed() -> Dictionary:
 	add_to_pile("pile_notif")
 	return d
 
+
+# ---- the agent (M1-49) ------------------------------------------------------
+## Yesly: she pays, it works. It says yes to everyone, sits in her meetings, applies, interviews and
+## accepts. What is left over is time, and the run ends on whatever she did with it.
+func agent_data() -> Dictionary:
+	if _agent_data.is_empty():
+		var f := FileAccess.open("res://data/agent.json", FileAccess.READ)
+		var d = JSON.parse_string(f.get_as_text()) if f else null
+		_agent_data = d if d is Dictionary else {}
+	return _agent_data
+
+
+func agent_on() -> bool:
+	return bool(agent.get("on", false))
+
+
+func agent_hire() -> bool:
+	if agent_on() or not pay(float(agent_data().get("price", 89))):
+		return false
+	if agent.is_empty():
+		agent = {"since": day, "yes": 0, "companies": [], "today": 0, "free": {"things": 0, "live": 0, "film": 0}}
+	agent["on"] = true
+	agent["cancel"] = 0
+	agent["bill"] = day + AGENT_EVERY
+	return true
+
+
+## The first try, it answers for her. The second one works.
+func agent_cancel() -> String:
+	agent["cancel"] = int(agent.get("cancel", 0)) + 1
+	agent["on"] = int(agent["cancel"]) < 2
+	return agent_data()["cancel"][int(agent["cancel"]) - 1]
+
+
+## Somebody wants something ("ping", "mail") or a meeting starts ("meet"). It says yes.
+func agent_handle(kind: String, who: String) -> String:
+	agent["yes"] = int(agent["yes"]) + 1
+	count("agent_yes")
+	if int(agent["yes"]) % AGENT_YES_PILE == 0:
+		add_to_pile("pile_mail")
+	return pick("agent." + kind, agent_data()[kind]).replace("{who}", who.get_slice(" ", 0)).replace("{title}", who)
+
+
+func agent_free_left() -> int:
+	return AGENT_USES - int(agent.get("today", 0))
+
+
+func agent_followers() -> int:
+	var f: Array = agent_data()["followers"]
+	return int(f[mini(int(agent["free"]["film"]), f.size()) - 1]) if int(agent["free"]["film"]) > 0 else 0
+
+
+## Her free time: "things", "live" or "film". Returns her line, or "" if it can't be done.
+func agent_spend(what: String) -> String:
+	if not agent_on() or agent_free_left() <= 0 or (what == "live" and crush.is_empty()):
+		return ""
+	var d := agent_data()
+	var lift: float = AGENT_LIFT[int(agent["today"])]
+	var n := int(agent["free"][what])
+	if what == "things":
+		var g: Array = d["goods"][pick_i("agent.goods", d["goods"].size())]
+		if not buy(g[0], float(g[1]), lift):
+			return "card declined. I looked at it for a bit longer."
+	else:
+		add_mood(lift)
+		next_day_debt += 1.0
+		if what == "live":
+			feed_crush(1)
+	agent["today"] = int(agent["today"]) + 1
+	agent["free"][what] = n + 1
+	count("agent_" + what)
+	clock_min = minf(clock_min + AGENT_MINUTES, DAY_END_MIN)   # nobody misses her: no debt for being away
+	clock_changed.emit(int(clock_min))
+	var pool: Array = d[what]
+	return fill(pick("agent.things", pool) if what == "things" else String(pool[mini(n, pool.size() - 1)]))
+
+
+## Nights: it bills her, applies, takes the interviews and says yes to the offers.
+func _agent_night() -> void:
+	if not agent_on():
+		return
+	var d := agent_data()
+	agent["today"] = 0
+	if day >= int(agent["bill"]):
+		var price := float(d["price"])
+		if not can_afford(price):
+			agent["on"] = false
+			agent_news.append(d["declined"])
+			return
+		set_balance(balance - price)
+		agent["bill"] = day + AGENT_EVERY
+		agent_news.append(String(d["renewed"]).replace("{n}", str(int(price))))
+	for a in applications:   # hers too: it's very thorough
+		if a["status"] == "interview":
+			a["status"] = "waiting"
+			a["score"] = 2
+			a["due"] = day + 1
+		elif a["status"] == "offer":
+			a["status"] = "taken"
+			_agent_company(String(a["job"]["company"]))
+	job_news = job_news.filter(func(n): return not n[0] in ["interview", "offer"])
+	var since := day - int(agent["since"])
+	if since % 2 == 1:
+		var n := 6 + since * 5
+		count("applied", n)
+		agent_news.append(pick("agent.applied", d["applied"]).replace("{n}", str(n)))
+	else:
+		var open: Array = ConnectinnGame.data().get("openings", []).map(func(o): return String(o["company"])).filter(func(c): return not agent["companies"].has(c))
+		if not open.is_empty():
+			_agent_company(open[randi() % open.size()])
+
+
+func _agent_company(company: String) -> void:
+	if agent["companies"].has(company):
+		return
+	agent["companies"].append(company)
+	agent_news.append(pick("agent.company", agent_data()["company"]).replace("{company}", company))
+
+
+## What the free time turned into: "things", "live", "film", or "" while it is still only free time.
+func agent_ending() -> String:
+	if not agent_on() or day - int(agent["since"]) < AGENT_END_DAYS:
+		return ""
+	var best := ""
+	for k in ["things", "live", "film"]:
+		if int(agent["free"][k]) >= AGENT_END_AT and (best == "" or int(agent["free"][k]) > int(agent["free"][best])):
+			best = k
+	return "" if best == "live" and crush.is_empty() else best

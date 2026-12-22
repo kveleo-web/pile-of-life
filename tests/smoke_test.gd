@@ -612,6 +612,8 @@ func _ready() -> void:
 	check(await wait_state(S.DESKTOP_IDLE), "start over -> DESKTOP_IDLE")
 	check(GameState.day == 1 and GameState.pile.is_empty() and main.pile.items.is_empty(), "run reset")
 
+	await _agent()
+
 	print("== new job")
 	main._on_app("connectinn")
 	check(await wait_state(S.MINIGAME) and main._window is ConnectinnGame, "the ladder in the dock opens Connectinn")
@@ -923,7 +925,9 @@ func _phone() -> void:
 	var meet := MeetingGame.new()
 	meet.setup(GameState.standup())
 	await fit_w.call(meet, "meeting")
-	for c in [RepackGame, BreakGame, ProjectsGame, ConnectinnGame, StayLate]:
+	await fit_w.call(AgentGame.new(), "yesly, not hired")
+	GameState.agent_hire()
+	for c in [AgentGame, RepackGame, BreakGame, ProjectsGame, ConnectinnGame, StayLate]:
 		await fit_w.call(c.new(), c.get_global_name())
 	var tut := Tutorial.new()
 	main.monitor.windows.add_child(tut)
@@ -952,6 +956,65 @@ func _phone() -> void:
 	check(not Monitor.phone and main.monitor.browser.tabs.size() == titles.size() and main.pile.position == Vector2(480, 0), "and back to the monitor, heap and all")
 	GameState.reset_run()
 	GameState.set_mood(80.0)
+
+
+## Yesly (M1-49): it is paid for, it says yes, it gets her jobs, and the free time ends in one of three ways.
+func _agent() -> void:
+	print("== the agent")
+	main._start_run()
+	await get_tree().process_frame
+	GameState.debug_freeze_mood = true
+	var d := GameState.agent_data()
+	var money := GameState.balance
+	check(GameState.agent_hire() and GameState.agent_on() and is_equal_approx(GameState.balance, money - float(d["price"])), "hiring Yesly costs its week")
+	check(not GameState.agent_hire(), "it can't be hired twice")
+	main._pending = {}
+	main._raise_notification(G.PING)
+	main._raise_notification(G.POSTBOX)
+	main._raise_meeting({"title": "standup"})
+	check(main._pending.is_empty() and int(GameState.agent["yes"]) == 3, "messages, mail and meetings never reach her")
+	check(GameState.pile.count("pile_mail") == 1, "every third yes lands on the heap")
+	check(GameState.agent_spend("live") == "", "nobody to look for without a crush")
+	var before := GameState.clock_min
+	var line := GameState.agent_spend("film")
+	check(line == d["film"][0] and GameState.agent_followers() == int(d["followers"][0]) and GameState.clock_min > before, "filming is read in order, gathers people, takes time")
+	GameState.agent_spend("things")
+	GameState.agent_spend("film")
+	check(GameState.agent_spend("film") == "", "three times a day, then that was the free time")
+	GameState.applications.clear()
+	GameState.applications.append({"job": {"title": "x", "company": "Test & Sons"}, "status": "offer", "due": 0, "style": "own", "score": 2, "day": 1})
+	GameState.set_balance(5000.0)
+	for i in 8:
+		GameState.end_day_and_sleep()
+	check(GameState.agent["companies"].has("Test & Sons") and GameState.agent["companies"].size() >= 3, "it takes her offers and finds more: %s" % [GameState.agent["companies"]])
+	check(int(GameState.agent["bill"]) > GameState.day, "it renews itself")
+	check(GameState.agent_ending() == "", "free time alone ends nothing")
+	GameState.start_crush("Teo Marchetti", "there you go")
+	var long := []
+	for k in ["ping", "mail", "meet", "applied", "company", "things", "live", "film"]:
+		for l in d[k]:
+			if Monitor.wrap_count(GameState.fill(l), 248.0) > 3:
+				long.append(l)
+	check(long.is_empty(), "every line fits its box, also on the phone: %s" % [long])
+	for how in ["things", "live", "film"]:
+		GameState.agent["free"] = {"things": 0, "live": 0, "film": 0}
+		GameState.agent["free"][how] = GameState.AGENT_END_AT
+		check(GameState.agent_ending() == how, "nine times into '%s' is an ending" % how)
+		var e := AgentEnding.new()
+		e.show_for(how, 9, 40)
+		main.monitor.windows.add_child(e)
+		await get_tree().process_frame
+		var out := []
+		_hangs_out(e, Rect2(e.global_position, e.size), how, out)
+		check(out.is_empty(), "the ending stays on the screen: %s" % [out])
+		e.queue_free()
+	GameState.agent_cancel()
+	check(GameState.agent_on(), "the first cancel, it answers for her")
+	GameState.agent_cancel()
+	check(not GameState.agent_on() and GameState.agent_ending() == "", "the second one works")
+	GameState.debug_freeze_mood = false
+	main._start_run()
+	await get_tree().process_frame
 
 
 func _hangs_out(n: Node, box: Rect2, name: String, out: Array) -> void:

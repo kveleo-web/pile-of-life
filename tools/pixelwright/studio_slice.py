@@ -38,6 +38,7 @@ def main():
     cut(sheet("phone"), 0, 0, 292, 430, "phone_front")
     for i in range(6): cut(sheet("feed-people"), i * 72, 0, 72, 72, "clip_person_" + "abcdef"[i])
     for i in range(8): cut(sheet("feed-scenes"), i % 4 * 140, i // 4 * 76, 140, 76, f"clip_scene_{i}")
+    for i, n in enumerate(("things", "live", "film")): cut(sheet("agent-endings"), 0, i * 102, 264, 100, "end_" + n)
     z = sheet("close-things")
     for i, n in enumerate(ICONS32): cut(z, i * 34, 0, 32, 32, f"icon_{n}_lg")
     for r, row in enumerate(CLOSE):

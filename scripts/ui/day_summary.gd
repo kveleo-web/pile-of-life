@@ -26,6 +26,9 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 		["stayed late for someone", str(stats.get("late", 0))],
 		["applied · interviews", "%d · %d" % [stats.get("applied", 0), stats.get("interviews", 0)]],
 	]
+	if GameState.agent_on():   # (M1-49) it does the applying now
+		work[9] = ["companies I work at", str(1 + GameState.agent["companies"].size())]
+		work[3] = ["yeses it said for me", str(stats.get("agent_yes", 0))]
 	var home := [
 		["breaks taken", str(stats.get("breaks", 0))],
 		["habits kept", str(GameState.habits_kept())],

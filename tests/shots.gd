@@ -49,6 +49,13 @@ func _ready() -> void:
 				print("shot sizes: ", a[1], " tried, ", bad, " bad")
 			"press":   # a method of the open window
 				main._window.callv(a[1], Array(a.slice(2)))
+			"agent":   # hired some days ago, with this much of each free time behind her
+				GameState.start_crush("Teo Marchetti", "there you go")
+				GameState.agent_hire()
+				GameState.agent["since"] = GameState.day - 6
+				GameState.agent["companies"] = ["Fenwick Rail", "Vantage Loop", "Bread, mostly"]
+				GameState.agent["yes"] = 47
+				GameState.agent["free"] = {"things": int(a[1]), "live": int(a[2]), "film": int(a[3])}
 			"hobby":
 				GameState.start_hobby(GameState.hobby_open_ids()[0])
 			"size":

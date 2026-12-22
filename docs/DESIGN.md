@@ -216,6 +216,7 @@ event through the current crush:
 | **Collapse: gone grey** | mood hits 0 in the gap | the heap in the dark, props facing the wall |
 | **They leave** | the person she's fixed on at the end of week 2 leaves (Lisbon, the startup) | she signs the farewell card too carefully |
 | **The new job** | she accepts an offer | she leaves them first; the props come with her in boxes |
+| **Delivered / Last seen: now / A day in my life** (M1-49, done) | Yesly hired at least 5 days ago, and 9 goes at one use of the free time | the path one foot wide / the bus stop / the ring light and four laptops |
 | **Enough** | day 14, the fire small, at least one hobby hers, a prop let go | "I made the kettle loop again. just for me. it's still good." |
 
 Every ending card names the people of the week in order ("Hendrik, then Teo, then nobody for
@@ -237,6 +238,12 @@ The room is dark and the monitor is its only lamp (M3-01). It is painted at 1280
 stress adds red and a colder blue, critical goes acid green with a last drop of red. The style
 never changes; only the inks do. This is also why there are no more regraded/reshaded copies
 of the same sprite: one drawing, every mood.
+
+From M3-02 on the drawings are made in Pixelwright again, by scripts kept in `tools/pixelwright/studio/`
+and cut by `studio_slice.py`. Anything shown large is drawn at that size, never enlarged. Body text is
+Departure Mono, because the player reads for an hour.
+
+In a window taller than wide the screen is a 292x430 phone (M3-04): own layout for every app, same rules.
 
 - **Meeting window:** camera tiles (small faces in the clip-people style), a slide frame, a raised-hand icon.
 - **Daydream vignettes:** 6–8 small scenes (a bar table, a tram at night, a kitchen for two, a
@@ -279,6 +286,10 @@ that pools are reachable.
 | **M1-46** | **Fire and gap.** Fuel model, the grey gap, chained crushes; balance with the new bots. | Simulation targets in 4.5 hold. |
 | **M1-47** | **The office through their eyes.** Crush variants on story threads; glimmers and the hunt. | Every arc thread has variants for at least 4 people. |
 | **M1-48** | **Endings and trim.** The five endings, the people-of-the-week card, the tutorial rewritten ("you're not playing her job. you're playing who she's doing it for."), quieter jobs and money. | Every ending reachable in tests; full playtest on the web build. |
+| **M1-49** | **Yesly.** The agent: €89 a week, says yes to everyone, collects jobs; her free time ends as the heap, the bus stop or the ring light. | Done: three endings reachable in tests and in the simulation. |
+| **M3-03 to M3-05** | **Camera and mirror, task cards, calmer font and pace; the company phone; feed, hobbies, breaks and phone icons redrawn.** | Done. |
+
+M1-41 to M1-44 are done; M1-45 to M1-48 are open.
 
 Each milestone: EXPERIMENT_LOG entry, smoke test green, text lint green, a web build, and an
 updated artifact.
