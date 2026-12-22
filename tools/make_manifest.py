@@ -218,6 +218,9 @@ for _n, _d in {"hobby_reading": "an open book, a ribbon", "hobby_style": "a lace
     assets.append(a(_n + "_lg", (72, 72), "m3-close", "ui", f"close up: {_d}", "f6d6c8"))
 for _n, _d in {"things": "a path one foot wide between towers of boxes, her from behind at the laptop", "live": "a bus stop at night across from a building with one lit window", "film": "a ring light, four laptops in four meetings, four lanyards"}.items():
     assets.append(a(f"end_{_n}", (264, 100), "m1-agent", "scene", _d, "3a3142"))
+for _n in [f"scent_bottle_{i}" for i in range(5)] + ["scent_it_bottle"]:
+    for _z in (2, 3):
+        assets.append(a(f"{_n}_x{_z}", (16 * _z, 28 * _z), "m3-small", "ui", f"{_n}, drawn at {_z} times the size", "f6d6c8"))
 PAINTED = {"mirror_0": "room", "mirror_1": "room", **{f"clip_scene_{n}": "scenes" for n in range(8)}, **{f"clip_person_{c}": "people" for c in "abcdef"},
            **{f"icon_{n}": "icons" for n in ("postbox", "ping", "files", "sheets", "home", "meeting", "start", "alert", "speaker_on", "speaker_off")},
            "desk_monitor_back": "room", **{f"sky_{k}": "room" for k in SKIES}}
@@ -301,7 +304,10 @@ def _studio(id):
     """M3-02: which studio sheet (tools/pixelwright/studio) a sprite was cut from."""
     from importlib import util as _u
     sp = _u.spec_from_file_location("studio_slice", pathlib.Path(__file__).parent / "pixelwright/studio_slice.py"); m = _u.module_from_spec(sp); sp.loader.exec_module(m)
-    out = {"phone_front": "phone", "mirror_big": "mirror-big", "icon_camera": "mirror-big", "icon_agent": "mirror-big", "desk_monitor_back": "room", "title_back": "title-back", "title_iris": "her", "title_lids": "her", **{q.split()[0]: "things" for q in m.THINGS.split("|")}}
+    out = {"phone_front": "phone", "mirror_big": "mirror-big", "desk_monitor_back": "room", "title_back": "title-back", "title_iris": "her", "title_lids": "her", **{q.split()[0]: "things" for q in m.THINGS.split("|")}}
+    if id in m.SMALL: return "small-things"
+    if id.startswith("sky_"): return "skies"
+    if id.endswith(("_x2", "_x3")) or id.startswith("scent_bottle_"): return "bottles"
     if id.startswith("end_"): return "agent-endings"
     if id.startswith("clip_person_"): return "feed-people"
     if id.startswith("clip_scene_"): return "feed-scenes"
@@ -311,7 +317,7 @@ def _studio(id):
     if id.startswith("dream_"): return "dreams"
     if id.startswith("mirror_"): return "mirror"
     return out.get(id)
-STUDIO = {"agent-endings": "spr_d6c707e4", "feed-people": "spr_cf4e0aeb", "feed-scenes": "spr_f44e34e9", "close-things": "spr_839af5a1", "phone": "spr_96dd6065", "mirror-big": "spr_6ee9b51d", "her": "spr_a11864ff", "her-face": "spr_04ad0bf0", "mirror": "spr_533fc50f", "dreams": "spr_87e0a7b4", "cast": "spr_37b46506", "title-back": "spr_e4175523",
+STUDIO = {"skies": "spr_ce24fff3", "bottles": "spr_56594eb4", "small-things": "spr_59dee5bd", "agent-endings": "spr_d6c707e4", "feed-people": "spr_cf4e0aeb", "feed-scenes": "spr_f44e34e9", "close-things": "spr_839af5a1", "phone": "spr_96dd6065", "mirror-big": "spr_6ee9b51d", "her": "spr_a11864ff", "her-face": "spr_04ad0bf0", "mirror": "spr_533fc50f", "dreams": "spr_87e0a7b4", "cast": "spr_37b46506", "title-back": "spr_e4175523",
           "room": "spr_121b9919", "things": "spr_dca382ac"}
 for e in assets:
     _n = _studio(e["id"])

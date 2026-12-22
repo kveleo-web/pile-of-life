@@ -53,8 +53,8 @@ if it ends first, the dream waits.
 
 Redrawn in [Pixelwright](https://studio.pixelwright.app), a pixel-art studio driven here by scripts:
 her face in six states, ten colleagues with three expressions each, the room, the mirror, the things on
-the heap, the start screen, the daydreams, the people and rooms in the feed, the hobbies, the breaks and
-the phone's icons.
+the heap, the start screen, the daydreams, the people and rooms in the feed, the hobbies, the breaks, the
+perfumes and shop goods, every icon, and the view from her window at six times of day.
 
 - Everything on screen is five inks plus a soft one for small text, with fixed screentone in place of blends. The set changes with her mood.
 - One pixel size, whole-number scaling, no smoothing.
@@ -119,8 +119,7 @@ python3 tools/pixelwright/studio_slice.py && python3 tools/make_manifest.py && p
 ## Not done yet
 
 Hobbies that copy whoever she's fixed on, the grey days after it's over, the office changing with who
-she's looking at, and the last endings. The smallest icons, the shop thumbnails and the sky are still
-the earlier drawings. Balance is tuned with simulated players, not real ones.
+she's looking at, and the last endings. Balance is tuned with simulated players, not real ones.
 
 ## Credits
 

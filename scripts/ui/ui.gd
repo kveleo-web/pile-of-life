@@ -54,7 +54,11 @@ static func paper_box(margin: int = 3) -> StyleBoxFlat:
 	return sb
 
 
+## A sprite at a whole-number size. If it was also drawn at that size (id_x2, id_x3), that drawing is used.
 static func sprite(parent: Node, id: String, pos: Vector2, scale: int = 1) -> TextureRect:
+	if scale > 1 and Assets.entries.has("%s_x%d" % [id, scale]):
+		id = "%s_x%d" % [id, scale]
+		scale = 1
 	var t := TextureRect.new()
 	t.texture = Assets.tex(id)
 	t.position = pos

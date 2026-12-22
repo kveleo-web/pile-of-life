@@ -636,7 +636,7 @@ class ReelTubeView extends Control:
 			_who.position = Vector2(v[4], 76 - 72) * 2
 		_bottle.visible = v[1] != ""
 		if v[1] != "":
-			_bottle.texture = Assets.tex(v[1])
+			_bottle.texture = Assets.tex(v[1] + "_x3" if Assets.entries.has(v[1] + "_x3") else v[1])
 		_rain.visible = String(v[0]).contains("noise")
 		_length = _rng.randi_range(8, 40) * 60.0
 		_progress = 0.0

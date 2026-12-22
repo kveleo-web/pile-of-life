@@ -882,3 +882,14 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Pixelwright: "agent endings" (spr_d6c707e4, v209). The studio stopped answering for some minutes: run_script, render_preview and asset_get each timed out after 60 s. The drawing had landed; checked with a preview before exporting, not run twice. The card falls back to screentone without the pictures.
 - Balance, 300 runs each: with the agent hired on day 1 and all free time spent, a run ends on day 6 (shop, film and mixed 100%, live 93% with 3% early collapse). The other bots did not change.
 - Smoke test 243/243, text lint ok. Web build checked in Chromium at 390x844 (x3, touch), turned to landscape, and at 1440x790.
+
+## M3-06 — the small drawings
+
+- Request: "Maradék apró rajzok" (the remaining small drawings).
+- Pixelwright (run_script): "skies" (spr_ce24fff3, v213), "bottles" (spr_56594eb4, v214, v217, v218), "small things" (spr_59dee5bd, v215, v216).
+- **Skies:** one street, six times of day, composed for the panes the window leaves open. The slab keeps the 4x11 window grid the game's walking light uses.
+- **Bottles:** they were 16x28, shown at x2 and x3. They are now drawn at all three sizes; `UI.sprite` picks `id_x2` or `id_x3` when it exists.
+- **Small things:** 12 icons, speakers, the hat, 5 favicons, 3 tags, 6 cart goods, 6 hobby thumbnails, the muted microphone, two slides.
+- Failures: the first ClipTok favicon was a music note, too close to a real app, replaced by a clapperboard. The sixth large bottle fell one pixel outside the sheet and was skipped. One script stopped on a null colour and drew nothing; fixed and run again.
+- Left as they were: the plants (kept on request), the title letters, the window frames, the 1x heap items that only serve as a fallback, and five old maze sprites nothing uses.
+- Smoke test 243/243, 266 sprites valid.
