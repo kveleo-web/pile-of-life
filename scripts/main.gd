@@ -22,10 +22,12 @@ var rng := RandomNumberGenerator.new()
 var plant_kind := "plant"
 
 const CORE := Vector2(640, 360)      # what every layout is drawn for
+const PHONE := Vector2(292, 430)     # the least a phone needs: all of it
 const NEED := Vector2(640, 302)      # the least of it that has to be on screen: everything above the desk
 var view := CORE                     # the whole picture, in game pixels: the core and the room around it
 var title: TitleScreen
 var mirror: MirrorView
+var _swap_later := false             # the window changed shape in the middle of something
 var _win := Vector2i.ZERO            # the window _fit() last laid out for
 var _title_layer: CanvasLayer
 var _shown_mood := 1.0
@@ -56,23 +58,7 @@ func _ready() -> void:
 		for i in GameState.pile.size():
 			pile.add_item(GameState.pile[i], false, GameState.prop_tag_at(i)))
 	GameState.tier_changed.connect(func(_o, n): plant.texture = Assets.tex("%s_tier_%d" % [plant_kind, n]))
-	monitor.toast_pressed.connect(func():
-		if _pending.is_empty() and _shop_toast != "":
-			monitor.hide_toast()
-			monitor.browser.focus_kind(_shop_toast)
-			_shop_toast = ""
-		else:
-			_answer_pending(true))
-	monitor.browser.fomo.connect(_on_fomo)
-	monitor.browser.hint.connect(func(line):
-		if _pending.is_empty() and GameState.state == S.DESKTOP_IDLE:
-			_shop_toast = ""
-			monitor.show_toast("icon_alert", "Hint", line, 3.5))
-	monitor.dock.app_pressed.connect(_on_app)
-	monitor.dock.alert_pressed.connect(func():
-		if not _pending.is_empty():
-			_answer_pending(true))
-	monitor.dock.mute_pressed.connect(Sfx.toggle_mute)
+	_wire_monitor()
 	debug.force_game.connect(func(g): _force(g))
 	debug.force_end_day.connect(func(): GameState.clock_min = GameState.DAY_END_MIN)
 	debug.force_collapse.connect(func(): GameState.set_mood(0.0))
@@ -105,16 +91,25 @@ func _ready() -> void:
 ## The picture fills the window (M3-01): the biggest whole-number scale that still shows the core,
 ## and more of the room wherever there is space left over. Pixels stay square and equal.
 static func fit_scale(win: Vector2) -> int:
-	return maxi(1, int(minf(win.x / NEED.x, win.y / NEED.y)))
+	var n := PHONE if Monitor.phone else NEED
+	return maxi(1, int(minf(win.x / n.x, win.y / n.y)))
+
+
+## Taller than wide: the monitor folds up into the company phone (M3-04).
+static func wants_phone(win: Vector2) -> bool:
+	return win.y > win.x * 1.15
 
 
 static func fit_view(win: Vector2) -> Vector2:
-	if win.x < NEED.x or win.y < NEED.y:
-		return CORE
+	var n := PHONE if Monitor.phone else NEED
+	if win.x < n.x or win.y < n.y:
+		return n if Monitor.phone else CORE
 	return (win / fit_scale(win)).floor()
 
 
 static func fit_origin(v: Vector2) -> Vector2:
+	if Monitor.phone:   # the phone stands at the bottom; what is left above it is her room
+		return Vector2(floorf(v.x / 2.0), v.y) - Monitor.POS - Vector2(Monitor.SIZE.x / 2.0, Monitor.SIZE.y)
 	var y := floorf((v.y - CORE.y) * 0.6) if v.y > CORE.y else maxf(v.y - 319.0, -3.0) if v.y < 319.0 else 0.0
 	return Vector2(floorf((v.x - CORE.x) / 2.0), y)
 
@@ -123,10 +118,14 @@ func _fit() -> void:
 	var w := get_window()
 	_win = w.size
 	var win := Vector2(_win)
-	view = fit_view(win) if DisplayServer.get_name() != "headless" else CORE
-	w.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER if win.x >= NEED.x and win.y >= NEED.y else Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+	if DisplayServer.get_name() != "headless" and wants_phone(win) != Monitor.phone:
+		_swap(not Monitor.phone)
+	view = fit_view(win) if DisplayServer.get_name() != "headless" else (PHONE if Monitor.phone else CORE)
+	var n := PHONE if Monitor.phone else NEED
+	var whole := win.x >= n.x and win.y >= n.y
+	w.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER if whole else Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	# KEEP derives one side from the other in floats and can lose a pixel, and with it a whole step of scale
-	w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE if win.x >= NEED.x and win.y >= NEED.y else Window.CONTENT_SCALE_ASPECT_KEEP
+	w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE if whole else Window.CONTENT_SCALE_ASPECT_KEEP
 	w.content_scale_size = Vector2i(view)
 	position = fit_origin(view)
 	debug.get_child(0).position = Vector2(position.x, position.y + minf(0.0, view.y - position.y - CORE.y))
@@ -140,6 +139,83 @@ func _fit() -> void:
 		title.fit(view)
 	if mirror:
 		mirror.fit(position, view)
+
+
+## Only between things: never under an open window, a waiting task or an ending.
+func _can_swap() -> bool:
+	return title != null or (GameState.state == S.DESKTOP_IDLE and _window == null and _pending.is_empty() and mirror == null)
+
+
+## Put the monitor away and take the phone out, or back (M3-04). Her tabs come along.
+func _swap(on: bool) -> void:
+	_swap_later = not _can_swap()
+	if _swap_later:
+		return
+	var tabs: Array = []
+	var at := -1
+	for t in monitor.browser.tabs:
+		if t == monitor.browser.active:
+			at = tabs.size()
+		tabs.append([t.kind, t.title, t.sticky_left])
+	remove_child(monitor)
+	monitor.queue_free()
+	Monitor.set_phone(on)
+	monitor = Monitor.new()
+	add_child(monitor)
+	_wire_monitor()
+	for t in tabs:
+		monitor.browser.open_tab(t[0], false, t[1])
+		monitor.browser.tabs[-1].sticky_left = t[2]
+	if at >= 0:
+		monitor.browser._set_active(monitor.browser.tabs[at])
+	monitor.camera.visible = CameraWindow.on
+	_order()
+
+
+## On the desk the heap grows in front of everything; the phone is held up in front of the heap.
+func _order() -> void:
+	for n in ([pile, plant, monitor, frame] if Monitor.phone else [monitor, frame, pile, plant]):
+		var at: int = debug.get_index()
+		move_child(n, at - 1 if n.get_index() < at else at)   # each one just under the debug layer
+	if Monitor.phone:
+		plant.position = Vector2(Monitor.POS.x + 8, Monitor.POS.y - 70)
+		_place_pile(true)
+	else:
+		plant.position = Vector2(468, 247)
+		pile.position = Vector2(480, 0)
+
+
+## The heap rises over the top edge of the phone, a full heap to the top of the picture.
+func _place_pile(at_once := false) -> void:
+	if GameState.state == S.COLLAPSE_ENDING:
+		return
+	var h := pile.top_height()
+	var room := maxf(0.0, view.y - Monitor.SIZE.y - 6.0)
+	var shown := minf(h, 12.0 + (room - 12.0) * h / Pile.MAX_TOP) if room > 12.0 else 0.0
+	var want := Monitor.POS.y - 334.0 + h - shown
+	pile.position.x = Monitor.POS.x + 126.0
+	pile.position.y = want if at_once else move_toward(pile.position.y, want, 1.0)
+
+
+func _wire_monitor() -> void:
+	monitor.camera.mirror_pressed.connect(open_mirror)
+	monitor.toast_pressed.connect(func():
+		if _pending.is_empty() and _shop_toast != "":
+			monitor.hide_toast()
+			monitor.browser.focus_kind(_shop_toast)
+			_shop_toast = ""
+		else:
+			_answer_pending(true))
+	monitor.browser.fomo.connect(_on_fomo)
+	monitor.browser.hint.connect(func(line):
+		if _pending.is_empty() and GameState.state == S.DESKTOP_IDLE:
+			_shop_toast = ""
+			monitor.show_toast("icon_alert", "Hint", line, 3.5))
+	monitor.dock.app_pressed.connect(_on_app)
+	monitor.dock.alert_pressed.connect(func():
+		if not _pending.is_empty():
+			_answer_pending(true))
+	monitor.dock.mute_pressed.connect(Sfx.toggle_mute)
 
 
 # ---------------------------------------------------------------- start screen (M3-01)
@@ -208,9 +284,10 @@ func _build() -> void:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			open_mirror())
 	add_child(glass)
+	if DisplayServer.get_name() != "headless":
+		Monitor.set_phone(wants_phone(Vector2(get_window().size)))
 	monitor = Monitor.new()
 	add_child(monitor)
-	monitor.camera.mirror_pressed.connect(open_mirror)
 	frame = ColorRect.new()
 	frame.size = size
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -231,6 +308,7 @@ func _build() -> void:
 	move_child(pile, plant.get_index())   # pile behind, plant in front of it
 	debug = DebugOverlay.new()
 	add_child(debug)
+	_order()
 	tone = Tone.new()   # the mood grade over everything, overlays included (M2-01)
 	add_child(tone)
 
@@ -241,6 +319,7 @@ func _start_run() -> void:
 		GameState.transition(S.BOOT)
 	GameState.reset_run()
 	pile.reset()
+	_order()
 	monitor.browser.clear()
 	monitor.browser.set_interactive(true)
 	monitor.set_power(true)
@@ -304,6 +383,10 @@ func _begin_day() -> void:
 func _process(delta: float) -> void:
 	if get_window().size != _win:   # size_changed stays silent when the scaled picture keeps its size
 		_fit()
+	elif _swap_later and _can_swap():
+		_fit()
+	if Monitor.phone:
+		_place_pile()
 	_shown_mood = move_toward(_shown_mood, GameState.mood01(), delta * 0.6)
 	(frame.material as ShaderMaterial).set_shader_parameter("mood", _shown_mood)
 	tone.update(_shown_mood, _evening, GameState.state == S.COLLAPSE_ENDING, delta)
@@ -679,6 +762,8 @@ func _collapse() -> void:
 	monitor.set_power(false)
 	var screen_in_pile := Rect2(Monitor.POS + Monitor.SCREEN.position - pile.position, Monitor.SCREEN.size - Vector2(24, 24))
 	var card_in_pile := Rect2(Monitor.POS + Monitor.SCREEN.position + CollapseEnding.CARD.position - pile.position, CollapseEnding.CARD.size)
+	if Monitor.phone:   # it was behind the phone all day
+		move_child(pile, frame.get_index())
 	pile.topple(screen_in_pile, 2.0, card_in_pile)
 	await get_tree().create_timer(2.4).timeout
 	if GameState.state != S.COLLAPSE_ENDING:

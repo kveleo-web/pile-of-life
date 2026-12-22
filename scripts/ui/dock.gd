@@ -25,7 +25,56 @@ var _calling := ""
 var _hop := 0.0
 
 
+var _bell_x := 338.0
+var _apps_y := 4.0
+
+
+## The phone (M3-04): a status bar on top, big app icons at the bottom, the screen between them free.
+func _build_phone() -> void:
+	size = Monitor.SCREEN.size
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var y := Monitor.WIN.end.y
+	UI.rect(self, Vector2.ZERO, Vector2(size.x, 16), "void")
+	UI.rect(self, Vector2(0, 15), Vector2(size.x, 1), "ink")
+	UI.rect(self, Vector2(0, y), Vector2(size.x, size.y - y), "void")
+	UI.rect(self, Vector2(0, y), Vector2(size.x, 1), "ink")
+	_apps_y = y + 3.0
+	var step := floorf(size.x / APPS.size())
+	for i in APPS.size():
+		var t := _make_icon(APPS[i], Vector2(floorf((step - 32.0) / 2.0) + i * step, _apps_y))
+		t.zoom = 2
+		t.size = Vector2(32, 32)
+		_badges[APPS[i]].position = Vector2(27, -1)
+	_bell_x = 180.0
+	_bell = _make_icon("alert", Vector2(_bell_x, 0), false)
+	_speaker = _make_icon("speaker", Vector2(200, 0), false)
+	_clock = UI.text(self, "", Vector2(6, 0), "lilac_light")
+
+
 func _ready() -> void:
+	if Monitor.phone:
+		_build_phone()
+	else:
+		_build_bar()
+	_bell_badge = _dot(_bell, Vector2(11, -1))
+	_bell_badge.visible = false
+	# the balance (M1-33): ink on paper, paper on the accent when she is in the red
+	var my := 1.0 if Monitor.phone else 6.0
+	_money_right = size.x - 4.0 if Monitor.phone else 334.0
+	_money_bg = UI.rect(self, Vector2(300, my), Vector2(34, 12), "alert_red")
+	_money = UI.text(self, "", Vector2(_money_right - 34.0, my - 1.0), "lilac_light")
+	_money.size.x = 32.0
+	_money.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	GameState.balance_changed.connect(set_balance)
+	set_balance(GameState.balance)
+	Sfx.mute_changed.connect(func(m):
+		_speaker.muted = m
+		_speaker.queue_redraw())
+
+
+var _money_right := 334.0
+
+func _build_bar() -> void:
 	size = Vector2(444, H)
 	var bar := Panel.new()
 	var sb := StyleBoxFlat.new()
@@ -57,20 +106,8 @@ func _ready() -> void:
 		_make_icon(a, Vector2(x, 4))
 		x += ICON + GAP
 	_bell = _make_icon("alert", Vector2(338, 4), false)
-	_bell_badge = _dot(_bell, Vector2(11, -1))
-	_bell_badge.visible = false
 	_speaker = _make_icon("speaker", Vector2(356, 4), false)
 	_clock = UI.text(self, "", Vector2(374, 5), "lilac_light")
-	# the balance (M1-33): ink on paper, paper on the accent when she is in the red
-	_money_bg = UI.rect(self, Vector2(300, 6), Vector2(34, 12), "alert_red")
-	_money = UI.text(self, "", Vector2(300, 5), "lilac_light")
-	_money.size.x = 32.0
-	_money.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	GameState.balance_changed.connect(set_balance)
-	set_balance(GameState.balance)
-	Sfx.mute_changed.connect(func(m):
-		_speaker.muted = m
-		_speaker.queue_redraw())
 
 
 func _make_icon(id: String, pos: Vector2, tile: bool = true) -> AppIcon:
@@ -135,7 +172,7 @@ func set_badge(app: String, on: bool) -> void:
 ## The app a task is waiting in hops on the dock; "" for none.
 func call_app(app: String) -> void:
 	if _calling != "":
-		_icons[_calling].position.y = 4.0
+		_icons[_calling].position.y = _apps_y
 	_calling = app if _icons.has(app) else ""
 
 
@@ -158,7 +195,7 @@ func set_balance(eur: float) -> void:
 	_money.text = ("-€%d" % int(ceilf(-eur))) if red else "€%d" % int(eur)
 	_money_bg.visible = red
 	var w := UI.text_width(_money.text) + 4
-	_money_bg.position.x = 334 - w
+	_money_bg.position.x = _money_right - w
 	_money_bg.size.x = w
 	_money.add_theme_color_override("font_color", Assets.col("dusk" if red else "lilac_light"))
 
@@ -170,11 +207,11 @@ func set_clock(day: int, text: String) -> void:
 func _process(delta: float) -> void:
 	if _calling != "":   # a task is waiting: its icon hops until she answers (M3-03)
 		_hop += delta
-		_icons[_calling].position.y = 4.0 - (2.0 if int(_hop * 5.0) % 2 == 0 else 0.0)
+		_icons[_calling].position.y = _apps_y - (2.0 if int(_hop * 5.0) % 2 == 0 else 0.0)
 	if _bell_badge.visible:
 		_pulse += delta
 		# ring: a 1-px shake in bursts, on the pixel grid
 		var ring := int(_pulse * 1.5) % 2 == 0
-		_bell.position.x = 338.0 + (float(int(_pulse * 16.0) % 2) if ring else 0.0)
+		_bell.position.x = _bell_x + (float(int(_pulse * 16.0) % 2) if ring else 0.0)
 	else:
-		_bell.position.x = 338.0
+		_bell.position.x = _bell_x

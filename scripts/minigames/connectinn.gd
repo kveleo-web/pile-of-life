@@ -20,6 +20,8 @@ var _line: Label
 var _feed: Label
 var _interview: Dictionary = {}
 var _q := 0
+var _page := 0          # the phone shows one side at a time: 0 openings, 1 hers
+var _tabs: Array[Button] = []
 var _qs: Array = []
 var _profile := false   # private mode on the person she can't stop thinking about (M1-36)
 var rng := RandomNumberGenerator.new()
@@ -61,12 +63,23 @@ func _ready() -> void:
 	_right = Control.new()
 	_right.position = Vector2(240, 18)
 	body.add_child(_right)
-	UI.plate(body, Vector2(6, 204), Vector2(316, 27))
-	UI.rect(body, Vector2(7, 205), Vector2(3, 25), "alert_red")
-	_line = UI.text(body, "", Vector2(14, 204), "ink", 304)
+	var ly := 204.0
+	var lh := 27.0
+	if Monitor.phone:
+		ly = 270.0
+		lh = 41.0
+		_left.position = Vector2(18, 44)
+		_right.position = Vector2(38, 44)
+		for i in 2:
+			_tabs.append(UI.button(body, ["openings", "mine"][i], Vector2(6 + i * 132, 20), 128, func():
+				_page = i
+				_draw(), 18))
+	UI.plate(body, Vector2(6, ly), Vector2(body.size.x - 122.0 if not Monitor.phone else body.size.x - 12.0, lh))
+	UI.rect(body, Vector2(7, ly + 1), Vector2(3, lh - 2), "alert_red")
+	_line = UI.text(body, "", Vector2(14, ly), "ink", 304.0 if not Monitor.phone else body.size.x - 24.0)
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_line.max_lines_visible = 2
-	UI.button(body, "back to work", Vector2(334, 211), 98, finish, 16)
+	_line.max_lines_visible = 3 if Monitor.phone else 2
+	UI.button(body, "back to work", Vector2(body.size.x - 104, 318 if Monitor.phone else 211), 98, finish, 16)
 	_say_news()
 	_draw()
 
@@ -94,6 +107,13 @@ func _draw() -> void:
 		c.free()
 	for c in _right.get_children():
 		c.free()
+	if Monitor.phone:
+		if not _interview.is_empty() or _profile:
+			_page = 1
+		_left.visible = _page == 0
+		_right.visible = _page == 1
+		for i in _tabs.size():
+			_tabs[i].add_theme_color_override("font_color", Assets.col("alert_red" if i == _page else "ink"))
 	UI.text(_left, "TODAY'S OPENINGS", Vector2(6, 0), "mauve", 0, true)
 	var ops := openings(GameState.day)
 	for i in ops.size():

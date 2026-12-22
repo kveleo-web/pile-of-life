@@ -30,12 +30,13 @@ func _ready() -> void:
 	_face = HerFace.new()
 	_face.position = Vector2(18, 50)
 	glass.add_child(_face)
-	UI.plate(_stage, Vector2(256, 66), Vector2(196, 56))
-	_line = UI.text(_stage, "", Vector2(264, 70), "ink", 180)
+	var p := Vector2(22, 256) if Monitor.phone else Vector2(256, 66)
+	UI.plate(_stage, p, Vector2(196, 56))
+	_line = UI.text(_stage, "", p + Vector2(8, 4), "ink", 180)
 	_line.max_lines_visible = 3
-	UI.button(_stage, "look closer", Vector2(256, 132), 94, func(): _say("closer"), 20)
-	UI.button(_stage, "smile", Vector2(358, 132), 94, _try_smile, 20)
-	UI.button(_stage, "back to work", Vector2(256, 160), 196, func(): closed.emit(), 20)
+	UI.button(_stage, "look closer", p + Vector2(0, 66), 94, func(): _say("closer"), 20)
+	UI.button(_stage, "smile", p + Vector2(102, 66), 94, _try_smile, 20)
+	UI.button(_stage, "back to work", p + Vector2(0, 94), 196, func(): closed.emit(), 20)
 	_say(HerFace.mood_key())
 	_place()
 
@@ -45,7 +46,7 @@ var _at := Vector2.ZERO
 func fit(origin: Vector2, view: Vector2) -> void:
 	size = view
 	position = -origin
-	_at = ((view - Vector2(452, 250)) / 2.0).floor()
+	_at = ((view - (Vector2(240, 372) if Monitor.phone else Vector2(452, 250))) / 2.0).floor()
 	if _stage:
 		_place()
 

@@ -6,7 +6,7 @@ extends Minigame
 ## things). Miss the key slide and an "as discussed" lands later. Effects apply per slide.
 
 const SLIDE_SECONDS := 6.0
-const SLIDE := Rect2(6, 4, 284, 150)
+static var SLIDE := Rect2(6, 4, 284, 150)
 const TILE := Vector2(64, 52)
 
 var meeting := {}
@@ -37,15 +37,17 @@ func setup(m: Dictionary) -> void:
 
 func _ready() -> void:
 	build_frame("MEETING · " + String(meeting.get("title", "sync")))
+	SLIDE = Rect2(3, 4, 268, 150) if Monitor.phone else Rect2(6, 4, 284, 150)
+	var my := 314.0 if Monitor.phone else 206.0     # the ways to sit through it
 	_cast = meeting.get("cast", [])
 	_slide_box = Control.new()
 	_slide_box.position = SLIDE.position
 	_slide_box.size = SLIDE.size
 	body.add_child(_slide_box)
 	# the caption: who is talking, and what they're saying
-	UI.plate(body, Vector2(6, 158), Vector2(284, 40))
-	UI.rect(body, Vector2(7, 159), Vector2(3, 38), "alert_red")
-	_caption = UI.text(body, "", Vector2(14, 160), "ink", 272)
+	UI.plate(body, Vector2(SLIDE.position.x, 158), Vector2(SLIDE.size.x, 40))
+	UI.rect(body, Vector2(SLIDE.position.x + 1, 159), Vector2(3, 38), "alert_red")
+	_caption = UI.text(body, "", Vector2(SLIDE.position.x + 8, 160), "ink", SLIDE.size.x - 12)
 	_caption.max_lines_visible = 2
 	_build_tiles()
 	_dream = Daydream.new()
@@ -69,8 +71,8 @@ func _ready() -> void:
 	modes.append(["drift", "drift off", 82.0 + (106.0 if modes.size() > 1 else 0.0), 76.0])
 	for md in modes:
 		var k: String = md[0]
-		_mode_btns[k] = UI.button(body, md[1], Vector2(md[2], 206), md[3], func(): set_mode(k), 16)
-		_mode_marks[k] = UI.rect(body, Vector2(md[2], 224), Vector2(md[3], 2), "alert_red")
+		_mode_btns[k] = UI.button(body, md[1], Vector2(md[2], my), md[3], func(): set_mode(k), 16)
+		_mode_marks[k] = UI.rect(body, Vector2(md[2], my + 18), Vector2(md[3], 2), "alert_red")
 	_next_slide()
 	_update_mode()
 
@@ -83,7 +85,7 @@ func _build_tiles() -> void:
 	for i in people.size():
 		var who: String = people[i]
 		var t := Control.new()
-		t.position = Vector2(298 + (i % 2) * 68, 4 + (i / 2) * 56)
+		t.position = Vector2(4 + (i % 4) * 67, 202 + (i / 4) * 55) if Monitor.phone else Vector2(298 + (i % 2) * 68, 4 + (i / 2) * 56)
 		t.size = TILE
 		t.set_meta("who", who)
 		body.add_child(t)
@@ -201,8 +203,8 @@ func _draw_slide(sl: Dictionary, n: int) -> void:
 	var y := 30.0
 	for b in sl.get("bullets", []):
 		UI.rect(_slide_box, Vector2(12, y + 6), Vector2(3, 3), "alert_red")
-		UI.text(_slide_box, String(b), Vector2(20, y), "ink", 150.0 if has_dg else 252.0)
-		y += 16.0 * maxf(1.0, Monitor.wrap_count(String(b), 150.0 if has_dg else 252.0))
+		UI.text(_slide_box, String(b), Vector2(20, y), "ink", (SLIDE.size.x - 134.0) if has_dg else SLIDE.size.x - 32.0)
+		y += 16.0 * maxf(1.0, Monitor.wrap_count(String(b), (SLIDE.size.x - 134.0) if has_dg else SLIDE.size.x - 32.0))
 	if has_dg:
 		UI.sprite(_slide_box, "meet_" + dg, Vector2(SLIDE.size.x - 80, 34), 1)
 	UI.text(_slide_box, "HALVORSEN GROUP · INTERNAL · %d/%d" % [slide_i + 1, n], Vector2(10, SLIDE.size.y - 16), "mauve", 0, true)
@@ -244,12 +246,12 @@ func _end() -> void:
 	UI.rect(_slide_box, Vector2.ZERO, SLIDE.size, "ink")
 	UI.rect(_slide_box, Vector2.ONE, SLIDE.size - Vector2(2, 2), "dusk")
 	UI.text(_slide_box, "THE MEETING HAS ENDED", Vector2(10, 9), "alert_red", 0, true)
-	var l := UI.text(_slide_box, line, Vector2(10, 30), "ink", 264)
+	var l := UI.text(_slide_box, line, Vector2(10, 30), "ink", SLIDE.size.x - 20)
 	l.max_lines_visible = 5
 	if cut != "":
-		UI.text(_slide_box, cut, Vector2(10, 110), "mauve", 264).max_lines_visible = 2
+		UI.text(_slide_box, cut, Vector2(10, 110), "mauve", SLIDE.size.x - 20).max_lines_visible = 2
 	_caption.text = "%d minutes. it could have been an email. it was an email, too." % int(meeting.get("min", 30))
 	for k in _mode_btns:
 		_mode_btns[k].queue_free()
 		_mode_marks[k].queue_free()
-	UI.button(body, "leave meeting", Vector2(6, 206), 104, finish, 16)
+	UI.button(body, "leave meeting", Vector2(6, 314 if Monitor.phone else 206), 104, finish, 16)

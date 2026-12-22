@@ -47,6 +47,15 @@ func _ready() -> void:
 						bad += 1
 						print("shot sizes: bad ", want, " ", get_window().size, " x", k, " got ", got)
 				print("shot sizes: ", a[1], " tried, ", bad, " bad")
+			"press":   # a method of the open window
+				main._window.callv(a[1], Array(a.slice(2)))
+			"hobby":
+				GameState.start_hobby(GameState.hobby_open_ids()[0])
+			"size":
+				get_window().size = Vector2i(int(a[1]), int(a[2]))
+				await get_tree().create_timer(0.5).timeout
+			"tab":   # one tab of this kind in front
+				main.monitor.browser.open_tab(a[1], true)
 			"dream":   # a meeting she has drifted out of, with the dream ladder at step n
 				GameState.start_crush("Teo Marchetti", "there you go")
 				GameState.crush["heat"] = 10

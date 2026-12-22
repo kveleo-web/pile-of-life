@@ -4938,6 +4938,30 @@
       }
     },
     {
+      "id": "phone_front",
+      "file": "sprites/phone_front.png",
+      "raw": "raw/phone_front.png",
+      "size": [
+        292,
+        430
+      ],
+      "batch": "m3-phone",
+      "category": "scene",
+      "prompt": "the company phone the monitor folds into on a narrow window: case, speaker, asset sticker, a chipped corner. pixel art sprite, flat colors, hard 1px edges, no anti-aliasing, no dithering, orthographic, muted desaturated palette, solid #FF00FF background",
+      "generator": "mcp:pixelwright",
+      "fallback_color": "1c1820",
+      "style": "painted",
+      "source": "tools/pixelwright/studio/phone.js",
+      "palette_mode": "strict",
+      "mcp": {
+        "server": "Pixelwright",
+        "project": "prj_568b5225dba5f03a",
+        "asset": "spr_96dd6065",
+        "script": "tools/pixelwright/studio/phone.js (run_script); export_build png cut by pixelwright/studio_slice.py (M3-02)",
+        "export": "export_build preset png, 1x"
+      }
+    },
+    {
       "id": "mirror_big",
       "file": "sprites/mirror_big.png",
       "raw": "raw/mirror_big.png",

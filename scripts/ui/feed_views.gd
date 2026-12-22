@@ -1,8 +1,8 @@
 class_name FeedViews
 ## Content shown in the browser for each escapist tab. Built from sprites, palette rects and text.
 
-const W := 444.0
-const H := 222.0
+static var W := 444.0   # Monitor.set_phone() changes both
+static var H := 222.0
 
 # Each clip is a room from a life the player never lived (clip_scene_N, M1-18), with a caption
 # that sells it: wealth and order, all of it effortless.
@@ -172,11 +172,11 @@ static func cart_total(n: int = -1) -> float:
 
 class EmptyView extends Control:
 	func _init() -> void:
-		size = Vector2(W, H)
+		size = Vector2(FeedViews.W, FeedViews.H)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		UI.plate(self, Vector2(132, 92), Vector2(180, 14))
-		UI.text(self, "search or type an address", Vector2(137, 94), "mauve")
-		UI.text(self, "no tabs open.", Vector2(186, 116), "mauve")
+		UI.plate(self, Vector2(FeedViews.W / 2.0 - 90, 92), Vector2(180, 14))
+		UI.text(self, "search or type an address", Vector2(FeedViews.W / 2.0 - 85, 92), "mauve")
+		UI.text(self, "no tabs open.", Vector2(FeedViews.W / 2.0 - 36, 116), "mauve")
 
 
 class ThreadbareView extends Control:
@@ -184,11 +184,13 @@ class ThreadbareView extends Control:
 	## answer but the one she wants. Boards on the left, a thread on the right; more replies cost
 	## five minutes each. Some feed the crush, some cool it, some make her doubt herself.
 	var _main: Control
+	var _x := 112.0            # where the thread starts
 
 	func _init() -> void:
-		size = Vector2(W, H)
+		size = Vector2(FeedViews.W, FeedViews.H)
 		UI.rect(self, Vector2.ZERO, size, "dusk")
 		FeedViews.shop_sign(self, "THREADBARE", "everyone has an opinion")
+		_x = 8.0 if Monitor.phone else 112.0
 		_main = Control.new()
 		_main.position = Vector2(0, 20)
 		add_child(_main)
@@ -203,14 +205,19 @@ class ThreadbareView extends Control:
 		var threads: Array = data.get("threads", [])
 		var cur: Dictionary = GameState.forum_thread()
 		# boards
-		UI.text(_main, "BOARDS", Vector2(8, 2), "mauve", 0, true)
+		if not Monitor.phone:
+			UI.text(_main, "BOARDS", Vector2(8, 2), "mauve", 0, true)
 		for i in boards.size():
 			var b: Dictionary = boards[i]
 			var on: bool = cur.get("board", "") == b["id"]
 			var y := 16.0 + i * 16.0
+			var bx := 6.0
+			if Monitor.phone:   # two columns on top of the thread
+				bx = 6.0 + (i % 2) * 134.0
+				y = 1.0 + (i / 2) * 15.0
 			if on:
-				UI.rect(_main, Vector2(6, y + 1), Vector2(92, 13), "ink")
-			var btn := UI.text(_main, b["name"], Vector2(9, y), "dusk" if on else ("alert_red" if b["toxic"] else "ink"))
+				UI.rect(_main, Vector2(bx, y + 1), Vector2(132 if Monitor.phone else 92, 13), "ink")
+			var btn := UI.text(_main, b["name"], Vector2(bx + 3, y), "dusk" if on else ("alert_red" if b["toxic"] else "ink"))
 			btn.mouse_filter = Control.MOUSE_FILTER_STOP
 			btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			var bid: String = b["id"]
@@ -222,36 +229,44 @@ class ThreadbareView extends Control:
 					Sfx.play("click")
 					GameState.forum_open(idx)
 					_draw())
-		UI.rect(_main, Vector2(104, 0), Vector2(1, H - 24), "ink")
+		var top := 4.0 + ceilf(boards.size() / 2.0) * 15.0 if Monitor.phone else 0.0
+		if Monitor.phone:
+			UI.rect(_main, Vector2(0, top - 1), Vector2(FeedViews.W, 1), "ink")
+		else:
+			UI.rect(_main, Vector2(104, 0), Vector2(1, FeedViews.H - 24), "ink")
 		# the thread
 		var word := String(GameState.crush.get("word", "great"))
-		var title := UI.text(_main, GameState.fill(String(cur.get("title", ""))).replace("{word}", word).replace("{role}", "coworker"), Vector2(112, 0), "ink", 320, false, true)
+		var title := UI.text(_main, GameState.fill(String(cur.get("title", ""))).replace("{word}", word).replace("{role}", "coworker"), Vector2(_x, top), "ink", FeedViews.W - _x - 8.0, false, true)
 		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var shown := int(GameState.forum["shown"])
 		var reps: Array = cur.get("replies", [])
-		UI.text(_main, "%d replies · %d read" % [reps.size() * 37 + 12, shown], Vector2(112, 30), "mauve")
-		var y := 46.0
+		UI.text(_main, "%d replies · %d read" % [reps.size() * 37 + 12, shown], Vector2(_x, top + 30), "mauve")
+		var y := top + 46.0
+		var n := 3 if Monitor.phone else 2          # lines a reply gets
+		var rh := 45.0 + (n - 2) * 15.0
+		if Monitor.phone and FeedViews.W < 300.0:
+			y -= 2.0
 		# the last three she read, two lines each (M1-38); older ones scroll away
-		var first := maxi(0, mini(shown, reps.size()) - 3)
+		var first := maxi(0, mini(shown, reps.size()) - (2 if Monitor.phone else 3))
 		if first > 0:
-			UI.text(_main, "%d earlier" % first, Vector2(380, 30), "mauve")
+			UI.text(_main, "%d earlier" % first, Vector2(FeedViews.W - 64, top + 30), "mauve")
 		for i in range(first, mini(shown, reps.size())):
 			var rep: Dictionary = reps[i]
 			var bad: bool = rep["k"] == "toxic"
-			UI.plate(_main, Vector2(110, y), Vector2(326, 45))
-			UI.rect(_main, Vector2(111, y + 1), Vector2(3, 43), "alert_red" if bad else "ink")
-			UI.text(_main, "%s · %d pts" % [rep["u"], 3 + (i * 17) % 41], Vector2(118, y), "mauve")
-			var t := UI.text(_main, GameState.fill(String(rep["t"])), Vector2(118, y + 12), "ink", 312)
+			UI.plate(_main, Vector2(_x - 2, y), Vector2(FeedViews.W - _x - 6, rh))
+			UI.rect(_main, Vector2(_x - 1, y + 1), Vector2(3, rh - 2), "alert_red" if bad else "ink")
+			UI.text(_main, "%s · %d pts" % [rep["u"], 3 + (i * 17) % 41], Vector2(_x + 6, y), "mauve")
+			var t := UI.text(_main, GameState.fill(String(rep["t"])), Vector2(_x + 6, y + 12), "ink", FeedViews.W - _x - 20)
 			t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			t.max_lines_visible = 2
-			y += 47.0
+			t.max_lines_visible = n
+			y += rh + 2.0
 		if shown < reps.size():
-			FeedViews.tag_button(_main, "more replies · 5 min", Vector2(112, y + 2), func():
+			FeedViews.tag_button(_main, "more replies · 5 min", Vector2(_x, y + 2), func():
 				GameState.forum_read_more()
 				Sfx.play("pickup", 0.9)
 				_draw())
 		else:
-			UI.text(_main, "thread locked. no answer.", Vector2(112, y + 2), "mauve")
+			UI.text(_main, "thread locked. no answer.", Vector2(_x, y + 2), "mauve")
 
 
 class ClipTokView extends Control:
@@ -262,8 +277,9 @@ class ClipTokView extends Control:
 	var _feed: Control
 	var _recent: Array[int] = []   # rooms of the last few cards, so neighbours differ
 	const TOP := 16.0
-	const GAP := 6.0
-	const COL_W := 140.0           # 3 * 140 + 4 * 6 = 444
+	var GAP := 6.0
+	var COL_W := 140.0           # 3 * 140 + 4 * 6 = 444; on the phone 2 * 134 + 3 * 4
+	var _n := 3
 	const CARD_H := 108.0
 	const SPEED := [8.0, 11.0, 9.5]
 	const COMMENTS := ["goals honestly", "how do you afford this", "the lighting!!", "me in my next life",
@@ -285,43 +301,47 @@ class ClipTokView extends Control:
 		GameState.count("clips_watched")
 		_player = Control.new()
 		_player.position = Vector2(0, TOP)
-		_player.size = Vector2(W, H - TOP)
+		_player.size = Vector2(FeedViews.W, FeedViews.H - TOP)
 		_player.mouse_filter = Control.MOUSE_FILTER_STOP
 		add_child(_player)
 		UI.rect(_player, Vector2.ZERO, _player.size, "ink")
 		# the clip itself at 2x: room, person, the product held up to camera
 		var room_h := 152.0
+		var ph := Monitor.phone
+		var rx := 0.0 if ph else 8.0
+		var side := Vector2(8, 176) if ph else Vector2(298, 0)      # the talk goes under the clip on a phone
 		if Assets.entries.has(d["scene"]):
-			UI.sprite(_player, d["scene"], Vector2(8, 22), 2)
+			UI.sprite(_player, d["scene"], Vector2(rx, 22), 2)
 		if Assets.entries.has(d["who"]):
-			var f := UI.sprite(_player, d["who"], Vector2(8 + (d["fx"] - 14) * 2, 22 + room_h), 2)
+			var f := UI.sprite(_player, d["who"], Vector2(rx + (d["fx"] - 14) * 2, 22 + room_h), 2)
 			f.position.y -= f.size.y
 			f.flip_h = c.get_meta("flip", false)
 		if d["bottle"] != "":
-			UI.sprite(_player, d["bottle"], Vector2(8 + 280 - 70, 22 + room_h - 90), 3)
-		UI.rect(_player, Vector2(8, 22 + room_h), Vector2(280, 2), "alert_red")
+			UI.sprite(_player, d["bottle"], Vector2(rx + 280 - 70, 22 + room_h - 90), 3)
+		UI.rect(_player, Vector2(rx, 22 + room_h), Vector2(280, 2), "alert_red")
 		# the side column: caption, likes, comments, and the way out (or into the shop)
 		UI.button(_player, "‹ back", Vector2(8, 4), 48, func(): _close())
-		var t := UI.text(_player, d["caption"], Vector2(298, 4), "dusk", 140)
+		var t := UI.text(_player, d["caption"], side + Vector2(0, 4), "dusk", 264.0 if ph else 140.0)
 		t.max_lines_visible = 3
 		var liked := [false]
-		var like_l := UI.text(_player, d["likes"] + " likes", Vector2(298, 50), "dusk")
-		FeedViews.tag_button(_player, "like", Vector2(392, 50), func():
+		var like_l := UI.text(_player, d["likes"] + " likes", side + Vector2(0, 32 if ph else 50), "dusk")
+		FeedViews.tag_button(_player, "like", side + Vector2(94, 32 if ph else 50), func():
 			if not liked[0]:
 				liked[0] = true
 				like_l.text = "%s likes +1" % d["likes"]
 				GameState.add_mood(0.2), 40)
-		UI.text(_player, "comments", Vector2(298, 70), "dusk")
+		if not ph:
+			UI.text(_player, "comments", Vector2(298, 70), "dusk")
 		var c0 := _rng.randi() % COMMENTS.size()
 		for k in 3:   # three different comments
-			UI.plate(_player, Vector2(298, 84 + k * 22), Vector2(136, 18))
-			UI.text(_player, COMMENTS[(c0 + k * 3) % COMMENTS.size()], Vector2(302, 86 + k * 22), "ink", 130)
+			UI.plate(_player, side + Vector2(0, (50 if ph else 84) + k * 22), Vector2(262 if ph else 136, 18))
+			UI.text(_player, COMMENTS[(c0 + k * 3) % COMMENTS.size()], side + Vector2(4, (51 if ph else 86) + k * 22), "ink", 254.0 if ph else 130.0)
 		if d["bottle"] != "":
-			FeedViews.tag_button(_player, "shop the bottle ›", Vector2(298, 156), func():
+			FeedViews.tag_button(_player, "shop the bottle ›", Vector2(136, 6) if ph else Vector2(298, 156), func():
 				var br := FeedViews.browser_of(self)
 				if br:
 					br.focus_kind("scentvault"), 136)
-		UI.text(_player, "watching costs 2 min", Vector2(298, 180), "dusk")
+		UI.text(_player, "watching costs 2 min", side + (Vector2(0, 116) if ph else Vector2(0, 180)), "dusk")
 
 	func _close() -> void:
 		if _player:
@@ -330,26 +350,30 @@ class ClipTokView extends Control:
 
 	func _init(rng: RandomNumberGenerator) -> void:
 		_rng = rng
-		size = Vector2(W, H)
+		size = Vector2(FeedViews.W, FeedViews.H)
 		clip_contents = true
+		if Monitor.phone:
+			GAP = 4.0
+			COL_W = 134.0
+			_n = 2
 		UI.rect(self, Vector2.ZERO, size, "ink")
 		_feed = Control.new()
 		_feed.position = Vector2(0, TOP)
-		_feed.size = Vector2(W, H - TOP)
+		_feed.size = Vector2(FeedViews.W, FeedViews.H - TOP)
 		_feed.clip_contents = true
 		add_child(_feed)
-		for c in 3:
+		for c in _n:
 			_cols.append([])
 			var y := -float(c) * 37.0
-			while y < H:
+			while y < FeedViews.H:
 				_add_card(c, y)
 				y += CARD_H + GAP
 		# header: two feed tabs, centred, the active one underlined
-		UI.rect(self, Vector2.ZERO, Vector2(W, TOP), "ink")
-		UI.rect(self, Vector2(0, TOP - 1), Vector2(W, 1), "dusk")
-		UI.text(self, "following", Vector2(166, 2), "sketch_ink_light")
-		UI.text(self, "for you", Vector2(234, 2), "dusk", 0.0, false, true)
-		UI.rect(self, Vector2(234, TOP - 2), Vector2(UI.text_width("for you", Assets.BODY_SIZE, true), 2), "dusk")
+		UI.rect(self, Vector2.ZERO, Vector2(FeedViews.W, TOP), "ink")
+		UI.rect(self, Vector2(0, TOP - 1), Vector2(FeedViews.W, 1), "dusk")
+		UI.text(self, "following", Vector2(FeedViews.W / 2.0 - 56, 2), "sketch_ink_light")
+		UI.text(self, "for you", Vector2(FeedViews.W / 2.0 + 12, 2), "dusk", 0.0, false, true)
+		UI.rect(self, Vector2(FeedViews.W / 2.0 + 12, TOP - 2), Vector2(UI.text_width("for you", Assets.BODY_SIZE, true), 2), "dusk")
 
 	func _add_card(col: int, y: float) -> void:
 		var c := Control.new()
@@ -430,7 +454,7 @@ class ClipTokView extends Control:
 	func _process(delta: float) -> void:
 		if _player:
 			return               # the feed holds still while a clip is open
-		for col in 3:
+		for col in _n:
 			var cards: Array = _cols[col]
 			# whole-pixel positions: the feed moves on the grid like everything else
 			for c in cards:
@@ -465,8 +489,9 @@ class ReelTubeView extends Control:
 	var _next: Array = []          # [title, bottle, room, person, x] per Up Next slot
 	var _next_labels: Array[Label] = []
 	var _next_thumbs: Array[Control] = []
-	const PLAYER := Rect2(8, 7, 280, 152)
-	const QX := 298.0
+	var PLAYER := Rect2(8, 7, 280, 152)
+	var QX := 298.0
+	var _qy := 0.0             # Up Next sits under the video on a phone
 	const TW := 48.0
 	const TH := 27.0
 	const PEOPLE := ["a", "b", "c", "d", "e", "f"]
@@ -480,8 +505,12 @@ class ReelTubeView extends Control:
 
 	func _init(rng: RandomNumberGenerator) -> void:
 		_rng = rng
-		size = Vector2(W, H)
+		size = Vector2(FeedViews.W, FeedViews.H)
 		clip_contents = true
+		if Monitor.phone:
+			PLAYER.position = Vector2(0, 1)
+			QX = 8.0
+			_qy = 192.0
 		UI.rect(self, Vector2.ZERO, size, "screen_deep")
 		# the player: an ink-framed window onto someone else's room
 		UI.rect(self, PLAYER.position - Vector2.ONE, PLAYER.size + Vector2(2, 2), "ink")
@@ -523,19 +552,19 @@ class ReelTubeView extends Control:
 		UI.rect(_knob, Vector2.ZERO, Vector2(5, 5), "ink")
 		UI.rect(_knob, Vector2(1, 1), Vector2(3, 3), "alert_red")
 		_knob.position.y = sy - 1
-		_title = UI.text(self, "", Vector2(8, sy + 6), "white", PLAYER.size.x, false, true)
+		_title = UI.text(self, "", Vector2(8, sy + 6), "white", PLAYER.size.x - (16.0 if Monitor.phone else 0.0), false, true)
 		_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		_title.max_lines_visible = 1
 		_views = UI.text(self, "", Vector2(8, sy + 20), "mauve")
-		_time = UI.text(self, "", Vector2(8, sy + 20), "mauve", PLAYER.size.x)
+		_time = UI.text(self, "", Vector2(8, sy + 20), "mauve", PLAYER.size.x - (16.0 if Monitor.phone else 0.0))
 		_time.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		# Up Next: four rows, each a cropped frame of its room and a two-line title
-		UI.text(self, "UP NEXT", Vector2(QX, 4), "paper_lilac", 0, true)
-		UI.rect(self, Vector2(QX, 17), Vector2(W - QX - 6, 1), "ink")
+		UI.text(self, "UP NEXT", Vector2(QX, 4 + _qy), "paper_lilac", 0, true)
+		UI.rect(self, Vector2(QX, 17 + _qy), Vector2(FeedViews.W - QX - 6, 1), "ink")
 		for i in 4:
 			var row := Control.new()
-			row.position = Vector2(QX, 23 + i * 42)
-			row.size = Vector2(W - QX - 6, 36)
+			row.position = Vector2(QX, 23 + _qy + i * (36 if Monitor.phone else 42))
+			row.size = Vector2(FeedViews.W - QX - 6, 36)
 			row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			add_child(row)
 			UI.rect(row, Vector2.ZERO, Vector2(TW + 2, TH + 2), "ink")
@@ -551,13 +580,15 @@ class ReelTubeView extends Control:
 			l.max_lines_visible = 2
 			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			_next_labels.append(l)
+			row.visible = i < 3 or not Monitor.phone
 			var k := i
 			row.gui_input.connect(func(e: InputEvent):
 				if _clicked(e):
 					_play_next(k))
-		UI.text(self, "autoplay on", Vector2(QX, 196), "mauve")
-		UI.rect(self, Vector2(W - 26, 199), Vector2(18, 9), "ink")
-		UI.rect(self, Vector2(W - 17, 200), Vector2(8, 7), "alert_red")
+		var ay := 4.0 + _qy if Monitor.phone else 196.0
+		UI.text(self, "autoplay on", Vector2(FeedViews.W - 100 if Monitor.phone else QX, ay), "mauve")
+		UI.rect(self, Vector2(FeedViews.W - 26, ay + 3), Vector2(18, 9), "ink")
+		UI.rect(self, Vector2(FeedViews.W - 17, ay + 4), Vector2(8, 7), "alert_red")
 		_play(_pick(rng.randf() < 0.45))
 		for i in 4:
 			_next.append(_pick(i == 1))
@@ -664,10 +695,10 @@ class ReelTubeView extends Control:
 
 ## Shop sign (M1-21): an ink band with the name in paper and a checker awning edge under it.
 static func shop_sign(parent: Control, name: String, right: String) -> Label:
-	UI.rect(parent, Vector2.ZERO, Vector2(W, 16), "ink")
+	UI.rect(parent, Vector2.ZERO, Vector2(FeedViews.W, 16), "ink")
 	UI.text(parent, name, Vector2(8, 2), "dusk", 0, true, true)
-	var r := UI.text(parent, right, Vector2(W - 8 - UI.text_width(right), 2), "dusk")
-	UI.dither(parent, Vector2(0, 16), Vector2(W, 3), true)
+	var r := UI.text(parent, right, Vector2(FeedViews.W - 8 - UI.text_width(right), 2), "dusk")
+	UI.dither(parent, Vector2(0, 16), Vector2(FeedViews.W, 3), true)
 	return r
 
 
@@ -706,37 +737,52 @@ class ScentVaultView extends Control:
 	var _phase := ""
 
 	func _init(rng: RandomNumberGenerator) -> void:
-		size = Vector2(W, H)
+		size = Vector2(FeedViews.W, FeedViews.H)
 		_phase = FeedViews.edition_phase()
 		UI.rect(self, Vector2.ZERO, size, "dusk")
 		_sign_right = FeedViews.shop_sign(self, "SCENTVAULT", "")
 		# the edition banner: accent while it lasts, ink once it is gone, accent again when it "returns"
-		UI.rect(self, Vector2(8, 20), Vector2(W - 16, 12), "ink" if _phase == "gone" else "alert_red")
+		UI.rect(self, Vector2(8, 20), Vector2(FeedViews.W - 16, 12), "ink" if _phase == "gone" else "alert_red")
 		_banner = UI.text(self, "", Vector2(12, 20), "dusk", 0, false, true)
 		var shape := rng.randi() % 5
+		# the shelves scroll on a phone: three to a row
+		var per := 3 if Monitor.phone else 5
+		var shelf: Control = self
+		if Monitor.phone:
+			var roll := ScrollContainer.new()
+			roll.position = Vector2(0, 34)
+			roll.size = Vector2(FeedViews.W, FeedViews.H - 34)
+			roll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+			roll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+			add_child(roll)
+			shelf = Control.new()
+			shelf.custom_minimum_size = Vector2(FeedViews.W, ceilf(10.0 / per) * 93 + 4)
+			roll.add_child(shelf)
 		for i in 10:
 			var sc := FeedViews.scent(i)
-			var p := Vector2(8 + (i % 5) * 87, 36 + (i / 5) * 93)
-			UI.plate(self, p, Vector2(82, 89))
+			var p := Vector2(8 + (i % per) * (91 if Monitor.phone else 87), (2 if Monitor.phone else 36) + (i / per) * 93)
+			UI.plate(shelf, p, Vector2(82, 89))
 			# the bottle stands in a dotted display niche on an ink shelf; text stays on paper
-			UI.dither(self, p + Vector2(4, 4), Vector2(74, 54)).color = Assets.raw("mauve")  # ink dots on paper
+			UI.dither(shelf, p + Vector2(4, 4), Vector2(74, 54)).color = Assets.raw("mauve")  # ink dots on paper
 			var bottle: int = sc[3] if sc[3] >= 0 else (shape + i * 2 + i / 5) % 5
-			UI.sprite(self, "scent_it_bottle" if i == IT_CARD else "scent_bottle_%d" % bottle, p + Vector2(10, 2), 2)
-			UI.rect(self, p + Vector2(4, 57), Vector2(74, 2), "ink")
-			UI.text(self, sc[0], p + Vector2(4, 60), "ink", 74)
+			UI.sprite(shelf, "scent_it_bottle" if i == IT_CARD else "scent_bottle_%d" % bottle, p + Vector2(10, 2), 2)
+			UI.rect(shelf, p + Vector2(4, 57), Vector2(74, 2), "ink")
+			var nm := UI.text(shelf, sc[0], p + Vector2(3, 60), "ink")
+			nm.clip_text = true
+			nm.size.x = 78.0
 			if i < 5:
 				# reviews: thousands for the original, a handful for the comeback
-				UI.text(self, "%d reviews" % sc[2], p + Vector2(4, 74), "alert_red" if _phase != "return" else "ink")
+				UI.text(shelf, "%d reviews" % sc[2], p + Vector2(4, 74), "alert_red" if _phase != "return" else "ink")
 			if i == IT_CARD:
-				UI.text(self, "%d reviews" % IT_REVIEWS, p + Vector2(4, 74), "alert_red")
+				UI.text(shelf, "%d reviews" % IT_REVIEWS, p + Vector2(4, 74), "alert_red")
 			if i == 5:
 				var tag := "back in stock"
-				UI.rect(self, p + Vector2(3, 74), Vector2(UI.text_width(tag) + 6, 13), "alert_red")
-				UI.text(self, tag, p + Vector2(6, 74), "dusk")
+				UI.rect(shelf, p + Vector2(3, 74), Vector2(UI.text_width(tag) + 6, 13), "alert_red")
+				UI.text(shelf, tag, p + Vector2(6, 74), "dusk")
 			var holder := Control.new()
 			holder.position = p
 			holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			add_child(holder)
+			shelf.add_child(holder)
 			_tags.append(holder)
 
 	func _process(_d: float) -> void:
@@ -751,14 +797,14 @@ class ScentVaultView extends Control:
 				l.text = "%d s" % ceili(drops[i])
 		var r := "%d bought · wishlist (14)" % (sh.get("bought", {}).size() + sh.get("edition_bought", {}).size())
 		_sign_right.text = r
-		_sign_right.position.x = W - 8 - UI.text_width(r)
+		_sign_right.position.x = FeedViews.W - 8 - UI.text_width(r)
 		match _phase:
 			"live":
-				_banner.text = "WINTER EDITION · never coming back · ends in " + FeedViews.edition_countdown()
+				_banner.text = ("" if Monitor.phone else "WINTER EDITION · ") + "never coming back · ends in " + FeedViews.edition_countdown()
 			"gone":
 				_banner.text = "THE WINTER EDITION IS GONE. FOREVER."
 			_:
-				_banner.text = "NEW · SPRING RITUALS · back by popular demand"
+				_banner.text = "SPRING RITUALS · back again" if Monitor.phone else "NEW · SPRING RITUALS · back by popular demand"
 
 	func _rebuild(drops: Dictionary) -> void:
 		var sh := GameState.shop
@@ -829,6 +875,11 @@ class CartGraveView extends Control:
 	var _viewers_in := 0.0
 	var _list: Control
 	var _sign_right: Label
+	# three boxes beside the cart; under it on a phone
+	var _ship := Vector2(8, 212) if Monitor.phone else Vector2(330, 24)
+	var _low := Vector2(8, 276) if Monitor.phone else Vector2(330, 94)
+	var _flash := Vector2(136, 212) if Monitor.phone else Vector2(330, 152)
+	var _cw := 264.0 if Monitor.phone else 312.0
 
 	## The cart as a checklist, rebuilt whenever it changes. Each line has a plain "remove".
 	func _build_cart() -> void:
@@ -839,17 +890,17 @@ class CartGraveView extends Control:
 		# shipping: a progress bar that never quite fills, whatever is in the cart
 		var total := FeedViews.cart_total()
 		var goal := ceili(total / 100.0) * 100 + 50
-		UI.plate(_list, Vector2(330, 24), Vector2(104, 62))
-		UI.text(_list, "free shipping", Vector2(335, 27), "ink", 0, false, true)
-		UI.text(_list, "from €%d" % goal, Vector2(335, 40), "ink")
-		UI.rect(_list, Vector2(335, 55), Vector2(94, 9), "ink")
-		UI.dither(_list, Vector2(336, 56), Vector2(92, 7), true)
-		UI.rect(_list, Vector2(336, 56), Vector2(floorf(92.0 * total / goal), 7), "alert_red")
-		UI.text(_list, "€%.2f to go" % (goal - total), Vector2(335, 66), "alert_red")
+		UI.plate(_list, _ship, Vector2(104, 62))
+		UI.text(_list, "free shipping", _ship + Vector2(5, 3), "ink", 0, false, true)
+		UI.text(_list, "from €%d" % goal, _ship + Vector2(5, 16), "ink")
+		UI.rect(_list, _ship + Vector2(5, 31), Vector2(94, 9), "ink")
+		UI.dither(_list, _ship + Vector2(6, 32), Vector2(92, 7), true)
+		UI.rect(_list, _ship + Vector2(6, 32), Vector2(floorf(92.0 * total / goal), 7), "alert_red")
+		UI.text(_list, "€%.2f to go" % (goal - total), _ship + Vector2(5, 42), "alert_red")
 		var r := "your cart (%d)" % n
 		_sign_right.text = r
-		_sign_right.position.x = W - 8 - UI.text_width(r)
-		UI.plate(_list, Vector2(8, 24), Vector2(312, maxi(n, 1) * 27 + 22))
+		_sign_right.position.x = FeedViews.W - 8 - UI.text_width(r)
+		UI.plate(_list, Vector2(8, 24), Vector2(_cw, maxi(n, 1) * 27 + 22))
 		if n == 0:
 			UI.text(_list, "your cart is empty.", Vector2(16, 32), "ink", 0, false, true)
 			UI.text(_list, "9 items saved for later.", Vector2(16, 46), "ink")
@@ -861,41 +912,46 @@ class CartGraveView extends Control:
 			UI.rect(_list, Vector2(15, y + 9), Vector2(7, 7), "dusk")
 			UI.rect(_list, Vector2(16, y + 10), Vector2(5, 5), "alert_red")
 			UI.sprite(_list, THUMBS[i], Vector2(28, y + 1))
-			UI.text(_list, CART[i][0], Vector2(58, y + 7), "ink")
-			UI.text(_list, "x%d" % CART[i][1], Vector2(208, y + 7), "ink")
+			var nm := UI.text(_list, CART[i][0], Vector2(58, y + 7), "ink")
+			if Monitor.phone:
+				nm.clip_text = true
+				nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+				nm.size.x = 110.0
+			else:
+				UI.text(_list, "x%d" % CART[i][1], Vector2(208, y + 7), "ink")
 			var price := "€%.2f" % (CART[i][1] * CART[i][2])
-			UI.text(_list, price, Vector2(266 - UI.text_width(price), y + 7), "ink")
-			UI.button(_list, "remove", Vector2(270, y + 6), 44, func(): _remove(i))
-			UI.dither(_list, Vector2(12, y + 26), Vector2(304, 1), true)
+			UI.text(_list, price, Vector2(_cw - 46 - UI.text_width(price), y + 7), "ink")
+			UI.button(_list, "remove", Vector2(_cw - 42, y + 6), 44, func(): _remove(i))
+			UI.dither(_list, Vector2(12, y + 26), Vector2(_cw - 8, 1), true)
 		var tline := "total  €%.2f" % FeedViews.cart_total()
-		UI.text(_list, tline, Vector2(312 - UI.text_width(tline, Assets.BODY_SIZE, true), 28 + n * 27 + 3), "ink", 0, false, true)
+		UI.text(_list, tline, Vector2(_cw - UI.text_width(tline, Assets.BODY_SIZE, true), 28 + n * 27 + 3), "ink", 0, false, true)
 
 	## Taking something out is a small relief, and the shop answers with "saved for later".
 	func _remove(i: int) -> void:
 		FeedViews.cart().erase(i)
 		GameState.add_mood(1.0)
-		Juice.win(self, Vector2(292, 34), "removed")
+		Juice.win(self, Vector2(_cw - 20, 34), "removed")
 		GameState.count("cart_removed")
 		GameState.shop["v"] = GameState.shop.get("v", 0) + 1
 
 	func _init(rng: RandomNumberGenerator) -> void:
 		_rng = rng
-		size = Vector2(W, H)
+		size = Vector2(FeedViews.W, FeedViews.H)
 		UI.rect(self, Vector2.ZERO, size, "dusk")
 		_sign_right = FeedViews.shop_sign(self, "CARTGRAVE", "")
 		_list = Control.new()
 		_list.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_list)
 		# urgency: live stock, and strangers looking at the same thing
-		UI.plate(self, Vector2(330, 94), Vector2(104, 50))
-		UI.rect(self, Vector2(331, 95), Vector2(102, 13), "alert_red")
-		UI.text(self, "! LOW STOCK", Vector2(335, 96), "dusk", 0, false, true)
-		_stock = UI.text(self, "", Vector2(335, 109), "ink", 94)
+		UI.plate(self, _low, Vector2(104, 50))
+		UI.rect(self, _low + Vector2(1, 1), Vector2(102, 13), "alert_red")
+		UI.text(self, "! LOW STOCK", _low + Vector2(5, 0), "dusk", 0, false, true)
+		_stock = UI.text(self, "", _low + Vector2(5, 15), "ink", 94)
 		# the flash deal: a clock, one thing, one button; a new one the moment this one ends
-		UI.plate(self, Vector2(330, 152), Vector2(104, 64))
-		UI.rect(self, Vector2(331, 153), Vector2(102, 13), "ink")
-		UI.text(self, "DEAL", Vector2(335, 154), "dusk", 0, false, true)
-		_clock = UI.text(self, "", Vector2(395, 154), "dusk", 0, false, true)
+		UI.plate(self, _flash, Vector2(104, 64))
+		UI.rect(self, _flash + Vector2(1, 1), Vector2(102, 13), "ink")
+		UI.text(self, "DEAL", _flash + Vector2(5, 0), "dusk", 0, false, true)
+		_clock = UI.text(self, "", _flash + Vector2(65, 0), "dusk", 0, false, true)
 		_deal = Control.new()
 		_deal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_deal)
@@ -910,7 +966,7 @@ class CartGraveView extends Control:
 			_viewers_in = _rng.randf_range(1.2, 2.6)
 			_viewers = clampi(_viewers + _rng.randi_range(-2, 3), 6, 41)
 		var stock: int = sh.get("stock", 0)
-		_stock.text = ("only %d left\n%d people viewing" % [stock, _viewers]) if stock > 0 \
+		_stock.text = (("only %d left\n%d viewing" if Monitor.phone else "only %d left\n%d people viewing") % [stock, _viewers]) if stock > 0 \
 			else "sold out.\n2 similar saved."
 		if sh.get("v", 0) != _seen_v:
 			_seen_v = sh.get("v", 0)
@@ -921,10 +977,10 @@ class CartGraveView extends Control:
 		for c in _deal.get_children():
 			c.queue_free()
 		var d: Array = DEALS[k % DEALS.size()]
-		UI.sprite(_deal, d[0], Vector2(334, 169))
-		UI.text(_deal, d[1], Vector2(361, 168), "ink", 70)
-		UI.text(_deal, "€%.2f" % d[2], Vector2(335, 198), "alert_red", 0, false, true)
-		FeedViews.tag_button(_deal, "buy now", Vector2(390, 199), func(): FeedViews.buy_deal(self), 40)
+		UI.sprite(_deal, d[0], _flash + Vector2(4, 17))
+		UI.text(_deal, d[1], _flash + Vector2(31, 16), "ink", 70)
+		UI.text(_deal, "€%.2f" % d[2], _flash + Vector2(5, 46), "alert_red", 0, false, true)
+		FeedViews.tag_button(_deal, "buy now", _flash + Vector2(60, 47), func(): FeedViews.buy_deal(self), 40)
 
 
 ## Buy the current CartGrave deal; the next one starts at once (M1-22).

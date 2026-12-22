@@ -32,6 +32,7 @@ def main():
     for f in (0, 1): b.paste(sheet(f"room-00{f + 1}"), (f * 640, 0))
     b.save(RAW / "desk_monitor_back.png")
     cut(sheet("mirror-big"), 0, 0, 240, 250, "mirror_big")
+    cut(sheet("phone"), 0, 0, 292, 430, "phone_front")
     cut(sheet("mirror-big"), 250, 0, 16, 16, "icon_camera")
     cut(sheet("mirror-big"), 270, 0, 16, 16, "icon_agent")
     cut(sheet("her"), 0, 0, 176, 150, "title_lids")

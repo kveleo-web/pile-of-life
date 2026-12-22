@@ -11,16 +11,18 @@ var _pic: TextureRect
 func _ready() -> void:
 	build_frame("PING · 18:00")
 	var name := String(GameState.crush.get("name", ""))
-	UI.plate(body, Vector2(116, 40), Vector2(278, 102))
-	_pic = People.portrait(body, name, Vector2(22, 40), Vector2(90, 102))
-	UI.rect(body, Vector2(128, 56), Vector2(8, 8), "alert_red")   # the online dot
-	UI.text(body, name, Vector2(142, 52), "ink", 0, false, true)
-	UI.text(body, String(GameState.crush.get("role", "")), Vector2(142, 64), "mauve")
-	UI.text(body, "online", Vector2(336, 52), "alert_red", 0, true)
-	_line = UI.text(body, GameState.fill(GameState.pick("crush.ask", GameState.crush_data().get("late", {}).get("ask", ""))), Vector2(128, 84), "ink", 254)
+	var ph := Monitor.phone
+	var o := Vector2(6, 126) if ph else Vector2(116, 40)
+	UI.plate(body, o, Vector2(262, 118) if ph else Vector2(278, 102))
+	_pic = People.portrait(body, name, Vector2(90, 14) if ph else Vector2(22, 40), Vector2(90, 102))
+	UI.rect(body, o + Vector2(12, 16), Vector2(8, 8), "alert_red")   # the online dot
+	UI.text(body, name, o + Vector2(26, 12), "ink", 0, false, true)
+	UI.text(body, String(GameState.crush.get("role", "")), o + Vector2(26, 24), "mauve")
+	UI.text(body, "online", o + Vector2(214 if ph else 220, 12), "alert_red", 0, true)
+	_line = UI.text(body, GameState.fill(GameState.pick("crush.ask", GameState.crush_data().get("late", {}).get("ask", ""))), o + Vector2(12, 42), "ink", 240.0 if ph else 254.0)
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	UI.button(body, "stay a bit longer", Vector2(128, 116), 120, func(): choose(true), 16)
-	UI.button(body, "log off", Vector2(256, 116), 70, func(): choose(false), 16)
+	UI.button(body, "stay a bit longer", o + Vector2(12, 92 if ph else 76), 120, func(): choose(true), 16)
+	UI.button(body, "log off", o + Vector2(140, 92 if ph else 76), 70, func(): choose(false), 16)
 
 
 func choose(stay: bool) -> String:
@@ -36,5 +38,5 @@ func choose(stay: bool) -> String:
 		Sfx.play("notify", 0.8)
 	else:
 		Sfx.play("let_go")
-	UI.button(body, "go home", Vector2(184, 176), 70, finish, 16)
+	UI.button(body, "go home", Vector2(100, 262) if Monitor.phone else Vector2(184, 176), 70, finish, 16)
 	return line

@@ -48,16 +48,18 @@ func _ready() -> void:
 			_room = d
 	energy = ENERGY[clampi(tier(), 0, 4)]
 	_fill_tray()
-	UI.text(body, "tonight: sort a few things off the heap. nothing has to go.", Vector2(6, 2), "ink")
-	UI.button(body, "enough for today", Vector2(326, 1), 106, func(): finish())
+	UI.text(body, "tonight: sort a few things off the heap. nothing has to go.", Vector2(6, 2), "ink", 262.0 if Monitor.phone else 0.0)
+	UI.button(body, "enough for today", Vector2(162, 320) if Monitor.phone else Vector2(326, 1), 106, func(): finish())
+	var ly := 173.0 if Monitor.phone else 98.0
+	var lh := 41.0 if Monitor.phone else 26.0
 	_tray_box = Control.new()
 	_tray_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(_tray_box)
 	# the story line: one plain sentence about the thing in her hand
-	UI.plate(body, Vector2(6, 98), Vector2(426, 26))
-	UI.rect(body, Vector2(7, 99), Vector2(3, 24), "alert_red")
-	_line = UI.text(body, "", Vector2(14, 98), "ink", 414)
-	_line.max_lines_visible = 2
+	UI.plate(body, Vector2(6, ly), Vector2(body.size.x - 12, lh))
+	UI.rect(body, Vector2(7, ly + 1), Vector2(3, lh - 2), "alert_red")
+	_line = UI.text(body, "", Vector2(14, ly), "ink", body.size.x - 24)
+	_line.max_lines_visible = 3 if Monitor.phone else 2
 	_line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	for k in BOXES.size():
 		_boxes.append(_box(k))
@@ -101,23 +103,26 @@ func _story(id: String) -> String:
 func _draw_tray() -> void:
 	for c in _tray_box.get_children():
 		c.queue_free()
-	UI.plate(_tray_box, Vector2(6, 18), Vector2(426, 76))
+	_tray_box.position.y = 12.0 if Monitor.phone else 0.0
+	var pw := body.size.x - 12.0
+	UI.plate(_tray_box, Vector2(6, 18), Vector2(pw, 138.0 if Monitor.phone else 76.0))
 	UI.text(_tray_box, "THE HEAP", Vector2(12, 20), "mauve", 0, true)
-	UI.text(_tray_box, "ENERGY", Vector2(338, 20), "mauve", 0, true)
+	UI.text(_tray_box, "ENERGY", Vector2(pw - 88, 20), "mauve", 0, true)
 	for i in energy:
-		var px := 380.0 + i * 8
+		var px := pw - 46.0 + i * 8
 		UI.rect(_tray_box, Vector2(px, 23), Vector2(6, 6), "ink")
 		if i >= energy - done_count:
 			UI.rect(_tray_box, Vector2(px + 1, 24), Vector2(4, 4), "dusk")   # spent
 	if tray.is_empty():
-		UI.text(_tray_box, "nothing on the heap I can put in a box tonight.", Vector2(14, 52), "ink")
+		UI.text(_tray_box, "nothing on the heap I can put in a box tonight.", Vector2(14, 52), "ink", pw - 20)
 		return
-	var x0 := 6.0 + floorf((426.0 - (tray.size() * 70.0 - 6.0)) / 2.0)
+	var per := 3 if Monitor.phone else 6
+	var x0 := 6.0 + floorf((pw - (mini(per, tray.size()) * 70.0 - 6.0)) / 2.0)
 	for k in tray.size():
 		var it: Dictionary = tray[k]
 		var up := k == picked
 		var slot := Control.new()
-		slot.position = Vector2(x0 + k * 70.0, 34 - (3 if up else 0))
+		slot.position = Vector2(x0 + (k % per) * 70.0, 34 + (k / per) * 61 - (3 if up else 0))
 		slot.size = Vector2(64, 56)
 		slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		_tray_box.add_child(slot)
@@ -165,6 +170,8 @@ func _heart(parent: Control, at: Vector2) -> void:
 ## A box (M1-27): its prop at 2x standing on a dotted floor, name and one short line under it.
 ## When something is picked, the boxes it can go in get an accent lip; a box it cannot go in is dotted over.
 func _box(k: int) -> Control:
+	if Monitor.phone:
+		return _box_small(k)
 	var b: Array = BOXES[k]
 	var c := Control.new()
 	c.position = Vector2(6 + k * 108, 128)
@@ -192,6 +199,36 @@ func _box(k: int) -> Control:
 	sub.name = "sub"
 	sub.max_lines_visible = 1
 	var shut := UI.rect(c, Vector2(1, 1), Vector2(98, 88), "dusk")
+	shut.color = Assets.raw("dusk")
+	shut.name = "shut"
+	shut.visible = false
+	c.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			place(b[0]))
+	return c
+
+
+## The same box on a phone: lying on its side, two by two.
+func _box_small(k: int) -> Control:
+	var b: Array = BOXES[k]
+	var c := Control.new()
+	c.position = Vector2(6 + (k % 2) * 132, 217 + (k / 2) * 53)
+	c.size = Vector2(130, 50)
+	body.add_child(c)
+	UI.plate(c, Vector2.ZERO, Vector2(128, 48))
+	var lip := UI.rect(c, Vector2(1, 1), Vector2(126, 3), "alert_red")
+	lip.name = "lip"
+	lip.visible = false
+	if Assets.entries.has(b[3]):
+		var s := UI.sprite(c, b[3], Vector2.ZERO)
+		s.position = Vector2(24 - floorf(s.size.x / 2.0), 40 - s.size.y)
+		if k == 0:
+			_memory_sprite = s
+	UI.text(c, b[1], Vector2(48, 4), "ink", 0, false, true)
+	var sub := UI.text(c, b[2], Vector2(48, 17), "ink", 78)
+	sub.name = "sub"
+	sub.max_lines_visible = 2
+	var shut := UI.rect(c, Vector2(1, 1), Vector2(126, 46), "dusk")
 	shut.color = Assets.raw("dusk")
 	shut.name = "shut"
 	shut.visible = false

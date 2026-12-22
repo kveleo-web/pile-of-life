@@ -18,6 +18,8 @@ var _scroll: ScrollContainer
 var _composer: VBoxContainer
 var _typing: Label
 var _busy := false
+var _lx := 98.0        # where the chat starts, and how wide it is
+var _lw := 338.0
 
 
 static func data() -> Dictionary:
@@ -48,6 +50,45 @@ func _fill(s: String) -> String:
 
 func _ready() -> void:
 	build_frame("SECONDLY")
+	var ly := 16.0
+	var cy := 171.0
+	if Monitor.phone:
+		_lx = 4.0
+		_lw = body.size.x - 8.0
+		ly = 56.0
+		cy = 240.0
+		_listing_strip()
+	else:
+		_listing_card()
+	# the chat
+	if not Monitor.phone:
+		UI.text(body, buyer.get("name", ""), Vector2(98, 0), "ink", 0, false, true)
+		UI.text(body, "about your " + String(listing.get("name", "")), Vector2(104 + UI.text_width(buyer.get("name", ""), Assets.BODY_SIZE, true), 0), "mauve")
+	UI.dither(body, Vector2(_lx - 2, ly - 3), Vector2(_lw + 4, 2), true)
+	_scroll = ScrollContainer.new()
+	_scroll.position = Vector2(_lx, ly)
+	_scroll.size = Vector2(_lw, cy - 17.0 - ly)
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	body.add_child(_scroll)
+	_log = VBoxContainer.new()
+	_log.custom_minimum_size.x = _lw - 4.0
+	_log.add_theme_constant_override("separation", 3)
+	_scroll.add_child(_log)
+	_typing = UI.text(body, "", Vector2(_lx + 2, cy - 17), "mauve")
+	UI.dither(body, Vector2(_lx - 2, cy - 4), Vector2(_lw + 4, 2), true)
+	_composer = VBoxContainer.new()
+	_composer.position = Vector2(_lx, cy)
+	_composer.size = Vector2(_lw, 62)
+	_composer.add_theme_constant_override("separation", 2)
+	body.add_child(_composer)
+	if buyer.get("rounds", []).is_empty():
+		finish()
+		return
+	_incoming(_round()["in"], 0.5)
+
+
+func _listing_card() -> void:
 	# left: the listing as a card, then who is writing
 	UI.dither(body, Vector2(87, 0), Vector2(5, body.size.y))
 	UI.rect(body, Vector2(92, 0), Vector2(1, body.size.y), "ink")
@@ -75,31 +116,30 @@ func _ready() -> void:
 	var since := UI.text(body, buyer.get("since", ""), Vector2(4, 124), "mauve", 80)
 	since.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	UI.text(body, "%d listed" % GameState.listings.size(), Vector2(4, 222), "mauve")
-	# right: the chat
-	UI.text(body, buyer.get("name", ""), Vector2(98, 0), "ink", 0, false, true)
-	UI.text(body, "about your " + String(listing.get("name", "")), Vector2(104 + UI.text_width(buyer.get("name", ""), Assets.BODY_SIZE, true), 0), "mauve")
-	UI.dither(body, Vector2(96, 13), Vector2(342, 2), true)
-	_scroll = ScrollContainer.new()
-	_scroll.position = Vector2(98, 16)
-	_scroll.size = Vector2(338, 138)
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	body.add_child(_scroll)
-	_log = VBoxContainer.new()
-	_log.custom_minimum_size.x = 334
-	_log.add_theme_constant_override("separation", 3)
-	_scroll.add_child(_log)
-	_typing = UI.text(body, "", Vector2(100, 154), "mauve")
-	UI.dither(body, Vector2(96, 167), Vector2(342, 2), true)
-	_composer = VBoxContainer.new()
-	_composer.position = Vector2(98, 171)
-	_composer.size = Vector2(338, 62)
-	_composer.add_theme_constant_override("separation", 2)
-	body.add_child(_composer)
-	if buyer.get("rounds", []).is_empty():
-		finish()
-		return
-	_incoming(_round()["in"], 0.5)
+
+
+## The phone: what's for sale and who wants it, in one strip above the chat.
+func _listing_strip() -> void:
+	UI.plate(body, Vector2(3, 1), Vector2(48, 46))
+	var id: String = listing.get("id", "")
+	var sid := id + "_lg" if Assets.entries.has(id + "_lg") else id
+	if Assets.entries.has(sid):
+		var sp := UI.sprite(body, sid, Vector2.ZERO)
+		sp.position = (Vector2(27, 24) - sp.size / 2.0).floor()
+	var price := "€%d" % listing.get("price", 0)
+	var pw := UI.text_width(price, Assets.BODY_SIZE, true) + 6
+	UI.rect(body, Vector2(58, 3), Vector2(pw, 13), "alert_red")
+	UI.text(body, price, Vector2(61, 2), "dusk", 0, false, true)
+	_strip_line(listing.get("name", ""), Vector2(62 + pw, 2), "ink", false)
+	_strip_line(buyer.get("name", ""), Vector2(58, 17), "ink", true)
+	_strip_line(buyer.get("since", ""), Vector2(58, 31), "mauve", false)
+
+
+func _strip_line(s: String, at: Vector2, col: String, bold: bool) -> void:
+	var l := UI.text(body, s, at, col, 0, false, bold)
+	l.clip_text = true
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.size.x = body.size.x - at.x - 4.0
 
 
 func _round() -> Dictionary:
@@ -124,7 +164,7 @@ func _system(text: String) -> void:
 	var l := Assets.label(text, "mauve")
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = 334
+	l.custom_minimum_size.x = _lw - 4.0
 	_log.add_child(l)
 	_scroll_down()
 
@@ -166,13 +206,13 @@ func _present_options() -> void:
 	_clear_composer()
 	var r := _round()
 	if tier() >= 2:
-		_composer.add_child(UI.option_button(_fill(r["calm"]), 338, func(): choose("calm")))
-	_composer.add_child(UI.option_button(_fill(r["fold"]), 338, func(): choose("fold")))
+		_composer.add_child(UI.option_button(_fill(r["calm"]), _lw, func(): choose("calm")))
+	_composer.add_child(UI.option_button(_fill(r["fold"]), _lw, func(): choose("fold")))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 2)
-	var blk := UI.option_button("block buyer", 120, func(): choose("block"))
+	var blk := UI.option_button("block buyer", _lw - 218.0 if not Monitor.phone else 100.0, func(): choose("block"))
 	row.add_child(blk)
-	var later := UI.option_button("(leave it on read)", 216, func(): choose("read"))
+	var later := UI.option_button("(leave it on read)", 216.0 if not Monitor.phone else _lw - 102.0, func(): choose("read"))
 	later.add_theme_color_override("font_color", Assets.col("mauve"))
 	row.add_child(later)
 	_composer.add_child(row)

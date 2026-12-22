@@ -20,6 +20,9 @@ var _divider: ColorRect
 var _busy := false
 var _pic: TextureRect
 var _pic_name := ""
+var _lx := 98.0        # where the chat starts, and how wide it is
+var _lw := 338.0
+var _ly := 16.0
 var _reaction := ""      # how the next message lands on their face
 
 
@@ -40,6 +43,57 @@ func setup(t: Dictionary) -> void:
 
 func _ready() -> void:
 	build_frame("PING")
+	if Monitor.phone:   # no room for the list: who's writing sits on top of the chat
+		_lx = 4.0
+		_lw = body.size.x - 8.0
+		_ly = 52.0
+	else:
+		_contacts()
+	_face_for(thread["contact"])
+	# header
+	var hx := 58.0 if Monitor.phone else 98.0
+	var hy := 6.0 if Monitor.phone else 0.0
+	UI.text(body, thread["contact"], Vector2(hx, hy), "white", 0.0, false, true)
+	UI.text(body, thread["role"], Vector2(hx, 21) if Monitor.phone else Vector2(hx + UI.text_width(thread["contact"], Assets.BODY_SIZE, true) + 6, 0), "mauve")
+	UI.dither(body, Vector2(_lx - 2, _ly - 3), Vector2(_lw + 4, 2), true)
+	# the AI toggle is a magician's hat: ink sparkles when off, accent band and sparkles when on
+	_ai_btn = Button.new()
+	_ai_btn.theme = Assets.theme
+	_ai_btn.toggle_mode = true
+	_ai_btn.button_pressed = ai_on
+	_ai_btn.focus_mode = Control.FOCUS_NONE
+	_ai_btn.tooltip_text = "AI"
+	_ai_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_ai_btn.toggled.connect(_on_ai_toggled)
+	body.add_child(_ai_btn)
+	_ai_btn.position = Vector2(body.size.x - 26, 0)
+	_ai_btn.size = Vector2(24, 15)
+	_ai_hat = UI.sprite(_ai_btn, "icon_ai_on" if ai_on else "icon_ai_off", Vector2(5, 2))
+	_ai_btn.toggled.connect(func(on: bool):
+		_ai_hat.texture = Assets.tex("icon_ai_on" if on else "icon_ai_off")
+		_ai_hat.position.y = 3 if on else 2)   # follows the face as it sinks
+	# log + composer
+	_scroll = ScrollContainer.new()
+	_scroll.position = Vector2(_lx, _ly)
+	_scroll.size = Vector2(_lw, 148)
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	body.add_child(_scroll)
+	_log = VBoxContainer.new()
+	_log.custom_minimum_size.x = _lw - 4.0
+	_log.add_theme_constant_override("separation", 3)
+	_scroll.add_child(_log)
+	_typing = UI.text(body, "", Vector2(_lx + 2, 164), "mauve")
+	_divider = UI.dither(body, Vector2(_lx - 2, 175), Vector2(_lw + 4, 2), true)
+	_composer = VBoxContainer.new()
+	_composer.position = Vector2(_lx, 178)
+	_composer.size = Vector2(_lw, 62)
+	_composer.add_theme_constant_override("separation", 2)
+	body.add_child(_composer)
+	_incoming(thread["rounds"][0]["in"], 0.5)
+
+
+func _contacts() -> void:
 	# contact list on paper: heads, first names; its texture is a dotted gutter down the right edge
 	UI.dither(body, Vector2(87, 0), Vector2(5, body.size.y))
 	UI.rect(body, Vector2(92, 0), Vector2(1, body.size.y), "ink")
@@ -63,47 +117,6 @@ func _ready() -> void:
 		r.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		r.size = Vector2(55, 10)
 		y += 28.0
-	# whoever is writing, large, at the foot of the list (M2-02): the face answers what she sends
-	_face_for(thread["contact"])
-	# header
-	UI.text(body, thread["contact"], Vector2(98, 0), "white", 0.0, false, true)
-	UI.text(body, thread["role"], Vector2(98 + UI.text_width(thread["contact"], Assets.BODY_SIZE, true) + 6, 0), "mauve")
-	UI.dither(body, Vector2(96, 13), Vector2(342, 2), true)
-	# the AI toggle is a magician's hat: ink sparkles when off, accent band and sparkles when on
-	_ai_btn = Button.new()
-	_ai_btn.theme = Assets.theme
-	_ai_btn.toggle_mode = true
-	_ai_btn.button_pressed = ai_on
-	_ai_btn.focus_mode = Control.FOCUS_NONE
-	_ai_btn.tooltip_text = "AI"
-	_ai_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_ai_btn.toggled.connect(_on_ai_toggled)
-	body.add_child(_ai_btn)
-	_ai_btn.position = Vector2(body.size.x - 26, 0)
-	_ai_btn.size = Vector2(24, 15)
-	_ai_hat = UI.sprite(_ai_btn, "icon_ai_on" if ai_on else "icon_ai_off", Vector2(5, 2))
-	_ai_btn.toggled.connect(func(on: bool):
-		_ai_hat.texture = Assets.tex("icon_ai_on" if on else "icon_ai_off")
-		_ai_hat.position.y = 3 if on else 2)   # follows the face as it sinks
-	# log + composer
-	_scroll = ScrollContainer.new()
-	_scroll.position = Vector2(98, 16)
-	_scroll.size = Vector2(338, 148)
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	body.add_child(_scroll)
-	_log = VBoxContainer.new()
-	_log.custom_minimum_size.x = 334
-	_log.add_theme_constant_override("separation", 3)
-	_scroll.add_child(_log)
-	_typing = UI.text(body, "", Vector2(100, 164), "mauve")
-	_divider = UI.dither(body, Vector2(96, 175), Vector2(342, 2), true)
-	_composer = VBoxContainer.new()
-	_composer.position = Vector2(98, 178)
-	_composer.size = Vector2(338, 62)
-	_composer.add_theme_constant_override("separation", 2)
-	body.add_child(_composer)
-	_incoming(thread["rounds"][0]["in"], 0.5)
 
 
 ## Show this person at the foot of the contact list (a channel shows whoever just wrote in it).
@@ -113,7 +126,7 @@ func _face_for(name: String, mood: String = "") -> void:
 		return
 	if n != _pic_name:
 		_pic_name = n
-		_pic = People.portrait(body, n, Vector2(0, 131), Vector2(86, 103), mood)
+		_pic = People.portrait(body, n, Vector2(4, 0) if Monitor.phone else Vector2(0, 131), Vector2(48, 48) if Monitor.phone else Vector2(86, 103), mood)
 	else:
 		People.set_mood(_pic, n, mood)
 
@@ -144,7 +157,7 @@ func _bubble(text: String, outgoing: bool, style: String = "") -> void:
 func _system(text: String) -> void:
 	var l := Assets.label(text, "mauve")
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.custom_minimum_size.x = 334
+	l.custom_minimum_size.x = _lw - 4.0
 	_log.add_child(l)
 	_scroll_down()
 
@@ -185,15 +198,15 @@ func _present_options() -> void:
 	var r := _round()
 	var t := tier()
 	if ai_on:
-		_composer.add_child(UI.option_button(r["ai"], 338, func(): _choose("ai")))
+		_composer.add_child(UI.option_button(r["ai"], _lw, func(): _choose("ai")))
 	elif t >= 2:
-		_composer.add_child(UI.option_button(r["calm"], 338, func(): _choose("calm")))
-		_composer.add_child(UI.option_button(r["fold"], 338, func(): _choose("fold")))
+		_composer.add_child(UI.option_button(r["calm"], _lw, func(): _choose("calm")))
+		_composer.add_child(UI.option_button(r["fold"], _lw, func(): _choose("fold")))
 	else:
-		_composer.add_child(UI.option_button(r["sharp"], 338, func(): _choose("sharp")))
-		_composer.add_child(UI.option_button(r["fold"], 338, func(): _choose("fold")))
+		_composer.add_child(UI.option_button(r["sharp"], _lw, func(): _choose("sharp")))
+		_composer.add_child(UI.option_button(r["fold"], _lw, func(): _choose("fold")))
 	if not ai_on:
-		var later := UI.option_button("(leave it on read)", 338, func(): _choose("read"))
+		var later := UI.option_button("(leave it on read)", _lw, func(): _choose("read"))
 		later.add_theme_color_override("font_color", Assets.col("mauve"))
 		_composer.add_child(later)
 	_relayout.call_deferred()
@@ -212,7 +225,7 @@ func _relayout() -> void:
 	_composer.size.y = h
 	_divider.position.y = top - 3.0
 	_typing.position.y = top - 16.0
-	_scroll.size.y = top - 16.0 - 18.0
+	_scroll.size.y = top - 16.0 - _ly - 2.0
 	_scroll_down()
 
 
@@ -273,7 +286,7 @@ func _choose(kind: String) -> void:
 	if not is_inside_tree():
 		return
 	if reply != "":
-		crush_moment(thread["contact"], reply, Vector2(W - 214, 30))   # M1-36
+		crush_moment(thread["contact"], reply, Vector2(W - 214, _ly + 14))   # M1-36
 	if more:
 		await get_tree().create_timer(0.6).timeout
 		if is_inside_tree():

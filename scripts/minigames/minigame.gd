@@ -5,8 +5,8 @@ extends Control
 
 signal finished
 
-const W := 444.0
-const H := 254.0   # 278 screen - 24 dock
+static var W := 444.0   # Monitor.set_phone() changes both
+static var H := 254.0   # 278 screen - 24 dock
 
 var body: Control
 var _title: Label

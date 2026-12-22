@@ -6,10 +6,13 @@ signal log_off
 
 
 func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tabs_open: int, debt: float) -> void:
-	size = Vector2(444, 254)
+	var ph := Monitor.phone
+	var x0 := 14.0 if ph else 22.0
+	var top := 24.0 if ph else 46.0
+	size = Monitor.WIN.size
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	UI.rect(self, Vector2.ZERO, size, "screen_deep")
-	UI.text(self, "DAY %d · 18:00" % day, Vector2(22, 28), "white", 0, true)
+	UI.text(self, "DAY %d · 18:00" % day, Vector2(x0, 6 if ph else 28), "white", 0, true)
 	# two columns (M1-31): the workday on the left, home and the heap on the right
 	var work := [
 		["tabs closed", str(stats.get("tabs_closed", 0))],
@@ -35,12 +38,12 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 		["my thing", _hobby()],
 		["in the account", ("-€%d" % int(ceilf(-GameState.balance))) if GameState.balance < 0.0 else "€%d" % int(GameState.balance)],
 	]
-	var y := 46.0
-	for col in [[work, 22.0], [home, 232.0]]:
-		y = 46.0
+	var y := top
+	for col in [[work, x0], [home, x0 if ph else 232.0]]:
+		y = y + 6.0 if ph else top
 		for r in col[0]:
 			UI.text(self, r[0], Vector2(col[1], y), "paper_lilac")
-			UI.text(self, r[1], Vector2(col[1] + (136 if col[1] < 100 else 124), y), "white")
+			UI.text(self, r[1], Vector2(180.0 if ph else col[1] + (136 if col[1] < 100 else 124), y), "white")
 			y += 12.0
 	var delta := mood_now - float(stats.get("mood_start", mood_now))
 	var feel := "about the same as this morning."
@@ -48,12 +51,12 @@ func show_for(day: int, stats: Dictionary, mood_now: float, pile_total: int, tab
 		feel = "worse than this morning."
 	elif delta >= 6.0:
 		feel = "a bit lighter than this morning."
-	UI.text(self, "I feel " + feel, Vector2(22, y + 10), "lilac_light")
+	UI.text(self, "I feel " + feel, Vector2(x0, y + 8), "lilac_light")
 	var end_kind := "worse" if delta <= -12.0 else ("lighter" if delta >= 6.0 else "same")
-	UI.text(self, GameState.line_of("day_end." + end_kind), Vector2(22, y + 22), "paper_lilac")   # M2-04
+	UI.text(self, GameState.line_of("day_end." + end_kind), Vector2(x0, y + 20), "paper_lilac", size.x - x0 * 2.0)   # M2-04
 	if debt > 0.0:
-		UI.text(self, "tomorrow already has something in it.", Vector2(22, y + 34), "mood_3_amber")
-	UI.button(self, "log off", Vector2(186, 226), 72, func(): log_off.emit(), 16)
+		UI.text(self, "tomorrow already has something in it.", Vector2(x0, y + (46 if ph else 32)), "mood_3_amber")
+	UI.button(self, "log off", Vector2(floorf(size.x / 2.0) - 36.0, size.y - 34), 72, func(): log_off.emit(), 16)
 
 
 func _hobby() -> String:

@@ -22,7 +22,7 @@ const ADDRESS := {
 	"cartgrave": "cartgrave › cart", "threadbare": "threadbare › t/readingintoit", "": "new tab",
 }
 const MAX_TABS := 16
-const STRIP_W := 436.0
+static var STRIP_W := 436.0
 
 var tabs: Array[BrowserTab] = []
 var active: BrowserTab
@@ -38,22 +38,23 @@ var _guilt: Control
 
 func _ready() -> void:
 	rng.seed = 4471
-	size = Vector2(444, 278 - Dock.H)
+	size = Monitor.WIN.size
+	STRIP_W = size.x - 8.0
 	# chrome: tab strip (16) on the darkest layer, toolbar (16) on the active-tab colour
-	UI.rect(self, Vector2.ZERO, Vector2(444, 16), "void")
-	UI.rect(self, Vector2(0, 15), Vector2(444, 1), "ink")   # the strip's floor; the active tab opens through it
+	UI.rect(self, Vector2.ZERO, Vector2(size.x, 16), "void")
+	UI.rect(self, Vector2(0, 15), Vector2(size.x, 1), "ink")   # the strip's floor; the active tab opens through it
 	_strip = Control.new()
 	_strip.position = Vector2(4, 2)
-	_strip.size = Vector2(436, 14)
+	_strip.size = Vector2(STRIP_W, 14)
 	add_child(_strip)
-	UI.rect(self, Vector2(0, 16), Vector2(444, 16), "dusk")
-	UI.rect(self, Vector2(0, 31), Vector2(444, 1), "ink")
+	UI.rect(self, Vector2(0, 16), Vector2(size.x, 16), "dusk")
+	UI.rect(self, Vector2(0, 31), Vector2(size.x, 1), "ink")
 	UI.text(self, "‹  ›", Vector2(7, 16), "mauve")
-	UI.plate(self, Vector2(30, 18), Vector2(406, 11))
+	UI.plate(self, Vector2(30, 18), Vector2(size.x - 38, 11))
 	_address = UI.text(self, "", Vector2(36, 16), "paper_lilac")
 	_content = Control.new()
 	_content.position = Vector2(0, 32)
-	_content.size = Vector2(444, size.y - 32)
+	_content.size = Vector2(size.x, size.y - 32)
 	_content.clip_contents = true
 	add_child(_content)
 	_show_view("")
@@ -133,14 +134,14 @@ func focus_kind(kind: String) -> void:
 	open_tab(kind)     # no tab for it yet: the toast opens one
 
 
-func open_tab(kind: String = "", focus: bool = true) -> void:
+func open_tab(kind: String = "", focus: bool = true, title: String = "") -> void:
 	if tabs.size() >= MAX_TABS:
 		return
 	if kind == "":
 		kind = KINDS[rng.randi() % KINDS.size()]
 	var t := BrowserTab.new()
 	var titles: Array = TITLES[kind]
-	t.setup(kind, titles[rng.randi() % titles.size()])
+	t.setup(kind, title if title != "" else titles[rng.randi() % titles.size()])
 	t.activate.connect(_on_activate)
 	t.close_requested.connect(_on_close_requested)
 	_strip.add_child(t)
@@ -235,20 +236,21 @@ func close_tab(t: BrowserTab, reward: bool = true) -> void:
 func _show_guilt(t: BrowserTab) -> void:
 	_set_active(t)
 	_guilt = Control.new()
-	_guilt.size = Vector2(444, 222)
+	_guilt.size = _content.size
 	UI.rect(_guilt, Vector2.ZERO, _guilt.size, "void").modulate.a = 0.6
+	var gx := floorf((_guilt.size.x - 220.0) / 2.0)
 	var panel := Assets.nine_rect("ui_window")
-	panel.position = Vector2(112, 62)
+	panel.position = Vector2(gx, 62)
 	panel.size = Vector2(220, 100)
 	_guilt.add_child(panel)
 	# an alert box: pinstripe title bar with the shop's name on a paper cut-out
 	var bar := Assets.nine_rect("ui_titlebar")
-	bar.position = Vector2(113, 63)
+	bar.position = Vector2(gx + 1, 63)
 	bar.size = Vector2(216, 14)
 	_guilt.add_child(bar)
 	var shop := "CartGrave" if t.kind == "cartgrave" else "ScentVault"
 	var sw := ceilf(Assets.font_label.get_string_size(shop.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, Assets.LABEL_SIZE).x)
-	var sx := floorf(112.0 + (218.0 - sw) / 2.0)
+	var sx := floorf(gx + (218.0 - sw) / 2.0)
 	UI.rect(_guilt, Vector2(sx - 5, 64), Vector2(sw + 10, 12), "void")
 	UI.text(_guilt, shop, Vector2(sx, 65), "lilac_light", 0, true)
 	var line1: String
@@ -265,10 +267,10 @@ func _show_guilt(t: BrowserTab) -> void:
 		if FeedViews.edition_phase() == "live":
 			line1 = "Leave the winter edition?"
 			line2 = "It is never coming back.\nEnds in %s." % FeedViews.edition_countdown()
-	UI.text(_guilt, line1, Vector2(122, 82), "white")
-	UI.text(_guilt, line2, Vector2(122, 96), "paper_lilac", 200)
-	UI.button(_guilt, "keep browsing", Vector2(122, 140), 96, func(): _dismiss_guilt(t, false))
-	UI.button(_guilt, "leave anyway", Vector2(224, 140), 96, func(): _dismiss_guilt(t, true))
+	UI.text(_guilt, line1, Vector2(gx + 10, 82), "white")
+	UI.text(_guilt, line2, Vector2(gx + 10, 96), "paper_lilac", 200)
+	UI.button(_guilt, "keep browsing", Vector2(gx + 10, 140), 96, func(): _dismiss_guilt(t, false))
+	UI.button(_guilt, "leave anyway", Vector2(gx + 112, 140), 96, func(): _dismiss_guilt(t, true))
 	_content.add_child(_guilt)
 
 

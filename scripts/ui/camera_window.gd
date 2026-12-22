@@ -78,4 +78,4 @@ func _gui_input(e: InputEvent) -> void:
 			_say(HerFace.mood_key())
 	elif e is InputEventMouseMotion and _drag.x >= 0.0:
 		var to: Vector2 = position + e.position - _drag
-		position = to.clamp(Vector2(0, 0), Vector2(444, 254) - BOX).round()
+		position = to.clamp(Monitor.WIN.position, Monitor.WIN.end - BOX).round()

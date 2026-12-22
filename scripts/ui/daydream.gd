@@ -4,11 +4,10 @@ extends Control
 ## on, and then the room she was really in. The picture opens and shuts like eyelids. All the rules
 ## are in GameState.dream_*; this only shows them.
 
-const PIC := Vector2(284, 86)
-const FACE_AT := Vector2(150, -3)
+static var PIC := Vector2(284, 86)
+var _dx := 0.0              # a phone shows the middle of the picture
 const FRAME_SECONDS := 0.5
 const LID_SECONDS := 0.35
-const TEXT_W := 268.0
 
 var view := {}
 var _pic: Control
@@ -25,7 +24,9 @@ var _slides := 0
 
 
 func _init() -> void:
-	size = Vector2(284, 150)
+	PIC.x = 268.0 if Monitor.phone else 284.0
+	_dx = (PIC.x - 284.0) / 2.0
+	size = Vector2(PIC.x, 150)
 
 
 func _ready() -> void:
@@ -35,14 +36,14 @@ func _ready() -> void:
 	_pic.clip_contents = true
 	_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_pic)
-	_back = UI.sprite(_pic, "dream_none_b0", Vector2.ZERO)
-	_front = UI.sprite(_pic, "dream_none_f0", Vector2.ZERO)
+	_back = UI.sprite(_pic, "dream_none_b0", Vector2(_dx, 0))
+	_front = UI.sprite(_pic, "dream_none_f0", Vector2(_dx, 0))
 	for i in 2:
 		var l := UI.rect(_pic, Vector2.ZERO, Vector2(PIC.x, 0), "ink")
 		l.color = Assets.raw("ink")
 		_lids.append(l)
 	UI.rect(self, Vector2(1, PIC.y + 1), Vector2(size.x - 2, size.y - PIC.y - 2), "dusk")
-	_text = UI.text(self, "", Vector2(8, PIC.y + 1), "ink", TEXT_W)
+	_text = UI.text(self, "", Vector2(8, PIC.y + 1), "ink", PIC.x - 16.0)
 	_text.max_lines_visible = 3
 	_row = Control.new()
 	_row.position = Vector2(3, size.y - 18)
@@ -96,7 +97,7 @@ func _turn() -> void:
 
 
 func _button(i: int, s: String, cb: Callable) -> void:
-	UI.button(_row, s, Vector2(i * 93, 0), 92, cb, 16)
+	UI.button(_row, s, Vector2(i * floorf((PIC.x - 4.0) / 3.0), 0), floorf((PIC.x - 4.0) / 3.0) - 1.0, cb, 16)
 
 
 func _say(s: String) -> void:
@@ -108,7 +109,7 @@ func _stage(id: String) -> void:
 	_front.texture = Assets.tex("dream_%s_f0" % id)
 	var name := String(GameState.crush.get("name", ""))
 	if _face == null and name != "" and People.face(name) != "":
-		_face = UI.sprite(_pic, People.face(name, "warm"), FACE_AT)
+		_face = UI.sprite(_pic, People.face(name, "warm"), Vector2(150 + _dx, -3))
 		_pic.move_child(_face, 1)
 	if _face:
 		_face.visible = id != "none"

@@ -1,7 +1,7 @@
 class_name AppIcon
 extends Control
 ## App / favicon / system icon. Pixel lock (M1-10): draws the pipeline's palette-strict pixel
-## sprite (16x16 app icons, 12x12 status icons, 8x8 favicons) at an integer offset, never scaled.
+## sprite (16x16 app icons, 12x12 status icons, 8x8 favicons) at an integer offset, never scaled but by whole numbers.
 ## Hover: a 1-px light frame. A missing sprite falls back to a flat palette tile.
 
 const SPRITE := {
@@ -16,6 +16,7 @@ var tile := true            # kept for callers; the sprite carries its own tile
 var glyph_color := Color.WHITE
 var muted := false
 var hovered := false
+var zoom := 1               # 2 on the phone, for thumbs
 
 
 static func make(k: String, side: float, with_tile: bool = true) -> AppIcon:
@@ -45,9 +46,9 @@ func _draw() -> void:
 	if t == null:
 		draw_rect(Rect2(Vector2.ZERO, size), Assets.col("mauve_dark"))
 		return
-	var ts := t.get_size()
+	var ts := t.get_size() * zoom
 	# favicons are 8x8: shown 1:1 even in a 9-px slot; never scaled off the grid
 	var off := ((size - ts) / 2.0).floor()
-	draw_texture(t, off)
+	draw_texture_rect(t, Rect2(off, ts), false)
 	if hovered:
 		draw_rect(Rect2(off - Vector2.ONE, ts + Vector2(2, 2)), Assets.col("paper_lilac"), false, 1.0)

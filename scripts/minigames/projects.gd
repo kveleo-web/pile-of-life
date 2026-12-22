@@ -13,12 +13,15 @@ func _ready() -> void:
 	build_frame("PROJECTS")
 	_main = Control.new()
 	body.add_child(_main)
-	UI.plate(body, Vector2(6, 200), Vector2(316, 31))
-	UI.rect(body, Vector2(7, 201), Vector2(3, 29), "alert_red")
-	_line = UI.text(body, "", Vector2(14, 201), "ink", 304)
+	var ph := Monitor.phone
+	var ly := 274.0 if ph else 200.0
+	var lh := 41.0 if ph else 31.0
+	UI.plate(body, Vector2(6, ly), Vector2(body.size.x - 12.0 if ph else 316.0, lh))
+	UI.rect(body, Vector2(7, ly + 1), Vector2(3, lh - 2), "alert_red")
+	_line = UI.text(body, "", Vector2(14, ly + 1), "ink", body.size.x - 24.0 if ph else 304.0)
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_line.max_lines_visible = 2
-	UI.button(body, "back to work", Vector2(334, 211), 98, finish, 16)
+	_line.max_lines_visible = 3 if ph else 2
+	UI.button(body, "back to work", Vector2(body.size.x - 104, 319 if ph else 211), 98, finish, 16)
 	if GameState.hobby.is_empty():
 		_line.text = "nothing has me yet. the feed will find something."
 	else:
@@ -37,64 +40,69 @@ func _draw() -> void:
 	var st := GameState.hobby_stage()
 	set_title("PROJECTS · " + String(d["name"]).to_upper())
 	# the picture, on a little stage of its own
-	UI.plate(_main, Vector2(6, 4), Vector2(140, 150))
-	var fl := UI.rect(_main, Vector2(7, 86), Vector2(138, 8), "dusk")
+	var ph := Monitor.phone          # the phone: the picture on the left, what there is to say beside it
+	var tx := 100.0 if ph else 12.0
+	var ty := -90.0 if ph else 0.0
+	UI.plate(_main, Vector2(6, 4), Vector2(262, 84) if ph else Vector2(140, 150))
+	var fl := UI.rect(_main, Vector2(7, 78 if ph else 86), Vector2(86 if ph else 138, 8), "dusk")
 	fl.color = Assets.raw("mauve")
-	UI.rect(_main, Vector2(7, 86), Vector2(138, 1), "ink")
+	UI.rect(_main, Vector2(7, 78 if ph else 86), Vector2(86 if ph else 138, 1), "ink")
 	if Assets.entries.has(d["sprite"]):
-		UI.sprite(_main, d["sprite"], Vector2(40, 14), 3)
-	UI.text(_main, d["name"], Vector2(12, 98), "ink", 0, false, true)
-	UI.text(_main, "since day %d" % int(h["since"]), Vector2(12, 110), "mauve")
+		UI.sprite(_main, d["sprite"], Vector2(14, 6) if ph else Vector2(40, 14), 3)
+	UI.text(_main, d["name"], Vector2(tx, 98 + ty), "ink", 0, false, true)
+	UI.text(_main, "since day %d" % int(h["since"]), Vector2(tx, 110 + ty), "mauve")
 	# kept small: three pips, then it's hers
 	if h.get("hers", false):
-		UI.rect(_main, Vector2(12, 128), Vector2(UI.text_width("HERS") + 6, 11), "alert_red")
-		UI.text(_main, "HERS", Vector2(15, 126), "dusk", 0, true)
-		UI.text(_main, "the drain is gentler", Vector2(12, 140), "mauve")
+		UI.rect(_main, Vector2(tx, 128 + ty), Vector2(UI.text_width("HERS") + 6, 11), "alert_red")
+		UI.text(_main, "HERS", Vector2(tx + 3, 126 + ty), "dusk", 0, true)
+		UI.text(_main, "the drain is gentler", Vector2(tx, 140 + ty), "mauve")
 	elif st >= GameState.HOBBY_LINE:
-		var t := UI.text(_main, "it takes more than it gives now", Vector2(12, 122), "alert_red", 128)
+		var t := UI.text(_main, "it takes more than it gives now", Vector2(tx, 122 + ty), "alert_red", 128)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	else:
-		UI.text(_main, "KEPT SMALL %d/%d" % [int(h["small_days"]), GameState.HOBBY_HERS_DAYS], Vector2(12, 124), "mauve", 0, true)
+		UI.text(_main, "KEPT SMALL %d/%d" % [int(h["small_days"]), GameState.HOBBY_HERS_DAYS], Vector2(tx, 124 + ty), "mauve", 0, true)
 		for i in GameState.HOBBY_HERS_DAYS:
 			var filled := i < int(h["small_days"])
-			UI.rect(_main, Vector2(12 + i * 10, 140), Vector2(8, 8), "ink")
+			UI.rect(_main, Vector2(tx + i * 10, 140 + ty), Vector2(8, 8), "ink")
 			if not filled:
-				UI.rect(_main, Vector2(13 + i * 10, 141), Vector2(6, 6), "dusk")
-		UI.text(_main, "then it's hers", Vector2(46, 137), "mauve")
+				UI.rect(_main, Vector2(tx + 1 + i * 10, 141 + ty), Vector2(6, 6), "dusk")
+		UI.text(_main, "then it's hers", Vector2(tx + 34, 137 + ty), "mauve")
 	_stages(d, st)
 	_actions(d, st)
 
 
 ## The ladder of stages. She sees where she's been, the next step, and nothing past it.
 func _stages(d: Dictionary, st: int) -> void:
-	UI.text(_main, "WHERE IT'S GOING", Vector2(158, 2), "mauve", 0, true)
-	var y := 16.0
+	var sx := 8.0 if Monitor.phone else 158.0
+	var sy := 92.0 if Monitor.phone else 0.0
+	UI.text(_main, "WHERE IT'S GOING", Vector2(sx, 2 + sy), "mauve", 0, true)
+	var y := 16.0 + sy
 	for i in d["stages"].size():
 		var name: String = d["stages"][i]["name"]
 		if i == GameState.HOBBY_LINE and st >= GameState.HOBBY_LINE:
 			# she only sees the line once she's past it
-			for x in range(158, 430, 4):
+			for x in range(int(sx), int(body.size.x) - 8, 4):
 				UI.rect(_main, Vector2(x, y), Vector2(2, 1), "alert_red")
-			UI.text(_main, "it stopped being fun about here", Vector2(160, y + 1), "alert_red")
+			UI.text(_main, "it stopped being fun about here", Vector2(sx + 2, y + 1), "alert_red")
 			y += 18.0
 		if i < st:
-			UI.text(_main, "%d  %s" % [i + 1, name], Vector2(160, y), "mauve")
+			UI.text(_main, "%d  %s" % [i + 1, name], Vector2(sx + 2, y), "mauve")
 		elif i == st:
-			UI.rect(_main, Vector2(158, y + 1), Vector2(UI.text_width("%d  %s" % [i + 1, name], Assets.BODY_SIZE, true) + 6, 12), "alert_red")
-			UI.text(_main, "%d  %s" % [i + 1, name], Vector2(161, y), "dusk", 0, false, true)
+			UI.rect(_main, Vector2(sx, y + 1), Vector2(UI.text_width("%d  %s" % [i + 1, name], Assets.BODY_SIZE, true) + 6, 12), "alert_red")
+			UI.text(_main, "%d  %s" % [i + 1, name], Vector2(sx + 3, y), "dusk", 0, false, true)
 		elif i == st + 1:
-			UI.text(_main, "%d  %s" % [i + 1, name], Vector2(160, y), "ink")
+			UI.text(_main, "%d  %s" % [i + 1, name], Vector2(sx + 2, y), "ink")
 		else:
-			UI.text(_main, "%d  · · ·" % [i + 1], Vector2(160, y), "mauve")
+			UI.text(_main, "%d  · · ·" % [i + 1], Vector2(sx + 2, y), "mauve")
 		y += 15.0
 	if GameState.hobby_needs_gear():
 		var g: Dictionary = d["gear"]
-		var t := UI.text(_main, "to go on I'd need %s." % g["name"], Vector2(158, y + 4), "ink", 270)
+		var t := UI.text(_main, "to go on I'd need %s." % g["name"], Vector2(sx, y + 4), "ink", body.size.x - sx - 8.0)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
 func _actions(d: Dictionary, st: int) -> void:
-	var y := 170.0
+	var y := 236.0 if Monitor.phone else 170.0
 	if not GameState.hobby_free_today():
 		UI.rect(_main, Vector2(6, y + 1), Vector2(UI.text_width("DONE FOR TODAY") + 6, 12), "ink")
 		UI.text(_main, "DONE FOR TODAY", Vector2(9, y), "dusk", 0, true)
@@ -116,14 +124,17 @@ func _actions(d: Dictionary, st: int) -> void:
 	x += w + 4
 	if st > 0:
 		var label := "put it down a bit"
+		if Monitor.phone:
+			x = 6.0
+			y += 19.0
 		UI.button(_main, label, Vector2(x, y), UI.text_width(label) + 10, put_down, 16)
 
 
 func _empty() -> void:
 	set_title("PROJECTS")
-	UI.plate(_main, Vector2(6, 4), Vector2(426, 150))
+	UI.plate(_main, Vector2(6, 4), Vector2(body.size.x - 12, 150))
 	UI.text(_main, "NOTHING YET", Vector2(16, 12), "mauve", 0, true)
-	var t := UI.text(_main, "I don't have a thing right now. one video is usually all it takes.", Vector2(16, 28), "ink", 400)
+	var t := UI.text(_main, "I don't have a thing right now. one video is usually all it takes.", Vector2(16, 28), "ink", body.size.x - 38)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if not GameState.hobbies_dropped.is_empty():
 		var names: Array = []
@@ -137,7 +148,7 @@ func _empty() -> void:
 				var s := UI.sprite(_main, sp, Vector2(x, 84))
 				s.modulate.a = 1.0
 			x += 30.0
-		UI.text(_main, ", ".join(names), Vector2(16, 112), "mauve")
+		UI.text(_main, ", ".join(names), Vector2(16, 112), "mauve", body.size.x - 32)
 
 
 func session(deep: bool) -> String:

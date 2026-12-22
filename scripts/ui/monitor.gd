@@ -4,9 +4,27 @@ extends Control
 
 signal toast_pressed
 
-const POS := Vector2(12, 10)
-const SIZE := Vector2(464, 306)
-const SCREEN := Rect2(10, 10, 444, 278)   # relative to the monitor: 10 px sides/top, 18 px chin
+static var phone := false                      # the company phone (M3-04): the same day on a narrow screen
+static var POS := Vector2(12, 10)
+static var SIZE := Vector2(464, 306)
+static var SCREEN := Rect2(10, 10, 444, 278)   # relative to the monitor: 10 px sides/top, 18 px chin
+static var WIN := Rect2(0, 0, 444, 254)        # where windows go on the screen: above the dock, under a phone's status bar
+
+
+## Monitor or phone. Everything on the screen reads its room from here, Minigame and FeedViews, so
+## call it before building a Monitor.
+static func set_phone(on: bool) -> void:
+	phone = on
+	POS = Vector2(538, 130) if on else Vector2(12, 10)
+	SIZE = Vector2(292, 430) if on else Vector2(464, 306)
+	SCREEN = Rect2(6, 12, 280, 408) if on else Rect2(10, 10, 444, 278)
+	WIN = Rect2(0, 16, 280, 356) if on else Rect2(0, 0, 444, 254)
+	CollapseEnding.CARD = Rect2(20, 90, 240, 196) if on else Rect2(102, 40, 240, 196)
+	NewJobEnding.CARD = Rect2(8, 80, 264, 220) if on else Rect2(72, 34, 300, 206)
+	Minigame.W = WIN.size.x
+	Minigame.H = WIN.size.y
+	FeedViews.W = WIN.size.x
+	FeedViews.H = WIN.size.y - 32.0
 
 var screen: Control
 var browser: Browser
@@ -32,14 +50,16 @@ func _ready() -> void:
 	add_child(screen)
 	browser = Browser.new()
 	screen.add_child(browser)
+	browser.position = WIN.position
 	dock = Dock.new()
-	dock.position = Vector2(0, SCREEN.size.y - Dock.H)
+	dock.position = Vector2.ZERO if phone else Vector2(0, SCREEN.size.y - Dock.H)
 	screen.add_child(dock)
 	camera = CameraWindow.new()
 	camera.visible = false
 	screen.add_child(camera)
 	windows = Control.new()
-	windows.size = Vector2(444, SCREEN.size.y - Dock.H)
+	windows.position = WIN.position
+	windows.size = WIN.size
 	windows.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	screen.add_child(windows)
 	_glitch = Glitch.new()
@@ -57,6 +77,14 @@ func _ready() -> void:
 ## behind/around the front bezel, which stays axis-aligned so the screen keeps its pixel layout.
 ## Flat palette colours, 1-px void outline, no shadows or gradients (pixel lock, M1-10/11).
 func _build_bezel() -> void:
+	if phone:
+		if Assets.entries.has("phone_front"):
+			UI.sprite(self, "phone_front", Vector2.ZERO)
+			return
+		_flat(Rect2(Vector2.ZERO, SIZE), "ink")
+		_flat(Rect2(1, 1, SIZE.x - 2, SIZE.y - 2), "dusk")
+		_flat(Rect2(SCREEN.position - Vector2.ONE, SCREEN.size + Vector2(2, 2)), "ink")
+		return
 	if not Assets.entries.has("desk_monitor_back"):   # else the backdrop sprite draws the body
 		var body := IsoBody.new()
 		body.size = SIZE
@@ -141,7 +169,7 @@ func show_toast(icon_id: String, who: String, line: String, seconds: float) -> v
 	var lines := mini(4, wrap_count(line, tw - 38.0)) if wide else 1   # the label isn't laid out yet
 	_toast.size = Vector2(tw, 21.0 + l.get_line_height() * lines - (l.get_line_height() - 11.0))
 	bg.size = _toast.size
-	_toast.position = Vector2(444 - tw - 4, SCREEN.size.y - Dock.H - 6 - _toast.size.y)
+	_toast.position = Vector2(WIN.end.x - tw - 4, WIN.end.y - 6 - _toast.size.y)
 	_toast.gui_input.connect(func(e: InputEvent):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			toast_pressed.emit())
@@ -151,7 +179,7 @@ func show_toast(icon_id: String, who: String, line: String, seconds: float) -> v
 		_fit_toast.call_deferred(l, bg)
 	_toast_timer = maxf(seconds, toast_seconds(line))
 	_toast.position.x += tw + 6
-	create_tween().tween_property(_toast, "position:x", 444.0 - tw - 4, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	create_tween().tween_property(_toast, "position:x", WIN.end.x - tw - 4, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	Sfx.play("notify")
 
 
@@ -168,7 +196,7 @@ func show_task(icon: String, head: String, who: String, line: String, action: St
 	hide_toast()
 	_toast = Control.new()
 	_toast.size = TASK
-	_toast.position = Vector2(444 - TASK.x - 6, SCREEN.size.y - Dock.H - 8 - TASK.y)
+	_toast.position = Vector2(floorf((WIN.size.x - TASK.x) / 2.0) if phone else 202.0, WIN.end.y - 8 - TASK.y)
 	_toast.mouse_filter = Control.MOUSE_FILTER_STOP
 	screen.add_child(_toast)   # before its button: outside the tree the theme makes it taller
 	screen.move_child(_toast, windows.get_index() + 1)
@@ -218,10 +246,10 @@ func _tick_task(delta: float) -> void:
 
 
 ## Once the label is laid out, the toast takes its real line count (the estimate can be one over).
-func _fit_toast(l: Label, bg: Control) -> void:
+func _fit_toast(l, bg) -> void:   # untyped: a toast can be gone by the time this runs
 	if not is_instance_valid(l) or not is_instance_valid(_toast) or l.get_parent() != _toast:
 		return
-	var h := 19.0 + l.get_line_height() * mini(4, l.get_line_count())
+	var h: float = 19.0 + l.get_line_height() * mini(4, l.get_line_count())
 	_toast.position.y += _toast.size.y - h
 	_toast.size.y = h
 	bg.size = _toast.size

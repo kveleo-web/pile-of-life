@@ -41,17 +41,23 @@ func setup(m: Dictionary) -> void:
 
 func _ready() -> void:
 	build_frame("POSTBOX")
+	var bw := body.size.x - 2.0
+	var ch := 132.0 if Monitor.phone else 98.0     # the page she writes on
+	var by := 300.0 if Monitor.phone else 216.0    # the buttons
 	var rows := [["To", mail["from"]], ["Cc", mail["cc"]], ["Subject", "RE: " + mail["subject"]]]
 	for i in rows.size():
 		var y := 2 + i * 14
-		UI.plate(body, Vector2(2, y), Vector2(376 - i * 12, 12), false)
+		UI.plate(body, Vector2(2, y), Vector2(bw - 60 - i * 12, 12), false)
 		UI.text(body, rows[i][0], Vector2(6, y - 1), "mauve")
-		UI.text(body, rows[i][1], Vector2(54, y - 1), "lilac_light")
+		var rl := UI.text(body, rows[i][1], Vector2(54, y - 1), "lilac_light")
+		rl.clip_text = true
+		rl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		rl.size.x = bw - 114 - i * 12
 	if People.who(mail["from"]) != "":
-		_pic = People.portrait(body, mail["from"], Vector2(386, 0), Vector2(52, 43))
+		_pic = People.portrait(body, mail["from"], Vector2(bw - 50, 0), Vector2(52, 43))
 	var compose := Control.new()
 	compose.position = Vector2(2, 46)
-	compose.size = Vector2(436, 98)
+	compose.size = Vector2(bw, ch)
 	compose.mouse_filter = Control.MOUSE_FILTER_STOP
 	compose.mouse_default_cursor_shape = Control.CURSOR_IBEAM
 	compose.gui_input.connect(func(e: InputEvent):
@@ -60,18 +66,18 @@ func _ready() -> void:
 	body.add_child(compose)
 	UI.rect(compose, Vector2.ZERO, compose.size, "ink")
 	UI.rect(compose, Vector2.ONE, compose.size - Vector2(2, 2), "dusk")   # paper page: ink text must read on it
-	_text = UI.text(compose, "", Vector2(5, 3), "ink", 426)
-	_hint = UI.text(compose, "type to write. any key, or click here.", Vector2(5, 3), "mauve")
-	_status = UI.text(body, "", Vector2(4, 146), "mauve", 430)
+	_text = UI.text(compose, "", Vector2(5, 3), "ink", bw - 10)
+	_hint = UI.text(compose, "tap here to write." if Monitor.phone else "type to write. any key, or click here.", Vector2(5, 3), "mauve")
+	_status = UI.text(body, "", Vector2(4, 48 + ch), "mauve", bw - 6)
 	_reply_area = Control.new()
-	_reply_area.position = Vector2(2, 158)
-	_reply_area.size = Vector2(436, 56)
+	_reply_area.position = Vector2(2, 60 + ch)
+	_reply_area.size = Vector2(bw, 56)
 	body.add_child(_reply_area)
 	var quote := "> %s wrote:\n> %s" % [mail["from"], mail["body"]]
-	UI.text(_reply_area, quote, Vector2(4, 0), "mauve", 428)
-	_send = UI.button(body, "send", Vector2(2, 216), 54, _on_send, 16)
-	_ai = UI.button(body, "AI draft", Vector2(60, 216), 64, _on_ai, 16)
-	_drafts = UI.button(body, "leave in drafts", Vector2(128, 216), 92, _on_drafts, 16)
+	UI.text(_reply_area, quote, Vector2(4, 0), "mauve", bw - 8)
+	_send = UI.button(body, "send", Vector2(2, by), 54, _on_send, 16)
+	_ai = UI.button(body, "AI draft", Vector2(60, by), 64, _on_ai, 16)
+	_drafts = UI.button(body, "leave in drafts", Vector2(128, by), 92, _on_drafts, 16)
 	_send.disabled = true
 
 
@@ -174,11 +180,11 @@ func _on_send() -> void:
 	if reply != "":
 		Sfx.play("notify", 1.1)
 		UI.text(_reply_area, mail["from"] + ":", Vector2(4, 0), "white")
-		UI.text(_reply_area, reply, Vector2(4, 11), "lilac_light", 428)
-		crush_moment(mail["from"], reply, Vector2(W - 214, 120))   # M1-36
+		UI.text(_reply_area, reply, Vector2(4, 11), "lilac_light", body.size.x - 10)
+		crush_moment(mail["from"], reply, Vector2(W - 214, 240 if Monitor.phone else 120))   # M1-36
 	else:
 		UI.text(_reply_area, "(no reply)", Vector2(4, 0), "mauve")
-	UI.button(body, "back to work", Vector2(340, 216), 96, finish, 16)
+	UI.button(body, "back to work", Vector2(body.size.x - 98, 320 if Monitor.phone else 216), 96, finish, 16)
 
 
 func _on_drafts() -> void:

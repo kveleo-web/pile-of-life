@@ -49,7 +49,7 @@ func fit(view: Vector2) -> void:
 	var w := int(view.x)
 	var h := int(view.y)
 	UI.rect(self, Vector2.ZERO, view, "alert_red")
-	_sun = Vector2(int(w * 0.66), h - 190)
+	_sun = Vector2(int(w * (0.5 if w < 440 else 0.66)), h - 190)
 	UI.sprite(self, "title_back", _sun - Vector2(840, 360))
 	var hx := int(w / 2.0) - 640
 	_heap("title_heap_back", hx, h)
@@ -87,6 +87,9 @@ func _measure(hx: int, w: int, h: int) -> void:
 
 
 func _title(w: int) -> void:
+	if w < 440:
+		_title_two_rows(w)
+		return
 	var total := 0.0
 	for i in 8:
 		total += Assets.tex("title_l%d" % i).get_width() - 6
@@ -101,6 +104,29 @@ func _title(w: int) -> void:
 			_letters.append(UI.sprite(self, "title_of", Vector2(x, 38)))
 			_homes.append(Vector2(x, 38))
 			x += 44
+	_land_letters()
+
+
+## Narrow: PILE over LIFE, the "of" tucked between them.
+func _title_two_rows(w: int) -> void:
+	for r in 2:
+		var total := 0.0
+		for i in 4:
+			total += Assets.tex("title_l%d" % (r * 4 + i)).get_width() - 6
+		var x := floorf((w - total) / 2.0)
+		for i in 4:
+			var id := "title_l%d" % (r * 4 + i)
+			var at := Vector2(x, 4 + r * 84 + [0, 3, -2, 2][i])
+			_letters.append(UI.sprite(self, id, at))
+			_homes.append(at)
+			x += Assets.tex(id).get_width() - 6
+	var at := Vector2(floorf(w / 2.0) - 23, 76)
+	_letters.append(UI.sprite(self, "title_of", at))
+	_homes.append(at)
+	_land_letters()
+
+
+func _land_letters() -> void:
 	for i in _letters.size():   # they arrive like deliveries: one by one, with a thud
 		if _t > 0.0:
 			continue
@@ -122,7 +148,10 @@ func _jolt() -> void:
 
 func _build_menu(h: int) -> void:
 	_menu = Control.new()
-	_menu.position = Vector2(maxf(28.0, size.x * 0.5 - 290.0), clampf(h * 0.36, 112.0, 190.0))
+	if size.x < 440:
+		_menu.position = Vector2(floorf((size.x - 188) / 2.0), size.y - 124)
+	else:
+		_menu.position = Vector2(maxf(28.0, size.x * 0.5 - 290.0), clampf(h * 0.36, 112.0, 190.0))
 	_menu.size = Vector2(188, 116)
 	add_child(_menu)
 	UI.plate(_menu, Vector2.ZERO, Vector2(188, 116))
@@ -242,7 +271,7 @@ func _ping() -> void:
 	var p: Array = l[GameState.pick_i("title.ping", l.size())]
 	var tw := maxf(UI.text_width(p[1]), UI.text_width(p[0], Assets.BODY_SIZE, true)) + 38.0
 	_bubble = Control.new()
-	_bubble.position = Vector2(minf(_sun.x + 82.0, size.x - tw - 10.0), size.y - 262.0 if size.y > 380.0 else 104.0)
+	_bubble.position = Vector2(minf(_sun.x + 82.0, size.x - tw - 10.0), 184.0 if size.x < 440 else size.y - 262.0 if size.y > 380.0 else 104.0)
 	_bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_bubble)
 	UI.plate(_bubble, Vector2.ZERO, Vector2(tw, 32))

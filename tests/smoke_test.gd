@@ -149,6 +149,8 @@ func _ready() -> void:
 	main.monitor.hide_toast()
 	main.monitor.dock.clear_badges()
 
+	await _phone()
+
 	print("== tabs")
 	GameState.set_mood(80.0)
 	var b: Browser = main.monitor.browser
@@ -886,6 +888,85 @@ func _meetings() -> void:
 
 
 ## Daydreams (M1-44): eight, in order, one a meeting, and every word fits whoever is in it.
+## The company phone (M3-04): folds over and back with her tabs, and nothing hangs out of any window.
+func _phone() -> void:
+	print("== phone")
+	check(main.wants_phone(Vector2(1170, 1992)) and not main.wants_phone(Vector2(1024, 768)), "tall windows get the phone, the rest the monitor")
+	var titles: Array = main.monitor.browser.tabs.map(func(t): return t.title)
+	var front: String = main.monitor.browser.active.kind
+	main._swap(true)
+	await get_tree().process_frame
+	var b: Browser = main.monitor.browser
+	check(Monitor.phone and b.size == Vector2(280, 356) and b.tabs.map(func(t): return t.title) == titles and b.active.kind == front, "the phone keeps her tabs, the same one in front")
+	check(main.pile.get_index() < main.monitor.get_index() and main.plant.get_index() < main.monitor.get_index() and main.monitor.get_index() < main.frame.get_index(), "the heap stands behind the phone, the mood frame over it")
+	GameState.start_crush("Teo Marchetti", "there you go")
+	GameState.start_hobby(GameState.hobby_open_ids()[0])
+	GameState.add_to_pile("pile_book")
+	GameState.list_item("pile_book", "a book", 2)
+	var out := []
+	var fit_w := func(w: Control, name: String):
+		main.monitor.windows.add_child(w)
+		for i in 3:
+			await get_tree().process_frame
+		_hangs_out(w, Rect2(w.global_position, Monitor.WIN.size), name, out)
+		w.queue_free()
+	var ping := PingGame.new()
+	ping.setup(PingGame.threads()[0])
+	await fit_w.call(ping, "ping")
+	var mail := PostboxGame.new()
+	mail.setup(PostboxGame.mails()[0])
+	await fit_w.call(mail, "postbox")
+	for bu in SecondlyGame.buyers():
+		var sg := SecondlyGame.new()
+		sg.setup({"buyer": bu, "listing": GameState.listings[0]})
+		await fit_w.call(sg, "secondly")
+	var meet := MeetingGame.new()
+	meet.setup(GameState.standup())
+	await fit_w.call(meet, "meeting")
+	for c in [RepackGame, BreakGame, ProjectsGame, ConnectinnGame, StayLate]:
+		await fit_w.call(c.new(), c.get_global_name())
+	var tut := Tutorial.new()
+	main.monitor.windows.add_child(tut)
+	for p in 4:
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_hangs_out(tut, Rect2(tut.global_position, Monitor.WIN.size), "tutorial %d" % (p + 1), out)
+		if p < 3:
+			tut.next_page()
+	tut.queue_free()
+	var ds := DaySummary.new()
+	ds.show_for(1, GameState.stats, 50.0, 3, 2, 1.0)
+	await fit_w.call(ds, "summary")
+	check(out.is_empty(), "nothing hangs out of a window on the phone: %s" % [out.slice(0, 8)])
+	var long := []
+	for d in GameState.dream_data().get("dreams", []):
+		for s in [d.get("open", ""), d.get("turn", ""), d.get("end", "")] + (d["a"] + d["b"]).map(func(o): return o["out"]):
+			if Monitor.wrap_count(GameState.fill(String(s)), 252.0) > 3:
+				long.append(s)
+		for o in d["a"] + d["b"]:
+			if UI.text_width(String(o["t"])) > 84.0:
+				long.append(o["t"])
+	check(long.is_empty(), "daydreams fit three lines on the phone: %s" % [long.slice(0, 3)])
+	main._swap(false)
+	await get_tree().process_frame
+	check(not Monitor.phone and main.monitor.browser.tabs.size() == titles.size() and main.pile.position == Vector2(480, 0), "and back to the monitor, heap and all")
+	GameState.reset_run()
+	GameState.set_mood(80.0)
+
+
+func _hangs_out(n: Node, box: Rect2, name: String, out: Array) -> void:
+	for c in n.get_children():
+		if c is ScrollContainer or (c is Control and (c.clip_contents or not c.visible)):
+			continue
+		if c is Label or c is Button:
+			var r: Rect2 = c.get_global_rect()
+			if c is Label and c.max_lines_visible > 0:
+				r.size.y = minf(r.size.y, 15.0 * c.max_lines_visible)
+			if c.text != "" and not box.grow(1.0).encloses(r):
+				out.append("%s: %s %s" % [name, c.text.left(24), r.position - box.position + r.size])
+		_hangs_out(c, box, name, out)
+
+
 func _daydreams() -> void:
 	GameState.reset_run()
 	var ds := GameState.dreams()
@@ -955,7 +1036,7 @@ func _daydreams() -> void:
 
 func _dream_fit(s: String, who: String, key: String) -> Array:
 	var t := GameState.fill(s)
-	if t.contains("{") or Monitor.wrap_count(t, Daydream.TEXT_W) > 3:
+	if t.contains("{") or Monitor.wrap_count(t, (Daydream.PIC.x - 16.0)) > 3:
 		return ["%s/%s" % [key, who]]
 	return []
 
