@@ -502,6 +502,47 @@ func _ready() -> void:
 	GameState.reset_run()
 	GameState.crush_news.clear()
 
+	print("== the office through her eyes (M1-47)")
+	var thin := []
+	for src in [["ping", PingGame.threads()], ["mail", PostboxGame.mails()]]:
+		for x in src[1]:
+			if x.get("arc", false):
+				var e: Dictionary = GameState.eyes_data()[src[0]].get(x["id"], {})
+				if e.get("who", {}).size() < 4 or not e.has("any") or (x.has("contact") and GameState.crush_data()["people"].has(x["contact"]) and not e["who"].has(x["contact"])):
+					thin.append(x["id"])
+	check(thin.is_empty(), "every story thread and mail: four people or more, whoever writes it, and anyone else %s" % [thin])
+	check(GameState.eyes_line("ping", "weekends") == "", "nobody on her mind: the office is just the office")
+	GameState.start_crush("Dana Okafor", "perfect")
+	check(GameState.eyes_line("ping", "weekends").contains("Dana") and not GameState.eyes_line("mail", "synergo").contains("{"), "with someone, it's about them")
+	var wk: Dictionary = PingGame.threads().filter(func(x): return x["id"] == "weekends")[0]
+	var pgy := PingGame.new()
+	PingGame.ai_on = false
+	pgy.setup(wk)
+	add_child(pgy)
+	pgy.round_i = 1
+	pgy._busy = false
+	var ym := GameState.mood
+	var yd := GameState.next_day_debt
+	pgy._choose("fold")
+	check(GameState.mood > ym and GameState.next_day_debt > yd and GameState.crush_heat() == 3, "a yes for the wrong reason: good now, owed tomorrow")
+	pgy.free()
+	var pby := PostboxGame.new()
+	pby.setup(PostboxGame.mails().filter(func(x): return x["id"] == "saturday_kickoff")[0])
+	add_child(pby)
+	check(pby._thought != null and pby._yes != null, "the kick-off mail: her thought on the empty page, and the easy yes")
+	pby._on_yes()
+	check(pby._sent and GameState.crush_heat() == 4, "sent")
+	pby.free()
+	var hc := GameState.clock_min
+	check(GameState.hunt(0.0)["hit"] and GameState.clock_min >= hc + 10.0 and GameState.crush_heat() == 5, "the long way round: there")
+	check(not GameState.hunt(0.99)["hit"] and not GameState.hunt(0.99).is_empty() and GameState.hunt().is_empty(), "or not; three times a day at most")
+	check(GameState.day_glimmer() != "", "a small thing arrives by itself")
+	GameState.reset_run()
+	GameState.start_crush("Jonas Beck", "thanks")
+	GameState.day = 11
+	check(not GameState.hunt(0.0)["hit"] and GameState.day_glimmer() == "", "Jonas has left; the chair hasn't")
+	GameState.reset_run()
+
 	print("== the audience (M1-45)")
 	for who in GameState.crush_data()["people"]:
 		GameState.crush = {}

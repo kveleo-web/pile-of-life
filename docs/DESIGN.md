@@ -210,6 +210,13 @@ event through the current crush:
 - Sabine let go: "it could have been them. I'd have had nothing left here."
 - The Lisbon move: the dread on the horizon, for whoever she's fixed on.
 
+As built (M1-47): `data/eyes.json` has her thought for all 19 story threads and 11 story mails, for four
+or five people each and one for anyone else. In Ping it sits under the first message; in Postbox it is on
+the empty page until she writes. Eight of them (the Saturdays, the lunch, the leaving drinks) offer a yes
+"for them": +1 now, 3 owed tomorrow, heat +1. The hunt is on the break screen: ten minutes, three times a
+day, 40% and less each time. A small glimmer arrives by itself on about six days in ten. Jonas can't be
+found after day 9.
+
 ### 4.10 The satellites
 
 - **Shopping:** for the version of herself they'd notice. While a crush runs, shop carts show
@@ -303,7 +310,7 @@ that pools are reachable.
 | **M1-49** | **Yesly.** The agent: €89 a week, says yes to everyone, collects jobs; her free time ends as the heap, the bus stop or the ring light. | Done: three endings reachable in tests and in the simulation. |
 | **M3-03 to M3-05** | **Camera and mirror, task cards, calmer font and pace; the company phone; feed, hobbies, breaks and phone icons redrawn.** | Done. |
 
-M1-41 to M1-46 are done; M1-47 and M1-48 are open.
+M1-41 to M1-47 are done; M1-48 is open.
 
 Each milestone: EXPERIMENT_LOG entry, smoke test green, text lint green, a web build, and an
 updated artifact.

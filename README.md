@@ -14,7 +14,9 @@ evenings. Whatever she doesn't deal with lands on the heap in her room.
 - **Tabs** open by themselves. Closing them helps a little. When she's low, they resist.
 - **Ping, Postbox and Secondly** want answers. She can use her own words, or let the hat write it.
 - **Meetings.** Listen, watch one particular camera tile, or drift off.
-- **Connectinn** for other jobs, **Projects** for hobbies (while she's fixed on someone, the hobby is for them; when it's over, the room goes grey for a few days), and **home** for water, a walk, a meal or a call.
+- **Connectinn** for other jobs, **Projects** for hobbies (while she's fixed on someone, the hobby is for them; when it's over, the room goes grey for a few days), and **home** for water, a walk, a meal or a call
+  (or the long way round, past whoever it is this week).
+- The office story reads differently depending on who she's fixed on.
 - **Camera and mirror.** She can check how she looks. It doesn't have to help.
 - **Yesly**, if she pays for it: see below.
 - **After six:** the room, the heap, and whether she stays online a bit longer.
@@ -118,7 +120,7 @@ python3 tools/pixelwright/studio_slice.py && python3 tools/make_manifest.py && p
 
 ## Not done yet
 
-The office changing with who she's looking at, and the last endings. Balance is tuned with simulated players, not real ones.
+The last endings. Balance is tuned with simulated players, not real ones.
 
 ## Credits
 

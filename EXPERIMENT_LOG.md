@@ -914,3 +914,14 @@ The user asked for clips richer in personal backgrounds that signal lives never 
 - Side effect: every bot that refuses crushes and has no habits ends one or two days sooner than before (worker 9 to 7, steady 11 to 8, carer 15 to 13).
 - Failures on the way: a doubled drain on grey days ended the hungry bots at day 6; the cold broke two agent endings (99% collapse), so it doesn't count while the agent works. Two lines called things red in a room that is blue when she's calm; reworded.
 - Smoke test 273 checks, text lint ok.
+
+## M1-47 — the office through her eyes
+
+- Request: "Build M1-47". No new art.
+- **Her reading:** 153 lines in data/eyes.json for 19 threads and 11 mails, four or five people each plus one for anyone else; whoever writes the thread always has their own.
+- **The wrong yes:** eight threads and mails where agreeing is easier because they might be there.
+- **The hunt:** a detour on the break screen, with places, hits and misses per person. Keepsakes can come of it.
+- **Glimmers by themselves:** one small thing a day at most, as a toast.
+- Failures: six lines tripped the pronoun lint and were reworded, two more were rewritten for rhythm; three buttons sat too close to their neighbours.
+- Balance: no bot's median last day moved by more than one. The feeding bots now also hunt once a day.
+- Smoke test 283 checks, text lint ok.

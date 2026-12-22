@@ -41,6 +41,7 @@ var _overlay: Control
 var _collapse_t := 0.0
 var _last_shop_toast := -100000
 var _meetings: Array = []  # (M1-43) today's meetings still to come, each with "at" (minute of the day)
+var _glimmer_at := -1.0     # (M1-47) minute of the day a small thing arrives by itself
 var _discussed_in := -1.0   # seconds until a missed ask lands as "as discussed"
 var _shop_toast := ""       # the shop whose toast is up, so pressing it opens that tab (M1-22)
 
@@ -374,6 +375,7 @@ func _begin_day() -> void:
 	_tab_in = rng.randf_range(4.0, 7.0)
 	_interrupt_in = rng.randf_range(10.0, 16.0)
 	_meetings = GameState.meetings_today()
+	_glimmer_at = rng.randf_range(600.0, 1020.0) if rng.randf() < GameState.GLIMMER_DAY else -1.0
 	if monitor.browser.tabs.is_empty():
 		monitor.browser.open_tab("reeltube", false)
 		monitor.browser.open_tab("cliptok", true)
@@ -419,6 +421,14 @@ func _tick_desktop(delta: float) -> void:
 	if _pending.is_empty() and not _meetings.is_empty() and GameState.clock_min >= float(_meetings[0]["at"]):
 		_raise_meeting(_meetings.pop_front())   # (M1-43) the calendar wins
 		return
+	if _pending.is_empty() and _glimmer_at > 0.0 and GameState.clock_min >= _glimmer_at:
+		_glimmer_at = -1.0
+		var gl := GameState.day_glimmer()
+		if gl != "":
+			_last_shop_toast = Time.get_ticks_msec()   # the shops wait their turn
+			_shop_toast = ""
+			Sfx.play("notify", 1.4)
+			monitor.show_toast("icon_ping", "my head", gl, Monitor.toast_seconds(gl))
 	if _pending.is_empty() and _discussed_in > 0.0:
 		_discussed_in -= delta
 		if _discussed_in <= 0.0:

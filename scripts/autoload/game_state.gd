@@ -55,6 +55,17 @@ const MEET_DISCUSSED_STING := 1.2                 # a missed ask lands harder th
 const MEET_DOUBT_EVERY := 3                       # every third ask she missed leaves a doubt for the rest of the run
 const MEET_GLIMMER := 0.15                        # per slide watched: they nodded, they laughed
 const MEET_GLIMMER_LIFT := 3.0
+const YES_LIFT := 1.0                             # (M1-47) agreeing to something because they might be there
+const YES_DEBT := 3.0
+const HUNT_MIN := 10.0                            # the long way past them, on a break
+const HUNT_ODDS := 0.4                            # that they're there, less each time today
+const HUNT_LESS := 0.12
+const HUNT_MAX := 3                               # a day
+const HUNT_KEEP := 0.3                            # chance a lucky one leaves something for the heap
+const HUNT_STING := 0.5
+const GLIMMER_LIFT := 2.0                         # a small thing that arrives by itself
+const GLIMMER_DAY := 0.6                          # chance of one, each day
+const JONAS_GONE := 10                            # his last day was yesterday
 const MEET_SLOTS := {"standup": 570, "filler": 660, "story": 840, "late": 960}   # minutes of the day
 const REVEAL_DAYS := [1, 3]                       # a promise comes due this many days after the prop
 const REVEAL_CRUMB := 0.25                        # the odds of a crumb; blow below; nothing the rest
@@ -174,6 +185,7 @@ var crushes_over: Array = []   # names: once it's over, it's over
 var crush_news: Array = []
 var forum := {"thread": 0, "shown": 0, "read": []}   # Threadbare: which thread, how many replies she's read
 var _crush_data := {}
+var _eyes := {}                # (M1-47) data/eyes.json
 var gap := 0                   # (M1-46) which grey day after a crush it is, 0 for none
 var gap_for := ""              # who it is after
 var cold := 0                  # nights in a row without anyone, outside the gap
@@ -1403,6 +1415,90 @@ func prop_card(uid: int) -> String:
 func prop_backstage(uid: int, where: String) -> String:
 	var b: Dictionary = props_data().get("backstage", {}).get(prop_state(uid), {})
 	return prop_line(uid, String(b.get(where, "")))
+
+
+# ---- the office through her eyes (M1-47) ---------------------------------------
+func eyes_data() -> Dictionary:
+	if _eyes.is_empty():
+		var f := FileAccess.open("res://data/eyes.json", FileAccess.READ)
+		var d = JSON.parse_string(f.get_as_text()) if f else null
+		_eyes = d if d is Dictionary else {}
+	return _eyes
+
+
+## What she makes of a story thread or mail while she's fixed on someone. `kind`: "ping" or "mail".
+func eyes_line(kind: String, id: String) -> String:
+	if crush.is_empty():
+		return ""
+	var e: Dictionary = eyes_data().get(kind, {}).get(id, {})
+	return fill(String(e.get("who", {}).get(crush["name"], e.get("any", ""))))
+
+
+## Whether agreeing in this round would be for them.
+func eyes_yes(kind: String, id: String, round_i: int = 0) -> bool:
+	return not crush.is_empty() and int(eyes_data().get(kind, {}).get(id, {}).get("yes", -1)) == round_i
+
+
+## She agrees, for the wrong reason. It feels fine today.
+func say_yes() -> String:
+	add_mood(YES_LIFT)
+	next_day_debt += YES_DEBT
+	feed_crush(1)
+	count("yes_for_them")
+	return fill(pick("eyes.yes", eyes_data().get("yes", [""])))
+
+
+func _eyes_person() -> Dictionary:
+	return eyes_data().get("people", {}).get(String(crush.get("name", "")), {})
+
+
+func _eyes_pool(key: String) -> String:
+	var pool: Array = (_eyes_person().get(key, []) as Array) + (eyes_data().get(key, []) as Array)
+	return fill(pick("eyes.%s.%s" % [key, crush.get("name", "")], pool))
+
+
+func crush_left() -> bool:
+	return crush.get("name", "") == "Jonas Beck" and day >= JONAS_GONE
+
+
+func hunt_label() -> String:
+	return "%s · %dm" % [_eyes_person().get("way", "the long way round"), int(HUNT_MIN)]
+
+
+func can_hunt() -> bool:
+	return not crush.is_empty() and int(stats.get("hunts", 0)) < HUNT_MAX
+
+
+## The hunt: the long way round, in case. Returns {"hit", "line"}, or {} when she can't.
+func hunt(roll: float = -1.0) -> Dictionary:
+	if not can_hunt():
+		return {}
+	var n := int(stats.get("hunts", 0))
+	count("hunts")
+	spend_minutes(HUNT_MIN)
+	var r := randf() if roll < 0.0 else roll
+	if crush_left():
+		add_mood(-HUNT_STING * 2.0)
+		return {"hit": false, "line": pick("eyes.left", _eyes_person().get("left", [""]))}
+	if r >= HUNT_ODDS - HUNT_LESS * n:
+		add_mood(-HUNT_STING)
+		return {"hit": false, "line": _eyes_pool("miss")}
+	add_mood(MEET_GLIMMER_LIFT)
+	feed_crush(1)
+	count("glimmers")
+	if randf() < HUNT_KEEP:
+		_keepsake()
+	return {"hit": true, "line": _eyes_pool("hit")}
+
+
+## A small thing that arrives by itself: a thumb, a door held, her phrase in someone's mail.
+func day_glimmer() -> String:
+	if crush.is_empty() or crush_left():
+		return ""
+	add_mood(GLIMMER_LIFT)
+	feed_crush(1)
+	count("glimmers")
+	return _eyes_pool("day")
 
 
 # ---- meetings (M1-43) ----------------------------------------------------------

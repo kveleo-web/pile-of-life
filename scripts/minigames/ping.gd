@@ -162,6 +162,26 @@ func _system(text: String) -> void:
 	_scroll_down()
 
 
+## Her own head, between the messages: a bar and small accent text, never a bubble.
+func _thought(text: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 5)
+	var bar := ColorRect.new()
+	bar.color = Assets.col("alert_red")
+	bar.custom_minimum_size = Vector2(2, 0)
+	row.add_child(bar)
+	var l := Assets.label(text, "alert_red")
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = _lw - 40.0
+	row.add_child(l)
+	_log.add_child(row)
+	_scroll_down()
+
+
+func _for_them() -> bool:
+	return GameState.eyes_yes("ping", String(thread.get("id", "")), round_i)
+
+
 func _scroll_down() -> void:
 	await get_tree().process_frame
 	if is_instance_valid(_scroll):
@@ -182,6 +202,13 @@ func _incoming(text: String, delay: float, then_options: bool = true) -> void:
 		_face_for(text if who.begins_with("#") else who, _reaction)
 		_reaction = ""
 		Sfx.play("notify", 1.2)
+	if then_options and round_i == 0:   # (M1-47) what she makes of it, before she answers
+		var th := GameState.eyes_line("ping", String(thread.get("id", "")))
+		if th != "":
+			await get_tree().create_timer(0.7).timeout
+			if not is_inside_tree():
+				return
+			_thought(th)
 	_busy = false
 	if then_options:
 		_present_options()
@@ -197,14 +224,17 @@ func _present_options() -> void:
 	_clear_composer()
 	var r := _round()
 	var t := tier()
+	var fold: String = r["fold"]
+	if _for_them():
+		fold += "  (for %s)" % String(GameState.crush["name"]).get_slice(" ", 0)
 	if ai_on:
 		_composer.add_child(UI.option_button(r["ai"], _lw, func(): _choose("ai")))
 	elif t >= 2:
 		_composer.add_child(UI.option_button(r["calm"], _lw, func(): _choose("calm")))
-		_composer.add_child(UI.option_button(r["fold"], _lw, func(): _choose("fold")))
+		_composer.add_child(UI.option_button(fold, _lw, func(): _choose("fold")))
 	else:
 		_composer.add_child(UI.option_button(r["sharp"], _lw, func(): _choose("sharp")))
-		_composer.add_child(UI.option_button(r["fold"], _lw, func(): _choose("fold")))
+		_composer.add_child(UI.option_button(fold, _lw, func(): _choose("fold")))
 	if not ai_on:
 		var later := UI.option_button("(leave it on read)", _lw, func(): _choose("read"))
 		later.add_theme_color_override("font_color", Assets.col("mauve"))
@@ -258,7 +288,10 @@ func _choose(kind: String) -> void:
 				GameState.count("replies_self")
 		"fold":
 			_bubble(r["fold"], true)
-			GameState.add_mood(GameState.PING_FOLD)
+			if _for_them():
+				_thought(GameState.say_yes())
+			else:
+				GameState.add_mood(GameState.PING_FOLD)
 			GameState.count("folded")
 			GameState.count("replies_self")
 		"sharp":

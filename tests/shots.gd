@@ -60,6 +60,9 @@ func _ready() -> void:
 				for n in GameState.crush_data()["people"]:
 					if n.begins_with(a[1]):
 						GameState.start_crush(n, "perfect")
+			"story":   # story ping|mail id: open that thread or mail
+				var pool: Array = PingGame.threads() if a[1] == "ping" else PostboxGame.mails()
+				main._open_game(main.G.PING if a[1] == "ping" else main.G.POSTBOX, pool.filter(func(x): return x["id"] == a[2])[0])
 			"uncrush":
 				GameState._end_crush()
 			"hobby":

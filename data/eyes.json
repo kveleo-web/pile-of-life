@@ -1,0 +1,432 @@
+{
+ "_doc": "The office through her eyes (M1-47, docs/DESIGN.md 4.9 and 4.3). `ping` and `mail`: for every story (`arc`) thread or mail, what she makes of it by who she's fixed on; `any` covers everyone else. `yes` is the round (mails: 0) where agreeing gets easier because they might be there: it lifts now, costs tomorrow and feeds the crush. `people`: the detour she can take from a break (`way`), what comes of it (`hit`, `miss`; `left` once they've gone), and `day`, a small thing that arrives by itself. The pools below are shared. She reads everything; nothing means anything.",
+ "ping": {
+  "vendor_handover": {
+   "who": {
+    "Hendrik Vos": "he asked me. there are fourteen people. he scrolled past thirteen.",
+    "Jonas Beck": "Jonas's migration. I'd be looking after something of his. like a cat, but with a deadline.",
+    "Felix Brandt": "the vendor is Corvane. Corvane is Felix. I'll need a lot of calls.",
+    "Teo Marchetti": "a migration needs IT. IT needs a ticket. I know who gets the tickets.",
+    "Dana Okafor": "the client wants the plan on Thursday. the client is Dana. Dana wants something from me."
+   },
+   "any": "nobody in this message is {first}. I'm reading it anyway, for work."
+  },
+  "portal_password": {
+   "who": {
+    "Jonas Beck": "his monitor. his post-it. his sevens. I might need to go there more than once.",
+    "Teo Marchetti": "a password on a post-it. I can't tell Teo. I could tell Teo. we'd have a secret.",
+    "Felix Brandt": "'their guy calls a lot.' good.",
+    "Ruth Adeyemi": "there's a form for shared passwords. Ruth made it. I'd be filling in something she made."
+   },
+   "any": "a post-it. {first} has handwriting too. I've seen it twice."
+  },
+  "felix_intro": {
+   "who": {
+    "Felix Brandt": "he says I'm his favourite person. he says it to people. I'm people.",
+    "Jonas Beck": "Jonas said that? Jonas said that about me? to a vendor?",
+    "Teo Marchetti": "the old portal shuts down Friday. that's at least three tickets. that's at least three Teos.",
+    "Hendrik Vos": "if I fix this by Friday, Hendrik says the word again."
+   },
+   "any": "I'm somebody's favourite person, it says. {first} has never put it like that. {first} is busy."
+  },
+  "lotte_standup": {
+   "who": {
+    "Lotte Smit": "she wants me in her mornings. 9:15. every day. that's more than most couples.",
+    "Hendrik Vos": "Hendrik said that? about me? so I come up. when I'm not there, I come up.",
+    "Jonas Beck": "Jonas is in that one. he stands by the window. I've worked out where that leaves me.",
+    "Ruth Adeyemi": "nobody from finance goes. Ruth walks past at 9:20 with her coffee. it's short. I'd be out by 9:20."
+   },
+   "any": "another stand-up. if {first} ever drops in, I'd be standing there already.",
+   "yes": 0
+  },
+  "jonas_back": {
+   "who": {
+    "Jonas Beck": "he's back. 1,412 unread and he wrote to me. I'm 1,413.",
+    "Lotte Smit": "the new platform is Lotte's. so Jonas gets a chair next to Lotte. I get to keep the vendor.",
+    "Teo Marchetti": "Jonas and Teo do the crossword at lunch. if I'm nice to Jonas, I'm two clues from Teo.",
+    "Hendrik Vos": "Hendrik says I should keep it. he could have said that to me. he was probably saving it."
+   },
+   "any": "he's back. now he and {first} will have lunch. I won't ask what about."
+  },
+  "general_allhands": {
+   "who": {
+    "Hendrik Vos": "Thursday, 9:00, and he does the talking. I'm washing my hair on Wednesday.",
+    "Dana Okafor": "it's internal. Dana won't be there. I'll keep my camera on out of loyalty.",
+    "Ruth Adeyemi": "Ruth keeps her camera on and her face off. Thursday I get an hour of it.",
+    "Jonas Beck": "'there's no thing,' he says. I know his face for 'thing'. I've got it on Thursday, in colour."
+   },
+   "any": "cameras on. {first} will be a small square. so will I. similar squares."
+  },
+  "reorg_news": {
+   "who": {
+    "Hendrik Vos": "dotted line. he and I have a dotted line now. people cut along those.",
+    "Lotte Smit": "I report to Lotte. weekly one-to-ones. it says one-to-one. it says that on the form.",
+    "Mara Lind": "Mara drew the chart. she put me in a box with rounded corners. nobody else's are that round.",
+    "Felix Brandt": "the vendor work stays with me. they reorganised a whole company and I kept Felix.",
+    "Teo Marchetti": "new structure, new permissions. somebody will have to come by my desk and grant me things."
+   },
+   "any": "I looked for {first} on the new chart before I looked for me."
+  },
+  "mara_change": {
+   "who": {
+    "Mara Lind": "she asked how I'm feeling. it went to everyone. it said 'hi!' like it was only me.",
+    "Ruth Adeyemi": "Ruth goes to these for the pizza. she says so. I'd sit there and be resilient near her.",
+    "Jonas Beck": "Jonas never goes to these. he goes where there's pizza. there's pizza.",
+    "Lotte Smit": "Lotte will leave after ten minutes. I'll need to be interesting in the first nine."
+   },
+   "any": "a lunch with pizza. {first} eats lunch. that's most of a plan.",
+   "yes": 1
+  },
+  "dana_escalation": {
+   "who": {
+    "Dana Okafor": "'not Hendrik.' me. she wants me on her call. she put a full stop after his name.",
+    "Hendrik Vos": "she doesn't want him on it. I could turn it down, for him. he'd never know. I'd know.",
+    "Ruth Adeyemi": "I need a real date. Ruth has the only honest calendar in the building. I have to go up there now.",
+    "Felix Brandt": "Corvane has to give me a date first. so I have to ring Felix. it says 'today'. I'm only doing as I'm told."
+   },
+   "any": "a board call. I'll mention it near {first}. 'sorry, can't, board.'"
+  },
+  "self_assessment": {
+   "who": {
+    "Mara Lind": "Mara reads every one of these. question 2 is basically a letter.",
+    "Lotte Smit": "Lotte signs these off. strength one: reliable. I'd like her to argue with that. 'more than reliable', say.",
+    "Hendrik Vos": "he wrote 'legend' to me in March. that's a strength. I'm attaching it.",
+    "Dana Okafor": "Dana says three points and stop. I have eleven. I'm cutting them down for someone who won't see it."
+   },
+   "any": "three strengths. I wrote all three the way {first} would say it. {first} hasn't said it."
+  },
+  "lotte_planning": {
+   "who": {
+    "Lotte Smit": "'could you own it.' she trusts me with her quarter. I'd have settled for a coffee.",
+    "Hendrik Vos": "the deck goes to Hendrik with my name on page one. he reads page one.",
+    "Ruth Adeyemi": "the planning doc has a budget tab. Ruth lives in the budget tab. I can see her cursor there.",
+    "Teo Marchetti": "it's a shared doc. it'll crash. I'll have to call somebody."
+   },
+   "any": "visibility. there's one person I'd like to be visible to, and {they} won't open the doc.",
+   "yes": 0
+  },
+  "jonas_leaving": {
+   "who": {
+    "Jonas Beck": "three weeks. he told me before #general. I got the news and the honour in one message.",
+    "Teo Marchetti": "Jonas was the way to Teo. who does the crossword now. I should learn the crossword.",
+    "Lotte Smit": "if Jonas goes, Lotte needs somebody by the window. I've been near windows.",
+    "Mara Lind": "Mara cries at leaving drinks. she hugs whoever's closest. I'm just noting that."
+   },
+   "any": "he's leaving, just like that. I checked {first}'s dot. still there.",
+   "yes": 1
+  },
+  "headcount": {
+   "who": {
+    "Ruth Adeyemi": "finance asked for it. finance is Ruth. she has me in a column. she knows my hours.",
+    "Mara Lind": "Mara knows the names. she can't say. today she wrote ':)' with a space in it.",
+    "Teo Marchetti": "IT is always first on those lists. the printer would have nobody. I'd have the printer.",
+    "Jonas Beck": "he's going anyway. they can't take him, he's taking himself. why does that feel like winning."
+   },
+   "any": "I didn't think of me. I thought of {first}. then I thought of me, thinking of {first}."
+  },
+  "document_everything": {
+   "who": {
+    "Hendrik Vos": "he wants to know everything I do. step by step. nobody's ever asked me that.",
+    "Teo Marchetti": "step 4: reset the VPN. step 5: Teo. I can't call it 'Teo'. step 5: support.",
+    "Lotte Smit": "Lotte will read it. I've made step 3 a bit charming.",
+    "Ruth Adeyemi": "Ruth would like this document. it's numbered. I'm numbering it for her."
+   },
+   "any": "step by step, everything I do. {first} is in about half the steps. I'll leave those out."
+  },
+  "quick_chat": {
+   "who": {
+    "Hendrik Vos": "fifteen minutes, just him and me. 'nothing bad.' so something good? he didn't say good.",
+    "Mara Lind": "Mara will be in the room. she'll have the tissues and the voice. I like the voice.",
+    "Lotte Smit": "is it Lotte's idea? is it about Lotte? did I say 'Lotte' too often in the review?",
+    "Felix Brandt": "if they take the vendor work, they take the Tuesday calls. they can have the desk."
+   },
+   "any": "if it's bad, I won't walk past {first} any more. that was the first thing. not the rent."
+  },
+  "sabine_last": {
+   "who": {
+    "Ruth Adeyemi": "Ruth's numbers did that. Ruth, who once lost sleep over a cent.",
+    "Mara Lind": "Mara was in the room when they told her. Mara wrote ':)' to me at 11. I've looked at the time a lot.",
+    "Hendrik Vos": "he told her. then he told me 'legend'. it was the same hour.",
+    "Teo Marchetti": "Teo switched off her account at 17:00. he waited until she'd saved the font."
+   },
+   "any": "it could have been {first}. then I'd have had nothing left here but the job."
+  },
+  "weekends": {
+   "who": {
+    "Hendrik Vos": "'you're the key person.' a key. he said I'm a key. on Saturdays.",
+    "Dana Okafor": "the client review. so Dana will be there. on a Saturday. in a weekend jumper, maybe.",
+    "Lotte Smit": "Lotte's in on Saturdays. she runs past first. I'd be the light that's on.",
+    "Felix Brandt": "Corvane dials in at weekends. he'll be on his balcony. there'll be wind on the line."
+   },
+   "any": "Saturdays. an empty office, and {first} once came in on a Saturday. for a charger.",
+   "yes": 1
+  },
+  "dana_offer": {
+   "who": {
+    "Dana Okafor": "'you'd be good at it.' she's never said good. I'd be down the corridor from her. she has corridors.",
+    "Hendrik Vos": "if I left, would he say 'legend' at the leaving drinks? he'd say it. I'd be leaving, though.",
+    "Lotte Smit": "I'd have to tell Lotte. she'd be happy for me. I can't have that.",
+    "Teo Marchetti": "they have their own IT over there. some other man with some other sticker."
+   },
+   "any": "a better job in a building without {first} in it. so, a worse job."
+  },
+  "hendrik_lisbon": {
+   "who": {
+    "Hendrik Vos": "Lisbon. he told me in a chat window. two flights a day, €64, I'm only saying it's a number.",
+    "Lotte Smit": "Lotte takes the team. Lotte takes me. it's in writing.",
+    "Mara Lind": "Mara's doing his card. she'll need help with the card. I have pens.",
+    "Felix Brandt": "Corvane has a Lisbon office. Felix mentioned it once. everyone's going to Lisbon without me.",
+    "Jonas Beck": "first Jonas, now Hendrik. people keep leaving and I keep having their passwords."
+   },
+   "any": "people just go to Lisbon now. I looked up whether Lisbon has a job like {first}'s."
+  }
+ },
+ "mail": {
+  "saturday_sync": {
+   "who": {
+    "Hendrik Vos": "he wants thirty minutes of my Saturday. I had nothing planned but thinking about him anyway.",
+    "Dana Okafor": "Dana's in cc. Dana will be there. on a Saturday, being right about things.",
+    "Felix Brandt": "the vendor should join too, shouldn't he? somebody should ask him. I could ask him.",
+    "Ruth Adeyemi": "weekend hours need Ruth's approval. I'd have to write to her. it's procedure."
+   },
+   "any": "Saturday, 10:00. {first} isn't on the invite. {first} could be added to the invite.",
+   "yes": 0
+  },
+  "all_hands": {
+   "who": {
+    "Hendrik Vos": "'cameras on. H.' just the H. that's how you sign to someone you know.",
+    "Lotte Smit": "Lotte's in cc. her and me, in the same mail, on different lines.",
+    "Jonas Beck": "Jonas knows something. he'll sit at the back, and I know where the back is.",
+    "Mara Lind": "Mara does the snacks. I could come early and help with the chairs."
+   },
+   "any": "'exciting changes.' as long as {first} stays on the same floor."
+  },
+  "synergo": {
+   "who": {
+    "Teo Marchetti": "Teo has to install it on every machine. mine might have trouble. mine might have a lot of trouble.",
+    "Ruth Adeyemi": "'usage will come up.' Ruth has the usage numbers. I'd like mine to be beautiful.",
+    "Lotte Smit": "it writes like Lotte. it says 'yay'. I made it say it twice.",
+    "Hendrik Vos": "it learned from old mails. some of those are his. I asked it for a compliment."
+   },
+   "any": "three hours of training. {first} has to do it too. somewhere, we'll both be on module 6."
+  },
+  "jonas_card": {
+   "who": {
+    "Jonas Beck": "how much do you write to someone you've never told. there's a space the size of a stamp.",
+    "Mara Lind": "Mara's holding the card. it goes round by hand. hers, then mine.",
+    "Lotte Smit": "Lotte drew a shoe on it. I've put my name by the shoe.",
+    "Teo Marchetti": "Teo wrote 'have you tried staying'. I laughed out loud, alone, at a card."
+   },
+   "any": "everyone signs. I looked for where {first} signed. small, bottom left. I signed bottom left."
+  },
+  "board_call": {
+   "who": {
+    "Dana Okafor": "'don't apologise.' she's noticed that I do. she's noticed something that I do.",
+    "Hendrik Vos": "he isn't invited. I'll tell him how it went. he'll have to ask. I'll be hard to find, nearby.",
+    "Felix Brandt": "the risks are Corvane. five minutes, and I get to say his company's name to a board.",
+    "Ruth Adeyemi": "Ruth checked my numbers for this. 'they are correct,' she wrote. to me. about mine."
+   },
+   "any": "Tuesday, 8:00. I'll be tired and important. I'll walk past {first} like that at nine."
+  },
+  "review": {
+   "who": {
+    "Lotte Smit": "she read all of it. she read the bit about growth. I'd put her in the bit about growth.",
+    "Hendrik Vos": "he'll be in the room, and he has to say something about me. it's on the agenda.",
+    "Mara Lind": "Mara wrote the form. 'where do you see yourself?' next to who, Mara. next to who.",
+    "Dana Okafor": "Dana would say it in three words. I've been trying to be reviewed in three words all day."
+   },
+   "any": "examples of ownership. I own forty screenshots of {first} being polite."
+  },
+  "org_update": {
+   "who": {
+    "Mara Lind": "this isn't her voice. they made her send it, or somebody else did. she'd have said 'hi'.",
+    "Ruth Adeyemi": "'simplifying.' Ruth had the light on until nine all week. now I know what she was adding up.",
+    "Hendrik Vos": "did he know? he had his jacket on in the meeting. he knew.",
+    "Teo Marchetti": "Teo gets the list first, for the accounts. he held the lift for me today. why did he hold the lift."
+   },
+   "any": "'affected colleagues.' I've been affected since March. they mean something else."
+  },
+  "quick_chat_invite": {
+   "who": {
+    "Mara Lind": "'nothing to prepare :) M'. I've prepared for the M.",
+    "Hendrik Vos": "him and her and me. he wrote 'quick' and she wrote 'chat'. I'm looking at who sits where.",
+    "Lotte Smit": "Lotte isn't invited. so she doesn't know. or she knows and couldn't say. poor Lotte. lucky Lotte.",
+    "Ruth Adeyemi": "Ruth nodded at me this morning. was that a normal nod."
+   },
+   "any": "I've picked what to wear. either way, I pass {first} on the way there and on the way back."
+  },
+  "reporting_handover": {
+   "who": {
+    "Hendrik Vos": "'as discussed.' we discussed something, he and I. I was watching his mouth.",
+    "Lotte Smit": "Lotte's in cc. she'll see that I said yes. she likes people who say yes. I've studied it.",
+    "Ruth Adeyemi": "the report goes to Ruth first. every Monday, 8:00, something from me, with a total at the bottom.",
+    "Dana Okafor": "page two is for the client. Dana reads page two. I'm moving everything good to page two."
+   },
+   "any": "every Monday I'll send a report to forty people. {first} is one of the forty. hello, {first}."
+  },
+  "saturday_kickoff": {
+   "who": {
+    "Lotte Smit": "'breakfast provided.' she's making something. or buying something. she'll have carried it.",
+    "Hendrik Vos": "his last big Saturday, probably. I'd be there for his last big Saturday. and the croissants.",
+    "Mara Lind": "Mara brings the name badges. she writes them by hand. mine has a flower on it.",
+    "Teo Marchetti": "somebody has to get the projector to work. it's always him. it never works. bless it."
+   },
+   "any": "'optional'. {first} might come. so it isn't.",
+   "yes": 0
+  },
+  "hendrik_farewell": {
+   "who": {
+    "Hendrik Vos": "there will be a speech. I've written one. nobody asked for one. it's good. it's so long.",
+    "Mara Lind": "Mara's collecting. I gave twenty. she said 'oh!' I've never had an 'oh!' before.",
+    "Lotte Smit": "after Friday it's Lotte's team. I'll stand near the start of that.",
+    "Ruth Adeyemi": "Ruth stays for exactly one drink. I'll need to be next to her for exactly one drink."
+   },
+   "any": "speeches, drinks, everybody a bit soft. {first} too, maybe, by about seven.",
+   "yes": 0
+  }
+ },
+ "people": {
+  "Hendrik Vos": {
+   "way": "past the standing desks, in case of Hendrik",
+   "hit": [
+    "he said 'there she is'. I was. I was there.",
+    "he asked if I'd 'got five'. he meant minutes, and he didn't need them after all. but he asked."
+   ],
+   "miss": [
+    "his desk was up. he wasn't. I admired the height of it.",
+    "he was on the phone. he pointed at the phone. I pointed at my coffee. that's all we had."
+   ],
+   "day": [
+    "he held the door with his foot and kept typing. I went through it slowly."
+   ]
+  },
+  "Mara Lind": {
+   "way": "past the third floor, in case of Mara",
+   "hit": [
+    "she was watering the plants and told me which one is difficult. I've never felt so trusted.",
+    "she said 'ooh, nice scarf'. it's a phone cable. I've left it on."
+   ],
+   "miss": [
+    "her door had the 'in a conversation' sign on it. I read the sign twice, both sides.",
+    "it was a wellbeing poster of her. I said hi to it before I'd worked it out."
+   ],
+   "day": [
+    "she sent round a photo of a bowl. it's wonky. I've made it my wallpaper."
+   ]
+  },
+  "Jonas Beck": {
+   "way": "past the back windows, in case of Jonas",
+   "hit": [
+    "he took one headphone off. one. for me.",
+    "he showed me his hands from the weekend. they were awful. I said 'wow' like it was a view."
+   ],
+   "miss": [
+    "just the jacket on the chair. I stood by it for a normal amount of time.",
+    "headphones on, back to me. I walked past twice. the second time was worse."
+   ],
+   "day": [
+    "he pushed code at 14:07 with the comment 'thanks for the notes'. I wrote notes. I'm notes."
+   ],
+   "left": [
+    "his chair's still here. someone has put a box on it. I moved the box.",
+    "he doesn't work here any more. I know that. I came to check that I know it."
+   ]
+  },
+  "Dana Okafor": {
+   "way": "to reception, in case Dana's in today",
+   "hit": [
+    "she was signing in. she looked at my shoes, then at me. 'good,' she said. I don't know which.",
+    "she said 'walk with me' and we went as far as the lift. eleven seconds. I was briefed."
+   ],
+   "miss": [
+    "she was here at eight and left at eight twenty. it's on the sheet. I've got very good at the sheet.",
+    "no Dana. there's a pen on the desk. it's only a pen. I checked."
+   ],
+   "day": [
+    "she replied to forty people with 'Yes.' and I was the one who'd asked."
+   ]
+  },
+  "Teo Marchetti": {
+   "way": "past the server room, in case of Teo",
+   "hit": [
+    "he was carrying four keyboards and gave me one to hold. I'd have held it all day.",
+    "he said 'have you tried the good biscuits'. I hadn't. I have now."
+   ],
+   "miss": [
+    "the door hums. he wasn't behind it. I listened for a bit anyway. it's a good hum.",
+    "he'd left a sign: 'back in 5'. I gave it nine."
+   ],
+   "day": [
+    "my ticket was closed with the note 'all good :)'. there's never been a face on a ticket before."
+   ]
+  },
+  "Ruth Adeyemi": {
+   "way": "past finance, in case of Ruth",
+   "hit": [
+    "she looked up from the paper roll and said my name, and then a number. it was the right number.",
+    "she offered me a mint. from the drawer. the drawer has a lock."
+   ],
+   "miss": [
+    "she was counting. you don't stop Ruth when she's counting. I left on tiptoe.",
+    "she'd gone at 17:00 exactly. it was 17:01. I could still smell the coffee."
+   ],
+   "day": [
+    "she approved my claim in four minutes. €4.20. she didn't even ask."
+   ]
+  },
+  "Felix Brandt": {
+   "way": "to reception, in case Felix's visiting",
+   "hit": [
+    "he was there! with the lanyard! he said 'my favourite person!' and then he said it to the courier.",
+    "he gave me socks. Corvane socks. he'd kept a pair in my size. he'd kept a pair."
+   ],
+   "miss": [
+    "visitor badge 14 is on its hook. that's his. I put it back straighter.",
+    "I heard 'brilliant!' and ran. it was a radio advert."
+   ],
+   "day": [
+    "he left me a voicemail. it's four minutes long. the last three are him looking for the button."
+   ]
+  },
+  "Lotte Smit": {
+   "way": "past the big window, in case of Lotte",
+   "hit": [
+    "she was between two meetings and said 'walk me there'. I'd have walked her to Belgium.",
+    "she gave me a sticky tab from the notebook. a green one. green means 'next'."
+   ],
+   "miss": [
+    "her coffee was on the windowsill, cold. I moved it out of the sun. she'll think it moved itself.",
+    "in a meeting, behind the glass. she waved. it was at the clock."
+   ],
+   "day": [
+    "she moved our one-to-one 'because I want to have time for it'. I've read worse love letters."
+   ]
+  }
+ },
+ "yes": [
+  "I said yes. {first} might be there. the rest is logistics.",
+  "yes. for the team. {first} is the team.",
+  "I've agreed to it and I'm already choosing the jumper.",
+  "yes, obviously. it's work. {first} is at work."
+ ],
+ "hit": [
+  "{first} was there. '{word},' I heard, or something shaped like it.",
+  "we reached for the same door. {first} said 'sorry'. I said 'thank you'. it's a start.",
+  "{first} nodded. a whole one, down and up.",
+  "I said something about the weather and {first} said 'right?'. right."
+ ],
+ "miss": [
+  "{first} wasn't there. I looked busy at an empty corridor.",
+  "I took the long way. it was long.",
+  "somebody else was there. I had to have a conversation.",
+  "I'd timed it perfectly, for another day.",
+  "I walked back slower, to give it a chance."
+ ],
+ "day": [
+  "{first} reacted to my message with a thumbs-up at 11:12. I've looked at who else got a thumb. nobody got a thumb.",
+  "{first} used my phrase in a mail to everyone. 'as a rough idea'. that's mine.",
+  "the lift was closing and a hand stopped it. {first}'s hand. it's got a small plaster on it.",
+  "{first} wore green today. I wore green on Tuesday. so.",
+  "{first} spelled my name right. all of it."
+ ]
+}

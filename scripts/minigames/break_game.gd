@@ -3,6 +3,7 @@ extends Minigame
 ## A break (M1-31), from Home in the dock during the workday: water, a walk, a cheap meal, a call
 ## to her mother. Each costs workday minutes and lifts her mood a little now. Done on consecutive
 ## days, an action becomes a habit, and each habit eases the desktop drain for the rest of the run:
+## (M1-47) While a crush runs there is a fifth way to spend ten minutes: the long way, past them.
 ## the slow reward. Calls to her mother go one of four ways.
 
 static var _data: Dictionary = {}
@@ -10,6 +11,7 @@ static var _data: Dictionary = {}
 var _cards: Array[Control] = []
 var _line: Label
 var _habits_l: Label
+var _hunt: Button
 var rng := RandomNumberGenerator.new()
 
 
@@ -30,10 +32,15 @@ static func actions() -> Array:
 func _ready() -> void:
 	rng.randomize()
 	build_frame("HOME · A BREAK")
-	UI.text(body, "what would help, right now? each one costs a bit of the workday.", Vector2(6, 2), "ink", 262.0 if Monitor.phone else 0.0)
+	var on := not GameState.crush.is_empty()
+	UI.text(body, "what would help, right now?" if on else "what would help, right now? each one costs a bit of the workday.", Vector2(6, -1 if on and Monitor.phone else 2), "ink", 262.0 if Monitor.phone else 0.0)
+	if on:
+		var hw := UI.text_width(GameState.hunt_label()) + 12.0
+		_hunt = UI.button(body, GameState.hunt_label(), Vector2(6, 13) if Monitor.phone else Vector2(body.size.x - 6.0 - hw, 1), hw, hunt, 16)
+		_hunt.disabled = not GameState.can_hunt()
 	for k in actions().size():
 		_cards.append(Control.new())
-		_cards[k].position = Vector2(6 + (k % 2) * 132, 32 + (k / 2) * 114) if Monitor.phone else Vector2(6 + k * 108, 18)
+		_cards[k].position = Vector2(6 + (k % 2) * 132, 33 + (k / 2) * 113) if Monitor.phone else Vector2(6 + k * 108, 20)
 		_cards[k].size = Vector2(130, 112) if Monitor.phone else Vector2(102, 152)
 		_cards[k].mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		body.add_child(_cards[k])
@@ -97,6 +104,20 @@ func _draw_cards() -> void:
 	var n := GameState.habits_kept()
 	_habits_l.text = "habits kept: %d · the drain is %d%% slower" % [n, roundi(GameState.HABIT_EASE * n * 100)] if n > 0 \
 		else "no habits yet. tomorrow counts too."
+
+
+## The long way, past them, in case.
+func hunt() -> String:
+	var r := GameState.hunt()
+	if r.is_empty():
+		return ""
+	_line.text = r["line"]
+	if r["hit"]:
+		Juice.win(self, _hunt.global_position - global_position + Vector2(40, 20), "there", true)
+	else:
+		Sfx.play("let_go")
+	_hunt.disabled = not GameState.can_hunt()
+	return r["line"]
 
 
 ## Do one thing. Returns false when it is used up for today.

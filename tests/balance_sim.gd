@@ -265,6 +265,9 @@ func _morning(bot: Dictionary) -> void:
 	if bot["crush"] == "feed" and not G.crush.is_empty():
 		G.lurk()
 		G.lurk()
+		G.hunt()
+	if rng.randf() < G.GLIMMER_DAY:
+		G.day_glimmer()
 	G.clock_min = minf(G.clock_min, G.DAY_END_MIN)
 
 
